@@ -93,7 +93,7 @@ test("a second run has nothing to write and asks no approval", async () => {
   const { code, out, questions } = await run(["setup", "--agente", "codex"], { interactive: true, answers: [""] });
   assert.equal(code, 0);
   assert.match(out, /Everything is up to date/);
-  assert.deepEqual(questions, [`Which profile? (Enter: personal)\n  1. personal: Todo ia_dev: lo mismo que instalaba instalar.sh.\n  2. base: El método, los estándares y las skills genéricas, sin preferencias personales ni el modelo de venta.\n> `]);
+  assert.deepEqual(questions, [`Which profile? (Enter: personal)\n  1. personal: Todo: el método, las preferencias del autor, los estándares, las skills, los comandos y los permisos.\n  2. base: El método, los estándares y las skills genéricas, sin preferencias personales ni el modelo de venta.\n> `]);
 });
 
 test("interactive: detected agents are marked but not selected, and nothing is chosen for the user", async () => {

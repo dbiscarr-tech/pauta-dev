@@ -1,5 +1,7 @@
 # Descubrimiento (2026-10-25)
 
+> Documento histórico: describe el punto de partida. Lo hecho y lo pendiente están en [`REQUIREMENTS.md`](REQUIREMENTS.md).
+
 ## Qué es
 Fuente única de las reglas, los estándares y las skills de Diego para sus agentes de código, con el instalador (`ia_dev setup`) que los deja disponibles en cada agente.
 
@@ -28,8 +30,3 @@ Fuente única de las reglas, los estándares y las skills de Diego para sus agen
 
 ## Decisiones abiertas (con recomendación)
 - **Cuándo publicar en el registro público de npm:** mantener el paquete privado en GitHub Packages mientras se prueban los 7 agentes en el uso diario; pasarlo a npm público cuando se quiera compartir el perfil `base`. *Nota (2026-11-01, RQ-012): decidido; se publica en npm público como `pauta-dev` (binario `ia_dev`), con procedencia y sin token para instalar.*
-- **Siguiente requerimiento priorizado (`RQ-002`):** permisos equivalentes a `opencode.jsonc` en los demás agentes (Codex, Gemini CLI, Cursor, GitHub Copilot y Windsurf).
-
-## Próximos pasos
-1. Proponer e implementar `RQ-002` con su change de OpenSpec (`rq-002-permisos-agentes`).
-2. Evaluar en el uso diario si sumar al backlog `uninstall` / `doctor` o el ajuste de skills duplicadas.

@@ -18,4 +18,4 @@
 
 - [ ] 3.1 `openspec validate --strict` y change archivado en el PR
 - [ ] 3.2 RQ-021 ✅ en `docs/REQUIREMENTS.md`
-- [ ] 3.3 PR con `Closes #113` y CI en verde
+- [ ] 3.3 PR con `Closes #4` y CI en verde

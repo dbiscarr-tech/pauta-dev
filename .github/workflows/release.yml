@@ -1,4 +1,4 @@
-# Package publishing (~/.claude/standards/delivery.md, «Publicación de paquetes»): only from CI, on a v* tag.
+# Package publishing (standards/delivery.md, «Publicación de paquetes»): only from CI, on a v* tag.
 # Public on the npm registry via trusted publishing (OIDC, no stored token) with provenance. The trusted
 # publisher is configured on npmjs.com for this repository and the workflow file release.yml.
 name: Release

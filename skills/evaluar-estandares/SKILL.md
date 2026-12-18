@@ -42,4 +42,4 @@ Revisar también si otra app propia o el kit compartido ya resuelve la necesidad
 
 ### 5. Después de que el dueño decide
 - En el `design.md` del change: la sección «Estándares» cita la decisión; una desviación del catálogo se justifica ahí, y la que vale para todo el proyecto va a su `docs/decisiones.md`.
-- Ofrecer abrir un issue en `dbiscarr-tech/pauta-dev` con la etiqueta `estandar` y el borrador de la entrada. La entrada la agrega la sesión de `ia_dev`, no la de la app.
+- Ofrecer abrir un issue en `dbiscarr-tech/pauta-dev` con la etiqueta `estandar` y el borrador de la entrada. La entrada la agrega la sesión de `pauta-dev`, no la de la app.

@@ -43,16 +43,16 @@ El modelo de venta (`products/`) no viaja en el paquete de npm: con `npx pauta-d
 
 ### Qué pasa con lo que ya tenías
 
-- Un archivo tuyo que se reemplaza se respalda como `<archivo>.ia_dev.respaldo-<fecha>`.
-- `~/.ia_dev/manifiesto.json` registra lo instalado. Al actualizar, se reemplaza sin respaldo lo que no tocaste y se respalda lo que editaste.
+- Antes de reemplazar o quitar un archivo que ya existe, se copia a `~/.ia_dev/respaldos/<AAAAMMDD-HHMMSS>/`, en su ruta relativa a tu carpeta personal.
+- `~/.ia_dev/manifiesto.json` registra lo instalado. Al actualizar, se reemplaza lo que no tocaste y también lo que editaste, siempre con respaldo.
 
 ## 2. Editar el contenido (desde el clon)
 
 Se edita siempre en este repositorio, nunca en `~/.claude`.
 
 ```bash
-git clone git@github.com:dbiscarr-tech/pauta-dev.git ~/Proyectos/ia_dev
-cd ~/Proyectos/ia_dev
+git clone git@github.com:dbiscarr-tech/pauta-dev.git ~/Proyectos/pauta-dev
+cd ~/Proyectos/pauta-dev
 git switch -c feat/RQ-xxx-nombre-corto
 # … editar global/, standards/, skills/, etc. …
 npm ci && npm run check
@@ -108,5 +108,5 @@ El paso a paso para un proyecto nuevo está en [`GUIA.md`](../GUIA.md); el méto
 - **`npx` falla al ejecutar el instalador:** el paquete exige Node.js ≥ 24; revisa `node --version`.
 - **El agente no ve el cambio:** las copias no se actualizan solas; vuelve a correr `setup` y abre una sesión nueva.
 - **Una skill aparece dos veces:** varios agentes leen `~/.claude/skills` o `~/.agents/skills`. Es la misma skill y no causa problemas.
-- **Cursor o Windsurf:** el puntero a las reglas se pega a mano (Cursor) o se escribe truncado a 6.000 caracteres (Windsurf); las reglas completas quedan en su carpeta `ia_dev/`.
+- **Cursor o Windsurf:** reciben un puntero corto a las reglas; en Cursor se pega a mano y en Windsurf lo escribe el instalador (su archivo admite hasta 6.000 caracteres); las reglas completas quedan en su carpeta `ia_dev/`.
 - **`npm run check` falla al agregar una skill:** falta en `perfiles/personal.json` o en la tabla del `README.md`.

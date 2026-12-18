@@ -1,4 +1,4 @@
-# Dependabot (~/.claude/standards/security.md, «Dependencias»): revisión semanal de npm (agrupando menores,
+# Dependabot (standards/security.md, «Dependencias»): revisión semanal de npm (agrupando menores,
 # parches y seguridad cada uno en un solo pull request) y mensual de las GitHub Actions.
 version: 2
 updates:

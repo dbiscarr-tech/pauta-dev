@@ -5,11 +5,11 @@
 | Dónde | Qué va | Alcance |
 | --- | --- | --- |
 | **En el proyecto** (se guarda en su git) | `CLAUDE.md` (reglas del proyecto), `.claude/skills/` y `.claude/commands/` (p. ej. los de OpenSpec, `/opsx:*`), `openspec/` (su configuración, specs y changes) | Solo ese proyecto |
-| **En `~/.claude/`** (lo instala esta carpeta) | `CLAUDE.md` con mis preferencias, `standards/` y `products/` (las reglas que el global indexa), skills personales (`/nuevo-proyecto`, `/recorrido-arquitectura`, `/evaluar-estandares`, `/analizar-ux`, `/disenar-interfaz`, `/auditar-normas`, `/documentar-entrega`), comandos personales (`/document-feature`) | Todos los proyectos |
+| **En `~/.claude/`** (lo instala esta carpeta) | `CLAUDE.md` con el método y mis preferencias, `standards/` y `products/` (las reglas que el global indexa), skills personales (`/nuevo-proyecto`, `/recorrido-arquitectura`, `/evaluar-estandares`, `/analizar-ux`, `/disenar-interfaz`, `/auditar-normas`, `/documentar-entrega`), comandos personales (`/document-feature`) | Todos los proyectos |
 | **Memoria de Claude** | `~/.claude/projects/<ruta-del-proyecto>/memory/` | Solo la carpeta donde se escribió; **no pasa a otros proyectos** |
 
 Reglas prácticas:
-- **Lo que vale para todo** (idioma, principios, flujo de ramas y PR, seguridad) va en `global/CLAUDE.md` de esta carpeta. No depende de la memoria de un proyecto.
+- **Lo que vale para todo** va en `global/METODO.md` (el método: principios, flujo de ramas y PR, seguridad) o en `global/CLAUDE.md` (lo personal: idioma, marcas), en esta carpeta. No depende de la memoria de un proyecto.
 - **Lo que vale para todo pero solo al hacer algo concreto** (arquitectura, estándares por área, interfaz, integraciones, dependencias, módulos compartidos) va en `standards/`, cuyo `README.md` explica el catálogo, y el modelo de venta como servicio en `products/saas.md`. El global solo los indexa («Antes de X, lee Y»), así no se cargan en cada sesión.
 - **Lo propio de un proyecto** (su stack, sus comandos, su arquitectura, sus restricciones) va en el `CLAUDE.md` de ese proyecto.
 - **Si el `CLAUDE.md` de un proyecto dice algo distinto** que el global, manda el del proyecto.
@@ -37,7 +37,7 @@ Reglas prácticas:
 ```bash
 mkdir ~/Proyectos/mi-idea && cd ~/Proyectos/mi-idea && git init -b main
 openspec init --tools claude --language es
-cp ~/Proyectos/ia_dev/skills/nuevo-proyecto/plantillas/config.yaml openspec/config.yaml
+cp ~/Proyectos/pauta-dev/skills/nuevo-proyecto/plantillas/config.yaml openspec/config.yaml
 # y completar {{NOMBRE}}, {{DESCRIPCION}}, {{STACK}} en config.yaml; copiar CLAUDE.md y los docs desde plantillas/
 ```
 
@@ -47,7 +47,7 @@ cp ~/Proyectos/ia_dev/skills/nuevo-proyecto/plantillas/config.yaml openspec/conf
 2. **Rama:** `feat/RQ-xxx-nombre-corto`, y el issue pasa a In Progress en el tablero.
 3. **Propuesta:** `/opsx:propose` crea `proposal`, `specs`, `design` y `tasks`. El `design` tiene la sección «Estándares»: lo que toca el change sale del catálogo de `standards/` o, si no está, de `/evaluar-estandares`, y decides tú. Si el change tiene pantallas, también lleva «Experiencia de uso» (`/analizar-ux` da el borrador). La revisas y la apruebas.
 4. **Aplicación:** `/opsx:apply` la implementa tarea por tarea, con tests. Por defecto la sesión lo aplica ella misma. El modo orquestador (la sesión coordina y verifica; un subagente con Haiku implementa cada tarea, y si falla tras una corrección pasa a Sonnet; con 2 tareas subidas, las que quedan van directo con Sonnet y te avisa) se usa en changes de código de 8 o más tareas, cuando se estima pasar de ~150K de contexto o si lo pides. Cada encargo lleva las herramientas de su rol y un plazo; el avance se informa breve; solo se implementa en paralelo si las tareas no comparten archivos, y un subagente no lanza otros (salvo la revisión por lentes). Al empezar a trabajar, la sesión principal lee en los ajustes de Claude Code solo el autocompact del modelo en uso; si está fijado en algo distinto de `auto`, te lo dice y sugiere `/autocompact auto`, sin cambiarlo él; si falta, no dice nada.
-5. **Cierre:** la «Definición de terminado» de `global/CLAUDE.md` (check, revisión, prueba en la app —las pantallas, además contra «Calidad percibida» de `standards/ui.md`—, validar y archivar, PR con el CI en verde). Si una corrección tuya se repite en otra revisión, el agente te lo dice y propone convertirla en regla (issue `estandar`); tú decides.
+5. **Cierre:** la «Definición de terminado» («Definition of done») de `global/METODO.md` (check, revisión, prueba en la app —las pantallas, además contra «Calidad percibida» de `standards/ui.md`—, validar y archivar, PR con el CI en verde). Si una corrección tuya se repite en otra revisión, el agente te lo dice y propone convertirla en regla (issue `estandar`); tú decides.
 6. **Merge:** lo haces tú, con el CI en verde.
 7. **Publicar:** cuando quieras llevar lo mergeado a los clientes, `npm run release` (en los proyectos que se venden como servicio).
 
@@ -65,20 +65,13 @@ Cada cosa vive en un solo lugar; las demás la enlazan.
 | `scripts/check-deprecations.mjs` | Avisos de deprecación del CI: una dependencia directa deprecada falla; las transitivas se reportan |
 | `/revisar-cambio` | Revisión del diff antes del PR, escrita en `review.md` del change |
 | CI (GitHub Actions) | Repite el gate en el PR, valida OpenSpec y revisa dependencias |
-| `npm run medir -- <ruta>` | Lectura informativa del flujo de un proyecto (revisiones, tiempos, retrabajo); sin umbrales ni meta |
+| `npm run medir -- <ruta>` (desde el clon de `pauta-dev`) | Lectura informativa del flujo de un proyecto (revisiones, tiempos, retrabajo); sin umbrales ni meta |
 | `npm run release` | Publica una versión para los clientes, con sus verificaciones |
 
 ## 4. Mantener esta configuración
 
-- **Editar:** siempre aquí, en `~/Proyectos/ia_dev`. Los agentes tienen copias: para que vean el cambio, corre `npm run build && node dist/cli.js setup` desde el clon (o instala la versión publicada) y abre una sesión nueva.
-- **Una preferencia nueva para todos los proyectos:** agrégala a `global/CLAUDE.md` si vale siempre, o al archivo de `standards/` o `products/` que corresponda (y, si es un archivo nuevo, a su índice en el global), y haz commit.
+- **Editar:** siempre aquí, en `~/Proyectos/pauta-dev`. Los agentes tienen copias: para que vean el cambio, corre `npm run build && node dist/cli.js setup` desde el clon (o instala la versión publicada) y abre una sesión nueva.
+- **Una preferencia nueva para todos los proyectos:** agrégala a `global/CLAUDE.md` si es personal y vale siempre (una regla del método va en `global/METODO.md`), o al archivo de `standards/` o `products/` que corresponda (y, si es un archivo nuevo, a su índice en el global), y haz commit.
 - **Una skill o un comando nuevo:** créalos en `skills/<nombre>/SKILL.md` o `commands/<nombre>.md`, agrégalos a `perfiles/personal.json` (y a `base.json` si son genéricos) y vuelve a correr `setup`. Si falta en `personal`, `npm run check` falla.
 - **Actualizar OpenSpec:** `npm install -g @fission-ai/openspec@latest`, y en cada proyecto `openspec update` para refrescar sus skills y comandos.
-- **Equipo nuevo:** instala Node y tus agentes, corre el instalador como dice el `README.md` («Instalar o actualizar»). Clona esta carpeta solo si vas a editarla.
-
-## 5. Tus proyectos
-
-| Carpeta | Qué es | Estado |
-| --- | --- | --- |
-| `~/Proyectos/<nombre>` | Tu primer proyecto: qué resuelve y para quién | En curso |
-| `~/Proyectos/<otro-nombre>` | Un proyecto siguiente, con su propio git, `CLAUDE.md` y sesión | Descubrimiento |
+- **Equipo nuevo:** instala Node y tus agentes, corre el instalador como dice el `README.md` («Install or update»). Clona esta carpeta solo si vas a editarla.

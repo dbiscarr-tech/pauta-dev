@@ -6,7 +6,7 @@
 - Una dependencia deprecada en el registro no se agrega ni se mantiene: ver «Avisos de deprecación».
 
 ## Catálogo
-Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad están en «Flujo» de `~/.claude/CLAUDE.md`.
+Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad están en «Workflow» de `~/.claude/CLAUDE.md`.
 
 ### Versiones y commits
 - Estándar: SemVer; Conventional Commits (`feat(RQ-xxx)`, `fix`, `docs`, `chore`) · Estado: adoptado (2026-09-29)
