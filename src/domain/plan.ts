@@ -18,7 +18,7 @@ export type DestState = (
   | { kind: "symlink"; target: string; pointsIntoIaDev: boolean }
   | { kind: "other" }
 ) & {
-  /** The nearest parent folder that is a link into an ia_dev clone (instalar.sh linked whole folders). */
+  /** The nearest parent folder that is a link into an pauta-dev clone (instalar.sh linked whole folders). */
   linkedAncestor?: { path: string; target: string };
 };
 
@@ -108,7 +108,7 @@ export function writes(operation: Operation): boolean {
 export function planSetup(input: PlanInput): Plan {
   const { states, previous, installations } = input;
   const stateOf = (dest: string): DestState => states.get(dest) ?? MISSING;
-  /** Every sha a previous ia_dev installation recorded for this destination, in any section. */
+  /** Every sha a previous pauta-dev installation recorded for this destination, in any section. */
   const recordedShas = (dest: string): string[] =>
     Object.values(previous?.secciones ?? {}).flatMap((section) => (section.archivos[dest] ? [section.archivos[dest]] : []));
 
@@ -136,13 +136,13 @@ export function planSetup(input: PlanInput): Plan {
       case "file": {
         const recorded = recordedShas(file.dest);
         if (state.sha === file.sha) operations.push({ dest: file.dest, owners: file.owners, action: "igual", reason: "unchanged" });
-        else if (recorded.includes(state.sha)) operations.push({ ...write(file, "reemplazar", "previous ia_dev version"), backup: true });
+        else if (recorded.includes(state.sha)) operations.push({ ...write(file, "reemplazar", "previous pauta-dev version"), backup: true });
         else operations.push({ ...write(file, "respaldar-y-reemplazar", recorded.length > 0 ? "edited by the user" : "existing file"), backup: true });
         break;
       }
       case "symlink":
         if (state.pointsIntoIaDev) operations.push(write(file, "reemplazar", "instalar.sh link"));
-        else block(file.owners, file.dest, `it is a link to ${state.target}, which is not from ia_dev`);
+        else block(file.owners, file.dest, `it is a link to ${state.target}, which is not from pauta-dev`);
         break;
       case "other":
         block(file.owners, file.dest, "it is not a file");
@@ -177,7 +177,7 @@ export function planSetup(input: PlanInput): Plan {
       operations.push({ dest, owners, action: "quitar", reason: "no longer in the profile or the package", backup: true });
     } else {
       operations.push({ dest, owners, action: "conservar", reason: "no longer shipped, but changed since it was installed: left in place" });
-      warnings.push(`${dest} is no longer shipped by ia_dev, but it changed since it was installed: left as is.`);
+      warnings.push(`${dest} is no longer shipped by pauta-dev, but it changed since it was installed: left as is.`);
     }
   }
 

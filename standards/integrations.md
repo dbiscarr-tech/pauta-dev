@@ -46,7 +46,7 @@ Formato y estados: `README.md`.
 
 ### Reglas y skills para agentes de código
 - Estándar: reglas globales en Markdown al estilo AGENTS.md (Agentic AI Foundation), sin sintaxis propia de un agente; skills según la especificación Agent Skills (agentskills.io) · Estado: adoptado (2026-10-25)
-- Cuándo se exige: toda regla global o skill de ia_dev
+- Cuándo se exige: toda regla global o skill de pauta-dev
 - Descartado: generar el formato propio de cada agente (reglas `.mdc` de Cursor y similares)
 - Implementación: una sola fuente (`global/METODO.md`, `global/CLAUDE.md`, `skills/<nombre>/SKILL.md`); el instalador `ia_dev setup` la copia con el nombre que espera cada agente (RQ-001). Se permiten campos propios de un agente (`argument-hint`, `model`) que los demás ignoran
 - Verificación: un test valida cada `SKILL.md`: `name` igual a la carpeta, con el formato de la especificación; `description` entre 1 y 1024 caracteres; YAML válido

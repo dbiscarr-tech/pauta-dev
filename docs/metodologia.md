@@ -1,6 +1,6 @@
 # Methodology
 
-`ia_dev` is not an app: it is the **single source** of how code agents work. It defines one method for all projects and all agents (Claude Code, opencode, Codex, Gemini CLI, Cursor, GitHub Copilot and Windsurf), so that any of them can pick the work up where another one left it.
+`pauta-dev` is not an app: it is the **single source** of how code agents work. It defines one method for all projects and all agents (Claude Code, opencode, Codex, Gemini CLI, Cursor, GitHub Copilot and Windsurf), so that any of them can pick the work up where another one left it.
 
 The rules themselves live in [`global/METODO.md`](../global/METODO.md) and are the source of truth; this page explains the ideas behind them and how the pieces fit. Where a value depends on a person (who merges, which findings the agent fixes alone, language, default model), `METODO.md` gathers it in "Defaults you can change", and this page says "the owner" for that person.
 

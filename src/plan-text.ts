@@ -49,7 +49,7 @@ function displayText(text: string, home: string): string {
 export function formatPlan(plan: Plan, agents: ResolvedAgent[], meta: { version: string; profile: string; home: string }): string {
   const { home } = meta;
   const adapters = agents.map((agent) => agent.adapter);
-  const lines = [`ia_dev ${meta.version} plan · profile ${meta.profile}`, ""];
+  const lines = [`pauta-dev ${meta.version} plan · profile ${meta.profile}`, ""];
   const owners = [...agents.map((agent) => agent.adapter.id), SHARED_OWNER];
   for (const owner of owners) {
     const operations = plan.operations.filter((operation) => operation.owners[0] === owner);

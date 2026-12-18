@@ -1,4 +1,4 @@
-# Cómo usar ia_dev
+# Cómo usar pauta-dev
 
 ## 1. Instalar en un equipo
 

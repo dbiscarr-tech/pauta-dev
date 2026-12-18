@@ -18,7 +18,7 @@
   "avisos": [
     {
       "si_existe": "{dir}/AGENTS.override.md",
-      "mensaje": "Codex: AGENTS.override.md exists and hides AGENTS.md; the ia_dev rules are not read while it exists."
+      "mensaje": "Codex: AGENTS.override.md exists and hides AGENTS.md; the pauta-dev rules are not read while it exists."
     }
   ],
   "fuentes": [

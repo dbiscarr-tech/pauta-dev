@@ -26,7 +26,7 @@ Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad est�
 - Estándar: publicación solo desde CI al crear un tag `v*` (SemVer). Privado: GitHub Packages con `GITHUB_TOKEN`. Público: registro de npm con trusted publishing (OIDC) y procedencia · Estado: adoptado (2026-10-25)
 - Cuándo se exige: proyectos que publican un paquete
 - Descartado: publicar desde el equipo local o con un token guardado en secretos (trusted publishing lo evita); npm privado pago (no da procedencia con un repositorio privado)
-- Implementación: workflow `release.yml` con `permissions: { contents: write }` y, en el registro público, `id-token: write` (`packages: write` solo en privado, para GitHub Packages) y `npm sbom` adjunto al GitHub Release; primero en ia_dev (RQ-001); público en npm desde RQ-012
+- Implementación: workflow `release.yml` con `permissions: { contents: write }` y, en el registro público, `id-token: write` (`packages: write` solo en privado, para GitHub Packages) y `npm sbom` adjunto al GitHub Release; primero en pauta-dev (RQ-001); público en npm desde RQ-012
 - Verificación: la versión publicada coincide con el tag y tiene su release con el SBOM; en público, `npm audit signatures` valida la procedencia
 
 ### Decisiones de un proyecto
@@ -51,7 +51,7 @@ Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad est�
 - Verificación: —
 
 ### Avisos de deprecación
-- Estándar: criterio propio de ia_dev (sin norma externa): `npm warn deprecated` del registro de npm, `@deprecated` de TypeScript y `DeprecationWarning` de Node · Estado: adoptado (2026-11-01)
+- Estándar: criterio propio de pauta-dev (sin norma externa): `npm warn deprecated` del registro de npm, `@deprecated` de TypeScript y `DeprecationWarning` de Node · Estado: adoptado (2026-11-01)
 - Cuándo se exige: todo proyecto con `package.json` y CI
 - Descartado: fallar también por las dependencias transitivas (no se pueden cambiar sin esperar al paquete que las trae, y bloquearían todos los PR); ignorar los avisos del log de `npm ci`
 - Implementación: `scripts/check-deprecations.mjs` (plantilla de `nuevo-proyecto`, sin dependencias). En CI, `npm ci 2>&1 | tee npm-ci.log` y `node scripts/check-deprecations.mjs --log npm-ci.log`: una dependencia **directa** deprecada deja el job en rojo; las transitivas y otros avisos se reportan en el resumen del job con el paquete que las trae. En local, `node scripts/check-deprecations.mjs` consulta el registro por las dependencias directas (`npm install --dry-run` no imprime avisos). Una excepción va en `.deprecations-allow` (`paquete@versión  # motivo; hasta AAAA-MM-DD`) y en `docs/decisiones.md`; vencida, vuelve a fallar. Código: `@typescript-eslint/no-deprecated` como error en el lint y los tests con `node --throw-deprecation --test`
