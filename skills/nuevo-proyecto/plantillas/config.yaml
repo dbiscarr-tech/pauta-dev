@@ -4,6 +4,9 @@ schema: spec-driven
 context: |
   Proyecto: {{NOMBRE}}. {{DESCRIPCION}}
 
+  Estándares: `standards/…` en estas reglas es la carpeta de estándares de las reglas globales del agente
+  (su índice «Before X, read Y» da la ruta), no una carpeta de este proyecto.
+
   Stack: {{STACK}}.
 
   Idioma: los artefactos (proposal, design, tasks, specs) se escriben en español, igual que la UI,

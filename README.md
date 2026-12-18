@@ -4,7 +4,7 @@ A working method for code agents, plus the installer that puts it in each agent:
 
 The method in one line: **the state lives in the repository, not in the session**. Every requirement is an [OpenSpec](https://github.com/Fission-AI/OpenSpec) change; each finished task is ticked in `tasks.md` with its evidence and committed on the spot, so any agent can pick the work up where another one left it. A human decides what matters (merges, publishing, business rules).
 
-> **Language.** This README, `global/METODO.md` (the method) and `docs/metodologia.md` are in English. The standards (`standards/`), the skills (`skills/`) the maintainer's personal preferences (`global/CLAUDE.md`), `GUIA.md` and the rest of `docs/` are in Spanish. Agents read them fine, but plan for it.
+> **Language.** This README, `global/METODO.md` (the method) and `docs/metodologia.md` are in English. The standards (`standards/`), the skills (`skills/`), the maintainer's personal preferences (`global/CLAUDE.md`), `GUIA.md` and the rest of `docs/` are in Spanish. Agents read them fine, but plan for it.
 
 ## What you get
 

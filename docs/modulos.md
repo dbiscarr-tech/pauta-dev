@@ -69,7 +69,7 @@ Node.js 24 y TypeScript. Sigue una separación de capas comprobada por `src/arch
 | `domain/installations.ts` | Las secciones del manifiesto: una por agente y carpeta de configuración. |
 | `domain/metrics.ts` | Cálculo de las medidas de la metodología. |
 | `medir.ts`, `metrics-text.ts` | `npm run medir` (solo desde el clon, solo lectura) y cómo se redacta su tabla. |
-| `infrastructure/github.ts`, `infrastructure/reviews.ts` | Leen los PR e issues con `gh` y los `review.md` de `origin/main`. |
+| `infrastructure/github.ts`, `infrastructure/reviews.ts` | Leen los PR e issues con `gh` y los `review.md` de `origin/main` (sin `origin/main`, los del disco, con un aviso). |
 | `infrastructure/filesystem.ts` | Lee el disco, escribe, respalda y mantiene el manifiesto. |
 | `infrastructure/package.ts` | Lee el contenido del paquete instalado. |
 
