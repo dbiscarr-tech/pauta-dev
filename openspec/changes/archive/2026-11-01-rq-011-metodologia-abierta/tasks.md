@@ -47,4 +47,5 @@
 - [x] 5.7 `openspec validate --all --strict` y archivar el change en el mismo PR.
   - Evidencia: `openspec validate --all --strict` en verde y change archivado como `2026-11-01-rq-011-metodologia-abierta`; las specs vivas `shareable-method` e `installation-doctor` nacen con su `## Purpose` real; `agent-privileges`, `change-review` y `setup-profiles` suman los deltas.
 - [ ] 5.8 RQ-011 en ✅ en `docs/REQUIREMENTS.md`; PR con `Closes #80` y CI en verde (el merge lo hace Diego).
-- [ ] 5.9 Publicación, solo con la aprobación aparte de Diego y después del merge: repositorio nuevo con el historial limpio (D1, opción C), con `SECURITY.md` activado como reporte privado y el paquete publicado desde ahí. Antes, Diego decide D4 y cómo se llama y quién es dueño del repositorio nuevo.
+- [x] 5.9 Publicación, solo con la aprobación aparte de Diego y después del merge: repositorio nuevo con el historial limpio (D1, opción C), con `SECURITY.md` activado como reporte privado y el paquete publicado desde ahí. Antes, Diego decide D4 y cómo se llama y quién es dueño del repositorio nuevo.
+  - Evidencia (2026-12-17): hecha en RQ-024; `pauta-dev` 0.3.0 pública en GitHub y npm.
