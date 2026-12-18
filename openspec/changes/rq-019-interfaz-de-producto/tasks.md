@@ -11,7 +11,7 @@
 
 - [x] 3.1 `npm run check` en verde. Evidencia: 247 tests y build.
 - [ ] 3.2 `/revisar-cambio` por otro modelo, con la lente de seguridad
-- [ ] 3.3 `ia_dev setup` y `doctor` en un home desechable
+- [x] 3.3 `ia_dev setup` y `doctor` en un home desechable. Evidencia: con `env -i` y `HOME` temporal, 33 archivos y «Everything is up to date»
 - [ ] 3.4 `openspec validate --all --strict` y change archivado
 - [ ] 3.5 Fila de RQ-019 en `docs/REQUIREMENTS.md`
 - [ ] 3.6 PR con `Closes #3` y CI en verde

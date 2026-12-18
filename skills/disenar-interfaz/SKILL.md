@@ -34,7 +34,8 @@ Elegida una, se anota en `docs/interfaz.md` y recién entonces se programa.
 ## Salida
 `docs/interfaz.md` de la app:
 - tareas principales por rol y mapa de lugares y vistas;
-- tabla de mediciones con fecha y commit (tarea, logro, clics, desvíos) y pantallas largas o con desborde;
+- tabla de mediciones con fecha y commit (tarea, logro, clics, desvíos, dudas);
+- cada ruta barrida, con su alto en escritorio y teléfono y su desborde;
 - problemas, con su clasificación y una propuesta.
 
 En el chat: los 3 problemas que más cuestan y los límites de la prueba (un agente no es un usuario; una corrida no se repite igual).
