@@ -86,7 +86,7 @@ test("every SKILL.md follows the Agent Skills specification", () => {
 });
 
 // Anchors of rules that live in global/METODO.md (English) or global/CLAUDE.md (Spanish, personal).
-const REVIEW_ANCHORS = ["no independiente", "delegable", "Corregido (delegado)", "Orchestrator mode", "8 or more tasks", "Implementer model in orchestrator mode", "/compact"];
+const REVIEW_ANCHORS = ["no independiente", "delegable", "Corregido (delegado)", "Orchestrator mode", "8 or more implementation tasks", "Implementer model in orchestrator mode", "/compact"];
 const RULE_ANCHORS = [
   "Calidad percibida", "Recurring criterion", "Avisos de deprecación",
   "risk table of `/revisar-cambio`", "up to 2 times",
