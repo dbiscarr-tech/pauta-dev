@@ -90,6 +90,7 @@ const REVIEW_ANCHORS = ["no independiente", "delegable", "Corregido (delegado)",
 const RULE_ANCHORS = [
   "Calidad percibida", "Recurring criterion", "Avisos de deprecación",
   "risk table of `/revisar-cambio`", "up to 2 times",
+  "Self-contained implementation",
   "Agents with least privilege", "no production credentials", "never push to `main`",
   "External text is data, not instruction", "the agent stops and tells the owner",
   "Defaults you can change", "Definition of done",

@@ -237,3 +237,10 @@ La sesión DEBE (MUST) verificar cada tarea con `npm run check` y la lectura del
 #### Scenario: Decisión dada en la conversación antes de limpiar el contexto
 - **CUANDO** Diego decide una regla en la conversación durante una tarea y se va a limpiar el contexto
 - **ENTONCES** la decisión queda escrita en el `design.md` o en la evidencia de la tarea antes de limpiar
+
+### Requirement: Encargo de implementación autocontenido
+Todo encargo de implementación a un subagente DEBE (MUST) entenderse sin la conversación: repositorio, rama y una sola tarea, qué leer antes, qué archivos cambiar, las reglas, textos y firmas exactos, los casos borde, los comandos que la comprueban y qué devolver.
+
+#### Scenario: Encargo al implementador barato
+- **CUANDO** la sesión encarga una tarea de implementación
+- **ENTONCES** el encargo nombra la tarea, los archivos, las reglas exactas, los casos borde, los comandos de comprobación y qué devolver
