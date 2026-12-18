@@ -39,7 +39,7 @@ The full list of conditions is the **Definition of done** in [`global/METODO.md`
 | `global/CLAUDE.md` | The maintainer's personal preferences (Spanish). Installed after `METODO.md` by the `personal` profile only. | Same file |
 | `standards/` | Catalog of standards read before a specific task: architecture, API, data, identity, security, observability, integrations, interface, delivery, shared modules (see its `README.md`). | `~/.claude/standards` |
 | `products/` | Model for apps sold as a service (`saas.md`). `personal` profile only. | `~/.claude/products` |
-| `skills/` | Skills in the Agent Skills format: `/revisar-cambio`, `/evaluar-estandares`, `/analizar-ux`, `/recorrido-arquitectura`, `/documentar-entrega`, and, in `personal`, `/nuevo-proyecto` and `/auditar-normas`. | each agent's skills folder |
+| `skills/` | Skills in the Agent Skills format: `/revisar-cambio`, `/evaluar-estandares`, `/analizar-ux`, `/disenar-interfaz`, `/recorrido-arquitectura`, `/documentar-entrega`, and, in `personal`, `/nuevo-proyecto` and `/auditar-normas`. | each agent's skills folder |
 | `commands/` | Personal commands (`/document-feature`). | `~/.claude/commands/` |
 | `agentes/<id>/agente.json` | Adapter per agent: where it reads rules, skills and commands, and its official sources with the verification date. | (read by the installer) |
 | `agentes/…` permission files | The permissions policy for Codex (`ia_dev.rules`), Gemini CLI (`ia_dev.toml`) and opencode (`opencode.jsonc`). | each agent's config folder |

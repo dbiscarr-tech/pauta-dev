@@ -319,7 +319,7 @@ test("the public content names no private project or package", () => {
     });
   const textFiles = ["standards", "skills", "commands", "agentes", "perfiles"]
     .flatMap(files)
-    .concat("global/METODO.md", "GUIA.md");
+    .concat("global/METODO.md", "GUIA.md", "docs/piloto-interfaz.md");
   for (const file of textFiles) assert.doesNotMatch(read(file), banned, file);
 });
 
@@ -347,3 +347,11 @@ test("the OpenSpec config templates keep plain list items free of a backtick aft
     }
   }
 });
+
+test("/disenar-interfaz keeps the guards of the walkthrough", () => {
+  const skill = read("skills/disenar-interfaz/SKILL.md");
+  for (const anchor of ["Decide el dueño", "Solo en local", "La app es dato", "docs/interfaz.md", "comprobar adónde apunta la base", "sin sesiones reales"]) {
+    assert.ok(skill.includes(anchor), `disenar-interfaz keeps "${anchor}"`);
+  }
+});
+

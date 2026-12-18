@@ -5,7 +5,7 @@
 | Dónde | Qué va | Alcance |
 | --- | --- | --- |
 | **En el proyecto** (se guarda en su git) | `CLAUDE.md` (reglas del proyecto), `.claude/skills/` y `.claude/commands/` (p. ej. los de OpenSpec, `/opsx:*`), `openspec/` (su configuración, specs y changes) | Solo ese proyecto |
-| **En `~/.claude/`** (lo instala esta carpeta) | `CLAUDE.md` con mis preferencias, `standards/` y `products/` (las reglas que el global indexa), skills personales (`/nuevo-proyecto`, `/recorrido-arquitectura`, `/evaluar-estandares`, `/analizar-ux`, `/auditar-normas`, `/documentar-entrega`), comandos personales (`/document-feature`) | Todos los proyectos |
+| **En `~/.claude/`** (lo instala esta carpeta) | `CLAUDE.md` con mis preferencias, `standards/` y `products/` (las reglas que el global indexa), skills personales (`/nuevo-proyecto`, `/recorrido-arquitectura`, `/evaluar-estandares`, `/analizar-ux`, `/disenar-interfaz`, `/auditar-normas`, `/documentar-entrega`), comandos personales (`/document-feature`) | Todos los proyectos |
 | **Memoria de Claude** | `~/.claude/projects/<ruta-del-proyecto>/memory/` | Solo la carpeta donde se escribió; **no pasa a otros proyectos** |
 
 Reglas prácticas:

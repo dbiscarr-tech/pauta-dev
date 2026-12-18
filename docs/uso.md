@@ -36,8 +36,8 @@ CODEX_HOME=~/.codex-cliente ia_dev setup --agente codex
 
 | Perfil | Instala |
 | --- | --- |
-| `personal` | Reglas globales, estándares, productos, las 7 skills, `/document-feature` y permisos. |
-| `base` | El método (`METODO.md`), los estándares y 5 skills genéricas (`analizar-ux`, `documentar-entrega`, `evaluar-estandares`, `recorrido-arquitectura`, `revisar-cambio`); sin preferencias personales ni modelo de venta. |
+| `personal` | Reglas globales, estándares, productos, las 8 skills, `/document-feature` y permisos. |
+| `base` | El método (`METODO.md`), los estándares y 6 skills genéricas (`analizar-ux`, `disenar-interfaz`, `documentar-entrega`, `evaluar-estandares`, `recorrido-arquitectura`, `revisar-cambio`); sin preferencias personales ni modelo de venta. |
 
 El modelo de venta (`products/`) no viaja en el paquete de npm: con `npx pauta-dev`, el perfil `personal` instala todo lo demás y avisa que faltan los productos. Para instalarlos hay que correr `setup` desde un clon.
 
@@ -82,6 +82,7 @@ Qué tocar según lo que quieras cambiar:
 /nuevo-proyecto mi-idea "Qué es y para quién"     # crea el proyecto
 /opsx:propose                                      # propone un change
 /evaluar-estandares "firmar webhooks salientes"    # busca/recomienda estándar
+/disenar-interfaz recorrer                         # recorre la app completa y la mide
 /analizar-ux "rq-012-reservas"                     # borrador de «Experiencia de uso»
 /opsx:apply                                        # implementa tarea por tarea
 /revisar-cambio                                    # revisión y review.md
