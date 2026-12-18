@@ -56,7 +56,8 @@ function parseFindings(lines: string[], change: string): Finding[] {
   let tail = 0; // columns after the first one; set by the header row
   for (const line of lines) {
     if (!line.startsWith("|") || SEPARATOR_ROW.test(line.trim())) continue;
-    if (tail === 0) {
+    // A section may hold several tables (code and security), each with its own header and columns.
+    if (tail === 0 || /^\|\s*hallazgo\s*\|/.test(fold(line))) {
       if (!fold(line).includes("hallazgo")) continue;
       // Reviews before RQ-003 have 3 columns (no "Clasificación"): severity and decision are the last two.
       tail = fold(line).includes("clasificacion") ? 3 : 2;
@@ -64,8 +65,6 @@ function parseFindings(lines: string[], change: string): Finding[] {
     }
     const cells = lastCells(line, tail);
     if (cells.length === 0) throw new Error(`${change}: malformed finding row: ${line.slice(0, 80)}`);
-    // A section may hold several tables (code and security): each one repeats the header.
-    if (fold(cells[0] as string) === "severidad") continue;
     if (isFillerRow(cells)) continue;
     const severity = parseSeverity(cells[0] as string, change, line);
     findings.push({ change, severity, decision: cells[tail - 1] as string });
