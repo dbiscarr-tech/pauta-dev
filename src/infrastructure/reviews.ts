@@ -64,6 +64,8 @@ function parseFindings(lines: string[], change: string): Finding[] {
     }
     const cells = lastCells(line, tail);
     if (cells.length === 0) throw new Error(`${change}: malformed finding row: ${line.slice(0, 80)}`);
+    // A section may hold several tables (code and security): each one repeats the header.
+    if (fold(cells[0] as string) === "severidad") continue;
     if (isFillerRow(cells)) continue;
     const severity = parseSeverity(cells[0] as string, change, line);
     findings.push({ change, severity, decision: cells[tail - 1] as string });
