@@ -18,7 +18,7 @@ export type DestState = (
   | { kind: "symlink"; target: string; pointsIntoIaDev: boolean }
   | { kind: "other" }
 ) & {
-  /** The nearest parent folder that is a link into an pauta-dev clone (instalar.sh linked whole folders). */
+  /** The nearest parent folder that is a link into a pauta-dev clone (instalar.sh linked whole folders). */
   linkedAncestor?: { path: string; target: string };
 };
 

@@ -100,7 +100,7 @@ test("inspect tells files, links into a clone, foreign links, folders and linked
     path: join(home, "linked"),
     target: join(clone, "skills"),
   });
-  assert.deepEqual(inspect(join(home, "config", "opencode", "AGENTS.md"), home), { kind: "missing" }, "a folder linked elsewhere is not ia_dev's");
+  assert.deepEqual(inspect(join(home, "config", "opencode", "AGENTS.md"), home), { kind: "missing" }, "a folder linked elsewhere is not pauta-dev's");
 });
 
 test("first install creates the files, keeps scripts executable and writes the manifest", () => {

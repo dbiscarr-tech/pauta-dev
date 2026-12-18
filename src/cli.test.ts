@@ -171,7 +171,7 @@ test("Codex warns when AGENTS.override.md hides the rules", async () => {
   assert.match(out, /Warnings:\n {2}Codex: AGENTS\.override\.md exists and hides AGENTS\.md/);
 });
 
-test("agents without ia_dev permissions get the reminder", async () => {
+test("agents without pauta-dev permissions get the reminder", async () => {
   const { out } = await run(["setup", "--agente", "cursor", "--agente", "opencode", "--dry-run"]);
   assert.match(out, /Permissions: pauta-dev does not ship them for Cursor; set them up following "Permissions of the other agents" in the pauta-dev README/);
 });

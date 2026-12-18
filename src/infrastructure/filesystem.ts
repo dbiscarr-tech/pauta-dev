@@ -22,12 +22,12 @@ import type { DestState, Manifest, Operation, Plan } from "../domain/plan.ts";
 const MANIFEST_FOLDER = ".ia_dev";
 const MANIFEST = join(MANIFEST_FOLDER, "manifiesto.json");
 
-/** A folder is an pauta-dev clone when it has the rules and the skills where pauta-dev keeps them. */
+/** A folder is a pauta-dev clone when it has the rules and the skills where pauta-dev keeps them. */
 function isIaDevClone(dir: string): boolean {
   return existsSync(join(dir, "global", "CLAUDE.md")) && existsSync(join(dir, "skills"));
 }
 
-/** Whether a link target lies inside an pauta-dev clone (what instalar.sh linked to). */
+/** Whether a link target lies inside a pauta-dev clone (what instalar.sh linked to). */
 export function pointsIntoIaDev(target: string): boolean {
   for (let dir = target; ; dir = dirname(dir)) {
     if (isIaDevClone(dir)) return true;

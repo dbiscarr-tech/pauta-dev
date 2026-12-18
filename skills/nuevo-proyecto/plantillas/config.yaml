@@ -1,6 +1,6 @@
 schema: spec-driven
 
-# Conventions for this OpenSpec configuration. The full conventions are in CLAUDE.md, the agent's global rules and its standards (`standards/` folder).
+# The context and rules below are shown to the AI when it creates artifacts. The full conventions are in CLAUDE.md, the agent's global rules and its standards (`standards/` folder).
 context: |
   Proyecto: {{NOMBRE}}. {{DESCRIPCION}}
 
