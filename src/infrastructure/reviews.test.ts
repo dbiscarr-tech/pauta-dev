@@ -100,6 +100,15 @@ test("tolerates capitalization and missing accents; a section without a table ha
   assert.deepEqual(security?.findings, []);
 });
 
+test("a second table in the same section repeats the header, which is not a finding", () => {
+  const table = (id: string) => `| Hallazgo | Severidad | Clasificación | Decisión (Diego) |\n|---|---|---|---|\n| ${id} · texto | Baja | delegable | Corregido |\n`;
+  const [review] = parseReviewMarkdown(`## 1. Revisión de código y de seguridad\n\n${table("C1")}\n### Seguridad\n\n${table("S1")}`, "x");
+  assert.deepEqual(review?.findings.map((f) => f.severity), ["Baja", "Baja"]);
+  const old = "| Hallazgo | Severidad | Decisión |\n|---|---|---|\n| S2 · texto | Media | Pendiente |\n";
+  const [mixed] = parseReviewMarkdown(`## 1. Revisión\n\n${table("C1")}\n${old}`, "x");
+  assert.deepEqual(mixed?.findings.map((f) => f.severity), ["Baja", "Media"]);
+});
+
 test("returns no reviews for a markdown without review sections", () => {
   assert.deepEqual(parseReviewMarkdown("# Nada\n\ntexto\n", "x"), []);
 });
