@@ -10,8 +10,8 @@
 ## 3. Definición de terminado
 
 - [x] 3.1 `npm run check` en verde. Evidencia: 247 tests y build.
-- [ ] 3.2 `/revisar-cambio` por otro modelo, con la lente de seguridad
+- [x] 3.2 `/revisar-cambio` por otro modelo, con la lente de seguridad. Evidencia: `review.md` (Opus 5.5), sin filas pendientes
 - [x] 3.3 `ia_dev setup` y `doctor` en un home desechable. Evidencia: con `env -i` y `HOME` temporal, 33 archivos y «Everything is up to date»
-- [ ] 3.4 `openspec validate --all --strict` y change archivado
-- [ ] 3.5 Fila de RQ-019 en `docs/REQUIREMENTS.md`
+- [x] 3.4 `openspec validate --all --strict` y change archivado. Evidencia: `openspec/changes/archive/`
+- [x] 3.5 Fila de RQ-019 en `docs/REQUIREMENTS.md`. Evidencia: ✅
 - [ ] 3.6 PR con `Closes #3` y CI en verde
