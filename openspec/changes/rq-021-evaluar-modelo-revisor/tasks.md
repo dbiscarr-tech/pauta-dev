@@ -5,11 +5,11 @@
 - [x] 1.3 Juntar los hallazgos sin autor, confirmarlos y compararlos. Evidencia: tabla de `docs/evaluacion-revisor.md`; precisión sin medir, anotado en «Límites».
 - [x] 1.4 Escribir `docs/evaluacion-revisor.md` con resultados, límites y recomendación. Evidencia: `docs/evaluacion-revisor.md`.
 
-## 2. Estudio completo (pausado; ver `design.md`)
+## 2. Estudio completo
 
-- [ ] 2.0 Diego aprueba retomarlo y el gasto
-- [ ] 2.1 Fijar casos, rangos y la referencia excluida · verifica: owner en DEV
-- [ ] 2.2 Arnés: ejecución aislada sin credenciales, esfuerzo fijo y skill de un commit fijo
+- [x] 2.0 Diego aprueba retomarlo y el gasto — evidencia: 2026-12-18, «sí, avanza con el 021»
+- [ ] 2.1 Fijar casos, rangos y la referencia excluida · verifica: owner en DEV — fijados en `design.md`; falta el visto de Diego
+- [x] 2.2 Arnés: ejecución aislada sin credenciales, esfuerzo fijo y skill de un commit fijo — evidencia: prueba del sandbox y corrida de humo (0,38 USD, sin error)
 - [ ] 2.3 Correr 15 casos × 3 modelos × 3 repeticiones
 - [ ] 2.4 Confirmar y comparar los hallazgos a ciegas; Diego decide los dudosos · verifica: owner en DEV
 - [ ] 2.5 Actualizar `docs/evaluacion-revisor.md` y registrar la decisión de Diego
