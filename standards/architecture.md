@@ -1,0 +1,28 @@
+# Arquitectura del código
+Decidido el 2026-09-27 al revisar dos productos propios entre sí (la referencia es el más ordenado de los dos) y ampliado el 2026-09-28 para crecer e integrar APIs de terceros. La meta es que cada regla viva en un solo lugar: capas claras, sin capas de libro por entidad.
+- **Stack:** Next.js, React, TypeScript, Tailwind CSS con el kit de componentes propio (`ui.md`), PostgreSQL con Drizzle, como monolito modular.
+- **Lo que debe perdurar** es el dominio, el esquema con sus migraciones, las specs de OpenSpec y los tests; el framework y los proveedores se pueden cambiar sin perderlos.
+- **Primero el núcleo de entidades** y sus relaciones; las funcionalidades cuelgan de él. La secuencia de pantallas es la experiencia, no el modelo.
+- **Capas, con las dependencias hacia adentro:**
+  - **UI:** `src/app` (páginas, layouts, server actions) y `src/components` (`components/ui` con el kit propio; shadcn/ui solo para piezas complejas, ver `ui.md`).
+  - **Application:** `src/modules/<módulo>/server.ts` (`import "server-only"`): casos de uso con nombre, consultas con la visibilidad del usuario, políticas y los puertos de sus integraciones; con tests contra PGlite. Si crece, se divide en `queries.ts` y `operations.ts`.
+  - **Domain:** reglas puras en archivos propios del módulo (`src/modules/<módulo>/<módulo>.ts`): tipos, valores permitidos, transiciones y cálculos, como funciones, no clases; con tests. No importa nada propio: ni la base, ni el ORM (tampoco sus tipos), ni Next, ni integraciones.
+  - **Infrastructure:** `src/infrastructure/` (`database`: cliente, esquema, migraciones y elegir la base por subdominio; `jobs`; `auth`: sesiones y contraseñas; `files`; `pdf`). Application la usa directamente, sin repositorios.
+  - **Integrations:** `src/integrations/<proveedor>/`, sistemas de terceros con cuenta o credenciales de la compañía (Jira, WhatsApp, Teams, pagos, correo, inicio de sesión con Google o Microsoft). Application las usa solo por sus puertos.
+  - **`src/shared/`:** errores base, validación y utilidades, sin negocio. Los tipos viven con su módulo, no en una carpeta global.
+- **El dominio define sus valores** (`as const`) y el esquema de la base los importa en su `pgEnum`, nunca al revés.
+- **Dependencias explícitas:** `db`, el actor y los puertos se pasan como parámetros.
+- **Tests de imports** que fallan si se rompe una capa: el dominio no importa `@/db`, `drizzle-orm`, `next` ni `src/integrations`; `src/app` no importa la base (acceso, usuarios, configuración y `health` pueden quedar como excepción); `src/infrastructure` y `src/integrations` no importan módulos, salvo los tipos del puerto que implementan; un módulo usa otro solo por su `server.ts`.
+- **`src/app` solo adapta.** La página lee con funciones de los módulos. La server action verifica el permiso, valida el formulario, llama a la operación del módulo y revalida.
+- **Sin módulo `tenants` en las apps** (una base por compañía): la configuración de la compañía es el módulo `organization`; `tenants` existe solo en la plataforma de venta.
+- **Cada cambio de estado es una operación con nombre** (`closeAssessment`, `completeInitiative`) que valida la transición; nadie escribe `status` directo.
+- **Lo derivado se calcula, no se guarda:** niveles, atrasos, estados de indicadores, brechas. Si se guarda una copia, anotar por qué.
+- **Una consulta por recurso aplica la visibilidad del usuario**, y la usan la lista, los totales, la exportación y el detalle. Autorizar es el permiso del rol más, cuando el rol trabaja solo sobre lo suyo, la regla por recurso.
+- **Las vistas que combinan módulos** (panel, informes, exportaciones) comparten un lector y no recalculan en la página.
+- **Lo que se compara entre períodos** se guarda en registros fechados o fotos inmutables, no se sobrescribe.
+- **Sin repositorios ni interfaces por entidad.** Puerto y adaptador, solo para integraciones externas.
+- **Reemplazables:** correo, PDF, archivos, pagos, identidad, mensajería y el hosting. PostgreSQL y Drizzle no son objetivo de reemplazo: cambiarlos reescribe `server.ts`, no el dominio.
+- **Sin depender de Vercel:** la app también corre en Docker (salida `standalone` de Next), que es la instalación del plan empresa; lo propio de Vercel (cron, límites, `vercel.json`) tiene su equivalente documentado.
+- **Caché:** `cache()` de React por petición; otro caché, solo con una medición que lo justifique.
+- **El `design.md` de cada change tiene una sección «Arquitectura»** que dice cómo cumple estas reglas (módulo dueño, operaciones con nombre, lo derivado, la consulta con visibilidad, puertos, dependencias nuevas) o por qué se aparta.
+- **En apps que ya existen** se llega a esto de a un módulo por requerimiento, empezando por el que más duplica; mover carpetas a la estructura de capas es un PR mecánico por app (mover y reescribir imports, sin lógica). No se reescribe todo de una vez.

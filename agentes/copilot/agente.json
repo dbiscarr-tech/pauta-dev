@@ -1,0 +1,21 @@
+{
+  "id": "copilot",
+  "nombre": "GitHub Copilot (CLI)",
+  "directorio": {
+    "defecto": "~/.copilot",
+    "variable": "COPILOT_HOME"
+  },
+  "reglas": {
+    "modo": "archivo",
+    "destino": "{dir}/copilot-instructions.md"
+  },
+  "skills": "{dir}/skills",
+  "comandos": null,
+  "permisos": null,
+  "fuentes": [
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"
+  ],
+  "notas": "COPILOT_HOME confirmado para las instrucciones; para las skills la documentación solo nombra ~/.copilot/skills y ~/.agents/skills. Copilot en VS Code y en GitHub no se cubre: tienen su propia configuración. Permisos: no se instalan; el CLI solo niega comandos con `--deny-tool` por sesión, sin archivo persistente (RQ-002).",
+  "verificado": "2026-10-25"
+}

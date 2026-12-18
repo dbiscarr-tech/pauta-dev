@@ -1,0 +1,48 @@
+# ia_dev: permissions policy. Copied to ~/.codex/rules/ia_dev.rules by `ia_dev setup`; Codex loads every
+# .rules file of that folder and, when several rules match, applies the strictest decision
+# (forbidden > prompt > allow). The `match` and `not_match` examples are checked by Codex when it loads
+# the file. A pattern is an exact prefix of the command: the flags below must come right after `git push`.
+
+# Ask before actions that are hard to undo or visible to others.
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "prompt",
+    justification = "Commits are Diego's call",
+    match = ["git commit -m fix"],
+    not_match = ["git status"],
+)
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Pushing publishes work",
+    match = ["git push origin main"],
+    not_match = ["git pull"],
+)
+prefix_rule(
+    pattern = ["gh"],
+    decision = "prompt",
+    justification = "GitHub actions are visible outside the machine",
+    match = ["gh pr create --title x"],
+)
+prefix_rule(
+    pattern = [["kill", "pkill", "killall"]],
+    decision = "prompt",
+    justification = "Stopping processes needs confirmation",
+    match = ["kill 1234", "pkill node", "killall node"],
+)
+
+# Never allowed.
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "-fu", "-uf", "--force-with-lease"]],
+    decision = "forbidden",
+    justification = "Force pushes are not allowed; ask Diego",
+    match = ["git push --force", "git push -f origin main", "git push -fu origin x", "git push --force-with-lease"],
+    not_match = ["git push origin main"],
+)
+prefix_rule(
+    pattern = ["rm", ["-rf", "-fr"]],
+    decision = "forbidden",
+    justification = "Recursive forced deletes are not allowed; ask Diego",
+    match = ["rm -rf build", "rm -fr build"],
+    not_match = ["rm file.txt"],
+)

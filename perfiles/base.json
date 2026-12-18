@@ -1,0 +1,16 @@
+{
+  "nombre": "base",
+  "descripcion": "El método, los estándares y las skills genéricas, sin preferencias personales ni el modelo de venta.",
+  "reglas": ["global/METODO.md"],
+  "estandares": true,
+  "productos": false,
+  "skills": [
+    "analizar-ux",
+    "documentar-entrega",
+    "evaluar-estandares",
+    "recorrido-arquitectura",
+    "revisar-cambio"
+  ],
+  "comandos": [],
+  "permisos": false
+}

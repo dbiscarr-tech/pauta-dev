@@ -1,0 +1,44 @@
+{
+  "name": "pauta-dev",
+  "version": "0.3.0",
+  "description": "Installs the pauta working method for code agents (rules, standards and skills) into Claude Code, Codex, Gemini CLI, opencode, Cursor, Copilot and Windsurf",
+  "type": "module",
+  "bin": {
+    "ia_dev": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "global",
+    "standards",
+    "skills",
+    "commands",
+    "agentes",
+    "perfiles"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dbiscarr-tech/pauta-dev.git"
+  },
+  "homepage": "https://github.com/dbiscarr-tech/pauta-dev#readme",
+  "bugs": {
+    "url": "https://github.com/dbiscarr-tech/pauta-dev/issues"
+  },
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --throw-deprecation --test \"src/**/*.test.ts\" \"skills/**/*.test.mjs\"",
+    "build": "tsc -p tsconfig.build.json",
+    "medir": "node src/medir.ts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

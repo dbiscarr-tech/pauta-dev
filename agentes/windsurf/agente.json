@@ -1,0 +1,23 @@
+{
+  "id": "windsurf",
+  "nombre": "Windsurf (Devin Desktop)",
+  "directorio": {
+    "defecto": "~/.codeium/windsurf",
+    "variable": null
+  },
+  "reglas": {
+    "modo": "puntero",
+    "completo": "{dir}/ia_dev/AGENTS.md",
+    "destino": "{dir}/memories/global_rules.md",
+    "puntero": "Antes de cada tarea, lee y sigue las reglas globales de {completo}."
+  },
+  "skills": "{dir}/skills",
+  "comandos": null,
+  "permisos": null,
+  "fuentes": [
+    "https://docs.devin.ai/desktop/cascade/memories",
+    "https://docs.devin.ai/desktop/cascade/skills"
+  ],
+  "notas": "La documentación de Windsurf redirige a Devin Desktop. global_rules.md admite 6.000 caracteres: por eso lleva un puntero a la copia completa. También lee skills de ~/.config/devin/skills, ~/.agents/skills y, si está activada la compatibilidad, ~/.claude/skills. Permisos: no se instalan; viven en los ajustes de la app (`windsurf.cascadeCommandsAllowList` y `DenyList`), junto a los del usuario (RQ-002).",
+  "verificado": "2026-10-25"
+}

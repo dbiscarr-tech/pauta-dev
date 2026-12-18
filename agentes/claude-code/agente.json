@@ -1,0 +1,21 @@
+{
+  "id": "claude-code",
+  "nombre": "Claude Code",
+  "directorio": {
+    "defecto": "~/.claude",
+    "variable": "CLAUDE_CONFIG_DIR"
+  },
+  "reglas": {
+    "modo": "archivo",
+    "destino": "{dir}/CLAUDE.md"
+  },
+  "skills": "{dir}/skills",
+  "comandos": "{dir}/commands",
+  "permisos": null,
+  "fuentes": [
+    "https://code.claude.com/docs/en/memory",
+    "https://code.claude.com/docs/en/skills"
+  ],
+  "notas": "Lee ~/.claude/CLAUDE.md siempre, aunque el proyecto tenga AGENTS.md. Los comandos de ~/.claude/commands siguen funcionando (se unificaron con las skills). CLAUDE_CONFIG_DIR: verificado en el referente morluto/rea, no en la documentación oficial.",
+  "verificado": "2026-10-25"
+}

@@ -1,0 +1,349 @@
+// Checks the package content itself (perfiles/, agentes/, skills/, global/) so a broken profile, adapter or
+// skill fails before publishing, not on someone's machine.
+import { strict as assert } from "node:assert";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { test } from "node:test";
+import type { AgentAdapter, ContentProfile } from "./domain/types.ts";
+
+const root = new URL("../", import.meta.url);
+const read = (path: string): string => readFileSync(new URL(path, root), "utf8");
+const folders = (path: string): string[] =>
+  readdirSync(new URL(path, root), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+
+const profiles = readdirSync(new URL("perfiles/", root)).map(
+  (file) => JSON.parse(read(`perfiles/${file}`)) as ContentProfile,
+);
+const skills = folders("skills/");
+const commands = readdirSync(new URL("commands/", root)).map((file) => file.replace(/\.md$/, ""));
+const AGENTS = ["claude-code", "codex", "copilot", "cursor", "gemini-cli", "opencode", "windsurf"];
+
+test("the package ships the personal and base profiles", () => {
+  assert.deepEqual(profiles.map((profile) => profile.nombre).sort(), ["base", "personal"]);
+});
+
+test("every profile names only parts that exist in the package", () => {
+  for (const profile of profiles) {
+    for (const file of profile.reglas ?? []) assert.ok(existsSync(new URL(file, root)), `${profile.nombre}: ${file}`);
+    for (const skill of profile.skills) assert.ok(skills.includes(skill), `${profile.nombre}: skill ${skill}`);
+    for (const command of profile.comandos) assert.ok(commands.includes(command), `${profile.nombre}: command ${command}`);
+  }
+});
+
+test("personal installs every skill and command, so a new one is not left out silently", () => {
+  const personal = profiles.find((profile) => profile.nombre === "personal");
+  assert.deepEqual(personal?.skills.toSorted(), skills.toSorted());
+  assert.deepEqual(personal?.comandos.toSorted(), commands.toSorted());
+});
+
+test("base installs the method but leaves out the personal rules and the sales model", () => {
+  const base = profiles.find((profile) => profile.nombre === "base");
+  assert.deepEqual(base?.reglas, ["global/METODO.md"]);
+  const personal = profiles.find((profile) => profile.nombre === "personal");
+  assert.deepEqual(personal?.reglas, ["global/METODO.md", "global/CLAUDE.md"]);
+  assert.equal(base?.productos, false);
+});
+
+test("there is one verified adapter per supported agent, and its permissions file exists", () => {
+  assert.deepEqual(folders("agentes/").sort(), AGENTS);
+  for (const id of AGENTS) {
+    const adapter = JSON.parse(read(`agentes/${id}/agente.json`)) as AgentAdapter & { fuentes: string[]; verificado: string };
+    assert.equal(adapter.id, id);
+    assert.ok(adapter.fuentes.length > 0, `${id}: sources`);
+    assert.match(adapter.verificado, /^\d{4}-\d{2}-\d{2}$/, `${id}: verification date`);
+    if (adapter.permisos) assert.ok(existsSync(new URL(`agentes/${id}/${adapter.permisos.origen}`, root)), `${id}: permissions`);
+    if (adapter.reglas.modo !== "archivo") assert.ok(adapter.reglas.puntero.includes("{completo}"), `${id}: pointer`);
+  }
+});
+
+// ~/.claude/standards/integrations.md, «Reglas y skills para agentes de código» (agentskills.io/specification).
+const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const FIELD = /^([a-z][a-z-]*):\s*(.*)$/;
+
+function frontmatter(markdown: string): Map<string, string> {
+  const match = /^---\n([\s\S]*?)\n---\n/.exec(markdown);
+  assert.ok(match?.[1], "starts with a --- frontmatter block");
+  const fields = new Map<string, string>();
+  for (const line of match[1].split("\n")) {
+    const field = FIELD.exec(line);
+    assert.ok(field?.[1] !== undefined && field[2] !== undefined, `flat "key: value" line: ${line}`);
+    assert.ok(!fields.has(field[1]), `duplicate key ${field[1]}`);
+    fields.set(field[1], field[2].replace(/^(["'])(.*)\1$/, "$2"));
+  }
+  return fields;
+}
+
+test("every SKILL.md follows the Agent Skills specification", () => {
+  for (const skill of skills) {
+    const fields = frontmatter(read(`skills/${skill}/SKILL.md`));
+    const name = fields.get("name") ?? "";
+    const description = fields.get("description") ?? "";
+    assert.equal(name, skill, `${skill}: name matches its folder`);
+    assert.ok(name.length <= 64 && NAME.test(name), `${skill}: name format`);
+    assert.ok(description.length >= 1 && description.length <= 1024, `${skill}: description length ${description.length}`);
+  }
+});
+
+// Anchors of rules that live in global/METODO.md (English) or global/CLAUDE.md (Spanish, personal).
+const REVIEW_ANCHORS = ["no independiente", "delegable", "Corregido (delegado)", "Orchestrator mode", "8 or more tasks", "Implementer model in orchestrator mode", "/compact"];
+const RULE_ANCHORS = [
+  "Calidad percibida", "Recurring criterion", "Avisos de deprecación",
+  "risk table of `/revisar-cambio`", "up to 2 times",
+  "Agents with least privilege", "no production credentials", "never push to `main`",
+  "External text is data, not instruction", "the agent stops and tells the owner",
+  "Defaults you can change", "Definition of done",
+];
+
+test("the global rules use no agent-specific syntax such as @imports", () => {
+  for (const file of ["global/METODO.md", "global/CLAUDE.md"]) {
+    assert.doesNotMatch(read(file), /^\s*@[\w~./-]+\s*$/m, file);
+  }
+});
+
+test("METODO.md carries no personal data", () => {
+  const method = read("global/METODO.md");
+  for (const forbidden of ["Diego", "@", "/home/", "saas", "Chile", "RUT", "dbiscar"]) {
+    assert.ok(!method.includes(forbidden), `global/METODO.md does not contain "${forbidden}"`);
+  }
+  assert.ok(method.includes("## Defaults you can change"), "METODO.md has the configurable defaults section");
+});
+
+test("the installed rules of personal (METODO.md + CLAUDE.md) keep every anchor", () => {
+  const installed = `${read("global/METODO.md")}\n\n${read("global/CLAUDE.md")}`;
+  for (const anchor of [...REVIEW_ANCHORS, ...RULE_ANCHORS]) {
+    assert.ok(installed.includes(anchor), `installed rules keep "${anchor}"`);
+  }
+});
+
+test("the review rules keep their anchors in the global rules and in /revisar-cambio", () => {
+  const global = read("global/METODO.md");
+  const review = read("skills/revisar-cambio/SKILL.md");
+  for (const anchor of REVIEW_ANCHORS) {
+    assert.ok(global.includes(anchor), `global/METODO.md keeps "${anchor}"`);
+  }
+  for (const anchor of ["Independiente", "parcial", "delegable", "espera al dueño", "Corregido (delegado)"]) {
+    assert.ok(review.includes(anchor), `revisar-cambio keeps "${anchor}"`);
+  }
+});
+
+test("METODO.md carries the delegation rules of the orchestrator mode", () => {
+  const method = read("global/METODO.md");
+  for (const anchor of [
+    "whoever researches or analyzes only reads", "whoever reviews writes only `review.md`",
+    "without committing, publishing or production credentials", "how long it should take", "about 100 words",
+    "one worktree per subagent", "a subagent does not launch others",
+    "except the review by lenses of `/revisar-cambio`", "the start, a block and the end",
+    "read-only agent type", "do not depend on each other", "the session puts it in the PR",
+  ]) {
+    assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
+  }
+});
+
+test("METODO.md asks to check the autocompact setting when starting a session", () => {
+  const method = read("global/METODO.md");
+  for (const anchor of ["**Autocompact**", "autoCompactWindow", "/autocompact auto", "Do not change the setting yourself", "subagents do not check", "never print or quote the rest of the file", "say nothing"]) {
+    assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
+  }
+});
+
+test("METODO.md limits the short progress to subagent notices and task closing", () => {
+  const method = read("global/METODO.md");
+  for (const anchor of ["the notices of a subagent (start, a block, the end) and the closing of a task", "It does not shorten reports, reviews or the decisions that wait for the owner"]) {
+    assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
+  }
+});
+
+test("METODO.md carries the change types, the verification list and the blocked state", () => {
+  const method = read("global/METODO.md");
+  for (const anchor of [
+    "## Change types", "Tipo de proyecto", "Infrastructure and configuration", "Shared library",
+    "Analysis or decision", "verifies: <who> in <where>", "docs/verificacion.md",
+    "Pendiente fuera de DEV", "Ronda de verificación", "⏸",
+    "Points that do not apply", "skipped only if the deliverable does not touch rules",
+  ]) {
+    assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
+  }
+});
+
+test("the nuevo-proyecto templates and /revisar-cambio know the change type and the blocked state", () => {
+  assert.ok(read("skills/nuevo-proyecto/plantillas/CLAUDE.md").includes("Tipo de proyecto"));
+  assert.ok(read("skills/nuevo-proyecto/plantillas/REQUIREMENTS.md").includes("⏸"));
+  assert.ok(read("skills/nuevo-proyecto/SKILL.md").includes("Change types"));
+  assert.ok(read("skills/revisar-cambio/SKILL.md").includes("Change types"));
+});
+
+test("the perceived-quality and recurring-criterion rules keep their anchors", () => {
+  const anchors: Array<[string, string[]]> = [
+    ["standards/ui.md", ["### Calidad percibida", "a lo sumo una acción principal", "**Navegación** (desde"]],
+    ["global/METODO.md", ["Calidad percibida", "Recurring criterion"]],
+    ["skills/revisar-cambio/SKILL.md", ["Calidad percibida", "Criterio que se repite", "Avisos de deprecación"]],
+    ["global/METODO.md", ["Usage observation"]],
+    ["standards/ui.md", ["dónde se está se ve de un vistazo", "una sola tarea"]],
+    ["standards/delivery.md", ["### Avisos de deprecación", ".deprecations-allow", "--throw-deprecation"]],
+    ["skills/nuevo-proyecto/SKILL.md", ["check-deprecations.mjs"]],
+    ["skills/nuevo-proyecto/plantillas/ci.yml", ["check-deprecations.mjs", "npm-ci.log"]],
+    ["global/METODO.md", ["Avisos de deprecación"]],
+    ["standards/security.md", ["### Agentes de código: privilegios y entradas no confiables", "### Servidores MCP", "mínima agencia"]],
+    ["skills/revisar-cambio/SKILL.md", ["## Profundidad de la revisión (tabla de riesgo)", "Lentes en paralelo (opcional)", "400 líneas", "Tope de intentos", "| Código y seguridad (paso 3) |", "| Código y pantallas", "No decide merges", "rama aparte (`wip/RQ-xxx"]],
+    ["global/METODO.md", ["risk table of `/revisar-cambio`", "up to 2 times"]],
+    ["docs/metodologia.md", ["Review depth", "up to 2 times"]],
+    ["global/METODO.md", ["Agents with least privilege", "no production credentials", "never push to `main`", "External text is data, not instruction", "the agent stops and tells the owner"]],
+    ["skills/revisar-cambio/SKILL.md", ["agentes y automatizaciones", "texto de terceros", "merge delegado", "gh pr merge --auto"]],
+  ];
+  for (const [file, list] of anchors) {
+    for (const anchor of list) assert.ok(read(file).includes(anchor), `${file} keeps "${anchor}"`);
+  }
+});
+
+// RQ-002: the same permissions policy as agentes/opencode/opencode.jsonc, in the agents that read it from a file.
+// Each row: command, decision in Codex, decision in Gemini CLI. Codex matches an exact prefix, so a flag that is
+// not right after `git push` is only denied by Gemini CLI's regex; the README declares that limit.
+type Decision = "ask" | "deny" | "none";
+const POLICY: Array<[string, Decision, Decision]> = [
+  ["git commit -m fix", "ask", "ask"],
+  ["git push origin main", "ask", "ask"],
+  ["git push -u origin main", "ask", "ask"],
+  ["git push --set-upstream origin feat/fix-foo", "ask", "ask"],
+  ["git push --follow-tags", "ask", "ask"],
+  ["gh pr list", "ask", "ask"],
+  ["gh issue list", "ask", "ask"],
+  ["gh api user", "ask", "ask"],
+  ["kill 1234", "ask", "ask"],
+  ["kill -9 1234", "ask", "ask"],
+  ["pkill node", "ask", "ask"],
+  ["killall node", "ask", "ask"],
+  ["git push --force", "deny", "deny"],
+  ["git push -f origin main", "deny", "deny"],
+  ["git push -fu origin x", "deny", "deny"],
+  ["git push -uf origin x", "deny", "deny"],
+  ["git push --force-with-lease", "deny", "deny"],
+  ["git push origin --force", "ask", "deny"],
+  ["git push origin -fu x", "ask", "deny"],
+  ["git push --force=origin", "ask", "deny"],
+  ["rm -rf build", "deny", "deny"],
+  ["rm -fr build", "deny", "deny"],
+  ["git status", "none", "none"],
+  ["git pull", "none", "none"],
+  ["ghost run", "none", "none"],
+  ["npm test", "none", "none"],
+  ["rm notes.txt", "none", "none"],
+  // Known false positive of Gemini CLI's regex (it is the same command string): a message that names the flag.
+  ['git commit -m "docs: avoid git push --force"', "ask", "deny"],
+];
+
+/** Codex: a `pattern` is an exact prefix of the arguments, with a literal or a union of literals per position. */
+function codexMatches(pattern: Array<string | string[]>, command: string): boolean {
+  const words = command.split(/\s+/);
+  return pattern.length <= words.length && pattern.every((token, i) => (Array.isArray(token) ? token : [token]).includes(words[i] as string));
+}
+
+function codexRules(text: string) {
+  const code = text.split("\n").filter((line) => !line.trimStart().startsWith("#")).join("\n");
+  assert.equal(code.split("(").length, code.split(")").length, "balanced parentheses");
+  return [...code.matchAll(/prefix_rule\(([\s\S]*?)\n\)/g)].map((match) => {
+    const body = match[1] as string;
+    const list = (key: string): string[] => {
+      const found = new RegExp(`${key} = (\\[[^\\]]*\\])`).exec(body)?.[1];
+      return found ? (JSON.parse(found) as string[]) : [];
+    };
+    return {
+      pattern: JSON.parse(/pattern = (\[.*\]),\s*\n/.exec(body)?.[1] as string) as Array<string | string[]>,
+      decision: /decision = "(\w+)"/.exec(body)?.[1] as string,
+      match: list("(?<![_\\w])match"),
+      notMatch: list("not_match"),
+    };
+  });
+}
+
+test("Codex permissions apply the same policy as opencode (strictest decision wins)", () => {
+  const rules = codexRules(read("agentes/codex/ia_dev.rules"));
+  assert.ok(rules.length >= 6);
+  // Codex rejects a file whose `match` examples do not match their own rule, or whose `not_match` ones do.
+  for (const rule of rules) {
+    for (const example of rule.match) assert.ok(codexMatches(rule.pattern, example), `match: ${example}`);
+    for (const example of rule.notMatch) assert.ok(!codexMatches(rule.pattern, example), `not_match: ${example}`);
+  }
+  const rank: Record<string, number> = { allow: 0, prompt: 1, forbidden: 2 };
+  for (const [command, expected] of POLICY) {
+    const hits = rules.filter((rule) => codexMatches(rule.pattern, command)).map((rule) => rule.decision);
+    const strictest = hits.sort((a, b) => (rank[b] ?? 0) - (rank[a] ?? 0))[0];
+    const actual = strictest === "prompt" ? "ask" : strictest === "forbidden" ? "deny" : "none";
+    assert.equal(actual, expected, command);
+  }
+});
+
+/** Gemini CLI builds a prefix pattern as `"command":"<prefix>` followed by a space or a quote (policy/utils.ts). */
+function geminiPrefixMatches(prefix: string, json: string): boolean {
+  return new RegExp(`"command":"${prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:[\\s"]|\\\\")`).test(json);
+}
+
+test("Gemini CLI permissions apply the same policy as opencode (highest priority wins)", () => {
+  const rules = read("agentes/gemini-cli/ia_dev.toml")
+    .split("[[rule]]")
+    .slice(1)
+    .map((block) => ({
+      prefix: /^commandPrefix = "(.*)"$/m.exec(block)?.[1],
+      regex: /^commandRegex = '(.*)'$/m.exec(block)?.[1],
+      decision: /^decision = "(\w+)"$/m.exec(block)?.[1],
+      priority: Number(/^priority = (\d+)$/m.exec(block)?.[1]),
+      tool: /^toolName = "(.*)"$/m.exec(block)?.[1],
+    }));
+  assert.ok(rules.length >= 8);
+  for (const rule of rules) {
+    assert.equal(rule.tool, "run_shell_command");
+    assert.ok(rule.decision === "ask_user" || rule.decision === "deny", `decision ${rule.decision}`);
+    assert.ok(rule.priority >= 0 && rule.priority <= 999);
+    assert.ok(Boolean(rule.prefix) !== Boolean(rule.regex), "a rule has a commandPrefix or a commandRegex, not both");
+    // The engine adds its own word boundary: a trailing space would require a second one and never match.
+    if (rule.prefix) assert.equal(rule.prefix, rule.prefix.trim(), `prefix "${rule.prefix}" has no trailing space`);
+  }
+  const decide = (json: string): Decision => {
+    const hits = rules.filter((rule) => (rule.prefix ? geminiPrefixMatches(rule.prefix, json) : new RegExp(rule.regex as string).test(json)));
+    const winner = hits.sort((a, b) => b.priority - a.priority)[0];
+    return winner?.decision === "ask_user" ? "ask" : winner?.decision === "deny" ? "deny" : "none";
+  };
+  for (const [command, , expected] of POLICY) assert.equal(decide(JSON.stringify({ command })), expected, command);
+  // Another field of the arguments must not trigger a rule.
+  assert.equal(decide(JSON.stringify({ command: "git status", description: "avoid git push --force" })), "none");
+});
+
+// The repository goes public: the shipped content must not name the owner's private projects or packages.
+// global/CLAUDE.md is the owner's personal layer and stays out of this check.
+test("the public content names no private project or package", () => {
+  const banned = /CyberStrategy|Operaciones de Viaje|app-kit|kit-core|kit-ui|kit-integrations|kit-base|security-strategy|claude-config/;
+  const files = (path: string): string[] =>
+    readdirSync(new URL(path, root)).flatMap((name) => {
+      const child = `${path.replace(/\/$/, "")}/${name}`;
+      return statSync(new URL(child, root)).isDirectory() ? files(child) : [child];
+    });
+  const textFiles = ["standards", "skills", "commands", "agentes", "perfiles"]
+    .flatMap(files)
+    .concat("global/METODO.md", "GUIA.md");
+  for (const file of textFiles) assert.doesNotMatch(read(file), banned, file);
+});
+
+// RQ-012: the package is public on npm as `pauta-dev`; nothing shipped or documented for users may point to the old
+// scoped name, the old repository or GitHub Packages. History (00-descubrimiento, REQUIREMENTS, openspec/) is excluded.
+test("the public content does not mention the old package name, repository or registry", () => {
+  const banned = /@dbiscarr-tech\/ia_dev|dbiscarr-tech\/ia_dev|npm\.pkg\.github\.com|read:packages|token de instalación/;
+  const files = (path: string): string[] =>
+    readdirSync(new URL(path, root)).flatMap((name) => {
+      const child = `${path.replace(/\/$/, "")}/${name}`;
+      return statSync(new URL(child, root)).isDirectory() ? files(child) : [child];
+    });
+  const textFiles = ["global", "standards", "products", "skills", "commands", "agentes", "perfiles"]
+    .flatMap(files)
+    .concat("README.md", "GUIA.md", "SECURITY.md", "docs/uso.md", "docs/dependencias.md", "docs/metodologia.md", "docs/modulos.md");
+  for (const file of textFiles) assert.doesNotMatch(read(file), banned, file);
+});
+
+test("the OpenSpec config templates keep plain list items free of a backtick after a colon", () => {
+  for (const path of ["openspec/config.yaml", "skills/nuevo-proyecto/plantillas/config.yaml"]) {
+    for (const line of read(path).split("\n")) {
+      const item = /^\s+- (.*)$/.exec(line)?.[1];
+      if (item === undefined || /^["']/.test(item)) continue;
+      assert.ok(!/: `|^`/.test(item), `${path}: quote the list item "${item.slice(0, 50)}…"`);
+    }
+  }
+});

@@ -1,0 +1,58 @@
+# Entrega
+
+## Dependencias
+- Maduras, ampliamente adoptadas y las mínimas; ninguna para lo que se resuelve simple con lo que hay.
+- El `design.md` justifica cada dependencia nueva: mantenimiento del proyecto, licencia, tamaño, alternativa sin ella y compatibilidad con Vercel.
+- Una dependencia deprecada en el registro no se agrega ni se mantiene: ver «Avisos de deprecación».
+
+## Catálogo
+Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad están en «Flujo» de `~/.claude/CLAUDE.md`.
+
+### Versiones y commits
+- Estándar: SemVer; Conventional Commits (`feat(RQ-xxx)`, `fix`, `docs`, `chore`) · Estado: adoptado (2026-09-29)
+- Cuándo se exige: siempre
+- Descartado: —
+- Implementación: ya en las apps (semver en `package.json`, `npm run release`)
+- Verificación: `auditar-normas` revisa el formato de los commits
+
+### Cambios publicados
+- Estándar: notas de GitHub Release generadas desde los PR · Estado: adoptado (2026-09-29)
+- Cuándo se exige: apps con releases
+- Descartado: `CHANGELOG.md` a mano (se duplica con los PR)
+- Implementación: `npm run release` crea el release con las notas generadas
+- Verificación: cada versión publicada tiene su release
+
+### Publicación de paquetes
+- Estándar: publicación solo desde CI al crear un tag `v*` (SemVer). Privado: GitHub Packages con `GITHUB_TOKEN`. Público: registro de npm con trusted publishing (OIDC) y procedencia · Estado: adoptado (2026-10-25)
+- Cuándo se exige: proyectos que publican un paquete
+- Descartado: publicar desde el equipo local o con un token guardado en secretos (trusted publishing lo evita); npm privado pago (no da procedencia con un repositorio privado)
+- Implementación: workflow `release.yml` con `permissions: { contents: write }` y, en el registro público, `id-token: write` (`packages: write` solo en privado, para GitHub Packages) y `npm sbom` adjunto al GitHub Release; primero en ia_dev (RQ-001); público en npm desde RQ-012
+- Verificación: la versión publicada coincide con el tag y tiene su release con el SBOM; en público, `npm audit signatures` valida la procedencia
+
+### Decisiones de un proyecto
+- Estándar: `docs/decisiones.md` por proyecto, solo para desviaciones del catálogo · Estado: adoptado (2026-09-29)
+- Cuándo se exige: cuando hay una desviación
+- Descartado: un registro de cada decisión (ADR por archivo); lo decidido que sigue el catálogo no se repite
+- Implementación: una entrada por desviación, con fecha, motivo y hasta cuándo
+- Verificación: `auditar-normas` cruza las excepciones del proyecto con este catálogo
+
+### Feature flags
+- Estándar: OpenFeature · Estado: descartado por ahora (2026-09-29)
+- Cuándo se exige: cuando haya flags
+- Descartado: —
+- Implementación: —
+- Verificación: —
+
+### Calidad: análisis estático, tests de componentes y E2E
+- Estándar: SonarQube, Testing Library, pruebas E2E · Estado: descartado por ahora (2026-09-29); cada uno se decide aparte
+- Cuándo se exige: —
+- Descartado: —
+- Implementación: hoy ninguna app los tiene; el gate es `npm run check`
+- Verificación: —
+
+### Avisos de deprecación
+- Estándar: criterio propio de ia_dev (sin norma externa): `npm warn deprecated` del registro de npm, `@deprecated` de TypeScript y `DeprecationWarning` de Node · Estado: adoptado (2026-11-01)
+- Cuándo se exige: todo proyecto con `package.json` y CI
+- Descartado: fallar también por las dependencias transitivas (no se pueden cambiar sin esperar al paquete que las trae, y bloquearían todos los PR); ignorar los avisos del log de `npm ci`
+- Implementación: `scripts/check-deprecations.mjs` (plantilla de `nuevo-proyecto`, sin dependencias). En CI, `npm ci 2>&1 | tee npm-ci.log` y `node scripts/check-deprecations.mjs --log npm-ci.log`: una dependencia **directa** deprecada deja el job en rojo; las transitivas y otros avisos se reportan en el resumen del job con el paquete que las trae. En local, `node scripts/check-deprecations.mjs` consulta el registro por las dependencias directas (`npm install --dry-run` no imprime avisos). Una excepción va en `.deprecations-allow` (`paquete@versión  # motivo; hasta AAAA-MM-DD`) y en `docs/decisiones.md`; vencida, vuelve a fallar. Código: `@typescript-eslint/no-deprecated` como error en el lint y los tests con `node --throw-deprecation --test`
+- Verificación: CI en verde; `/revisar-cambio` comprueba que una dependencia agregada o actualizada en el diff no esté deprecada; `auditar-normas` verifica que el paso exista y corra en el CI del proyecto

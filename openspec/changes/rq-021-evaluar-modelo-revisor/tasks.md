@@ -1,0 +1,21 @@
+## 1. Ensayo
+
+- [x] 1.1 Script que reconstruye cada caso en un clon cortado en el commit revisado y corre la revisión con cada modelo. Evidencia: `lab-orquestacion/reviewer_model.py check`: 2 copias con su diff y sin referencias posteriores.
+- [x] 1.2 Correr las 6 revisiones y comprobar qué modelo respondió en cada una. Evidencia: 6 corridas `success`, `modelUsage` con el modelo pedido; 2,15 USD.
+- [x] 1.3 Juntar los hallazgos sin autor, confirmarlos y compararlos. Evidencia: tabla de `docs/evaluacion-revisor.md`; precisión sin medir, anotado en «Límites».
+- [x] 1.4 Escribir `docs/evaluacion-revisor.md` con resultados, límites y recomendación. Evidencia: `docs/evaluacion-revisor.md`.
+
+## 2. Estudio completo (pausado; ver `design.md`)
+
+- [ ] 2.0 Diego aprueba retomarlo y el gasto
+- [ ] 2.1 Fijar casos, rangos y la referencia excluida · verifica: owner en DEV
+- [ ] 2.2 Arnés: ejecución aislada sin credenciales, esfuerzo fijo y skill de un commit fijo
+- [ ] 2.3 Correr 15 casos × 3 modelos × 3 repeticiones
+- [ ] 2.4 Confirmar y comparar los hallazgos a ciegas; Diego decide los dudosos · verifica: owner en DEV
+- [ ] 2.5 Actualizar `docs/evaluacion-revisor.md` y registrar la decisión de Diego
+
+## 3. Definición de terminado
+
+- [ ] 3.1 `openspec validate --strict` y change archivado en el PR
+- [ ] 3.2 RQ-021 ✅ en `docs/REQUIREMENTS.md`
+- [ ] 3.3 PR con `Closes #113` y CI en verde

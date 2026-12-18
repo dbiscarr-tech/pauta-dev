@@ -1,0 +1,27 @@
+{
+  "id": "gemini-cli",
+  "nombre": "Gemini CLI",
+  "directorio": {
+    "defecto": "~/.gemini",
+    "variable": "GEMINI_CLI_HOME",
+    "subcarpeta": ".gemini"
+  },
+  "reglas": {
+    "modo": "archivo",
+    "destino": "{dir}/GEMINI.md"
+  },
+  "skills": "{dir}/skills",
+  "comandos": null,
+  "permisos": {
+    "origen": "ia_dev.toml",
+    "destino": "{dir}/policies/ia_dev.toml"
+  },
+  "fuentes": [
+    "https://geminicli.com/docs/cli/gemini-md/",
+    "https://geminicli.com/docs/cli/skills/",
+    "https://www.mintlify.com/google-gemini/gemini-cli/reference/environment-variables",
+    "https://geminicli.com/docs/reference/policy-engine/"
+  ],
+  "notas": "GEMINI_CLI_HOME es la raíz donde crea .gemini (fuente: espejo de la documentación, no geminicli.com). Lee skills de ~/.gemini/skills y de ~/.agents/skills; con el mismo nombre gana ~/.agents/skills. Permisos: reglas en `{dir}/policies/ia_dev.toml` (nivel Usuario; carga todos los `.toml` de la carpeta y gana la regla de mayor prioridad). La documentación no menciona GEMINI_CLI_HOME para las políticas y avisa que Gemini CLI fue reemplazado por Antigravity CLI el 2026-06-18 para el nivel gratuito y Google One.",
+  "verificado": "2026-11-01"
+}

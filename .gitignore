@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.data/
+coverage/
+.env*.local
+.DS_Store
+dist/
+
+# Install log read by the deprecation check in CI
+npm-ci.log

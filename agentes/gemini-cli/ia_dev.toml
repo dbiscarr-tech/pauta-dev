@@ -1,0 +1,64 @@
+# ia_dev: permissions policy. Copied to ~/.gemini/policies/ia_dev.toml by `ia_dev setup`; Gemini CLI loads
+# every .toml of that folder (User tier) and the matching rule with the highest priority wins, so the
+# `deny` rules (900) beat the `ask_user` rules (100). In non-interactive mode `ask_user` acts as `deny`.
+# `commandPrefix` is a prefix of the command and the engine adds its own word boundary, so a prefix must not
+# end in a space; `commandRegex` is tested against the JSON form of the arguments ({"command":"..."}), so it
+# also catches the flag after other arguments.
+
+# Ask before actions that are hard to undo or visible to others.
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = "git commit"
+decision = "ask_user"
+priority = 100
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = "git push"
+decision = "ask_user"
+priority = 100
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = "gh"
+decision = "ask_user"
+priority = 100
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = "kill"
+decision = "ask_user"
+priority = 100
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = "pkill"
+decision = "ask_user"
+priority = 100
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = "killall"
+decision = "ask_user"
+priority = 100
+
+# Never allowed. `--force` (also `--force-with-lease` and `--force=...`) and short flags that include `f`
+# (`-f`, `-fu`, `-uf`) are caught, as in the opencode policy. The regex starts at the `command` field and stops at its
+# closing quote, so another field of the arguments (such as `description`) cannot trigger it.
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '"command":"(?:[^"\\]|\\.)*\bgit\s(?:[^"\\]|\\.)*push\b(?:[^"\\]|\\.)*(--force|\s-[a-zA-Z]*f[a-zA-Z]*(\s|\\?"))'
+decision = "deny"
+priority = 900
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = "rm -rf"
+decision = "deny"
+priority = 900
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = "rm -fr"
+decision = "deny"
+priority = 900

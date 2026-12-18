@@ -1,0 +1,18 @@
+{
+  "nombre": "personal",
+  "descripcion": "Todo ia_dev: lo mismo que instalaba instalar.sh.",
+  "reglas": ["global/METODO.md", "global/CLAUDE.md"],
+  "estandares": true,
+  "productos": true,
+  "skills": [
+    "analizar-ux",
+    "auditar-normas",
+    "documentar-entrega",
+    "evaluar-estandares",
+    "nuevo-proyecto",
+    "recorrido-arquitectura",
+    "revisar-cambio"
+  ],
+  "comandos": ["document-feature"],
+  "permisos": true
+}

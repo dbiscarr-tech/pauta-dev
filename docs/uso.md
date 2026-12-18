@@ -1,0 +1,111 @@
+# Cómo usar ia_dev
+
+## 1. Instalar en un equipo
+
+Requisitos: Node.js ≥ 24 y los agentes que uses. No hay que configurar nada más: el paquete `pauta-dev` es público en npm.
+
+Instalar o actualizar (el comando instalado se llama `ia_dev`):
+
+```bash
+npx pauta-dev@latest setup
+```
+
+El instalador pregunta por los agentes (ninguno queda elegido solo) y el perfil, muestra el plan y espera tu aprobación. Después, reinicia los agentes.
+
+### Opciones
+
+| Opción | Efecto |
+| --- | --- |
+| `--agente <id>` | Agente destino; repetible. `claude-code`, `opencode`, `codex`, `gemini-cli`, `cursor`, `copilot`, `windsurf`. |
+| `--perfil <nombre>` | `personal` (por defecto) o `base`. |
+| `--dry-run` | Solo muestra el plan. |
+| `--yes` | Aplica sin preguntar; exige `--agente`. |
+| `--version`, `--help` | Versión y ayuda. |
+
+`ia_dev doctor` (sin opciones) es de solo lectura: compara lo instalado con el manifiesto y con el paquete, lista cada archivo que falta, que editaste o que quedó desactualizado, y también los archivos que el paquete agregaría («new») o ya no instala («removed»); sale con 1 si hay algo que ver.
+
+Ejemplos:
+
+```bash
+ia_dev setup --agente claude-code --agente codex --dry-run
+ia_dev setup --agente claude-code --perfil base --yes
+CODEX_HOME=~/.codex-cliente ia_dev setup --agente codex
+```
+
+### Perfiles
+
+| Perfil | Instala |
+| --- | --- |
+| `personal` | Reglas globales, estándares, productos, las 7 skills, `/document-feature` y permisos. |
+| `base` | El método (`METODO.md`), los estándares y 5 skills genéricas (`analizar-ux`, `documentar-entrega`, `evaluar-estandares`, `recorrido-arquitectura`, `revisar-cambio`); sin preferencias personales ni modelo de venta. |
+
+El modelo de venta (`products/`) no viaja en el paquete de npm: con `npx pauta-dev`, el perfil `personal` instala todo lo demás y avisa que faltan los productos. Para instalarlos hay que correr `setup` desde un clon.
+
+### Qué pasa con lo que ya tenías
+
+- Un archivo tuyo que se reemplaza se respalda como `<archivo>.ia_dev.respaldo-<fecha>`.
+- `~/.ia_dev/manifiesto.json` registra lo instalado. Al actualizar, se reemplaza sin respaldo lo que no tocaste y se respalda lo que editaste.
+
+## 2. Editar el contenido (desde el clon)
+
+Se edita siempre en este repositorio, nunca en `~/.claude`.
+
+```bash
+git clone git@github.com:dbiscarr-tech/pauta-dev.git ~/Proyectos/ia_dev
+cd ~/Proyectos/ia_dev
+git switch -c feat/RQ-xxx-nombre-corto
+# … editar global/, standards/, skills/, etc. …
+npm ci && npm run check
+npm run build && node dist/cli.js setup      # instalar tu versión local
+```
+
+Qué tocar según lo que quieras cambiar:
+
+| Quiero… | Edito… |
+| --- | --- |
+| Una preferencia personal para todos los proyectos | `global/CLAUDE.md` (o el estándar que corresponda) |
+| Una regla del método, para todos | `global/METODO.md` (en inglés) |
+| Un estándar nuevo | `standards/<área>.md` con el formato de `standards/README.md`, vía issue con etiqueta `estandar` |
+| Una skill | `skills/<nombre>/SKILL.md` + `perfiles/*.json` + tabla del `README.md` |
+| Un comando | `commands/<nombre>.md` + `perfiles/*.json` |
+| Soportar otro agente | `agentes/<id>/agente.json` y su `id` en `src/content.test.ts` (pasos en el `README.md`) |
+
+## 3. Publicar una versión
+
+1. Sube `version` en `package.json`.
+2. Mergea a `main` por PR (CI en verde).
+3. Crea el tag `v<versión>`: `release.yml` publica en npm con procedencia, genera el SBOM y crea el GitHub Release.
+
+## 4. Usar las skills en un proyecto
+
+```text
+/nuevo-proyecto mi-idea "Qué es y para quién"     # crea el proyecto
+/opsx:propose                                      # propone un change
+/evaluar-estandares "firmar webhooks salientes"    # busca/recomienda estándar
+/analizar-ux "rq-012-reservas"                     # borrador de «Experiencia de uso»
+/opsx:apply                                        # implementa tarea por tarea
+/revisar-cambio                                    # revisión y review.md
+/recorrido-arquitectura "Completar una iniciativa" # analiza un caso de uso
+/auditar-normas                                    # audita el cumplimiento
+/documentar-entrega                                # documentación de traspaso
+```
+
+El paso a paso para un proyecto nuevo está en [`GUIA.md`](../GUIA.md); el método, en [`metodologia.md`](metodologia.md).
+
+## 5. Comandos de desarrollo
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm test` | Tests con `node --test` |
+| `npm run build` | Compila a `dist/` |
+| `npm run check` | Los cuatro anteriores (el gate de calidad) |
+
+## Problemas frecuentes
+
+- **`npx` falla al ejecutar el instalador:** el paquete exige Node.js ≥ 24; revisa `node --version`.
+- **El agente no ve el cambio:** las copias no se actualizan solas; vuelve a correr `setup` y abre una sesión nueva.
+- **Una skill aparece dos veces:** varios agentes leen `~/.claude/skills` o `~/.agents/skills`. Es la misma skill y no causa problemas.
+- **Cursor o Windsurf:** el puntero a las reglas se pega a mano (Cursor) o se escribe truncado a 6.000 caracteres (Windsurf); las reglas completas quedan en su carpeta `ia_dev/`.
+- **`npm run check` falla al agregar una skill:** falta en `perfiles/personal.json` o en la tabla del `README.md`.

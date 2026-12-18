@@ -1,0 +1,30 @@
+# Spec Delta
+
+## Purpose
+Definir qué mide el script de medición de la metodología, de dónde saca los datos y cómo se usa, para ver cómo va el flujo de un proyecto sin recontar a mano y sin convertir las cifras en metas.
+
+## ADDED Requirements
+
+### Requirement: Medición de solo lectura
+El script de medición DEBE (MUST) calcular, para un proyecto, el tiempo de issue a merge, los hallazgos por revisión y el porcentaje corregido, los hallazgos Altos o Críticos por change, el porcentaje de revisiones independientes, los PR de arreglo mergeados dentro de 14 días de un merge de funcionalidad y el tamaño del PR. DEBE (MUST) leer solo `review.md`, git y `gh`, y NO DEBE (MUST NOT) escribir archivos ni modificar el repositorio ni GitHub. DEBE (MUST) imprimir el resultado como una tabla Markdown.
+
+#### Scenario: Proyecto con revisiones y PR mergeados
+- **CUANDO** se ejecuta contra un proyecto con `review.md` y PR mergeados
+- **ENTONCES** imprime cada medida con su cantidad de datos
+- **Y** el repositorio y GitHub quedan sin cambios
+
+#### Scenario: Medida sin datos
+- **CUANDO** una medida no tiene datos (por ejemplo, ningún PR de arreglo)
+- **ENTONCES** se muestra «sin datos» o cero según corresponda, y no falla
+
+#### Scenario: review.md ilegible
+- **CUANDO** un `review.md` no se puede leer
+- **ENTONCES** el script lo omite, avisa con su ruta y el motivo, y mide el resto
+- **Y** el código de salida sigue siendo 0
+
+### Requirement: Cifras informativas
+Las cifras NO DEBEN (MUST NOT) tener umbrales ni bloquear el CI, el PR o la «Definición de terminado». El script NO DEBE (MUST NOT) medir líneas de código generadas ni consumo de tokens como indicador de calidad o de productividad.
+
+#### Scenario: Cifra mala
+- **CUANDO** una medida sale peor que en la medición anterior
+- **ENTONCES** el script no falla ni exige nada; la lectura queda para Diego

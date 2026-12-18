@@ -1,0 +1,8 @@
+- [x] 1. Regla nueva en `global/METODO.md` y `global/CLAUDE.md`. Evidencia: `src/content.test.ts` exige «8 or more tasks» e «Implementer model in orchestrator mode».
+- [x] 2. Alinear `GUIA.md`, `README.md` y `docs/metodologia.md`. Evidencia: diff del commit.
+- [x] 3. `npm run check` en verde. Evidencia: `npm run check` con salida 0.
+- [x] 4. Revisión con `/revisar-cambio` y decisiones de Diego. Evidencia: `review.md` (6 hallazgos, todos resueltos; seguridad sin hallazgos).
+- [x] 5. Probar `ia_dev setup` en una carpeta aislada. Evidencia: con `HOME` y `CLAUDE_CONFIG_DIR` en una carpeta temporal, `setup` instaló la regla (8 or more tasks; implementador Haiku) y `doctor` dio todo al día. Un primer intento, solo con `HOME`, escribió en `~/.claude` real; se restauró desde los respaldos y se verificó idéntico.
+- [x] 6. `openspec validate --strict` y archivar. Evidencia: `openspec validate --all --strict` sin errores tras archivar.
+- [x] 7. RQ-016 en ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila actualizada en este commit.
+- [x] 8. PR con `Closes #100` y CI en verde. Evidencia: PR #101, job `check` aprobado.

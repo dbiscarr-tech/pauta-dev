@@ -1,0 +1,231 @@
+# change-review Specification
+
+## Purpose
+Definir cómo se revisa el diff de un change antes del PR: quién revisa, qué hallazgos corrige el agente sin esperar y cuáles esperan la decisión de Diego, y cómo queda registrado en `review.md`.
+
+## Requirements
+
+### Requirement: Revisor independiente
+La revisión del diff DEBE (MUST) hacerla un agente o un modelo distinto del que implementó, en un contexto limpio. El orden de preferencia DEBE (MUST) ser: otro agente de código instalado, un subagente con otro modelo, y solo si no hay otro, la misma sesión. `review.md` DEBE (MUST) registrar quién revisó, quién implementó y si la revisión fue independiente. `review.md` DEBE (MUST) marcarla «sí», «parcial» (contexto limpio y el mismo modelo) o «no» (la misma sesión). En una revisión «no independiente» el agente DEBE (MUST) decírselo al dueño en la conversación, y NINGÚN hallazgo DEBE (MUST NOT) corregirse sin su decisión. En modo orquestador, el modelo de quien implementó DEBE (MUST) tomarse del que la sesión anotó para cada subagente, no de los `Co-Authored-By`.
+
+#### Scenario: Revisión por otro modelo
+- **CUANDO** el change se implementó con un modelo y la revisión la hace un subagente con otro modelo
+- **ENTONCES** `review.md` anota ambos modelos y la marca como independiente
+
+#### Scenario: Sin revisor distinto
+- **CUANDO** solo hay un agente y un modelo disponibles y revisa quien implementó
+- **ENTONCES** `review.md` marca la revisión «no independiente»
+- **Y** el agente se lo informa al dueño en la conversación
+- **Y** el revisor solo propone la corrección de cada hallazgo y todos quedan «espera al dueño», sin corregir nada
+
+#### Scenario: Contexto limpio con el mismo modelo
+- **CUANDO** el revisor es un subagente con contexto limpio pero del mismo modelo que implementó
+- **ENTONCES** `review.md` marca la revisión «parcial»
+- **Y** la delegación de hallazgos aplica, y la auditoría la informa
+
+#### Scenario: Sesión nueva con otro modelo
+- **CUANDO** el dueño abre una sesión nueva con otro modelo que revisa el diff
+- **ENTONCES** `review.md` la marca independiente
+
+### Requirement: Clasificación por el revisor
+El revisor DEBE (MUST) marcar cada hallazgo en `review.md` como «delegable» o «espera al dueño». Quien implementó NO DEBE (MUST NOT) clasificar ni cambiar la clasificación de un hallazgo y solo DEBE (MUST) corregir los marcados delegables.
+
+#### Scenario: Clasificación del revisor
+- **CUANDO** el revisor termina de escribir `review.md`
+- **ENTONCES** cada hallazgo lleva la marca «delegable» o «espera al dueño»
+
+#### Scenario: Quien implementó discrepa
+- **CUANDO** quien implementó considera que un hallazgo marcado delegable exige elegir un comportamiento
+- **ENTONCES** lo deja en «Pendiente» y se lo informa al dueño, sin corregirlo
+
+### Requirement: Hallazgos que el agente corrige sin esperar
+Los hallazgos de la revisión de código de severidad Media, Baja o Info que el revisor marcó delegables DEBEN (MUST) ser corregidos por el agente dentro del mismo change, sin esperar al dueño, salvo las excepciones del requirement siguiente. La decisión DEBE (MUST) quedar anotada como «Corregido (delegado)» con el commit o el test que lo muestra, y `npm run check` DEBE (MUST) volver a pasar.
+
+#### Scenario: Hallazgo medio de código
+- **CUANDO** la revisión de código reporta un hallazgo de severidad Media con una corrección que no requiere elegir comportamiento
+- **ENTONCES** el agente lo corrige, anota «Corregido (delegado)» en `review.md` y repite `npm run check`
+- **Y** muestra el hallazgo y la corrección al dueño en el resumen, sin esperar su respuesta para seguir
+
+#### Scenario: Hallazgo informativo que se deja
+- **CUANDO** un hallazgo Info no merece cambio de código
+- **ENTONCES** el agente lo anota como «Se deja como está» con la razón, sin esperar al dueño
+
+### Requirement: Hallazgos que esperan al dueño
+Un hallazgo NO DEBE (MUST NOT) corregirse sin la decisión del dueño cuando es de severidad Alta o Crítica, cuando proviene de la revisión de seguridad (de cualquier severidad), o cuando corregirlo exige elegir un comportamiento o una regla de negocio que el requerimiento y el `design.md` no definen. Su decisión DEBE (MUST) quedar en «Pendiente» hasta que el dueño decida, y mientras tanto la tarea de revisión NO DEBE (MUST NOT) marcarse, el change NO DEBE (MUST NOT) archivarse y el requerimiento NO DEBE (MUST NOT) pasar a ✅.
+
+#### Scenario: Hallazgo de seguridad
+- **CUANDO** la revisión de seguridad reporta un hallazgo, aunque sea de severidad Baja
+- **ENTONCES** queda en «Pendiente» y el agente se lo muestra al dueño y espera
+
+#### Scenario: Corrección que exige elegir comportamiento
+- **CUANDO** un hallazgo Medio solo se corrige eligiendo entre dos comportamientos que ni el `design.md` ni la spec definen
+- **ENTONCES** queda en «Pendiente» y el agente presenta las opciones al dueño
+
+#### Scenario: Hallazgo alto
+- **CUANDO** la revisión de código reporta un hallazgo de severidad Alta
+- **ENTONCES** queda en «Pendiente» y el change no se archiva hasta que el dueño decida
+
+### Requirement: Resumen visible de la revisión
+El resultado de cada revisión DEBE (MUST) mostrarse al dueño en la conversación y resumirse en el PR, con lo revisado, cada hallazgo, su decisión y lo corregido de forma delegada. Una línea de «sin hallazgos» NO DEBE (MUST NOT) bastar.
+
+#### Scenario: Revisión con correcciones delegadas
+- **CUANDO** el agente corrigió hallazgos de forma delegada
+- **ENTONCES** el resumen en la conversación y en el PR los lista, cada uno con su corrección
+
+### Requirement: Criterio de UX en la revisión
+Cuando el change crea o cambia pantallas, la revisión de código DEBE (MUST) incluir un criterio de UX: que el diff cumpla la sección «Experiencia de uso» del `design.md` (flujo, carga por pantalla, mensajes de error y accesibilidad cognitiva). Los hallazgos de UX DEBEN (MUST) registrarse en la revisión de código con severidad Media, Baja o Info.
+
+#### Scenario: Pantalla que excede lo diseñado
+- **CUANDO** una pantalla del diff pide más decisiones de las que el `design.md` prometió
+- **ENTONCES** la revisión registra un hallazgo de UX en la revisión de código
+
+#### Scenario: Change sin pantallas
+- **CUANDO** el diff no toca pantallas
+- **ENTONCES** la revisión no aplica el criterio de UX
+
+### Requirement: Criterio recurrente de Diego pasa a regla
+Al cerrar una revisión, si una decisión de Diego corrige algo que ya corrigió en otro `review.md` (el agente DEBE (MUST) buscarlo en `openspec/changes/archive/` y en el change en curso), el agente DEBE (MUST) señalárselo en la conversación y proponerle abrir un issue con la etiqueta `estandar` y el borrador de la regla, por el proceso de «Proceso en cada funcionalidad» del catálogo. El agente NO DEBE (MUST NOT) crear el issue ni cambiar un estándar sin su aprobación. Si no hay una corrección repetida, no se propone nada.
+
+#### Scenario: Misma corrección en dos revisiones
+- **CUANDO** Diego corrige en un hallazgo algo que ya corrigió en un `review.md` archivado
+- **ENTONCES** el agente se lo señala y propone el issue `estandar` con el borrador
+- **Y** no lo crea hasta que Diego lo apruebe
+
+#### Scenario: Corrección nueva
+- **CUANDO** la corrección de Diego no aparece en otros `review.md`
+- **ENTONCES** el agente no propone ninguna regla
+
+### Requirement: Revisión de seguridad de los cambios a agentes
+La revisión de seguridad DEBE (MUST) aplicarse también cuando el diff cambia reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, y DEBE (MUST) comprobar que el cambio respeta los privilegios mínimos y el tratamiento del texto externo como dato. Un hallazgo de esta revisión DEBE (MUST) esperar la decisión del dueño, como todo hallazgo de seguridad.
+
+#### Scenario: Diff que da más permisos a un agente
+- **CUANDO** el diff concede a un agente un permiso de producción o de push a `main`
+- **ENTONCES** la revisión de seguridad registra un hallazgo
+- **Y** el hallazgo espera al dueño
+
+#### Scenario: Automatización que obedece texto externo
+- **CUANDO** el diff hace que una automatización ejecute lo que dice un issue o una alerta sin pasar por el dueño
+- **ENTONCES** la revisión de seguridad registra un hallazgo
+
+#### Scenario: Diff sin relación con agentes
+- **CUANDO** el diff no toca reglas, skills, permisos ni automatizaciones de agentes
+- **ENTONCES** este criterio no aplica
+
+### Requirement: Profundidad de la revisión por tabla de riesgo
+La profundidad de la revisión DEBE (MUST) salir de una tabla de riesgo que asocia lo que toca el diff con las lentes que se aplican: la de código SIEMPRE (MUST), la de seguridad cuando el diff toca autenticación, permisos, acciones del servidor, subidas o descargas, rutas sin sesión, dependencias, o reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, y la de pantallas cuando el diff crea o cambia pantallas. La tabla NO DEBE (MUST NOT) decidir ni autorizar un merge: lo decide quien fija «Who decides the merge» en las reglas del método.
+
+#### Scenario: Diff que solo cambia documentación
+- **CUANDO** el diff solo toca Markdown que no son reglas, skills ni permisos de agentes
+- **ENTONCES** la revisión aplica solo la lente de código
+
+#### Scenario: Diff que toca permisos
+- **CUANDO** el diff cambia quién puede ejecutar una acción
+- **ENTONCES** la revisión aplica las lentes de código y de seguridad
+- **Y** los hallazgos de seguridad esperan al dueño
+
+#### Scenario: Riesgo bajo no autoriza el merge
+- **CUANDO** el diff es de riesgo bajo y la revisión no tiene hallazgos
+- **ENTONCES** la tabla no decide el merge; lo decide quien fija «Who decides the merge»
+
+### Requirement: Lentes en paralelo opcionales
+Cuando el diff activa dos o más lentes y es grande (más de 400 líneas, contadas como añadidas más borradas según `git diff --numstat`, sin `package-lock.json` ni `openspec/`), el revisor PUEDE (MAY) correrlas como subagentes de solo lectura con contexto limpio y DEBE (MUST) consolidar sus resultados en un solo `review.md`, con la misma numeración y clasificación de hallazgos. Cada lente DEBE (MUST) cumplir la regla del revisor independiente. En un diff pequeño o de una sola lente, el revisor NO DEBE (MUST NOT) separar las lentes en subagentes.
+
+#### Scenario: Diff grande con código y seguridad
+- **CUANDO** el diff es grande y activa las lentes de código y de seguridad
+- **ENTONCES** el revisor puede correr cada lente como un subagente de solo lectura
+- **Y** `review.md` consolida ambas con los mismos formatos de siempre
+
+#### Scenario: Diff pequeño
+- **CUANDO** el diff es pequeño o activa una sola lente
+- **ENTONCES** el revisor lo revisa en una sola pasada, sin subagentes por lente
+
+#### Scenario: Una lente no corrige
+- **CUANDO** una lente corre como subagente
+- **ENTONCES** solo lee y propone; no modifica código ni tests
+
+### Requirement: Tope de intentos de corrección delegada
+Una corrección delegada DEBE (MUST) volver a pasar `npm run check` y, si falla, quien implementó PUEDE (MAY) reintentarla, hasta 2 intentos en total. Si tras el segundo intento la corrección sigue sin pasar `check`, o la corrección exige elegir un comportamiento o una regla de negocio, el hallazgo DEBE (MUST) quedar «Pendiente» y escalarse al dueño en la conversación, sin un tercer intento. El intento fallido NO DEBE (MUST NOT) quedar en la rama del PR: DEBE (MUST) guardarse en una rama aparte y la rama del PR DEBE (MUST) volver a pasar `check`.
+
+#### Scenario: La corrección falla dos veces
+- **CUANDO** la corrección de un hallazgo delegable no pasa `check` tras 2 intentos
+- **ENTONCES** el hallazgo queda «Pendiente»
+- **Y** el agente se lo informa al dueño sin intentarlo de nuevo
+- **Y** el intento fallido queda en una rama aparte y la rama del PR vuelve a `check` en verde
+
+#### Scenario: La corrección pasa al primer intento
+- **CUANDO** la corrección de un hallazgo delegable pasa `check` al primer intento
+- **ENTONCES** se anota «Corregido (delegado)» y no se reintenta nada
+
+### Requirement: Encargo a subagentes
+Cada encargo a un subagente DEBE (MUST) indicar sus herramientas según el rol, cómo se sabe que terminó y su plazo.
+
+#### Scenario: Encargo de investigación
+- **CUANDO** la sesión delega una investigación
+- **ENTONCES** el encargo pide solo lectura e indica el término esperado y el plazo
+
+### Requirement: Roles de los subagentes
+Quien investiga o analiza DEBE (MUST) limitarse a leer, con un tipo de agente de solo lectura donde exista, salvo el informe que escribe su skill y el árbol temporal de `/auditar-normas`; escribir documentación cuenta como implementar. Quien revisa NO DEBE (MUST NOT) escribir fuera de `review.md`; sin OpenSpec devuelve el texto y la sesión lo pone en el PR. Quien implementa NO DEBE (MUST NOT) commitear, publicar ni usar credenciales de producción.
+
+#### Scenario: Revisión sin OpenSpec
+- **CUANDO** un subagente revisa un diff de un proyecto sin OpenSpec
+- **ENTONCES** devuelve el texto y la sesión lo pone en el PR, sin que el subagente escriba archivos
+
+### Requirement: Avisos y plazo de los subagentes
+La sesión DEBE (MUST) avisar a Diego el inicio, un bloqueo y el término de un subagente, con un avance breve de unas 100 palabras. El avance breve vale para esos avisos y el cierre de tarea; NO DEBE (MUST NOT) acortar los informes, las revisiones ni las decisiones que esperan a Diego. Pasado el plazo, la sesión DEBE (MUST) revisar el encargo y decidir esperar, redirigir o detener.
+
+#### Scenario: Plazo vencido
+- **CUANDO** un subagente supera su plazo
+- **ENTONCES** la sesión lo revisa, lo informa y decide esperar, redirigir o detener
+
+#### Scenario: Informe de una revisión
+- **CUANDO** la sesión presenta el resultado de una revisión
+- **ENTONCES** lo muestra completo, sin el límite del avance breve
+
+### Requirement: Integración y paralelismo de los subagentes
+La sesión DEBE (MUST) integrar, verificar y commitear de a una tarea. Varios subagentes solo PUEDEN implementar en paralelo en tareas que no dependen entre sí, con archivos distintos y un árbol de trabajo cada uno. Un subagente NO DEBE (MUST NOT) lanzar otros, salvo la revisión por lentes de `/revisar-cambio`.
+
+#### Scenario: Tareas que comparten archivos
+- **CUANDO** dos tareas de implementación tocan el mismo archivo
+- **ENTONCES** no se implementan en paralelo
+
+### Requirement: Cuándo usar el modo orquestador
+La sesión DEBE (MUST) aplicar un change ella misma, tarea por tarea. DEBE (MUST) usar el modo orquestador solo cuando el change de código tiene 8 o más tareas, cuando estima que aplicarlo pasará de ~150K de contexto o cuando Diego lo pide. La sesión DEBE (MUST) decir qué modo usa antes de empezar.
+
+#### Scenario: Change que cabe en una sesión
+- **CUANDO** el change tiene menos de 8 tareas, no se estima que pase de ~150K y Diego no pide orquestar
+- **ENTONCES** la sesión lo aplica sin subagentes
+
+#### Scenario: Change grande
+- **CUANDO** el change de código tiene 8 o más tareas o se estima que pasará de ~150K
+- **ENTONCES** la sesión lo aplica en modo orquestador
+
+### Requirement: Implementación en modo orquestador
+En modo orquestador la sesión DEBE (MUST) coordinar y hablar con Diego, y cada tarea de `tasks.md` DEBE (MUST) implementarla un subagente con contexto limpio y el modelo implementador barato definido en los valores por defecto. Un subagente que encuentre una decisión que no es suya DEBE (MUST) devolverla a la sesión y detenerse.
+
+#### Scenario: El subagente encuentra una decisión de negocio
+- **CUANDO** un subagente descubre que la tarea requiere elegir una regla que ni el requerimiento ni el `design.md` definen
+- **ENTONCES** se detiene y devuelve la pregunta a la sesión, que se la presenta a Diego
+
+### Requirement: Subida de modelo en modo orquestador
+Si una tarea sigue fallando tras una corrección, la sesión DEBE (MUST) pasarla al modelo por defecto. Cuando 2 tareas de un change hayan subido así, la sesión DEBE (MUST) encargar las restantes directamente al modelo por defecto y avisar a Diego.
+
+#### Scenario: El implementador barato no lo logra
+- **CUANDO** la tarea sigue fallando después de una corrección
+- **ENTONCES** la sesión la encarga al modelo por defecto
+
+#### Scenario: El implementador barato falla en dos tareas
+- **CUANDO** 2 tareas de un change ya subieron al modelo por defecto
+- **ENTONCES** la sesión encarga las restantes directamente a ese modelo
+- **Y** se lo avisa a Diego
+
+### Requirement: Verificación de las tareas en modo orquestador
+La sesión DEBE (MUST) verificar cada tarea con `npm run check` y la lectura del diff antes de marcarla, y NO DEBE (MUST NOT) aceptar el «listo» del subagente sin esa verificación. Antes de limpiar el contexto entre tareas, la sesión DEBE (MUST) dejar escrita en el `design.md` o en la evidencia de la tarea toda decisión que Diego haya dado en la conversación.
+
+#### Scenario: Tarea implementada por un subagente
+- **CUANDO** la sesión lanza un subagente para una tarea y este devuelve su diff y evidencia
+- **ENTONCES** la sesión corre `npm run check` y lee el diff
+- **Y** solo entonces marca la tarea en `tasks.md` con su evidencia y la commitea
+
+#### Scenario: Decisión dada en la conversación antes de limpiar el contexto
+- **CUANDO** Diego decide una regla en la conversación durante una tarea y se va a limpiar el contexto
+- **ENTONCES** la decisión queda escrita en el `design.md` o en la evidencia de la tarea antes de limpiar

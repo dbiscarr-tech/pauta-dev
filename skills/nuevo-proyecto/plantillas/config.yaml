@@ -1,0 +1,57 @@
+schema: spec-driven
+
+# Se muestra a la IA al crear artefactos. Las convenciones completas están en CLAUDE.md, ~/.claude/CLAUDE.md y ~/.claude/standards/.
+context: |
+  Proyecto: {{NOMBRE}}. {{DESCRIPCION}}
+
+  Stack: {{STACK}}.
+
+  Idioma: los artefactos (proposal, design, tasks, specs) se escriben en español, igual que la UI,
+  docs/REQUIREMENTS.md y los PR. El código y sus comentarios van en inglés.
+
+  Trazabilidad: cada change corresponde a un requerimiento RQ-xxx de docs/REQUIREMENTS.md y, si el
+  proyecto usa GitHub, a su issue. El change se llama rq-xxx-nombre-corto, igual que la rama
+  feat/RQ-xxx-nombre-corto. Los arreglos chicos (rama fix/…) no llevan change; si conviene dejar
+  rastro, un change con skip_specs: true.
+
+  Specs vivas: cada change que toca un módulo crea o actualiza su spec en openspec/specs.
+
+rules:
+  proposal:
+    - Mantener los encabezados de la plantilla tal cual (## Why, ## What Changes, ## Capabilities, ## Impact); el contenido va en español.
+    - "Si el tipo del change no es el del proyecto (`Tipo de proyecto` en CLAUDE.md; app web si no hay), declararlo en la primera línea: `Tipo: …` («Change types» de ~/.claude/CLAUDE.md)."
+    - "Empezar Why citando el requerimiento (y su issue si existe): RQ-xxx (#N)."
+    - Registrar las decisiones que tomó el usuario y las reglas de negocio que se completan; no inventar reglas de negocio.
+    - Nombrar las capacidades en kebab-case en inglés según el módulo.
+    - Si el change crea o cambia pantallas, nombrar en una línea de Why quién las usa y qué tarea intenta resolver.
+    - En ## Impact, nombrar las necesidades que toca el change (API, datos, identidad, seguridad, observabilidad, integraciones, interfaz, entrega), según «Proceso en cada funcionalidad» de ~/.claude/standards/README.md.
+  specs:
+    - Mantener los marcadores que lee el validador (## ADDED/MODIFIED/REMOVED/RENAMED Requirements, ### Requirement:, #### Scenario:); nombres y texto en español.
+    - "El texto de cada requirement incluye «DEBE (MUST)» o «NO DEBE (MUST NOT)»; así pasa openspec validate --strict."
+    - Los escenarios usan **CUANDO** / **ENTONCES** (y **Y** para condiciones adicionales).
+    - Incluir escenarios de permisos (qué rol puede y cuál no) cuando el cambio tiene acciones.
+    - "Un requirement = una regla, de máximo 500 caracteres (el validador avisa de los más largos); el detalle va en los escenarios."
+  design:
+    - Explicar el enfoque elegido y por qué; mencionar las alternativas solo si se descartaron por una razón concreta.
+    - Nombrar los archivos críticos y las funciones existentes que se reutilizan.
+    - Incluir la migración de esquema si cambia la base de datos; solo agrega (quitar o renombrar va en dos versiones).
+    - Incluir una sección «Arquitectura» que diga cómo cumple las reglas de arquitectura de ~/.claude/standards/architecture.md (módulo dueño, operaciones con nombre, lo derivado, la consulta con visibilidad) o por qué se aparta.
+    - Incluir una sección «Estándares» que, por cada necesidad del Impact, cite la entrada adoptada de ~/.claude/standards/<área>.md que se aplica; si no hay entrada, el resultado de /evaluar-estandares y lo que decidió el usuario. Las desviaciones se justifican ahí; las de todo el proyecto van a docs/decisiones.md.
+    - Si el change toca interfaz, incluir una sección «Pantallas» con cada pantalla que crea o cambia, su ruta y su patrón de la sección «Pantallas» de ~/.claude/standards/ui.md (listado, detalle, edición, crear o catálogo editable en el listado); un catálogo editable en el listado dice cuántos campos tiene.
+    - Si el change crea o cambia pantallas, incluir una sección «Experiencia de uso» según la entrada «Experiencia de uso y carga cognitiva» de ~/.claude/standards/ui.md (usuario y contexto, tarea y flujo, carga por pantalla, heurísticas y criterios cognitivos de WCAG que aplican, lo descartado); `/analizar-ux` da el borrador. Sin pantallas no se incluye.
+  tasks:
+    - La rama del requerimiento ya existe cuando se propone el change; no incluir tareas para crearla.
+    - Incluir tests de la lógica central y del comportamiento clave.
+    - Incluir una tarea por cada estándar de la sección «Estándares» del design, con la «Verificación» de su entrada del catálogo.
+    - Cerrar con una tarea por cada punto de la «Definición de terminado» de ~/.claude/CLAUDE.md, en su orden, con el gate, el «probado en…» y el nivel de OpenSpec del tipo del change («Change types»); una verificación que no hace el agente en local lleva `· verifies: <quién> in <dónde>`.
+
+operations:
+  apply:
+    guidance:
+      - Seguir CLAUDE.md (rama por requerimiento, tests, nada de commits a main).
+      - Marcar cada tarea al completarla, con su evidencia, y commitearla en ese momento («Flujo» de ~/.claude/CLAUDE.md).
+      - Al empezar a aplicar (solo la sesión principal), leer solo `modelSettings.<modelo>.autoCompactWindow` de los ajustes del agente; si existe y no es `auto`, avisar al dueño y sugerir `/autocompact auto`; si falta o no se puede leer, no decir nada; no cambiarlo («Model» de ~/.claude/CLAUDE.md).
+  archive:
+    guidance:
+      - Archivar dentro del mismo PR del requerimiento, antes de pedir el merge.
+      - La descripción del PR es breve (qué cambia, pruebas y Closes #N) y enlaza al change archivado.
