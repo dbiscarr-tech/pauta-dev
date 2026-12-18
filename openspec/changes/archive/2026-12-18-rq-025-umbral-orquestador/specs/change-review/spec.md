@@ -14,3 +14,14 @@ La sesión DEBE (MUST) aplicar un change ella misma, tarea por tarea. DEBE (MUST
 #### Scenario: Las tareas de cierre no cuentan
 - **CUANDO** el `tasks.md` tiene 5 tareas de implementación y 4 de cierre de la «Definición de terminado»
 - **ENTONCES** para el umbral son 5 tareas
+
+### Requirement: Implementación en modo orquestador
+En modo orquestador la sesión DEBE (MUST) coordinar y hablar con Diego, y cada tarea de implementación de `tasks.md` DEBE (MUST) implementarla un subagente con contexto limpio y el modelo implementador barato definido en los valores por defecto. Un subagente que encuentre una decisión que no es suya DEBE (MUST) devolverla a la sesión y detenerse.
+
+#### Scenario: El subagente encuentra una decisión de negocio
+- **CUANDO** un subagente descubre que la tarea requiere elegir una regla que ni el requerimiento ni el `design.md` definen
+- **ENTONCES** se detiene y devuelve la pregunta a la sesión, que se la presenta a Diego
+
+#### Scenario: Tarea de cierre en modo orquestador
+- **CUANDO** toca una tarea de cierre de la «Definición de terminado»
+- **ENTONCES** la hace la sesión como lo pide ese punto, sin encargarla al implementador

@@ -5,5 +5,5 @@
 ## 2. Cierre
 
 - [x] 2.1 `npm run check` — evidencia: verde, 247 tests; `openspec validate --all --strict` 16 de 16
-- [ ] 2.2 `/revisar-cambio`
-- [ ] 2.3 `openspec validate --all --strict`, archivar, ✅ y PR con `Closes #9` (tipo metodología: la prueba con `setup` y `doctor` en un home desechable)
+- [x] 2.2 `/revisar-cambio` — evidencia: `review.md` (subagente `claude-opus-5-5`): C1 corregido (delegado)
+- [x] 2.3 `openspec validate --all --strict`, archivar, ✅ y PR con `Closes #9` — evidencia: `setup` y `doctor` en un home desechable, al día; este archivado y el PR
