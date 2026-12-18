@@ -6,7 +6,7 @@ Guía para Claude Code en este repositorio. Las preferencias generales de Diego 
 
 Fuente única de las reglas, los estándares y las skills de Diego para sus agentes de código, con el instalador que los deja disponibles en cada agente.
 
-Estado: `pauta-dev` 0.3.0 lista para su primera publicación en npm (RQ-024). Ver `docs/00-descubrimiento.md` y `docs/REQUIREMENTS.md`.
+Estado: `pauta-dev` 0.3.0 publicada en npm (RQ-024); el desarrollo sigue en `dbiscarr-tech/pauta-dev` (`docs/decisiones.md`). Ver `docs/00-descubrimiento.md` y `docs/REQUIREMENTS.md`.
 
 Tipo de proyecto: metodología o contenido (ver «Change types» en `global/METODO.md`).
 
@@ -17,7 +17,7 @@ Contenido en Markdown y JSON; instalador en Node.js 24 y TypeScript (RQ-001). In
 ## Requerimientos y flujo de git
 
 - Los requerimientos viven en `docs/REQUIREMENTS.md` (IDs `RQ-xxx`, estados 📋/🔨/⏸/✅/❌): qué y por qué, decisiones y notas.
-- El seguimiento va en **GitHub Issues** (cuando el repositorio exista): cada requerimiento pendiente tiene un issue `RQ-xxx: …` con la etiqueta `backlog`, enlazado desde su fila. Un requerimiento nuevo lleva la fila y el issue. Tablero: GitHub Project «ia_dev» (número 7, privado): los issues nuevos entran en Todo, pasan a In Progress al crear su rama (`gh project item-edit`) y a Done al cerrarse.
+- El seguimiento va en **GitHub Issues** (los `ia_dev#N` son del repositorio anterior, privado): cada requerimiento pendiente tiene un issue `RQ-xxx: …` con la etiqueta `backlog`, enlazado desde su fila. Un requerimiento nuevo lleva la fila y el issue. Tablero: GitHub Project «pauta-dev» (número 14, privado): los issues nuevos entran en Todo, pasan a In Progress al crear su rama (`gh project item-edit`) y a Done al cerrarse.
 - Cada requerimiento es un change de OpenSpec (`openspec/`, CLI `openspec`, comandos `/opsx:*`) llamado `rq-xxx-nombre-corto`:
   1. crear la rama `feat/RQ-xxx-nombre-corto` y mover el issue a In Progress
   2. proponer el change (proposal, specs, design, tasks) y esperar la aprobación
