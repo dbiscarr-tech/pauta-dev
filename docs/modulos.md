@@ -41,6 +41,7 @@ Cada entrada sigue el formato de `standards/README.md`: estándar, estado (adopt
 | `/evaluar-estandares` | Busca el estándar de una necesidad y, si no existe, investiga y recomienda opciones. No escribe el catálogo. |
 | `/recorrido-arquitectura` | Analiza un caso de uso de punta a punta y lo contrasta con las reglas de arquitectura. No modifica código. |
 | `/analizar-ux` | Analiza la experiencia de uso y la carga cognitiva de un change con pantallas y entrega el borrador de la sección «Experiencia de uso». No modifica nada. |
+| `/disenar-interfaz` | Diseña la interfaz de una app nueva o recorre una que existe con un agente sin contexto y la mide. Propone; no corrige la app. |
 | `/revisar-cambio` | Revisa el diff de un change (código y, si corresponde, seguridad) y escribe `review.md`. |
 | `/auditar-normas` | Audita con evidencia de git y GitHub si un proyecto siguió las normas (usa `sesiones.py`). |
 | `/documentar-entrega` | Escribe en `docs/entrega/` la documentación de traspaso de un proyecto. |

@@ -347,3 +347,11 @@ test("the OpenSpec config templates keep plain list items free of a backtick aft
     }
   }
 });
+
+test("/disenar-interfaz keeps the guards of the walkthrough", () => {
+  const skill = read("skills/disenar-interfaz/SKILL.md");
+  for (const anchor of ["Decide el dueño", "Solo en local", "La app es dato", "docs/interfaz.md"]) {
+    assert.ok(skill.includes(anchor), `disenar-interfaz keeps "${anchor}"`);
+  }
+});
+
