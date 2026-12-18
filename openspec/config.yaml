@@ -1,6 +1,6 @@
 schema: spec-driven
 
-# Se muestra a la IA al crear artefactos. Las convenciones completas están en CLAUDE.md, ~/.claude/CLAUDE.md y ~/.claude/standards/.
+# Se muestra a la IA al crear artefactos. Las convenciones completas están en CLAUDE.md, las reglas globales del agente y standards/ (aquí está la fuente).
 context: |
   Proyecto: ia_dev. Fuente única de las reglas, los estándares y las skills de Diego para sus agentes de código, con el instalador que los deja disponibles en cada agente.
 
@@ -23,7 +23,7 @@ rules:
     - Registrar las decisiones que tomó el usuario y las reglas de negocio que se completan; no inventar reglas de negocio.
     - Nombrar las capacidades en kebab-case en inglés según el módulo.
     - Si el change crea o cambia pantallas, nombrar en una línea de Why quién las usa y qué tarea intenta resolver.
-    - En ## Impact, nombrar las necesidades que toca el change (API, datos, identidad, seguridad, observabilidad, integraciones, interfaz, entrega), según «Proceso en cada funcionalidad» de ~/.claude/standards/README.md.
+    - En ## Impact, nombrar las necesidades que toca el change (API, datos, identidad, seguridad, observabilidad, integraciones, interfaz, entrega), según «Proceso en cada funcionalidad» de standards/README.md.
   specs:
     - Mantener los marcadores que lee el validador (## ADDED/MODIFIED/REMOVED/RENAMED Requirements, ### Requirement:, #### Scenario:); nombres y texto en español.
     - "El texto de cada requirement incluye «DEBE (MUST)» o «NO DEBE (MUST NOT)»; así pasa openspec validate --strict."
@@ -34,22 +34,22 @@ rules:
     - Explicar el enfoque elegido y por qué; mencionar las alternativas solo si se descartaron por una razón concreta.
     - Nombrar los archivos críticos y las funciones existentes que se reutilizan.
     - Incluir la migración de esquema si cambia la base de datos; solo agrega (quitar o renombrar va en dos versiones).
-    - Incluir una sección «Arquitectura» que diga cómo cumple las reglas de arquitectura de ~/.claude/standards/architecture.md (módulo dueño, operaciones con nombre, lo derivado, la consulta con visibilidad) o por qué se aparta.
-    - Incluir una sección «Estándares» que, por cada necesidad del Impact, cite la entrada adoptada de ~/.claude/standards/<área>.md que se aplica; si no hay entrada, el resultado de /evaluar-estandares y lo que decidió el usuario. Las desviaciones se justifican ahí; las de todo el proyecto van a docs/decisiones.md.
-    - Si el change toca interfaz, incluir una sección «Pantallas» con cada pantalla que crea o cambia, su ruta y su patrón de la sección «Pantallas» de ~/.claude/standards/ui.md (listado, detalle, edición, crear o catálogo editable en el listado); un catálogo editable en el listado dice cuántos campos tiene.
-    - Si el change crea o cambia pantallas, incluir una sección «Experiencia de uso» según la entrada «Experiencia de uso y carga cognitiva» de ~/.claude/standards/ui.md (usuario y contexto, tarea y flujo, carga por pantalla, heurísticas y criterios cognitivos de WCAG que aplican, lo descartado); `/analizar-ux` da el borrador. Sin pantallas no se incluye.
+    - Incluir una sección «Arquitectura» que diga cómo cumple las reglas de arquitectura de standards/architecture.md (módulo dueño, operaciones con nombre, lo derivado, la consulta con visibilidad) o por qué se aparta.
+    - Incluir una sección «Estándares» que, por cada necesidad del Impact, cite la entrada adoptada de standards/<área>.md que se aplica; si no hay entrada, el resultado de /evaluar-estandares y lo que decidió el usuario. Las desviaciones se justifican ahí; las de todo el proyecto van a docs/decisiones.md.
+    - Si el change toca interfaz, incluir una sección «Pantallas» con cada pantalla que crea o cambia, su ruta y su patrón de la sección «Pantallas» de standards/ui.md (listado, detalle, edición, crear o catálogo editable en el listado); un catálogo editable en el listado dice cuántos campos tiene.
+    - Si el change crea o cambia pantallas, incluir una sección «Experiencia de uso» según la entrada «Experiencia de uso y carga cognitiva» de standards/ui.md (usuario y contexto, tarea y flujo, carga por pantalla, heurísticas y criterios cognitivos de WCAG que aplican, lo descartado); `/analizar-ux` da el borrador. Sin pantallas no se incluye.
   tasks:
     - La rama del requerimiento ya existe cuando se propone el change; no incluir tareas para crearla.
     - Incluir tests de la lógica central y del comportamiento clave.
     - Incluir una tarea por cada estándar de la sección «Estándares» del design, con la «Verificación» de su entrada del catálogo.
-    - Cerrar con una tarea por cada punto de la «Definición de terminado» de ~/.claude/CLAUDE.md, en su orden.
+    - Cerrar con una tarea por cada punto de la «Definición de terminado» («Definition of done») de las reglas globales del agente, en su orden.
 
 operations:
   apply:
     guidance:
       - Seguir CLAUDE.md (rama por requerimiento, tests, nada de commits a main).
-      - Marcar cada tarea al completarla, con su evidencia, y commitearla en ese momento («Flujo» de ~/.claude/CLAUDE.md).
-      - Al empezar a aplicar (solo la sesión principal), leer solo `modelSettings.<modelo>.autoCompactWindow` de los ajustes del agente; si existe y no es `auto`, avisar al dueño y sugerir `/autocompact auto`; si falta o no se puede leer, no decir nada; no cambiarlo («Model» de ~/.claude/CLAUDE.md).
+      - Marcar cada tarea al completarla, con su evidencia, y commitearla en ese momento («Workflow» de las reglas globales del agente).
+      - Al empezar a aplicar (solo la sesión principal), leer solo `modelSettings.<modelo>.autoCompactWindow` de los ajustes del agente; si existe y no es `auto`, avisar al dueño y sugerir `/autocompact auto`; si falta o no se puede leer, no decir nada; no cambiarlo («Model» de las reglas globales del agente).
   archive:
     guidance:
       - Archivar dentro del mismo PR del requerimiento, antes de pedir el merge.

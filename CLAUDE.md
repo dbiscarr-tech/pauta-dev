@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guía para Claude Code en este repositorio. Las preferencias generales de Diego (idioma, principios, flujo) están en `~/.claude/CLAUDE.md`, con los estándares en `~/.claude/standards/` y el modelo de venta en `~/.claude/products/saas.md`; aquí va solo lo propio de este proyecto.
+Guía para Claude Code en este repositorio. Las preferencias generales de Diego (idioma, principios, flujo) están en las reglas globales del agente, con los estándares (`standards/`) y el modelo de venta (`products/saas.md`) en su carpeta de configuración (en este repositorio, `standards/` y `products/` son la fuente de esas copias); aquí va solo lo propio de este proyecto.
 
 ## Qué es
 
@@ -32,9 +32,9 @@ Contenido en Markdown y JSON; instalador en Node.js 24 y TypeScript (RQ-001). In
 
 No es una app: es la fuente de configuración que se instala en cada agente de código (ver `README.md`). Las carpetas `global/`, `standards/`, `products/`, `skills/` y `commands/` son el contenido. `agentes/` y `perfiles/` dicen dónde y qué se instala, y `src/` es el instalador `ia_dev setup`, que copia el contenido en cada agente.
 
-- Se edita aquí, nunca en `~/.claude` ni en otro agente: allá hay copias, que `setup` reemplaza (y respalda si las editaste).
+- Se edita aquí, nunca en la carpeta de configuración de un agente (`~/.claude`, la de `CLAUDE_CONFIG_DIR` u otra): allá hay copias, que `setup` reemplaza (y respalda si las editaste).
 - El dominio del instalador (`src/domain/`) son reglas puras: no lee disco, no pregunta y no conoce la CLI (lo comprueba `src/architecture.test.ts`).
-- Una skill nueva va en `skills/<nombre>/SKILL.md`, según Agent Skills (`~/.claude/standards/integrations.md`), en `perfiles/personal.json` y con una fila en la tabla del `README.md`. `src/content.test.ts` lo verifica.
+- Una skill nueva va en `skills/<nombre>/SKILL.md`, según Agent Skills (`standards/integrations.md`), en `perfiles/personal.json` y con una fila en la tabla del `README.md`. `src/content.test.ts` lo verifica.
 - Un estándar nuevo sigue el formato de `standards/README.md` y llega por un issue con la etiqueta `estandar`.
 - `.claude/` y `openspec/` son del flujo de OpenSpec de este repositorio y no van en el paquete (`files` de `package.json`).
 
