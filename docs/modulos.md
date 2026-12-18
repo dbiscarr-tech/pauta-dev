@@ -29,7 +29,7 @@ El repositorio tiene dos partes: el **contenido** (lo que se instala) y el **ins
 | `integrations.md` | Integraciones, webhooks, correo, tareas en segundo plano, reglas y skills para agentes |
 | `ui.md` | Tokens, componentes, móvil, accesibilidad, formularios |
 | `delivery.md` | Dependencias, versionado, publicación, decisiones |
-| `shared-kit.md` | Módulos compartidos entre apps (`app-kit`) |
+| `shared-kit.md` | Módulos compartidos entre apps (el kit compartido) |
 
 Cada entrada sigue el formato de `standards/README.md`: estándar, estado (adoptado / en evaluación / descartado, con fecha), cuándo se exige, alternativas descartadas, implementación y verificación.
 
@@ -66,6 +66,10 @@ Node.js 24 y TypeScript. Sigue una separación de capas comprobada por `src/arch
 | `domain/plan.ts` | Compara lo deseado con lo existente: crear, reemplazar, respaldar o quitar. |
 | `domain/rewrite.ts` | Reescribe las rutas `~/.claude/…` de estándares y productos según el agente. |
 | `domain/types.ts` | Formas de `agente.json` y de los perfiles. |
+| `domain/installations.ts` | Las secciones del manifiesto: una por agente y carpeta de configuración. |
+| `domain/metrics.ts` | Cálculo de las medidas de la metodología. |
+| `medir.ts`, `metrics-text.ts` | `npm run medir` (solo desde el clon, solo lectura) y cómo se redacta su tabla. |
+| `infrastructure/github.ts`, `infrastructure/reviews.ts` | Leen los PR e issues con `gh` y los `review.md` de `origin/main` (sin `origin/main`, los del disco, con un aviso). |
 | `infrastructure/filesystem.ts` | Lee el disco, escribe, respalda y mantiene el manifiesto. |
 | `infrastructure/package.ts` | Lee el contenido del paquete instalado. |
 
@@ -76,7 +80,7 @@ Los tests (`*.test.ts`, con `node --test`) viven junto al código; `content.test
 1. Se eligen agentes y perfil.
 2. `domain` calcula el plan comparando el contenido con el estado del destino.
 3. Se muestra el plan (cada archivo, qué pasa y por qué) y se pide aprobación.
-4. Se aplica: archivos editados por el usuario se **respaldan** como `<archivo>.ia_dev.respaldo-<AAAAMMDD-HHMMSS>`.
+4. Se aplica: antes de reemplazar o quitar un archivo existente, se **respalda** en `~/.ia_dev/respaldos/<AAAAMMDD-HHMMSS>/`.
 5. `~/.ia_dev/manifiesto.json` registra lo instalado para actualizar o retirar después sin pisar ediciones.
 
 Agentes con límites propios (Cursor, Windsurf) reciben un *puntero* corto a las reglas completas, que se guardan en una carpeta `ia_dev/` del agente.
@@ -85,7 +89,7 @@ Agentes con límites propios (Cursor, Windsurf) reciben un *puntero* corto a las
 
 | Carpeta | Contenido |
 | --- | --- |
-| `openspec/` | Config, specs vivas (`agent-setup`, `setup-profiles`) y changes archivados de este repositorio. No se publica en el paquete. |
+| `openspec/` | Config, specs vivas (una por capacidad, en `openspec/specs/`) y changes de este repositorio. No se publica en el paquete. |
 | `.claude/` | Skills y comandos de OpenSpec para este repositorio. No se publica. |
-| `docs/` | Descubrimiento, requerimientos, propuesta de estándares y esta documentación. |
+| `docs/` | Descubrimiento, requerimientos, decisiones, informes de pilotos y evaluaciones, y esta documentación. |
 | `.github/` | CI, release, Dependabot y plantilla de PR. |

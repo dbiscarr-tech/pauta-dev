@@ -1,6 +1,6 @@
 {
   "nombre": "personal",
-  "descripcion": "Todo ia_dev: lo mismo que instalaba instalar.sh.",
+  "descripcion": "Todo: el método, las preferencias del autor, los estándares, las skills, los comandos y los permisos.",
   "reglas": ["global/METODO.md", "global/CLAUDE.md"],
   "estandares": true,
   "productos": true,

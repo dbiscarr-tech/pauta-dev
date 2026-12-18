@@ -112,7 +112,7 @@ test("unlinks a folder linked by instalar.sh and creates the files below it", ()
   assert.equal(actionOf(plan, SKILL)?.action, "crear");
 });
 
-test("blocks the whole agent when a destination is a link that is not ia_dev's or a folder", () => {
+test("blocks the whole agent when a destination is a link that is not pauta-dev's or a folder", () => {
   const cases: DestState[] = [
     { kind: "symlink", target: "/otra/cosa", pointsIntoIaDev: false },
     { kind: "other" },
@@ -218,7 +218,7 @@ test("a disk file is a previous version when any section recorded its sha, not o
   };
   const operation = actionOf(planSetup(input({ previous, states: states({ [RULES]: { kind: "file", sha: old } }) })), RULES);
   assert.equal(operation?.action, "reemplazar");
-  assert.equal(operation?.reason, "previous ia_dev version");
+  assert.equal(operation?.reason, "previous pauta-dev version");
 });
 
 test("a shared file written by another folder's installation moves the other section's sha and warns once", () => {

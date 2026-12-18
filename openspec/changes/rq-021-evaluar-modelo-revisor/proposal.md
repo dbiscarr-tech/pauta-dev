@@ -2,7 +2,7 @@ Tipo: análisis o decisión
 
 ## Why
 
-RQ-021 (#113). `/revisar-cambio` fija `model: opus` y no hay medición que lo respalde: en el lab de orquestación Haiku, Sonnet y Opus hallaron 8 de 8 defectos sembrados en diffs chicos, así que esos casos no distinguen. Diego decide con el resultado si el modelo del revisor cambia.
+RQ-021 (#4, antes ia_dev#113). `/revisar-cambio` fija `model: opus` y no hay medición que lo respalde: en el lab de orquestación Haiku, Sonnet y Opus hallaron 8 de 8 defectos sembrados en diffs chicos, así que esos casos no distinguen. Diego decide con el resultado si el modelo del revisor cambia.
 
 ## What Changes
 

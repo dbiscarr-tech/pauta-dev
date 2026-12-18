@@ -42,10 +42,10 @@ Cada change de OpenSpec parte preguntando qué estándar existe para lo que toca
    - Si no está, `/evaluar-estandares` investiga en este orden: estándares vigentes, aplicaciones modernas (SaaS actuales y código abierto activo) y sus librerías. Solo referencias de los últimos 2 o 3 años. Da opciones y una recomendación, y decide el dueño.
    - Las desviaciones se justifican ahí; las de un proyecto van a su `docs/decisiones.md`.
 3. **tasks:** la verificación de cada estándar aplicado (la «Verificación» de su entrada), más la Definición de terminado.
-4. **Registro:** la sesión de la app abre un issue en `dbiscarr-tech/pauta-dev` con la etiqueta `estandar` y el borrador de la entrada; la sesión de `ia_dev` agrega la entrada en un PR con `Closes #N`.
+4. **Registro:** la sesión de la app abre un issue en `dbiscarr-tech/pauta-dev` con la etiqueta `estandar` y el borrador de la entrada; la sesión de `pauta-dev` agrega la entrada en un PR con `Closes #N`.
 
 ## Principios
-- **SOLID, KISS y YAGNI** con pragmatismo (ver «Principios» en `~/.claude/CLAUDE.md`).
+- **SOLID, KISS y YAGNI** con pragmatismo (ver «Principles» en `~/.claude/CLAUDE.md`).
 - **DRY con criterio:** una regla vive en un solo lugar; dos códigos parecidos que cambian por razones distintas no se unen.
 - **Separación de responsabilidades** e **inversión de dependencias:** las capas de `architecture.md`, con puertos solo para integraciones.
 - **Mínimo privilegio** y **seguro por diseño:** cada rol, credencial e integración con solo lo que necesita, desde el primer día.

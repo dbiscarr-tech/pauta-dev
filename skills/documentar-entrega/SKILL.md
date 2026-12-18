@@ -21,7 +21,7 @@ Deja en `docs/entrega/` lo que un equipo que no conoce el proyecto ni a su autor
   - juicio del autor (riesgos, recomendaciones, orden sugerido): dentro de `<!-- manual -->` … `<!-- /manual -->`.
 - **Decir lo que no existe.** Lo que el lector esperaría y no está (sesión, pantalla de administración, sincronización automática, métricas, pruebas de carga) se nombra como «No existe», no se omite.
 - **Sin credenciales** ni URLs con contraseña, ni datos personales reales. Si una credencial pasó por la sesión, el documento solo dice que hay que revocarla.
-- **Marcas:** las reglas de «Seguridad y marcas» del `CLAUDE.md` global valen también aquí.
+- **Marcas:** las reglas de «Marcas» del `CLAUDE.md` global, si las tiene, valen también aquí.
 - **Idioma:** el del resto de la documentación del proyecto (por omisión, español).
 
 ## Pasos

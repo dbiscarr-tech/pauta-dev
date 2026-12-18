@@ -1,6 +1,6 @@
 # Seguridad
 
-Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/products/saas.md`; las credenciales, en «Seguridad y marcas» de `~/.claude/CLAUDE.md`. Formato y estados: `README.md`.
+Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/products/saas.md`; las credenciales, en «Security» de `~/.claude/CLAUDE.md`. Formato y estados: `README.md`.
 
 ### Verificación de seguridad
 - Estándar: OWASP ASVS 5.0, nivel 1 en todas las apps y nivel 2 en autenticación y permisos · Estado: adoptado (2026-09-29)

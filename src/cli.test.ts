@@ -72,7 +72,7 @@ test("--dry-run shows the plan and writes nothing", async () => {
 test("without a terminal and without --yes it shows the plan, writes nothing and exits 1", async () => {
   const { code, out, err } = await run(["setup", "--agente", "codex"]);
   assert.equal(code, 1);
-  assert.match(out, /ia_dev .* plan/);
+  assert.match(out, /pauta-dev .* plan/);
   assert.match(err, /Approval is missing/);
   nothingWritten();
 });
@@ -93,7 +93,7 @@ test("a second run has nothing to write and asks no approval", async () => {
   const { code, out, questions } = await run(["setup", "--agente", "codex"], { interactive: true, answers: [""] });
   assert.equal(code, 0);
   assert.match(out, /Everything is up to date/);
-  assert.deepEqual(questions, [`Which profile? (Enter: personal)\n  1. personal: Todo ia_dev: lo mismo que instalaba instalar.sh.\n  2. base: El método, los estándares y las skills genéricas, sin preferencias personales ni el modelo de venta.\n> `]);
+  assert.deepEqual(questions, [`Which profile? (Enter: personal)\n  1. personal: Todo: el método, las preferencias del autor, los estándares, las skills, los comandos y los permisos.\n  2. base: El método, los estándares y las skills genéricas, sin preferencias personales ni el modelo de venta.\n> `]);
 });
 
 test("interactive: detected agents are marked but not selected, and nothing is chosen for the user", async () => {
@@ -171,9 +171,9 @@ test("Codex warns when AGENTS.override.md hides the rules", async () => {
   assert.match(out, /Warnings:\n {2}Codex: AGENTS\.override\.md exists and hides AGENTS\.md/);
 });
 
-test("agents without ia_dev permissions get the reminder", async () => {
+test("agents without pauta-dev permissions get the reminder", async () => {
   const { out } = await run(["setup", "--agente", "cursor", "--agente", "opencode", "--dry-run"]);
-  assert.match(out, /Permissions: ia_dev does not ship them for Cursor; set them up following "Permissions of the other agents" in the ia_dev README/);
+  assert.match(out, /Permissions: pauta-dev does not ship them for Cursor; set them up following "Permissions of the other agents" in the pauta-dev README/);
 });
 
 test("Codex and Gemini CLI get their permissions in their own file and keep the user's settings", async () => {
@@ -183,7 +183,7 @@ test("Codex and Gemini CLI get their permissions in their own file and keep the 
   writeFileSync(join(home, ".gemini", "settings.json"), "{}\n");
   const { code, out } = await run(["setup", "--agente", "codex", "--agente", "gemini-cli", "--yes"]);
   assert.equal(code, 0);
-  assert.doesNotMatch(out, /Permissions: ia_dev does not ship them for (Codex|Gemini)/);
+  assert.doesNotMatch(out, /Permissions: pauta-dev does not ship them for (Codex|Gemini)/);
   assert.match(readFileSync(join(home, ".codex", "rules", "ia_dev.rules"), "utf8"), /prefix_rule/);
   assert.match(readFileSync(join(home, ".gemini", "policies", "ia_dev.toml"), "utf8"), /\[\[rule\]\]/);
   assert.equal(readFileSync(join(home, ".codex", "config.toml"), "utf8"), 'model = "x"\n');
@@ -223,7 +223,7 @@ test("paths inside a blocking reason are shown with ~", async () => {
   writeFileSync(join(home, "otro.md"), "x");
   symlinkSync(join(home, "otro.md"), join(home, ".codex", "AGENTS.md"));
   const { out } = await run(["setup", "--agente", "codex", "--dry-run"]);
-  assert.ok(out.includes("~/.codex/AGENTS.md: it is a link to ~/otro.md, which is not from ia_dev"), out);
+  assert.ok(out.includes("~/.codex/AGENTS.md: it is a link to ~/otro.md, which is not from pauta-dev"), out);
 });
 
 test("--version and --help", async () => {
@@ -443,8 +443,8 @@ test("doctor checks each Claude Code folder against its own record, with or with
   await run(["setup", "--agente", "claude-code", "--yes"], { env: { CLAUDE_CONFIG_DIR: work } });
   const plain = await run(["doctor"]);
   assert.equal(plain.code, 0, plain.out);
-  assert.match(plain.out, /· ~\/\.claude · ia_dev .* · profile personal/);
-  assert.match(plain.out, /· ~\/\.claude-work · ia_dev .* · profile personal/);
+  assert.match(plain.out, /· ~\/\.claude · pauta-dev .* · profile personal/);
+  assert.match(plain.out, /· ~\/\.claude-work · pauta-dev .* · profile personal/);
   const withEnv = await run(["doctor"], { env: { CLAUDE_CONFIG_DIR: work } });
   assert.equal(withEnv.code, 0, withEnv.out);
   assert.equal(withEnv.out, plain.out);
@@ -482,8 +482,8 @@ test("doctor checks an old manifest of an installation in .claude-work against t
   writeFileSync(manifestPath(), JSON.stringify({ secciones }));
   const { code, out } = await run(["doctor"]);
   assert.equal(code, 0, out);
-  assert.match(out, /· ~\/\.claude-work · ia_dev/);
-  assert.doesNotMatch(out, /· ~\/\.claude · ia_dev/);
+  assert.match(out, /· ~\/\.claude-work · pauta-dev/);
+  assert.doesNotMatch(out, /· ~\/\.claude · pauta-dev/);
 });
 
 /** Every file under a folder with its sha256, to compare two states byte by byte. */

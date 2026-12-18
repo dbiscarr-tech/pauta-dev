@@ -14,7 +14,7 @@ import { applySetup, DEFAULT_PROFILE, detectAgents, loadCatalog, prepareSetup, t
 const USAGE = `Usage: ia_dev setup [options]
      ia_dev doctor
 
-Installs the ia_dev rules, standards and skills in your coding agents.
+Installs the pauta-dev rules, standards and skills in your coding agents.
 Shows the plan with every file and asks for approval before writing.
 
 doctor compares what is installed with the manifest and with the package, writing nothing
@@ -131,7 +131,7 @@ export async function main(argv: string[], io: Io): Promise<number> {
     ? prepared.agents.filter((agent) => !agent.adapter.permisos).map((agent) => agent.adapter.nombre)
     : [];
   if (withoutPermissions.length > 0) {
-    io.out(`Permissions: ia_dev does not ship them for ${withoutPermissions.join(", ")}; set them up following "Permissions of the other agents" in the ia_dev README.`);
+    io.out(`Permissions: pauta-dev does not ship them for ${withoutPermissions.join(", ")}; set them up following "Permissions of the other agents" in the pauta-dev README.`);
   }
 
   if (values["dry-run"]) return 0;

@@ -1,6 +1,6 @@
 # Preferencias personales de Diego (todos los proyectos)
 
-Se instala tras `METODO.md` (el método de trabajo, en inglés) en las reglas globales de cada agente de código (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, …) con `ia_dev setup`, desde `~/Proyectos/ia_dev` (ver su README). Las reglas del `CLAUDE.md` de cada proyecto mandan sobre estas. Aquí va solo lo personal; el flujo, la Definición de terminado y la seguridad de los agentes están en `METODO.md`.
+Se instala tras `METODO.md` (el método de trabajo, en inglés) en las reglas globales de cada agente de código (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, …) con `ia_dev setup`, desde `~/Proyectos/pauta-dev` (ver su README). Las reglas del `CLAUDE.md` de cada proyecto mandan sobre estas. Aquí va solo lo personal; el flujo, la Definición de terminado y la seguridad de los agentes están en `METODO.md`.
 
 ## Idioma
 - Responder siempre en español.

@@ -1,10 +1,10 @@
 schema: spec-driven
 
-# Se muestra a la IA al crear artefactos. Las convenciones completas están en CLAUDE.md, las reglas globales del agente y standards/ (aquí está la fuente).
+# The context and rules below are shown to the AI when it creates artifacts. The full conventions are in CLAUDE.md, the agent's global rules and standards/ (this repository is its source).
 context: |
-  Proyecto: ia_dev. Fuente única de las reglas, los estándares y las skills de Diego para sus agentes de código, con el instalador que los deja disponibles en cada agente.
+  Proyecto: pauta-dev. Fuente única de las reglas, los estándares y las skills de Diego para sus agentes de código, con el instalador que los deja disponibles en cada agente.
 
-  Stack: Markdown y Bash (`instalar.sh`); el stack del instalador se define en RQ-001.
+  Stack: contenido en Markdown y JSON; instalador en Node.js 24 y TypeScript.
 
   Idioma: los artefactos (proposal, design, tasks, specs) se escriben en español, igual que la UI,
   docs/REQUIREMENTS.md y los PR. El código y sus comentarios van en inglés.

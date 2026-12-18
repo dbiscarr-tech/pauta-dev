@@ -21,7 +21,7 @@ export function formatDiagnosis(diagnosis: Diagnosis, home: string, adapters: Ag
   for (const owner of diagnosis.owners) {
     const problems = owner.files.filter((file) => file.status !== "up-to-date");
     const upToDate = owner.files.length - problems.length;
-    lines.push(`${ownerName(owner.owner, adapters)} · ${displayPath(owner.directorio ?? "", home)} · ia_dev ${owner.version} · profile ${owner.profile}`);
+    lines.push(`${ownerName(owner.owner, adapters)} · ${displayPath(owner.directorio ?? "", home)} · pauta-dev ${owner.version} · profile ${owner.profile}`);
     if (owner.gone !== undefined) {
       lines.push(
         `  the folder ${displayPath(owner.directorio ?? "", home)} no longer exists. To forget this installation, delete the "${owner.gone}" entry from ~/.ia_dev/manifiesto.json.`,

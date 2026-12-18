@@ -1,5 +1,5 @@
-# Dependabot (~/.claude/standards/security.md, «Dependencias»): revisión semanal de npm (agrupando menores,
-# parches y seguridad cada uno en un solo pull request) y mensual de las GitHub Actions.
+# Dependabot (standards/security.md, «Dependencias»): weekly npm review (minor and patch updates grouped
+# in one pull request, security updates in another) and monthly GitHub Actions review.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -7,10 +7,10 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # Los tipos siguen a Node 24 (engines.node >= 24), no a la última mayor.
+      # The types follow Node 24 (engines.node >= 24), not the latest major.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
-      # typescript-eslint aún no admite TypeScript 7 (npm ci falla con ERESOLVE); quitar al soportarlo.
+      # typescript-eslint does not support TypeScript 7 yet (npm ci fails with ERESOLVE); remove once it does.
       - dependency-name: typescript
         versions: ["7.x"]
     groups:

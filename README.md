@@ -1,10 +1,10 @@
-# ia_dev
+# pauta-dev
 
 A working method for code agents, plus the installer that puts it in each agent: rules, a catalog of standards and skills, versioned in one place. This folder is the **source**: you edit it here, and `ia_dev setup` copies it into Claude Code, opencode, Codex, Gemini CLI, Cursor, GitHub Copilot and Windsurf.
 
 The method in one line: **the state lives in the repository, not in the session**. Every requirement is an [OpenSpec](https://github.com/Fission-AI/OpenSpec) change; each finished task is ticked in `tasks.md` with its evidence and committed on the spot, so any agent can pick the work up where another one left it. A human decides what matters (merges, publishing, business rules).
 
-> **Language.** This README, `global/METODO.md` (the method) and `docs/metodologia.md` are in English. The standards (`standards/`), the skills (`skills/`) and the maintainer's personal preferences (`global/CLAUDE.md`) are still in Spanish; they will be translated in a later requirement. Agents read them fine, but plan for it.
+> **Language.** This README, `global/METODO.md` (the method) and `docs/metodologia.md` are in English. The standards (`standards/`), the skills (`skills/`), the maintainer's personal preferences (`global/CLAUDE.md`), `GUIA.md` and the rest of `docs/` are in Spanish. Agents read them fine, but plan for it.
 
 ## What you get
 
@@ -73,7 +73,7 @@ The sales model (`products/`) does not travel in the npm package. From the packa
 4. Approve and restart the agents.
 
 What it does with what you already had:
-- **Backup:** before it replaces or removes an existing file, it copies that file to `~/.ia_dev/respaldos/<YYYYMMDD-HHMMSS>/`, at its path relative to your home (files outside home go under `raiz/`). This includes an unedited file from a previous ia_dev version. The folder is readable only by you.
+- **Backup:** before it replaces or removes an existing file, it copies that file to `~/.ia_dev/respaldos/<YYYYMMDD-HHMMSS>/`, at its path relative to your home (files outside home go under `raiz/`). This includes an unedited file from a previous pauta-dev version. The folder is readable only by you.
   - Restore a file by hand, for example: `cp ~/.ia_dev/respaldos/20261216-093000/.claude/CLAUDE.md ~/.claude/CLAUDE.md`.
   - Backups accumulate; nothing deletes them. Delete the old folders yourself. They may contain secrets that were in your configuration files.
   - Copies made by older versions, named `<file>.ia_dev.respaldo-<YYYYMMDD-HHMMSS>`, stay where they are.
@@ -90,7 +90,7 @@ Options for scripts:
 
 **Several configuration folders:** each agent and folder is a separate installation, with its own section in the manifest. Installing in one never removes another's files. A file shared between folders (for example, the Codex skills in `~/.agents/skills`) follows the last install, and the plan warns you when that changes a file in another section.
 
-**Going back to an older ia_dev:** its `doctor` does not know the per-folder sections and fails on the new entries. Use the current version's `doctor` to check them.
+**Going back to an older pauta-dev:** its `doctor` does not know the per-folder sections and fails on the new entries. Use the current version's `doctor` to check them.
 
 ### Check an installation
 

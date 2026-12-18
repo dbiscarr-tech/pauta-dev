@@ -22,12 +22,12 @@ import type { DestState, Manifest, Operation, Plan } from "../domain/plan.ts";
 const MANIFEST_FOLDER = ".ia_dev";
 const MANIFEST = join(MANIFEST_FOLDER, "manifiesto.json");
 
-/** A folder is an ia_dev clone when it has the rules and the skills where ia_dev keeps them. */
+/** A folder is a pauta-dev clone when it has the rules and the skills where pauta-dev keeps them. */
 function isIaDevClone(dir: string): boolean {
   return existsSync(join(dir, "global", "CLAUDE.md")) && existsSync(join(dir, "skills"));
 }
 
-/** Whether a link target lies inside an ia_dev clone (what instalar.sh linked to). */
+/** Whether a link target lies inside a pauta-dev clone (what instalar.sh linked to). */
 export function pointsIntoIaDev(target: string): boolean {
   for (let dir = target; ; dir = dirname(dir)) {
     if (isIaDevClone(dir)) return true;
@@ -39,7 +39,7 @@ function linkTarget(path: string): string {
   return resolve(dirname(path), readlinkSync(path));
 }
 
-/** What is at `path`, without following a link at the path itself, and the nearest parent linked into ia_dev. */
+/** What is at `path`, without following a link at the path itself, and the nearest parent linked into pauta-dev. */
 export function inspect(path: string, home: string): DestState {
   let state: DestState;
   const stats = lstatSync(path, { throwIfNoEntry: false });
@@ -50,7 +50,7 @@ export function inspect(path: string, home: string): DestState {
   } else if (stats.isFile()) state = { kind: "file", sha: createHash("sha256").update(readFileSync(path)).digest("hex") };
   else state = { kind: "other" };
 
-  // Only ia_dev's own folder links are replaced; a folder the user linked elsewhere (dotfiles) is written through.
+  // Only pauta-dev's own folder links are replaced; a folder the user linked elsewhere (dotfiles) is written through.
   for (let dir = dirname(path); dir.startsWith(home + "/") && dir !== home; dir = dirname(dir)) {
     if (lstatSync(dir, { throwIfNoEntry: false })?.isSymbolicLink()) {
       const target = linkTarget(dir);
