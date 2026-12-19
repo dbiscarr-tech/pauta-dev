@@ -3,7 +3,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Revisor independiente
-La revisión DEBE (MUST) hacerse en un contexto limpio, sin la conversación de quien implementó: otro agente, subagente o sesión nueva. La de código es independiente con cualquier modelo; la de seguridad, solo con otro modelo. En la misma sesión es «no independiente» y NINGÚN hallazgo DEBE (MUST NOT) corregirse sin el dueño; la de seguridad DEBE (MUST) además tener su aprobación previa anotada.
+La revisión DEBE (MUST) hacerse en un contexto limpio, sin la conversación de quien implementó: otro agente, subagente o sesión nueva. La de código es independiente con cualquier modelo; la de seguridad, solo con otro modelo. En la misma sesión es «no independiente» y NINGÚN hallazgo DEBE (MUST NOT) corregirse sin la decisión del dueño; la de seguridad DEBE (MUST) además tener su aprobación previa anotada.
 
 #### Scenario: Revisión por otro modelo
 - **CUANDO** el change se implementó con un modelo y la revisión la hace un subagente con otro modelo

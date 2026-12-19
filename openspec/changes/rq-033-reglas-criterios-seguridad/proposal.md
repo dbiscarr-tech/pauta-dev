@@ -25,6 +25,7 @@ Ninguna.
 
 - `change-types`: cuándo se omite la revisión en análisis o decisión.
 - `change-review`: aprobación de la revisión de seguridad sin contexto limpio e informes que puede escribir quien investiga.
+- `agent-privileges`: la revisión de seguridad sin contexto limpio se pregunta en modo automático.
 - `interface-design`: tipo de agente del subagente que recorre.
 
 ## Impact

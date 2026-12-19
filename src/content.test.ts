@@ -547,3 +547,14 @@ test("Tools by role names the reports and each skill writes them", () => {
     assert.ok(read(`skills/${skill}/SKILL.md`).includes(path), `${skill} writes ${path}`);
   }
 });
+
+test("the RQ-033 rules keep their limits", () => {
+  const anchors: Array<[string, string]> = [
+    ["global/METODO.md", "no agent or subagent gives it, and without it the review task stays unmarked"],
+    ["skills/revisar-cambio/SKILL.md", "no la da un agente ni un subagente, tampoco en modo automático"],
+    ["skills/revisar-cambio/SKILL.md", "sin ella la tarea de revisión queda sin marcar"],
+    ["skills/disenar-interfaz/SKILL.md", "no tenga edición de archivos ni shell"],
+    ["skills/disenar-interfaz/SKILL.md", "es norma de conducta y el encargo y el informe lo dicen"],
+  ];
+  for (const [file, anchor] of anchors) assert.ok(read(file).includes(anchor), `${file} keeps "${anchor}"`);
+});
