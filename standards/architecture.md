@@ -22,7 +22,7 @@ Decidido el 2026-09-27 al revisar dos productos propios entre sí (la referencia
 - **Lo que se compara entre períodos** se guarda en registros fechados o fotos inmutables, no se sobrescribe.
 - **Sin repositorios ni interfaces por entidad.** Puerto y adaptador, solo para integraciones externas.
 - **Reemplazables:** correo, PDF, archivos, pagos, identidad, mensajería y el hosting. PostgreSQL y Drizzle no son objetivo de reemplazo: cambiarlos reescribe `server.ts`, no el dominio.
-- **Sin depender de Vercel:** la app también corre en Docker (salida `standalone` de Next), que es la instalación del plan empresa; lo propio de Vercel (cron, límites, `vercel.json`) tiene su equivalente documentado.
+- **Sin depender de Vercel:** la app también corre en Docker (salida `standalone` de Next), que es la instalación del plan empresa; lo propio de Vercel (cron, límites, `vercel.json`) tiene su equivalente documentado. Cómo se construye y ejecuta la imagen: `infrastructure.md`.
 - **Caché:** `cache()` de React por petición; otro caché, solo con una medición que lo justifique.
 - **El `design.md` de cada change tiene una sección «Arquitectura»** que dice cómo cumple estas reglas (módulo dueño, operaciones con nombre, lo derivado, la consulta con visibilidad, puertos, dependencias nuevas) o por qué se aparta.
 - **En apps que ya existen** se llega a esto de a un módulo por requerimiento, empezando por el que más duplica; mover carpetas a la estructura de capas es un PR mecánico por app (mover y reescribir imports, sin lógica). No se reescribe todo de una vez.

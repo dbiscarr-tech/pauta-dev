@@ -98,6 +98,7 @@ The rest of the rules lives outside this file, in `~/.claude/standards/` (instal
 - **Security** (verification, vulnerable dependencies, contact, code agents: privileges and external text): `~/.claude/standards/security.md`.
 - **Logs, traces, metrics or errors**: `~/.claude/standards/observability.md`.
 - **Adding a dependency, versioning, publishing or recording a decision**: `~/.claude/standards/delivery.md`.
+- **Writing or changing a `Dockerfile`, or deploying with containers**: `~/.claude/standards/infrastructure.md`.
 - **How the catalog works** (process for each feature, format, states, deviations, prototypes): `~/.claude/standards/README.md`.
 - **Generic code across apps, the shared kit or business modules that repeat**: `~/.claude/standards/shared-kit.md`.
 

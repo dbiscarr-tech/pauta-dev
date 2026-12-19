@@ -43,4 +43,4 @@ Desde el primer commit con código:
   - `src/infrastructure/` (`database`, `jobs`, `auth`, …), `src/integrations/<proveedor>/` y `src/shared/`
 - **Tests de imports** desde el primer módulo: el dominio no importa la base, el ORM, Next ni integraciones; páginas y acciones no importan la base.
 - **Test de patrones de interfaz** (`ui-patterns.test.ts`) desde la primera pantalla, según «Pantallas» de `~/.claude/standards/ui.md`.
-- **Corre fuera de Vercel:** `output: "standalone"` y un `Dockerfile` desde la primera versión desplegable.
+- **Corre fuera de Vercel:** `output: "standalone"` y un `Dockerfile` desde la primera versión desplegable, según `~/.claude/standards/infrastructure.md`.
