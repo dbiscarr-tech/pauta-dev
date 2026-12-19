@@ -262,6 +262,21 @@ function opencodeDecision(command: string): string {
   return last === "allow" || last === undefined ? "none" : last;
 }
 
+test("opencode and Claude Code let through exactly the same gh reads", () => {
+  const expected = [
+    "pr view", "pr list", "pr checks", "pr diff", "pr status", "issue view", "issue list", "issue status",
+    "run view", "run list", "run watch", "repo view", "repo list", "release view", "release list",
+    "project view", "project list", "project item-list", "project field-list", "label list",
+  ].sort();
+  const opencode = [...read("agentes/opencode/opencode.jsonc").matchAll(/"(gh[^"]*)": "allow"/g)].map((match) => match[1]!.replace(/^gh | \*$/g, ""));
+  assert.deepEqual(opencode.sort(), expected);
+  const block = /const GH_READS = \{([\s\S]*?)\n\};/.exec(read("agentes/claude-code/permisos/hooks/guard.mjs"))![1]!;
+  const hook = [...block.matchAll(/(\w+): \[([^\]]*)\]/g)].flatMap(([, group, actions]) =>
+    [...actions!.matchAll(/"([^"]+)"/g)].map((action) => `${group} ${action[1]}`),
+  );
+  assert.deepEqual(hook.sort(), expected);
+});
+
 test("opencode asks before writing with gh and lets the reads through", () => {
   for (const command of ["gh pr view 1", "gh pr checks", "gh issue list --state all", "gh project item-list 14", "git commit -m x"]) {
     assert.equal(opencodeDecision(command), "none", command);

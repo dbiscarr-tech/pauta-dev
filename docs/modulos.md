@@ -14,7 +14,7 @@ El repositorio tiene dos partes: el **contenido** (lo que se instala) y el **ins
 | `commands/` | Comandos personales (`/document-feature`). |
 | `agentes/<id>/agente.json` | Adaptador de cada agente: dónde lee reglas, skills y comandos, variable de su directorio, fuentes oficiales y fecha de verificación. |
 | `agentes/claude-code/permisos/` | Plugin de Claude Code con un hook que pide confirmación o niega según la misma política. |
-| `agentes/opencode/opencode.jsonc`, `agentes/codex/ia_dev.rules`, `agentes/gemini-cli/ia_dev.toml` | Política de permisos de opencode, Codex y Gemini CLI (confirmar `git commit`, `git push`, `gh`, `kill`; negar `git push --force` y `rm -rf`), cada una en su archivo. |
+| `agentes/opencode/opencode.jsonc`, `agentes/codex/ia_dev.rules`, `agentes/gemini-cli/ia_dev.toml` | Política de permisos de opencode, Codex y Gemini CLI (confirmar `git push`, `gh` y `kill`, salvo las lecturas con `gh` en opencode; negar `git push --force` y `rm -rf`), cada una en su archivo. |
 | `perfiles/` | Perfiles de contenido: `personal` (todo) y `base` (el método, los estándares y las skills genéricas). |
 
 ### Catálogo de estándares (`standards/`)
