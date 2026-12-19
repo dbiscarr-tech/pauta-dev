@@ -6,7 +6,7 @@ Guía para Claude Code en este repositorio. Las preferencias generales de Diego 
 
 Fuente única de las reglas, los estándares y las skills de Diego para sus agentes de código, con el instalador que los deja disponibles en cada agente.
 
-Estado: `pauta-dev` 0.3.0 publicada en npm (RQ-024); el desarrollo sigue en `dbiscarr-tech/pauta-dev` (`docs/decisiones.md`). Ver `docs/00-descubrimiento.md` y `docs/REQUIREMENTS.md`.
+Estado: `pauta-dev` publicada en npm (RQ-024; la versión, en `package.json`); el desarrollo sigue en `dbiscarr-tech/pauta-dev` (`docs/decisiones.md`). Ver `docs/00-descubrimiento.md` y `docs/REQUIREMENTS.md`.
 
 Tipo de proyecto: metodología o contenido (ver «Change types» en `global/METODO.md`).
 
