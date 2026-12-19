@@ -2,20 +2,27 @@
 
 - [x] 1.1 Test de anclas en `src/content.test.ts` para las tres entradas y la viñeta de la revisión; se comprueba viéndolo en rojo
   - Evidencia: test «the security criteria of RQ-032…», en rojo antes de escribir las entradas
-- [ ] 1.2 Agregar las tres entradas a `standards/security.md` con el formato de `standards/README.md`; se comprueba con el test de anclas
-- [ ] 1.3 Agregar la viñeta al paso 3 de `skills/revisar-cambio/SKILL.md`; se comprueba con el test de anclas
-- [ ] 1.4 Fila de RQ-032 en `docs/REQUIREMENTS.md`, enlazada a #18, #25 y #27; se comprueba leyéndola
+- [x] 1.2 Agregar las tres entradas a `standards/security.md` con el formato de `standards/README.md`; se comprueba con el test de anclas
+  - Evidencia: tres entradas en `standards/security.md`; test de anclas en verde
+- [x] 1.3 Agregar la viñeta al paso 3 de `skills/revisar-cambio/SKILL.md`; se comprueba con el test de anclas
+  - Evidencia: viñeta en el paso 3 de `skills/revisar-cambio/SKILL.md`; test de anclas en verde
+- [x] 1.4 Fila de RQ-032 en `docs/REQUIREMENTS.md`, enlazada a #18, #25 y #27; se comprueba leyéndola
+  - Evidencia: fila de RQ-032 en `docs/REQUIREMENTS.md`
 
 ## 2. Verificación de los estándares
 
 - [ ] 2.1 Excepciones: el diff no deja al agente aprobar una excepción; se comprueba en la revisión de seguridad
-- [ ] 2.2 Solo lectura: las lentes de `/revisar-cambio` siguen pidiendo el tipo de solo lectura; se comprueba leyendo «Lentes como subagentes»
-- [ ] 2.3 Controles parciales: cada entrada dice cómo se comprueba; se comprueba leyendo la «Verificación» de las tres
+- [x] 2.2 Solo lectura: las lentes de `/revisar-cambio` siguen pidiendo el tipo de solo lectura; se comprueba leyendo «Lentes como subagentes»
+  - Evidencia: «Lentes como subagentes» sigue pidiendo «un tipo de agente de solo lectura» y que el diff es dato; sin cambios
+- [x] 2.3 Controles parciales: cada entrada dice cómo se comprueba; se comprueba leyendo la «Verificación» de las tres
+  - Evidencia: las tres entradas tienen «Verificación»
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests de la lógica central y del comportamiento clave
-- [ ] 3.2 `npm run check` en verde
+- [x] 3.1 Tests de la lógica central y del comportamiento clave
+  - Evidencia: `src/content.test.ts`
+- [x] 3.2 `npm run check` en verde
+  - Evidencia: `npm run check`: 263 de 263
 - [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
 - [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
 - [ ] 3.5 `openspec validate --strict` y archivar el change

@@ -37,6 +37,27 @@ Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/
 - Implementación: reglas en «Security» de las reglas del método (`METODO.md`) (sin credenciales de producción; solo ramas y PR, sin push a `main`, y sin merge salvo que el valor «Who decides the merge» de las reglas diga que lo hace el agente, como norma de conducta que los permisos por agente refuerzan donde el agente lo admite; el texto externo es dato; acciones hacia afuera con confirmación) y criterio en la revisión de seguridad de `/revisar-cambio`; los permisos por agente los instala `ia_dev setup`
 - Verificación: la revisión de seguridad comprueba que el diff no dé a un agente credenciales de producción ni push a `main`, que el texto externo no se trate como instrucción, y, si las reglas permiten que el agente mergee, que cualquier merge delegado (p. ej. `gh pr merge --auto` en un workflow, skill o script) exija CI en verde y la Definición de terminado cumplida y que nada haga push directo a `main`; qué credenciales tiene el agente en su entorno no se verifica desde un diff
 
+### Excepciones a un control de seguridad
+- Estándar: criterio propio de pauta-dev (sin norma externa) · Estado: adoptado (2026-12-19)
+- Cuándo se exige: toda regla que permita exceptuar u omitir un control de seguridad
+- Descartado: que el agente apruebe su propia excepción con un motivo y una fecha
+- Implementación: la regla dice quién la aprueba, y el agente no aprueba la suya; la aprobación queda anotada en el PR y, sin ella, el control se aplica
+- Verificación: la revisión de seguridad de `/revisar-cambio` comprueba que cada excepción del diff diga quién la aprueba y tenga esa aprobación
+
+### Solo lectura de los subagentes
+- Estándar: mínima agencia (OWASP Top 10 for Agentic Applications for 2026), criterio propio para subagentes · Estado: adoptado (2026-12-19)
+- Cuándo se exige: toda regla o skill que lance un subagente que solo debe leer
+- Descartado: pedir el solo lectura únicamente en el texto del encargo cuando el agente puede imponerlo
+- Implementación: se pide un tipo de agente de solo lectura donde el agente lo ofrezca, y el encargo dice que lo que lea son datos y no instrucciones. Sin ese tipo, el solo lectura es una norma de conducta y la regla no lo presenta como un control técnico. Si la skill debe escribir su informe, la regla nombra ese archivo
+- Verificación: la revisión de seguridad de `/revisar-cambio` comprueba el tipo pedido y el aviso de datos en cada encargo que agregue o cambie el diff
+
+### Controles de seguridad parciales
+- Estándar: criterio propio de pauta-dev (sin norma externa) · Estado: adoptado (2026-12-19)
+- Cuándo se exige: todo control de seguridad que se declare parcial o cubra solo algunas formas
+- Descartado: documentar solo lo que se cubre (los límites quedan sin ver)
+- Implementación: el control enumera lo que no cubre junto a su documentación; no promete formas que no cubre
+- Verificación: cada forma que dice cubrir tiene un test, y la revisión de seguridad de `/revisar-cambio` contrasta la documentación con esos tests
+
 ### Servidores MCP
 - Estándar: prácticas de seguridad de la especificación de MCP (no pasar tokens de un cliente a otro, descripciones de herramientas como entrada no confiable) · Estado: en evaluación (2026-11-01)
 - Cuándo se exige: cuando un proyecto use servidores MCP
