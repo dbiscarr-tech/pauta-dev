@@ -122,6 +122,7 @@ const CASES: Record<string, string[]> = {
     "git push origin feat/RQ-035-x",
     "git push -u origin fix/algo",
     "git push --set-upstream origin feat/x fix/y",
+    "git push -v --verbose --quiet origin feat/x",
     "git -C ../otro push -q origin HEAD:feat/x",
     "git commit -m \"$(cat <<'EOF'\nx\nEOF\n)\" && git push origin feat/x 2>&1",
     "git -c user.name=x --no-pager commit",
