@@ -22,4 +22,4 @@
 - [x] 4.4 `ia_dev setup` y `doctor` en un home desechable, sin tocar la configuración real. Evidencia: `setup --yes` de los siete agentes con `HOME` en una carpeta temporal y `doctor` «Everything is up to date»
 - [x] 4.5 `openspec validate --strict` y archivo del change. Evidencia: `openspec validate --all --strict` y este archivo
 - [x] 4.6 RQ-038 en ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila en ✅
-- [ ] 4.7 PR con `Closes #44` y CI en verde
+- [x] 4.7 PR con `Closes #44` y CI en verde. Evidencia: PR #45 con `check` en verde
