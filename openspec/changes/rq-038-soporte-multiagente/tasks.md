@@ -1,0 +1,25 @@
+## 1. Relevamiento y guardia
+
+- [ ] 1.1 Comprobar en la documentación oficial de cada agente si tiene subagentes, elección de modelo, navegador y contexto limpio; anotar fuente y fecha en sus `notas`. Verifica: cada `agente.json` con fecha y fuentes
+- [ ] 1.2 Test en `src/content.test.ts` que falla ante una ruta `~/.claude/` fuera de `standards/` y `products/` sin excepción declarada. Verifica: falla con el contenido actual
+
+## 2. Contenido
+
+- [ ] 2.1 `global/` y `standards/`: referencias neutras, modelos equivalentes y alternativa a `/model`, `/clear`, `/compact` y autocompact. Verifica: tests de anclas y tamaño de las reglas
+- [ ] 2.2 `skills/revisar-cambio`, `disenar-interfaz` y `auditar-normas`: alternativa o límite sin subagentes, navegador o sesiones. Verifica: tests de anclas
+- [ ] 2.3 Las demás skills y plantillas, incluido `openspec init` según los agentes usados. Verifica: el test de 1.2 pasa
+
+## 3. Publicación del soporte
+
+- [ ] 3.1 Tabla por agente y capacidad en `README.md`, y lo no probado en `docs/verificacion.md`. Verifica: la tabla cubre los siete agentes y las cinco capacidades
+- [ ] 3.2 Cumplir «Reglas y skills para agentes de código»: aplicar la «Verificación» de su entrada en `standards/integrations.md`. Verifica: `npm run check`
+
+## 4. Cierre
+
+- [ ] 4.1 Tests de la lógica central y del comportamiento clave
+- [ ] 4.2 `npm run check` en verde
+- [ ] 4.3 `/revisar-cambio`: código y seguridad, con los hallazgos decididos
+- [ ] 4.4 `ia_dev setup` y `doctor` en un home desechable, sin tocar la configuración real
+- [ ] 4.5 `openspec validate --strict` y archivo del change
+- [ ] 4.6 RQ-038 en ✅ en `docs/REQUIREMENTS.md`
+- [ ] 4.7 PR con `Closes #44` y CI en verde
