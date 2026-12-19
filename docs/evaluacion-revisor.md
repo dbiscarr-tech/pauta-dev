@@ -36,3 +36,13 @@ La referencia son los hallazgos de la revisión original (Opus, subagente), que 
 Pausado por Diego el 2026-12-16. Cómo retomarlo: `design.md` y `tasks.md` del change `rq-021-evaluar-modelo-revisor`.
 
 Script y respuestas completas: `~/Proyectos/lab-orquestacion/reviewer_model.py` y `results/reviewer-model.jsonl` (fuera de git).
+
+## Estudio completo: corridas (2026-12-19)
+
+118 revisiones de 135 al llegar al tope (55,90 USD): dos repeticiones completas y 28 de la tercera, con Claude Code 2.1.352. Salieron 730 hallazgos sin confirmar (245 marcados Alto o Medio por quien los reportó). **Todavía no dice qué modelo es mejor.**
+
+| | Haiku | Sonnet | Opus |
+| --- | --- | --- | --- |
+| Revisiones | 40 | 39 | 39 |
+| Costo medio por revisión (USD) | 0,04 | 0,40 | 0,97 |
+| Tiempo mediano (s) | 107 | 62 | 88 |
