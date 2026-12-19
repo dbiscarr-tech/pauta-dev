@@ -1,6 +1,6 @@
 # Evaluación del modelo revisor (RQ-021)
 
-Estado: **estudio hecho y decidido** (Diego, 2026-12-19): Sonnet revisa el código y Opus queda para seguridad. La skill `/revisar-cambio` sigue en `model: opus` hasta que ese cambio se haga en su propio requerimiento.
+Estado: **estudio hecho y decidido** (Diego, 2026-12-19): Sonnet revisa el código y Opus queda para seguridad. Aplicado en RQ-027: `/revisar-cambio` pide el modelo de cada lente al lanzar su subagente («Review models» de `global/METODO.md`).
 
 ## Pregunta y regla de decisión
 
@@ -73,3 +73,20 @@ Entre Sonnet y Opus: 29 en común, 9 solo de Sonnet y 11 solo de Opus. El único
 **Según la regla fijada antes de correr:** Opus no llega a confirmar 15 % más que Sonnet (+12 % en el promedio por repetición, +5 % en la unión), así que Sonnet pasaría a ser el revisor y Opus quedaría para seguridad. Haiku no entra: no halla todos los Altos y Medios.
 
 **Límites:** el juez es uno de los modelos medidos y confirmó el 94 %; el segundo juez solo vio un caso. No se juzgó lo que los revisores marcaron Bajo o Info, así que un defecto hallado con severidad baja no cuenta. El +12 % por repetición está cerca del umbral y las dos repeticiones se cruzan (en la primera Sonnet halló uno más). No se midió la clasificación «delegable / espera al dueño».
+
+## Por modelo implementador (análisis posterior, RQ-027)
+
+Hecho después del estudio y sin regla fijada antes, sobre los mismos hallazgos ya juzgados. Responde si Sonnet revisa peor el código que implementó Sonnet. El implementador de cada caso sale de los `Co-Authored-By` de los commits del rango revisado.
+
+Defectos distintos Altos o Medios confirmados:
+
+| Casos | Repetición 1 (Sonnet / Opus) | Repetición 2 | Unión de ambas |
+| --- | --- | --- | --- |
+| 10 changes que implementó Sonnet (RQ-002, 003, 006, 007, 009, 010, 011, 013, 015 y 020) | 25 / 23 | 19 / 25 | 30 / 29 |
+| RQ-001, que implementó Opus | 3 / 4 | 3 / 5 | 3 / 6 |
+
+En la unión de los 10 changes hay 21 en común, 9 solo de Sonnet y 8 solo de Opus.
+
+**Lectura:** en el código que escribió Sonnet no se ve que Sonnet halle menos que Opus. Por eso Diego decidió (2026-12-19) que para la revisión de código basta el contexto limpio. La seguridad no entró en esa decisión.
+
+**Límites:** es un análisis posterior; las dos repeticiones se cruzan (en la segunda Opus halla 6 más); el juez es Opus; en RQ-013 uno de sus 5 commits es de Opus. Quedan fuera de la tabla RQ-017 (implementado en parte por Haiku; ninguno de los dos halló Altos ni Medios) y los 3 casos ya corregidos (5 y 5). El grupo de un solo caso implementado por Opus no permite concluir nada sobre Opus.

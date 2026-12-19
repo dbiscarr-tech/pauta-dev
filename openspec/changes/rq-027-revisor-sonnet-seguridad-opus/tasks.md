@@ -6,17 +6,17 @@
 - [x] 1.2 `skills/revisar-cambio/SKILL.md`: quitar `model:`, un subagente por lente con su modelo, nueva regla de independencia y modelo por lente en `review.md`. Evidencia: diff de `skills/revisar-cambio/SKILL.md`; las anclas de la skill pasan
 - [x] 1.3 `global/METODO.md` y `global/CLAUDE.md`: modelos revisores e independencia del punto 3. Evidencia: `node --test src/content.test.ts` en verde (24 pruebas)
 - [x] 1.4 Revisar `skills/auditar-normas/SKILL.md`, `docs/metodologia.md` y `README.md` por la definición anterior y ajustarlos. Evidencia: diff de `README.md` y `docs/metodologia.md`; `auditar-normas` no cambia porque informa las «no» y «parcial», que siguen existiendo
-- [ ] 1.5 `docs/evaluacion-revisor.md`: análisis por modelo implementador, con sus límites
+- [x] 1.5 `docs/evaluacion-revisor.md`: análisis por modelo implementador, con sus límites. Evidencia: sección «Por modelo implementador»; cifras recalculadas desde `lab-orquestacion/results` (30 y 29 en los 10 changes)
 
 ## 2. Estándares
 
-- [ ] 2.1 Reglas y skills para agentes: el test de `SKILL.md` pasa
-- [ ] 2.2 Privilegios: los encargos de la skill piden solo lectura
+- [x] 2.1 Reglas y skills para agentes: el test de `SKILL.md` pasa. Evidencia: test «every SKILL.md follows the Agent Skills specification» en verde
+- [x] 2.2 Privilegios: los encargos de la skill piden solo lectura. Evidencia: viñeta «Solo lectura» de «Lentes como subagentes» en la skill
 
 ## 3. Cierre (Definición de terminado)
 
-- [ ] 3.1 Tests de las anclas del comportamiento clave
-- [ ] 3.2 `npm run check` en verde
+- [x] 3.1 Tests de las anclas del comportamiento clave. Evidencia: test «each review lens asks for its model…»
+- [x] 3.2 `npm run check` en verde. Evidencia: 250 pruebas, código de salida 0
 - [ ] 3.3 `/revisar-cambio` (código y seguridad) y decisiones en `review.md`
 - [ ] 3.4 `ia_dev setup` y `doctor` en un HOME de prueba sin `CLAUDE_CONFIG_DIR`; una revisión de prueba muestra qué modelo respondió en cada lente
 - [ ] 3.5 `openspec validate --strict` y change archivado
