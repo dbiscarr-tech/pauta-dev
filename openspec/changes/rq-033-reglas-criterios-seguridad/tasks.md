@@ -14,8 +14,8 @@
 
 ## 3. Definición de terminado
 
-- [ ] 3.1 Tests de las reglas nuevas en `src/content.test.ts`
-- [ ] 3.2 `npm run check` en verde
+- [x] 3.1 Tests de las reglas nuevas en `src/content.test.ts` — cuatro tests «RQ-033»
+- [x] 3.2 `npm run check` en verde — lint, typecheck, test y build en verde
 - [ ] 3.3 `/revisar-cambio` con código y seguridad, `review.md` con la decisión por hallazgo
 - [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
 - [ ] 3.5 `openspec validate --strict` y change archivado
