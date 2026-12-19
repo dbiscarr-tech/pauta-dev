@@ -32,4 +32,5 @@
   - Evidencia: validación sin fallos; archivado en `openspec/changes/archive/2026-12-19-rq-032-estandares-seguridad-agentes`
 - [x] 3.6 RQ-032 en ✅
   - Evidencia: `docs/REQUIREMENTS.md`
-- [ ] 3.7 PR con `Closes #18`, `Closes #25` y `Closes #27`, y CI en verde
+- [x] 3.7 PR con `Closes #18`, `Closes #25` y `Closes #27`, y CI en verde
+  - Evidencia: PR #31, CI en verde
