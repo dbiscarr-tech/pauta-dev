@@ -17,3 +17,14 @@ Las reglas globales del agente DEBEN (MUST) apuntar a `standards/infrastructure.
 #### Scenario: Instalación
 - **CUANDO** se corre `ia_dev setup`
 - **ENTONCES** el archivo queda instalado junto al resto del catálogo y el índice lo nombra
+
+### Requirement: La imagen de release lleva solo lo que ejecuta
+El catálogo DEBE (MUST) exigir que la imagen que se despliega o se distribuye no incluya herramientas, fuentes, dependencias ni archivos que no usa al ejecutarse.
+
+#### Scenario: Herramienta de depuración en la imagen
+- **CUANDO** un `Dockerfile` instala en la imagen de release un editor o un cliente de base de datos que el programa no usa
+- **ENTONCES** la regla pide quitarlo y depurar con una imagen aparte
+
+#### Scenario: Imagen de desarrollo
+- **CUANDO** la imagen es de desarrollo o de tareas de operación y no se publica como release
+- **ENTONCES** esta regla no se le exige

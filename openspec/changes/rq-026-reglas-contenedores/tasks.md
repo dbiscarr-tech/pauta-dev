@@ -1,6 +1,6 @@
 ## 1. Contraste
 
-- [ ] 1.1 Contrastar los `Dockerfile` existentes con el borrador; construir los que se pueda y medir tamaño, tiempo y vulnerabilidades. Detalle en el laboratorio privado; en `docs/evaluacion-contenedores.md`, método, resultado y límites sin nombrar proyectos
+- [ ] 1.1 Contrastar los `Dockerfile` existentes con el borrador; construir los que se pueda y medir tamaño, tiempo, contenido sobrante, cierre con `docker stop` y vulnerabilidades. Detalle en el laboratorio privado; en `docs/evaluacion-contenedores.md`, método, resultado y límites sin nombrar proyectos
 - [ ] 1.2 Llevar a Diego lo que el contraste cambie del borrador
 
 ## 2. Catálogo
@@ -12,7 +12,7 @@
 
 ## 3. Verificación de los estándares
 
-- [ ] 3.1 Construcción, imagen base, verificación y ejecución: cada entrada tiene cuándo se exige y cómo se comprueba, probado con al menos un `Dockerfile` real
+- [ ] 3.1 Construcción, imagen de release, imagen base, verificación y ejecución: cada entrada tiene cuándo se exige y cómo se comprueba, probado con al menos un `Dockerfile` real
 
 ## 4. Cierre
 
