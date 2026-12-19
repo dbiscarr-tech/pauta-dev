@@ -2,7 +2,7 @@
 
 ## 1. Definiciones e instalación
 
-- [ ] 1.1 Crear `agentes/claude-code/subagentes/pauta-revisor.md` y `pauta-implementador.md` según el design; un test en `src/content.test.ts` valida nombre, herramientas, modelo, esfuerzo y la frase de texto como dato (estándares de integraciones y seguridad)
+- [x] 1.1 Crear `agentes/claude-code/subagentes/pauta-revisor.md` y `pauta-implementador.md` según el design; un test en `src/content.test.ts` valida nombre, herramientas, modelo, esfuerzo y la frase de texto como dato (estándares de integraciones y seguridad) — `node --test src/content.test.ts`: 40/40
 - [ ] 1.2 Agregar `subagentes` a `agente.json`, a los perfiles, a los tipos y a `buildDesiredFiles`; tests: se instalan en `{dir}/agents` con ambos perfiles, también con `CLAUDE_CONFIG_DIR`, y no en otros agentes
 - [ ] 1.3 Comprobar que el paquete incluye las definiciones (`src/package.test.ts`, estándar de entrega)
 

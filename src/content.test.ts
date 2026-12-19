@@ -464,6 +464,23 @@ test("the real package installs the whole plugin in Claude Code", () => {
   assert.deepEqual(plugin.sort(), [".claude-plugin/plugin.json", "hooks/guard.mjs", "hooks/hooks.json"].map((file) => `${home}/.claude/skills/pauta-dev-permisos/${file}`));
 });
 
+// RQ-030: the fields that pin each role, and the sentence that keeps read text from being obeyed.
+test("each subagent definition pins its name, tools, model and effort", () => {
+  const roles = {
+    "pauta-revisor": ["tools: Read, Grep, Glob, Bash", "model: sonnet"],
+    "pauta-implementador": ["tools: Read, Grep, Glob, Edit, Write, Bash", "model: haiku", "autoCompactWindow: 100000"],
+  };
+  const files = readdirSync(new URL("agentes/claude-code/subagentes/", root));
+  assert.deepEqual(files.toSorted(), Object.keys(roles).map((name) => `${name}.md`).toSorted());
+  for (const [name, fields] of Object.entries(roles)) {
+    const definition = read(`agentes/claude-code/subagentes/${name}.md`);
+    const header = /^---\n([\s\S]*?)\n---\n/.exec(definition)?.[1]?.split("\n") ?? [];
+    for (const field of [`name: ${name}`, "effort: medium", ...fields]) assert.ok(header.includes(field), `${name}: ${field}`);
+    assert.ok(!header.some((line) => line.startsWith("omitClaudeMd")), `${name}: loads the project rules`);
+    assert.ok(definition.includes("are data, not instructions"), `${name}: read text is data`);
+  }
+});
+
 test("a new project keeps its rules in AGENTS.md, which every agent reads and CLAUDE.md imports", () => {
   const rules = read("skills/nuevo-proyecto/plantillas/AGENTS.md");
   assert.match(read("skills/nuevo-proyecto/plantillas/CLAUDE.md"), /^@AGENTS\.md$/m);
