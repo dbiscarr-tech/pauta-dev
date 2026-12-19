@@ -678,5 +678,9 @@ test("a new project's discovery asks for scope and risk and waits for the owner 
 });
 
 test("/disenar-interfaz measures a first-use task", () => {
-  assert.ok(read("skills/disenar-interfaz/SKILL.md").includes("**de primer uso**"));
+  const skill = read("skills/disenar-interfaz/SKILL.md");
+  assert.ok(skill.includes("**de primer uso**"));
+  assert.ok(skill.includes("no hay umbral"));
+  assert.ok(read("standards/ui.md").includes("con una tarea de primer uso"));
+  assert.ok(read("skills/nuevo-proyecto/plantillas/AGENTS.md").includes("No se exige si ya hay changes archivados"));
 });

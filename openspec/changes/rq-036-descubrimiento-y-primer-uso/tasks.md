@@ -13,7 +13,7 @@
 - [x] 3.1 Tests de la lógica central y del comportamiento clave. Evidencia: los dos tests nuevos
 - [x] 3.2 `npm run check` en verde. Evidencia: `npm run check` en verde
 - [ ] 3.3 `/revisar-cambio`: código y seguridad, con los hallazgos decididos
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable
+- [x] 3.4 `ia_dev setup` y `doctor` en un home desechable. Evidencia: `setup --yes` de los siete agentes en un home temporal y `doctor` al día
 - [ ] 3.5 `openspec validate --strict` y archivo del change
 - [ ] 3.6 RQ-036 en ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #40` y CI en verde
