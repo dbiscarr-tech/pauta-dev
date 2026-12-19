@@ -11,8 +11,8 @@
 
 ## 3. Publicación del soporte
 
-- [ ] 3.1 Tabla por agente y capacidad en `README.md`, y lo no probado en `docs/verificacion.md`. Verifica: la tabla cubre los siete agentes y las cinco capacidades
-- [ ] 3.2 Cumplir «Reglas y skills para agentes de código»: aplicar la «Verificación» de su entrada en `standards/integrations.md`. Verifica: `npm run check`
+- [x] 3.1 Tabla por agente y capacidad en `README.md`, y lo no probado en `docs/verificacion.md`. Verifica: la tabla cubre los siete agentes y las cinco capacidades. Evidencia: tabla en `README.md` (siete agentes) y fila en `docs/verificacion.md`
+- [x] 3.2 Cumplir «Reglas y skills para agentes de código»: aplicar la «Verificación» de su entrada en `standards/integrations.md`. Verifica: `npm run check`. Evidencia: test «every SKILL.md follows the Agent Skills specification» en verde; `npm run check` 277/277
 
 ## 4. Cierre
 

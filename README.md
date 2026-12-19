@@ -125,6 +125,24 @@ Any agent can take a change where another left it: the state lives in the projec
 | GitHub Copilot (CLI) | `~/.copilot/copilot-instructions.md` | `~/.copilot/skills` | to configure by hand |
 | Windsurf (Devin Desktop) | a pointer in `~/.codeium/windsurf/memories/global_rules.md`, which accepts up to 6,000 characters; full rules at `~/.codeium/windsurf/ia_dev/AGENTS.md` | `~/.codeium/windsurf/skills` | to configure by hand |
 
+### What works in each agent
+
+Only Claude Code has been used with this method. The other columns come from each agent's documentation (read on 2026-12-19; sources in its `agente.json`): the installer's tests cover where files go, not how the agent behaves.
+
+| | Claude Code | opencode | Codex | Gemini CLI | Cursor ¹ | Copilot CLI | Windsurf ² |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Rules and catalog | yes | yes | yes | yes | alternative: paste a pointer by hand | yes | alternative: pointer to the full copy |
+| Skills | yes | yes | yes | yes | yes | yes | yes |
+| Subagents with their own model | yes, with `pauta-*` installed | alternative: the agent's own | alternative: the agent's own | alternative: the agent's own | alternative: the agent's own | alternative: the agent's own | alternative: the agent's own (experimental) |
+| Read-only reviewer | partial: the shell stays | alternative: by permissions | no: inherits the sandbox | alternative: by tool list | alternative: `readonly` | alternative: by tool list | alternative: by tool list |
+| Browser for testing screens | yes, with an extension or MCP | through MCP | through MCP | built in, off by default | through MCP | not confirmed | not documented |
+| Permissions installed | yes | yes | yes | yes | no: by hand | no: by hand | no: by hand |
+| Session audit (`/auditar-normas`) | yes | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only |
+
+Without a browser, the screen walkthrough is not done and the agent says so. Without a clean context for review, the rules for a non-independent review apply.
+
+¹ cursor.com redirects its documentation to docs.grok.com; those pages are the source. ² Devin Local, the successor in its documentation.
+
 ### Agent permissions
 
 The policy is the same everywhere, except for work branches in Claude Code (below): ask for confirmation for `git push`, the `gh` commands that write and `kill` (also `pkill` and `killall`); deny `git push --force` (and `-f`) and `rm -rf` (and `-fr`). `ia_dev setup` installs it in Claude Code, opencode, Codex and Gemini CLI, each in its own files. `git commit` does not ask. In Claude Code and opencode, `gh` commands that only read (`view` and `list` of pull requests, issues, runs, repositories, releases and projects, `pr checks`, `pr diff`, `pr status`, `issue status`, `run watch`, `project item-list` and `field-list`, `label list`) do not ask either; Codex and Gemini CLI ask for every `gh`.
