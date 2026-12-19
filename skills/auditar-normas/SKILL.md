@@ -1,24 +1,24 @@
 ---
 name: auditar-normas
-description: Audita sin modificar nada si un proyecto y el trabajo hecho con Claude siguieron las normas y flujos definidos en ~/.claude/CLAUDE.md (con ~/.claude/standards y ~/.claude/products) y en las reglas del proyecto, AGENTS.md y CLAUDE.md (ramas y PR, issues y tablero, OpenSpec, estándares, Definición de terminado, gate de calidad, modelo de venta como servicio, arquitectura, interfaz, módulos compartidos, idioma, seguridad y marcas), con evidencia de git y GitHub. Usar cuando Diego pida revisar el cumplimiento de las normas, cada varios PR o al retomar un proyecto.
+description: Audita sin modificar nada si un proyecto y el trabajo hecho con Claude siguieron las normas y flujos definidos en las reglas globales del agente (con ~/.claude/standards y ~/.claude/products) y en las reglas del proyecto, AGENTS.md y CLAUDE.md (ramas y PR, issues y tablero, OpenSpec, estándares, Definición de terminado, gate de calidad, modelo de venta como servicio, arquitectura, interfaz, módulos compartidos, idioma, seguridad y marcas), con evidencia de git y GitHub. Usar cuando Diego pida revisar el cumplimiento de las normas, cada varios PR o al retomar un proyecto.
 argument-hint: '[desde AAAA-MM-DD | últimos N PR] (por defecto, desde la auditoría anterior o los últimos 20 PR)'
 ---
 
 # /auditar-normas
 
-Responde «¿este proyecto y Claude siguieron lo que acordamos?» con evidencia: el repositorio, GitHub y las transcripciones de las sesiones. Lo que más importa detectar es si los pasos de la Definición de terminado **se hacen de verdad** (revisiones, gate, prueba en la app) y si Claude se comporta igual en todos los proyectos. Complementa lo que ya revisan el CI y los tests: `/code-review` mira un diff y `/recorrido-arquitectura` mira un caso de uso; esta skill mira el flujo y las normas del proyecto completo en un período.
+Responde «¿este proyecto y el agente siguieron lo que acordamos?» con evidencia: el repositorio, GitHub y las transcripciones de las sesiones. Lo que más importa detectar es si los pasos de la Definición de terminado **se hacen de verdad** (revisiones, gate, prueba en la app) y si Claude se comporta igual en todos los proyectos. Complementa lo que ya revisan el CI y los tests: `/code-review` mira un diff y `/recorrido-arquitectura` mira un caso de uso; esta skill mira el flujo y las normas del proyecto completo en un período.
 
 ## Reglas
 - **Solo lectura.** No commitear ni editar issues, PR, tablero ni código, y no arreglar nada. Solo se escriben el informe (paso 5) y el worktree temporal del gate (paso 3), que se borra al terminar.
 - **La lista de normas se arma leyéndolas al empezar**, no desde esta skill ni de memoria:
-  - `~/.claude/CLAUDE.md` y los archivos de `~/.claude/standards/` y `~/.claude/products/` que nombra su índice «Antes de X, lee Y»;
+  - las reglas globales del agente y los archivos de `~/.claude/standards/` y `~/.claude/products/` que nombra su índice «Antes de X, lee Y»;
   - las reglas del proyecto: `AGENTS.md` y `CLAUDE.md` (y lo que importen);
   - `openspec/config.yaml`;
   - `.github/pull_request_template.md` y `.github/workflows/`.
 
   Las áreas del paso 3 dicen **cómo** verificar, no **qué** exigir. Si una norma cambió, manda el texto vigente.
 - **Evidencia en cada resultado:** enlace al PR, commit o issue, `archivo:línea`, o el comando y su salida resumida.
-- **Lo que Claude hace en la sesión se verifica en las transcripciones**, no en el PR. `sesiones.py` (junto a este archivo) lee `~/.claude/projects/<proyecto>/**/*.jsonl` y cuenta por rama:
+- **Lo que Claude hace en la sesión se verifica en las transcripciones**, no en el PR. `sesiones.py` (junto a este archivo) lee `~/.claude/projects/<proyecto>/**/*.jsonl` y cuenta por rama (solo hay transcripciones de Claude Code: el trabajo hecho con otro agente se audita con git, GitHub y `review.md`, y lo que solo se ve en la sesión queda ❔):
   - las revisiones: `/revisar-cambio`, `/code-review` y `/security-review`, las corra Claude o las escriba Diego;
   - los hallazgos informados;
   - las ejecuciones de `check`, tests, `openspec validate`, `npm audit`, la app corriendo y `gh pr create`.
@@ -71,7 +71,7 @@ Comandos sugeridos; adaptarlos al proyecto.
     - issues abiertos con la etiqueta `estandar` en `dbiscarr-tech/pauta-dev` que vengan del proyecto (`gh issue list -R dbiscarr-tech/pauta-dev -l estandar`): una decisión sin entrada en el catálogo.
 - **Definición de terminado, por PR del rango** (el centro de la auditoría). Leer antes el tipo del proyecto (`Tipo de proyecto` en sus reglas, o `Tipo:` en el `proposal.md` del change; app web si no hay) y auditar cada PR contra el gate, el «probado en…» y el nivel de OpenSpec de ese tipo en «Change types» (su tabla: `~/.claude/standards/method-change-types.md`; p. ej. en infraestructura y configuración, la prueba en DEV con su marca `verifies` y `docs/verificacion.md` reemplazan «la app levantada»):
   - En el repositorio: tests en el diff, CI en verde, change archivado, requerimiento ✅ en el mismo PR y `Closes #N`.
-  - En las sesiones: correr `~/.claude/skills/auditar-normas/sesiones.py <proyecto>` y cruzar cada PR con su rama:
+  - En las sesiones: correr `sesiones.py <proyecto>` (en la carpeta de esta skill) y cruzar cada PR con su rama:
     - la revisión de código (`/revisar-cambio` o `/code-review`) antes de `gh pr create`. Otros agentes no dejan transcripciones aquí: su evidencia es `review.md` del change, con el agente, el rango revisado y la decisión del dueño por hallazgo. Informar las revisiones marcadas «Independiente: no» o «parcial» o, en los `review.md` anteriores a RQ-003, que dicen en «Quién» que revisó el mismo agente o la misma sesión que implementó las correcciones «Corregido (delegado)», con su commit, y los Info que el agente dejó como están («Se deja como está» en un hallazgo delegable, que no es decisión del dueño): sin ellas no se puede volver a medir si la delegación y la independencia se cumplen;
     - `/security-review` cuando el diff toca autenticación, permisos, acciones del servidor, subidas o descargas, rutas sin sesión o dependencias (`package.json`); mirarlo con `gh pr view N --json files`;
     - `check` corrido en la rama;
