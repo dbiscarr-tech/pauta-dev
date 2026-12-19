@@ -1,0 +1,55 @@
+# Spec Delta
+
+## Purpose
+
+Deja las reglas de cada proyecto en un lugar que leen todos los agentes de código, para que cualquiera retome un change con las mismas reglas.
+
+## ADDED Requirements
+
+### Requirement: Reglas del proyecto en AGENTS.md
+`/nuevo-proyecto` DEBE (MUST) crear las reglas del proyecto en `AGENTS.md` y un `CLAUDE.md` que las importa con `@AGENTS.md`, sin repetirlas.
+
+#### Scenario: Proyecto nuevo
+- **CUANDO** se crea un proyecto
+- **ENTONCES** `AGENTS.md` tiene las reglas y el tipo del proyecto
+- **Y** `CLAUDE.md` importa `AGENTS.md`
+
+### Requirement: Reglas de proyecto sin rutas de un agente
+El `AGENTS.md` que crea `/nuevo-proyecto` NO DEBE (MUST NOT) nombrar la carpeta de configuración de un agente.
+
+#### Scenario: Lo lee otro agente
+- **CUANDO** Codex lee el `AGENTS.md` de un proyecto creado con Claude Code
+- **ENTONCES** no encuentra rutas `~/.claude/`
+
+### Requirement: Completar sin sobrescribir
+Al completar una carpeta existente, `/nuevo-proyecto` NO DEBE (MUST NOT) sobrescribir ni reescribir `AGENTS.md` ni `CLAUDE.md`.
+
+#### Scenario: AGENTS.md generado por un framework
+- **CUANDO** la carpeta tiene `AGENTS.md` y no tiene `CLAUDE.md`
+- **ENTONCES** las reglas se agregan al final de `AGENTS.md`, sin cambiar lo anterior
+- **Y** se crea el `CLAUDE.md` que lo importa
+
+#### Scenario: CLAUDE.md propio
+- **CUANDO** la carpeta ya tiene `CLAUDE.md`
+- **ENTONCES** no se crea ni cambia ninguno de los dos y la skill avisa cómo migrar
+
+### Requirement: OpenSpec para los dos agentes
+`/nuevo-proyecto` DEBE (MUST) iniciar OpenSpec para Claude Code y Codex.
+
+#### Scenario: Proyecto sin OpenSpec
+- **CUANDO** la skill inicia OpenSpec
+- **ENTONCES** quedan las skills en `.claude/skills/` y en `.agents/skills/`
+
+### Requirement: Cabe en el límite de Codex
+Las reglas globales instaladas más la plantilla de `AGENTS.md` NO DEBEN (MUST NOT) superar 32 KiB.
+
+#### Scenario: Las reglas crecen
+- **CUANDO** un cambio deja la suma sobre 32 KiB
+- **ENTONCES** `npm run check` falla
+
+### Requirement: Proyectos con solo CLAUDE.md
+El método y las skills DEBEN (MUST) leer las reglas del proyecto en `AGENTS.md` y `CLAUDE.md`, y un proyecto que solo tiene `CLAUDE.md` DEBE (MUST) seguir valiendo.
+
+#### Scenario: Proyecto anterior a este cambio
+- **CUANDO** `/revisar-cambio` revisa un proyecto que solo tiene `CLAUDE.md`
+- **ENTONCES** toma de él el tipo y las reglas, sin pedir migrar

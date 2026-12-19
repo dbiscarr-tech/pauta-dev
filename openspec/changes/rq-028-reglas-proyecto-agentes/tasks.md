@@ -1,0 +1,27 @@
+# Tasks
+
+## 1. Proyectos nuevos
+
+- [ ] 1.1 Plantilla `AGENTS.md` neutral (con el contenido de la actual) y `CLAUDE.md` que la importa; `config.yaml` y las demás plantillas nombran las reglas del proyecto. Se comprueba con tests en `src/content.test.ts`: import, sin `~/.claude/`, tipo de proyecto y suma bajo 32 KiB
+- [ ] 1.2 `skills/nuevo-proyecto/SKILL.md`: `--tools claude,codex`, los dos archivos y los casos de carpeta existente. Se comprueba siguiendo los pasos en una carpeta desechable, nueva y con un `AGENTS.md` previo
+
+## 2. Método y skills
+
+- [ ] 2.1 `global/METODO.md` y `global/CLAUDE.md` nombran la convención, con ancla en `src/content.test.ts`
+- [ ] 2.2 Las skills y el comando que leen las reglas del proyecto (`revisar-cambio`, `auditar-normas`, `recorrido-arquitectura`, `documentar-entrega`, `document-feature`) leen `AGENTS.md` y `CLAUDE.md`. Se comprueba con `grep` de `CLAUDE.md` en `skills/` y `commands/`
+
+## 3. Este repositorio y documentación
+
+- [ ] 3.1 Reglas de este repositorio a `AGENTS.md`, `CLAUDE.md` con el import y `openspec init --tools codex`, comprobando antes en una copia que no cambia `openspec/config.yaml`
+- [ ] 3.2 `GUIA.md` (incluye cómo migrar un proyecto y el límite de Codex), `README.md` y `docs/metodologia.md`
+- [ ] 3.3 «Reglas y skills para agentes de código» (`standards/integrations.md`): comprobar que las reglas y skills no suman sintaxis propia de un agente fuera del `@AGENTS.md`
+
+## 4. Cierre
+
+- [ ] 4.1 Tests de la lógica central (Definición de terminado, punto 1)
+- [ ] 4.2 `npm run check` en verde
+- [ ] 4.3 `/revisar-cambio` (código y seguridad) y decisiones en `review.md`
+- [ ] 4.4 `ia_dev setup` y `doctor` en un HOME desechable; en una sesión de prueba de Claude Code, un proyecto nuevo carga las reglas de `AGENTS.md`. La carga en Codex se anota como `pending pilot` en `docs/verificacion.md`
+- [ ] 4.5 `openspec validate --strict` y archivar el change
+- [ ] 4.6 RQ-028 ✅ en `docs/REQUIREMENTS.md`
+- [ ] 4.7 PR con `Closes #19` y CI en verde
