@@ -2,11 +2,11 @@
 
 ## 1. Mover el contenido
 
-- [ ] 1.1 Crear `standards/method-change-types.md` con la tabla y las reglas de DEV, texto literal; dejar en `METODO.md` los tipos, la declaración, el valor por defecto, la condición de lectura y la regla si no se puede leer. Mover sus anclas en `src/content.test.ts`.
-- [ ] 1.2 Crear `standards/method-orchestration.md` con el procedimiento del modo orquestador y de los encargos, texto literal; dejar en `METODO.md` cuándo usar el modo, «Tools by role», «Definitions», «One level», la condición y la regla si no se puede leer. Mover sus anclas.
-- [ ] 1.3 Quitar las repeticiones de `global/CLAUDE.md`.
-- [ ] 1.4 Actualizar `standards/README.md`, el índice «Before X, read Y», `README.md` y las referencias a «Change types» en skills y plantillas.
-- [ ] 1.5 Tests: los dos archivos sin datos personales ni `@import`, los límites de seguridad siguen en `METODO.md`, y el tamaño antes y después queda en la evidencia.
+- [x] 1.1 Crear `standards/method-change-types.md` con la tabla y las reglas de DEV, texto literal; dejar en `METODO.md` los tipos, la declaración, el valor por defecto, la condición de lectura y la regla si no se puede leer. Mover sus anclas en `src/content.test.ts`. Evidencia: tests «names the change types and says when to read their annex» y «never skips a security review».
+- [x] 1.2 Crear `standards/method-orchestration.md` con el procedimiento del modo orquestador y de los encargos, texto literal; dejar en `METODO.md` cuándo usar el modo, «Tools by role», «Definitions», «One level», la condición y la regla si no se puede leer. Mover sus anclas. Evidencia: test «the orchestration annex carries the procedure…»; «Short progress» se quedó en `METODO.md` (`design.md`).
+- [x] 1.3 Quitar las repeticiones de `global/CLAUDE.md`. Evidencia: `git diff global/CLAUDE.md`: solo sale el paréntesis de hallazgos; el idioma se conserva.
+- [x] 1.4 Actualizar `standards/README.md`, el índice «Before X, read Y», `README.md` y las referencias a «Change types» en skills y plantillas. Evidencia: `standards/README.md`, `README.md`, `/revisar-cambio` y `/auditar-normas`; las plantillas siguen válidas porque nombran la sección, que existe; el índice no cambia (`design.md`).
+- [x] 1.5 Tests: los dos archivos sin datos personales ni `@import`, los límites de seguridad siguen en `METODO.md`, y el tamaño antes y después queda en la evidencia. Evidencia: test «the method annexes carry no personal data…»; `npm run check` 276/276; reglas instaladas 25.995 → 22.517 bytes.
 
 ## 2. Verificar estándares
 

@@ -17,6 +17,9 @@
 - **Condición de orquestación:** leer el archivo antes de entrar en modo orquestador o de encargar cualquier trabajo a un subagente.
 - **Si el archivo no se puede leer:** con un tipo declarado, el agente avisa al dueño y no omite ningún punto de la «Definición de terminado»; en orquestación, aplica el change él mismo. Falla hacia el lado estricto.
 - **Lo que se queda aunque trate de subagentes:** «Tools by role», «Definitions» y «One level». Son límites de seguridad y no pueden depender de que el agente lea otro archivo. La cláusula que omite la revisión en «análisis o decisión» sí se mueve: sin leer el archivo no hay omisión.
+- **«Short progress» se queda en `METODO.md`** (se vio al aplicar): también regula el cierre de tarea en sesiones sin subagentes, que no leen el anexo.
+- **El índice «Before X, read Y» no cambia:** cada condición está donde se usa; repetirla gasta lo que se quiere ahorrar.
+- **Resultado medido:** reglas instaladas de 25.995 a 22.517 bytes (3,5 KB, 13 %), menos que lo estimado.
 - **Punto 3 sin cambios.** El issue lo proponía como repetición de `/revisar-cambio`, pero es la puerta de seguridad y la leen también los agentes que no activan la skill.
 - **`CLAUDE.md`:** solo se quita lo repetido dentro de las reglas instaladas que no cambia nada si cambia el método. Los valores de merge y modelos se quedan: fijan la preferencia del dueño aunque el valor por defecto del método cambie.
 
