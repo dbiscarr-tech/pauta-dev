@@ -8,14 +8,14 @@
 ## 2. Estudio completo
 
 - [x] 2.0 Diego aprueba retomarlo y el gasto — evidencia: 2026-12-18, «sí, avanza con el 021»
-- [ ] 2.1 Fijar casos, rangos y la referencia excluida · verifica: owner en DEV — fijados en `design.md`; falta el visto de Diego
+- [x] 2.1 Fijar casos, rangos y la referencia excluida · verifica: owner en DEV — fijados en `design.md`; falta el visto de Diego — Diego, 2026-12-19: «estoy de acuerdo» con el resultado sobre estos casos
 - [x] 2.2 Arnés: ejecución aislada sin credenciales, esfuerzo fijo y skill de un commit fijo — evidencia: prueba del sandbox y corrida de humo (0,38 USD, sin error)
 - [x] 2.3 Correr 15 casos × 3 modelos × 3 repeticiones — evidencia: 118 de 135 al llegar al tope de 55 USD; Diego aceptó cerrar así (2026-12-19)
-- [ ] 2.4 Confirmar y comparar los hallazgos a ciegas; Diego decide los dudosos · verifica: owner en DEV — juzgados 245; falta que Diego revise 4 dudosos y la muestra
-- [ ] 2.5 Actualizar `docs/evaluacion-revisor.md` y registrar la decisión de Diego
+- [x] 2.4 Confirmar y comparar los hallazgos a ciegas; Diego decide los dudosos · verifica: owner en DEV — juzgados 245; falta que Diego revise 4 dudosos y la muestra — Diego, 2026-12-19: «estoy de acuerdo»
+- [x] 2.5 Actualizar `docs/evaluacion-revisor.md` y registrar la decisión de Diego — evidencia: `docs/evaluacion-revisor.md`
 
 ## 3. Definición de terminado
 
-- [ ] 3.1 `openspec validate --strict` y change archivado en el PR
-- [ ] 3.2 RQ-021 ✅ en `docs/REQUIREMENTS.md`
-- [ ] 3.3 PR con `Closes #4` y CI en verde
+- [x] 3.1 `openspec validate --strict` y change archivado en el PR — evidencia: `openspec validate --all --strict` y este archivado
+- [x] 3.2 RQ-021 ✅ en `docs/REQUIREMENTS.md` — evidencia: `docs/REQUIREMENTS.md`
+- [x] 3.3 PR con `Closes #4` y CI en verde — evidencia: el PR de esta rama

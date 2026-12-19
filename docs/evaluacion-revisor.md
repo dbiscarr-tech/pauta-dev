@@ -1,6 +1,6 @@
 # Evaluación del modelo revisor (RQ-021)
 
-Estado: **estudio hecho, decisión pendiente de Diego**. La skill `/revisar-cambio` sigue en `model: opus`.
+Estado: **estudio hecho y decidido** (Diego, 2026-12-19): Sonnet revisa el código y Opus queda para seguridad. La skill `/revisar-cambio` sigue en `model: opus` hasta que ese cambio se haga en su propio requerimiento.
 
 ## Ensayo (2026-12-16)
 
