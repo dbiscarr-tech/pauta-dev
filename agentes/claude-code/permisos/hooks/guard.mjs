@@ -270,9 +270,15 @@ function judge(words) {
   return null;
 }
 
+// The only push that does not ask: the whole line, written literally, sending work branches to origin under
+// their own name. It is matched against the text and not the parsed commands, so nothing can be added to it,
+// expanded in it or chained before it.
+const WORK_PUSH =
+  /^git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+push(?:[ \t]+(?:-u|--set-upstream|-q|--quiet|-v|--verbose))*[ \t]+origin(?:[ \t]+(?:feat|fix)\/[\w.-][\w./-]*)+(?:[ \t]+2>&1)?$/;
+
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {
-  return strictest(commandsOf(line).map(judge));
+  return WORK_PUSH.test(line.trim()) ? null : strictest(commandsOf(line).map(judge));
 }
 
 // A failure here (unreadable input included) ends with a non-zero code, and hooks.json blocks on failure.
