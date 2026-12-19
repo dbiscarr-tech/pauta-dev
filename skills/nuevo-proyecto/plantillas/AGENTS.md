@@ -18,6 +18,7 @@ Tipo de proyecto: app web (por defecto; otros en «Change types» de las reglas 
 
 - Los requerimientos viven en `docs/REQUIREMENTS.md` (IDs `RQ-xxx`, estados 📋/🔨/⏸/✅/❌): qué y por qué, decisiones y notas.
 - El seguimiento va en **GitHub Issues** (cuando el repositorio exista): cada requerimiento pendiente tiene un issue `RQ-xxx: …` con la etiqueta `backlog`, enlazado desde su fila. Un requerimiento nuevo lleva la fila y el issue. Tablero: GitHub Project «{{NOMBRE}}» (dirección por completar): los issues nuevos entran en Todo, pasan a In Progress al crear su rama (`gh project item-edit`) y a Done al cerrarse.
+- Antes del primer change, el dueño aprueba `docs/00-descubrimiento.md` en un mensaje propio y se anota la fecha en su línea `Aprobado:`. Sin ella, no se propone el change: se dice y se pide completarlo o aprobarlo. No se exige si ya hay changes archivados.
 - Cada requerimiento es un change de OpenSpec (`openspec/`, CLI `openspec`, comandos `/opsx:*` o las skills `openspec-*`) llamado `rq-xxx-nombre-corto`:
   1. crear la rama `feat/RQ-xxx-nombre-corto` y mover el issue a In Progress
   2. proponer el change (proposal, specs, design, tasks) y esperar la aprobación
