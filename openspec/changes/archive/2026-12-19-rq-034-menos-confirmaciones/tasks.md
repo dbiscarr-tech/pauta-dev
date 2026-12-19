@@ -18,4 +18,4 @@
 - [x] 3.4 Probar `ia_dev setup` y `doctor` en una carpeta desechable (sin `CLAUDE_CONFIG_DIR`) — 4 agentes, «Everything is up to date»; el hook instalado no responde a `git commit` ni a `gh pr view` y pregunta en `gh pr merge`
 - [x] 3.5 `openspec validate --strict` y archivar el change — change archivado y `openspec validate --all --strict`
 - [x] 3.6 RQ-034 en ✅ en `docs/REQUIREMENTS.md` — fila en ✅
-- [ ] 3.7 PR con `Closes #32` y CI en verde
+- [x] 3.7 PR con `Closes #32` y CI en verde — PR #34, `check` en verde
