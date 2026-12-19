@@ -15,8 +15,8 @@
 
 - [x] 3.1 Tests de la lógica central y del comportamiento clave — tests de 1.1, 1.2 y 1.3
 - [x] 3.2 `npm run check` verde — `npm run check` con salida 0, 273/273, dos corridas (una anterior abortó en `npm test` con «Abort trap: 6», sin test fallido)
-- [ ] 3.3 `/revisar-cambio`: código y seguridad, decisiones anotadas en `review.md`
-- [ ] 3.4 Probado en una carpeta desechable: `ia_dev setup` y `doctor`; en una sesión real de Claude Code, cada definición carga con sus herramientas, el modelo pedido manda, y el campo `autoCompactWindow` no se rechaza en `claude --debug`
+- [x] 3.3 `/revisar-cambio`: código y seguridad, decisiones anotadas en `review.md` — `review.md`: código (Sonnet 5.5) y seguridad (Opus 5.5), independientes; sin hallazgos pendientes
+- [ ] 3.4 Probado en una carpeta desechable: `ia_dev setup` y `doctor`; en una sesión real de Claude Code, cada definición carga con sus herramientas (el revisor sin Edit, Write, Agent ni `mcp__*`), el modelo pedido manda, y el campo `autoCompactWindow` no se rechaza en `claude --debug`
 - [ ] 3.5 `openspec validate --strict` y change archivado en el PR
 - [ ] 3.6 RQ-030 ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #21` y CI en verde

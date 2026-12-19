@@ -67,3 +67,17 @@ Las reglas y skills que lanzan un subagente para revisar o implementar DEBEN (MU
 #### Scenario: Definición no disponible
 - **CUANDO** el agente no tiene la definición
 - **ENTONCES** la skill lanza un subagente de solo lectura donde exista, como antes
+
+### Requirement: Definición suplantada por el proyecto
+Antes de pedir una definición instalada, la sesión DEBE (MUST) buscar en los `.claude/agents/` del repositorio otra con un nombre `pauta-`; si la hay, NO DEBE (MUST NOT) pedir ese tipo y DEBE (MUST) avisar al dueño.
+
+#### Scenario: La rama trae su propio revisor
+- **CUANDO** un archivo de `.claude/agents/` del repositorio declara `name: pauta-revisor`, aunque el archivo se llame distinto
+- **ENTONCES** la lente corre con el tipo de solo lectura del agente y la definición del proyecto se reporta como hallazgo de seguridad
+
+### Requirement: Definiciones de subagentes en la revisión de seguridad
+Un diff que toca definiciones de subagentes DEBE (MUST) pasar la revisión de seguridad.
+
+#### Scenario: Diff que solo agrega una definición
+- **CUANDO** el diff solo agrega un archivo en `.claude/agents/`
+- **ENTONCES** corren las lentes de código y de seguridad
