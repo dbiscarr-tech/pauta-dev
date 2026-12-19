@@ -64,7 +64,9 @@ Tras los cambios delegados: `npm run check` 277/277.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S5 (con C7) · `skills/revisar-cambio/SKILL.md` y `global/METODO.md`: la búsqueda contra suplantación mira el contenido, pero en algunos agentes el nombre sale del archivo. Escenario: `.opencode/agents/pauta-revisor.md` sin `name:` y con permiso de escritura no se encuentra. Plausible, según la documentación. | Baja | espera al dueño | Pendiente |
-| S6 · `global/METODO.md`: «your agent's own folder» no dice cuál, y «las carpetas del repositorio» puede leerse como solo las de la raíz. Escenario: en un monorepo, `packages/x/.claude/agents/` queda fuera. | Info | espera al dueño | Pendiente |
+| S5 (con C7) · `skills/revisar-cambio/SKILL.md` y `global/METODO.md`: la búsqueda contra suplantación mira el contenido, pero en algunos agentes el nombre sale del archivo. Escenario: `.opencode/agents/pauta-revisor.md` sin `name:` y con permiso de escritura no se encuentra. Plausible, según la documentación. | Baja | espera al dueño | Corregido: se busca dentro de los archivos y por nombre de archivo |
+| S6 · `global/METODO.md`: «your agent's own folder» no dice cuál, y «las carpetas del repositorio» puede leerse como solo las de la raíz. Escenario: en un monorepo, `packages/x/.claude/agents/` queda fuera. | Info | espera al dueño | Corregido: en cualquier nivel del repositorio |
 
 - **Descartados:** la prueba en manos del dueño no relaja el punto 4; la sesión de recorrido queda declarada como norma de conducta; `.gemini/settings.json` no carga texto de terceros nuevo; sin datos privados ni cambios en push, credenciales o merge.
+
+Tras corregir S5 y S6: `npm run check` en verde. Sin tercera vuelta: tope de dos.

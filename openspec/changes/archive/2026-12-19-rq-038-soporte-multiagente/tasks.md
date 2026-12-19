@@ -18,8 +18,8 @@
 
 - [x] 4.1 Tests de la lógica central y del comportamiento clave. Evidencia: test de guardia en `src/content.test.ts`
 - [x] 4.2 `npm run check` en verde. Evidencia: 277/277 y build
-- [ ] 4.3 `/revisar-cambio`: código y seguridad, con los hallazgos decididos
+- [x] 4.3 `/revisar-cambio`: código y seguridad, con los hallazgos decididos. Evidencia: `review.md`, dos vueltas, sin hallazgos pendientes
 - [x] 4.4 `ia_dev setup` y `doctor` en un home desechable, sin tocar la configuración real. Evidencia: `setup --yes` de los siete agentes con `HOME` en una carpeta temporal y `doctor` «Everything is up to date»
-- [ ] 4.5 `openspec validate --strict` y archivo del change
-- [ ] 4.6 RQ-038 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 4.5 `openspec validate --strict` y archivo del change. Evidencia: `openspec validate --all --strict` y este archivo
+- [x] 4.6 RQ-038 en ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila en ✅
 - [ ] 4.7 PR con `Closes #44` y CI en verde
