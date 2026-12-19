@@ -37,7 +37,7 @@ The full list of conditions is the **Definition of done** in [`global/METODO.md`
 | --- | --- | --- |
 | `global/METODO.md` | The method: principles, workflow, Definition of done, security, and the index "Before X, read Y". | The rules file of each agent (see the table below) |
 | `global/CLAUDE.md` | The maintainer's personal preferences (Spanish). Installed after `METODO.md` by the `personal` profile only. | Same file |
-| `standards/` | Catalog of standards read before a specific task: architecture, API, data, identity, security, observability, integrations, interface, delivery, shared modules (see its `README.md`). | `~/.claude/standards` |
+| `standards/` | Catalog of standards read before a specific task: architecture, API, data, identity, security, observability, integrations, interface, delivery, infrastructure, shared modules (see its `README.md`). | `~/.claude/standards` |
 | `products/` | Model for apps sold as a service (`saas.md`). `personal` profile only. | `~/.claude/products` |
 | `skills/` | Skills in the Agent Skills format: `/revisar-cambio`, `/evaluar-estandares`, `/analizar-ux`, `/disenar-interfaz`, `/recorrido-arquitectura`, `/documentar-entrega`, and, in `personal`, `/nuevo-proyecto` and `/auditar-normas`. | each agent's skills folder |
 | `commands/` | Personal commands (`/document-feature`). | `~/.claude/commands/` |
