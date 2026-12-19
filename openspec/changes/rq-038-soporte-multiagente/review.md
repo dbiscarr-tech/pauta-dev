@@ -39,3 +39,32 @@ Tras los cambios delegados: `npm run check` 277/277.
 | S4 · `README.md`: «Without a browser… is not done» puede leerse como permiso para omitir el punto 4 de la Definición de terminado. Escenario: un change con pantallas llega a ✅ sin prueba en la app. Plausible. | Baja | espera al dueño | Corregido: el README limita la frase a `/disenar-interfaz` |
 
 - **Descartados:** «modelo de nivel equivalente» no relaja la independencia; sin subagentes no hay modo orquestador (endurece); autocompact no es un control de seguridad; el límite de transcripciones está declarado; `/security-review (Claude Code)` solo dice de quién es; `openspec init --tools` no ejecuta texto de terceros; las plantillas no pierden controles; sin datos privados; sin cambios en push, credenciales ni merge; en este repositorio no hay `.claude/agents/`.
+
+## 3. Revisión de código (segunda vuelta, solo las correcciones)
+
+- **Quién:** Claude Code, subagente `pauta-revisor` (modelo que respondió: `claude-sonnet-5-5`), 2026-12-19, sobre `8f3ff89...5aeedba`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-5`).
+- **Alcance:** las correcciones de C1 a C6 y S1 a S4.
+- **Resultado:** 2 hallazgos (1 bajo, 1 informativo). El bajo (C7, la búsqueda no mira nombres de archivo) es el mismo defecto que S5 y queda en esa fila.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C8 · `README.md`, nota ³: decía que en un proyecto existente la línea se agrega a mano, pero `/nuevo-proyecto` también completa proyectos. | Info | delegable | Corregido (delegado): depende de si el archivo existe |
+
+- **Descartados:** formato de `.gemini/settings.json` (sin contrastar en línea); la marca `owner in DEV` coincide con el anexo de tipos; tabla del README bien formada; sin contradicciones sobre «sin navegador».
+
+## 4. Revisión de seguridad (segunda vuelta, solo las correcciones)
+
+- **Quién:** Claude Code, subagente `pauta-revisor` (modelo que respondió: `claude-opus-5-5`), 2026-12-19, sobre `8f3ff89...5aeedba`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-5`).
+- **Alcance:** las correcciones de C1, C2 y S1 a S4, y que no debiliten otro control.
+- **Resultado:** 2 hallazgos (1 bajo, 1 informativo).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S5 (con C7) · `skills/revisar-cambio/SKILL.md` y `global/METODO.md`: la búsqueda contra suplantación mira el contenido, pero en algunos agentes el nombre sale del archivo. Escenario: `.opencode/agents/pauta-revisor.md` sin `name:` y con permiso de escritura no se encuentra. Plausible, según la documentación. | Baja | espera al dueño | Pendiente |
+| S6 · `global/METODO.md`: «your agent's own folder» no dice cuál, y «las carpetas del repositorio» puede leerse como solo las de la raíz. Escenario: en un monorepo, `packages/x/.claude/agents/` queda fuera. | Info | espera al dueño | Pendiente |
+
+- **Descartados:** la prueba en manos del dueño no relaja el punto 4; la sesión de recorrido queda declarada como norma de conducta; `.gemini/settings.json` no carga texto de terceros nuevo; sin datos privados ni cambios en push, credenciales o merge.

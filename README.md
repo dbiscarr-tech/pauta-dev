@@ -139,11 +139,11 @@ Only Claude Code has been used with this method. The other columns come from eac
 | Permissions installed | yes | yes | yes | yes | no: by hand | no: by hand | no: by hand |
 | Session audit (`/auditar-normas`) | yes | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only |
 
-Only Claude Code gets a reviewer definition installed: in the others, read-only is a rule of conduct unless you create such an agent yourself (the table shows how each one could restrict it).
+Only Claude Code gets a reviewer definition installed: in the others, read-only is a rule of conduct unless you create such an agent yourself (the table shows which ones can restrict it, and how).
 
 Without a browser, `/disenar-interfaz` does not walk the screens, and the test in the running app is not skipped: the owner runs it. Without a clean context for review, the rules for a non-independent review apply.
 
-¹ cursor.com redirects its documentation to docs.grok.com; those pages are the source. ² Devin Local, the successor in its documentation. ³ Gemini CLI reads `GEMINI.md`; `/nuevo-proyecto` adds `AGENTS.md` in `.gemini/settings.json`, and in an existing project you add it yourself.
+¹ cursor.com redirects its documentation to docs.grok.com; those pages are the source. ² Devin Local, the successor in its documentation. ³ Gemini CLI reads `GEMINI.md`; `/nuevo-proyecto` adds `AGENTS.md` in `.gemini/settings.json` when that file does not exist; if it does, you add it yourself.
 
 ### Agent permissions
 
