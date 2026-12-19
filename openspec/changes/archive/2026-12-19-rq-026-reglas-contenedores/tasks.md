@@ -31,6 +31,8 @@
   - Evidencia: `review.md`: subagente Claude Opus 5.5 en contexto limpio; 6 hallazgos, 3 corregidos (delegados) y 3 con decisión de Diego
 - [x] 4.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
   - Evidencia: `env -i HOME=<desechable>`: `setup --agente claude-code --yes` crea `standards/infrastructure.md` y `doctor` dice «Everything is up to date»
-- [ ] 4.5 `openspec validate --strict` y archivar el change
-- [ ] 4.6 RQ-026 en ✅
+- [x] 4.5 `openspec validate --strict` y archivar el change
+  - Evidencia: validación sin fallos; spec `infrastructure-standards` con su `## Purpose`
+- [x] 4.6 RQ-026 en ✅
+  - Evidencia: `docs/REQUIREMENTS.md`
 - [ ] 4.7 PR con `Closes #15` y CI en verde
