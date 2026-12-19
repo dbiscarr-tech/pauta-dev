@@ -1,0 +1,24 @@
+# Tasks
+
+## 1. Skill y reglas
+
+- [ ] 1.1 Ajustar las anclas de `src/content.test.ts`: la skill no declara `model:`, pide `sonnet` para código y `opus` para seguridad, y `METODO.md` nombra los modelos revisores
+- [ ] 1.2 `skills/revisar-cambio/SKILL.md`: quitar `model:`, un subagente por lente con su modelo, nueva regla de independencia y modelo por lente en `review.md`
+- [ ] 1.3 `global/METODO.md` y `global/CLAUDE.md`: modelos revisores e independencia del punto 3
+- [ ] 1.4 Revisar `skills/auditar-normas/SKILL.md`, `docs/metodologia.md` y `README.md` por la definición anterior y ajustarlos
+- [ ] 1.5 `docs/evaluacion-revisor.md`: análisis por modelo implementador, con sus límites
+
+## 2. Estándares
+
+- [ ] 2.1 Reglas y skills para agentes: el test de `SKILL.md` pasa
+- [ ] 2.2 Privilegios: los encargos de la skill piden solo lectura
+
+## 3. Cierre (Definición de terminado)
+
+- [ ] 3.1 Tests de las anclas del comportamiento clave
+- [ ] 3.2 `npm run check` en verde
+- [ ] 3.3 `/revisar-cambio` (código y seguridad) y decisiones en `review.md`
+- [ ] 3.4 `ia_dev setup` y `doctor` en un HOME de prueba sin `CLAUDE_CONFIG_DIR`; una revisión de prueba muestra qué modelo respondió en cada lente
+- [ ] 3.5 `openspec validate --strict` y change archivado
+- [ ] 3.6 RQ-027 ✅ en `docs/REQUIREMENTS.md`
+- [ ] 3.7 PR con `Closes #16` y CI en verde
