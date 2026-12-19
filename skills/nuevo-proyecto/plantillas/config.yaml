@@ -1,6 +1,6 @@
 schema: spec-driven
 
-# The context and rules below are shown to the AI when it creates artifacts. The full conventions are in CLAUDE.md, the agent's global rules and its standards (`standards/` folder).
+# The context and rules below are shown to the AI when it creates artifacts. The full conventions are in AGENTS.md, the agent's global rules and its standards (`standards/` folder).
 context: |
   Proyecto: {{NOMBRE}}. {{DESCRIPCION}}
 
@@ -22,7 +22,7 @@ context: |
 rules:
   proposal:
     - Mantener los encabezados de la plantilla tal cual (## Why, ## What Changes, ## Capabilities, ## Impact); el contenido va en español.
-    - "Si el tipo del change no es el del proyecto (`Tipo de proyecto` en CLAUDE.md; app web si no hay), declararlo en la primera línea: `Tipo: …` («Change types» de las reglas globales del agente)."
+    - "Si el tipo del change no es el del proyecto (`Tipo de proyecto` en las reglas del proyecto, AGENTS.md o CLAUDE.md; app web si no hay), declararlo en la primera línea: `Tipo: …` («Change types» de las reglas globales del agente)."
     - "Empezar Why citando el requerimiento (y su issue si existe): RQ-xxx (#N)."
     - Registrar las decisiones que tomó el usuario y las reglas de negocio que se completan; no inventar reglas de negocio.
     - Nombrar las capacidades en kebab-case en inglés según el módulo.
@@ -46,12 +46,12 @@ rules:
     - La rama del requerimiento ya existe cuando se propone el change; no incluir tareas para crearla.
     - Incluir tests de la lógica central y del comportamiento clave.
     - Incluir una tarea por cada estándar de la sección «Estándares» del design, con la «Verificación» de su entrada del catálogo.
-    - Cerrar con una tarea por cada punto de la «Definición de terminado» («Definition of done») de las reglas globales del agente, en su orden, con el gate, el «probado en…» y el nivel de OpenSpec del tipo del change («Change types»); una verificación que no hace el agente en local lleva `· verifies: <quién> in <dónde>`.
+    - "Cerrar con una tarea por cada punto de la «Definición de terminado» («Definition of done») de las reglas globales del agente, en su orden, con el gate, el «probado en…» y el nivel de OpenSpec del tipo del change («Change types»); una verificación que no hace el agente en local lleva `· verifies: <quién> in <dónde>`."
 
 operations:
   apply:
     guidance:
-      - Seguir CLAUDE.md (rama por requerimiento, tests, nada de commits a main).
+      - Seguir las reglas del proyecto, AGENTS.md y CLAUDE.md (rama por requerimiento, tests, nada de commits a main).
       - Marcar cada tarea al completarla, con su evidencia, y commitearla en ese momento («Workflow» de las reglas globales del agente).
       - Al empezar a aplicar (solo la sesión principal), leer solo `modelSettings.<modelo>.autoCompactWindow` de los ajustes del agente; si existe y no es `auto`, avisar al dueño y sugerir `/autocompact auto`; si falta o no se puede leer, no decir nada; no cambiarlo («Model» de las reglas globales del agente).
   archive:

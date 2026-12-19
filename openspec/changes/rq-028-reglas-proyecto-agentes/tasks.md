@@ -2,8 +2,8 @@
 
 ## 1. Proyectos nuevos
 
-- [ ] 1.1 Plantilla `AGENTS.md` neutral (con el contenido de la actual) y `CLAUDE.md` que la importa; `config.yaml` y las demás plantillas nombran las reglas del proyecto. Se comprueba con tests en `src/content.test.ts`: import, sin `~/.claude/`, tipo de proyecto y suma bajo 32 KiB
-- [ ] 1.2 `skills/nuevo-proyecto/SKILL.md`: `--tools claude,codex`, los dos archivos y los casos de carpeta existente. Se comprueba siguiendo los pasos en una carpeta desechable, nueva y con un `AGENTS.md` previo
+- [x] 1.1 Plantilla `AGENTS.md` neutral (con el contenido de la actual) y `CLAUDE.md` que la importa; `config.yaml` y las demás plantillas nombran las reglas del proyecto. Se comprueba con tests en `src/content.test.ts`: import, sin `~/.claude/`, tipo de proyecto y suma bajo 32 KiB — tests «a new project keeps its rules in AGENTS.md», «fit in the 32 KiB» y «every item of the OpenSpec configurations stays a string» (arregla una regla de `tasks` sin comillas que OpenSpec descartaba); suma actual 26,5 KB
+- [x] 1.2 `skills/nuevo-proyecto/SKILL.md`: `--tools claude,codex`, los dos archivos y los casos de carpeta existente. Se comprueba siguiendo los pasos en una carpeta desechable, nueva y con un `AGENTS.md` previo — ensayado en carpetas desechables: nueva (`.claude/` y `.agents/` creados) y con `AGENTS.md` previo (bloque anterior intacto byte a byte)
 
 ## 2. Método y skills
 

@@ -183,7 +183,7 @@ test("METODO.md carries the change types, the verification list and the blocked 
 });
 
 test("the nuevo-proyecto templates and /revisar-cambio know the change type and the blocked state", () => {
-  assert.ok(read("skills/nuevo-proyecto/plantillas/CLAUDE.md").includes("Tipo de proyecto"));
+  assert.ok(read("skills/nuevo-proyecto/plantillas/AGENTS.md").includes("Tipo de proyecto"));
   assert.ok(read("skills/nuevo-proyecto/plantillas/REQUIREMENTS.md").includes("⏸"));
   assert.ok(read("skills/nuevo-proyecto/SKILL.md").includes("Change types"));
   assert.ok(read("skills/revisar-cambio/SKILL.md").includes("Change types"));
@@ -404,4 +404,26 @@ test("the real package installs the whole plugin in Claude Code", () => {
   });
   const plugin = files.map((file) => file.dest).filter((dest) => dest.includes("pauta-dev-permisos"));
   assert.deepEqual(plugin.sort(), [".claude-plugin/plugin.json", "hooks/guard.mjs", "hooks/hooks.json"].map((file) => `${home}/.claude/skills/pauta-dev-permisos/${file}`));
+});
+
+test("a new project keeps its rules in AGENTS.md, which every agent reads and CLAUDE.md imports", () => {
+  const rules = read("skills/nuevo-proyecto/plantillas/AGENTS.md");
+  assert.match(read("skills/nuevo-proyecto/plantillas/CLAUDE.md"), /^@AGENTS\.md$/m);
+  assert.doesNotMatch(rules, /~\/\.(claude|codex)/, "the file is shared by every agent");
+  assert.ok(read("skills/nuevo-proyecto/SKILL.md").includes("--tools claude,codex"));
+  assert.ok(read("global/METODO.md").includes("a project with only `CLAUDE.md` keeps them there"));
+});
+
+test("the installed rules and the AGENTS.md of a new project fit in the 32 KiB that Codex reads", () => {
+  const files = ["global/METODO.md", "global/CLAUDE.md", "skills/nuevo-proyecto/plantillas/AGENTS.md"];
+  const bytes = files.reduce((total, path) => total + Buffer.byteLength(read(path), "utf8"), 0);
+  assert.ok(bytes <= 32 * 1024, `${bytes} bytes`);
+});
+
+// An unquoted ": " turns a YAML list item into a map, and OpenSpec then drops every rule of that artifact.
+test("every item of the OpenSpec configurations stays a string", () => {
+  for (const path of ["openspec/config.yaml", "skills/nuevo-proyecto/plantillas/config.yaml"]) {
+    const broken = read(path).split("\n").filter((line) => /^\s+- [^"'].*: /.test(line));
+    assert.deepEqual(broken, [], path);
+  }
 });
