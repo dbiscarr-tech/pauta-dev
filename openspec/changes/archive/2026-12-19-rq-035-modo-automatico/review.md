@@ -12,9 +12,9 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo. El 
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| C1 · `guard.mjs` (`judgeFind`) pierde la marca de sustitución. Escenario: `find . -maxdepth 0 -exec git push origin "feat/a$(echo :main)" \;` no pregunta y empuja a `main` | Alta | espera al dueño | Pendiente |
-| C2 · `guard.mjs` no decodifica los escapes de `$'…'`. Escenario: `git push origin feat/a$'\x3amain'` no pregunta y empuja a `main` | Alta | espera al dueño | Pendiente |
-| C3 · `guard.mjs` corta el comando en `> >(…)`. Escenario: `git push origin feat/x > >(tee log) main` no pregunta y empuja también `main` | Alta | espera al dueño | Pendiente |
+| C1 · `guard.mjs` (`judgeFind`) pierde la marca de sustitución. Escenario: `find . -maxdepth 0 -exec git push origin "feat/a$(echo :main)" \;` no pregunta y empuja a `main` | Alta | espera al dueño | Corregido: opción A del dueño (2026-12-19), la excepción solo vale para la línea entera y literal; casos en `src/claude-permissions.test.ts` |
+| C2 · `guard.mjs` no decodifica los escapes de `$'…'`. Escenario: `git push origin feat/a$'\x3amain'` no pregunta y empuja a `main` | Alta | espera al dueño | Corregido: opción A del dueño (2026-12-19), la excepción solo vale para la línea entera y literal; casos en `src/claude-permissions.test.ts` |
+| C3 · `guard.mjs` corta el comando en `> >(…)`. Escenario: `git push origin feat/x > >(tee log) main` no pregunta y empuja también `main` | Alta | espera al dueño | Corregido: opción A del dueño (2026-12-19), la excepción solo vale para la línea entera y literal; casos en `src/claude-permissions.test.ts` |
 | C4 · `global/CLAUDE.md:13` sigue diciendo que toda la seguridad espera. Escenario: modo activo, dos reglas opuestas | Media | delegable | Corregido (delegado): excepción en `global/CLAUDE.md`, commit b673731 |
 | C5 · Specs vivas sin modificar contradicen el modo. Escenario: al archivar, la spec exige preguntar y no preguntar | Media | delegable | Corregido (delegado): delta de spec ampliado, commit b673731 |
 | C6 · `revisar-cambio` «Consolidar» dice que la fila S espera, sin excepción del modo | Baja | delegable | Corregido (delegado): «Consolidar» nombra la excepción, commit b673731 |
@@ -35,7 +35,9 @@ Verificación tras C4 a C8: `npm run check` 266/266 y `openspec validate --all -
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S1 · `guard.mjs` deja redirigir `origin` sin preguntar. Escenario: `git remote set-url origin <url> && git push origin feat/x`, o variables `GIT_CONFIG_*`/`GIT_DIR` delante: el código va a otro servidor. El README subestima el alcance | Baja | espera al dueño | Pendiente |
-| S2 · `guard.mjs` no mira el origen de la referencia. Escenario: `git push origin refs/tags/v1:feat/x` crea una etiqueta, no una rama | Info | espera al dueño | Pendiente |
+| S1 · `guard.mjs` deja redirigir `origin` sin preguntar. Escenario: `git remote set-url origin <url> && git push origin feat/x`, o variables `GIT_CONFIG_*`/`GIT_DIR` delante: el código va a otro servidor. El README subestima el alcance | Baja | espera al dueño | Corregido: opción A del dueño (2026-12-19), la excepción solo vale para la línea entera y literal; casos en `src/claude-permissions.test.ts` |
+| S2 · `guard.mjs` no mira el origen de la referencia. Escenario: `git push origin refs/tags/v1:feat/x` crea una etiqueta, no una rama | Info | espera al dueño | Corregido: opción A del dueño (2026-12-19), la excepción solo vale para la línea entera y literal; casos en `src/claude-permissions.test.ts` |
 
 - **Descartados:** ningún workflow se dispara con ramas `feat/` o `fix/`; las reglas del modo no exceden lo decidido; `git -C` a otro repositorio está declarado.
+
+Verificación tras C1 a C3, S1 y S2: `npm run check` en verde. La corrección no pasó por una segunda revisión.

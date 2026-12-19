@@ -44,11 +44,6 @@ function scan(source, start, closer, commands) {
     }
     word = null;
   };
-  // What a substitution expands to is not seen, so the command that holds one is marked.
-  const substitute = (from, end) => {
-    words.expanded = true;
-    return scan(source, from, end, commands);
-  };
   const endCommand = () => {
     endWord();
     if (words.length > 0) commands.push(words);
@@ -67,7 +62,6 @@ function scan(source, start, closer, commands) {
     const closed = arithmetic < 0 ? -1 : arithmeticEnd(source, arithmetic);
     if (closed >= 0) {
       add("");
-      words.expanded = true;
       substitutions(source.slice(arithmetic + 2, closed - 2), commands);
       i = closed;
     } else if (char === "\\") {
@@ -88,17 +82,17 @@ function scan(source, start, closer, commands) {
         if (source[i] === "\\") {
           add(source[i + 1] ?? "");
           i += 2;
-        } else if (source.startsWith("$(", i)) i = substitute(i + 2, ")");
-        else if (source[i] === "`") i = substitute(i + 1, "`");
+        } else if (source.startsWith("$(", i)) i = scan(source, i + 2, ")", commands);
+        else if (source[i] === "`") i = scan(source, i + 1, "`", commands);
         else add(source[i++]);
       }
       i += 1;
     } else if (source.startsWith("$(", i)) {
       add("");
-      i = substitute(i + 2, ")");
+      i = scan(source, i + 2, ")", commands);
     } else if (char === "`") {
       add("");
-      i = substitute(i + 1, "`");
+      i = scan(source, i + 1, "`", commands);
     } else if (char === "#" && word === null) {
       const end = source.indexOf("\n", i);
       i = end < 0 ? source.length : end;
@@ -207,34 +201,14 @@ function program(words) {
 const deny = (reason) => ({ decision: "deny", reason });
 const ask = (reason) => ({ decision: "ask", reason });
 
-// Options that do not change what a push sends.
-const PUSH_OPTIONS = new Set(["-u", "--set-upstream", "-q", "--quiet", "-v", "--verbose"]);
-const REF = /^[\w./-]+$/;
-
-/** Whether a push only sends work branches (feat/, fix/) to origin, all of them written out. */
-function pushesWorkBranches(globals, rest) {
-  if (globals.some((arg, at) => at % 2 === 0 && arg !== "-C")) return false;
-  const [remote, ...refspecs] = rest.filter((arg) => !PUSH_OPTIONS.has(arg));
-  return (
-    remote === "origin" &&
-    refspecs.length > 0 &&
-    refspecs.every((refspec) => {
-      const sides = refspec.split(":");
-      // An option that is not in PUSH_OPTIONS can look like a refspec ("-o:feat/y").
-      return !refspec.startsWith("-") && sides.length <= 2 && sides.every((side) => REF.test(side)) && /^(feat|fix)\/./.test(sides.at(-1));
-    })
-  );
-}
-
-function judgeGit(args, opaque) {
+function judgeGit(args) {
   let i = 0;
   while (args[i]?.startsWith("-")) i += GIT_OPTIONS_WITH_VALUE.has(args[i]) ? 2 : 1;
   const [subcommand, ...rest] = args.slice(i);
   if (subcommand !== "push") return null;
   // "+ref" and --mirror overwrite the remote too; git accepts a long option cut short.
   const forced = rest.some((arg) => /^(--force(-w[\w-]*)?(=|$)|--mir|-[A-Za-z]*f[A-Za-z]*$|\+)/.test(arg));
-  if (forced) return deny("Force pushes are not allowed; ask the owner");
-  return !opaque && pushesWorkBranches(args.slice(0, i), rest) ? null : ask("Pushing publishes work");
+  return forced ? deny("Force pushes are not allowed; ask the owner") : ask("Pushing publishes work");
 }
 
 function judgeRm(args) {
@@ -287,8 +261,7 @@ function strictest(entries) {
 
 function judge(words) {
   const { name, args } = program(words);
-  // xargs appends arguments that are not in the line.
-  if (name === "git") return judgeGit(args, words.expanded || words.includes("xargs"));
+  if (name === "git") return judgeGit(args);
   if (name === "rm") return judgeRm(args);
   if (name === "find") return judgeFind(args);
   if (name === "claude") return judgeClaude(args);
@@ -297,9 +270,15 @@ function judge(words) {
   return null;
 }
 
+// The only push that does not ask: the whole line, written literally, sending work branches to origin under
+// their own name. It is matched against the text and not the parsed commands, so nothing can be added to it,
+// expanded in it or chained before it.
+const WORK_PUSH =
+  /^git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+push(?:[ \t]+(?:-u|--set-upstream|-q|--quiet|-v|--verbose))*[ \t]+origin(?:[ \t]+(?:feat|fix)\/[\w.-][\w./-]*)+(?:[ \t]+2>&1)?$/;
+
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {
-  return strictest(commandsOf(line).map(judge));
+  return WORK_PUSH.test(line.trim()) ? null : strictest(commandsOf(line).map(judge));
 }
 
 // A failure here (unreadable input included) ends with a non-zero code, and hooks.json blocks on failure.

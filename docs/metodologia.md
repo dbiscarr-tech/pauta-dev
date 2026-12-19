@@ -10,7 +10,7 @@ The rules themselves live in [`global/METODO.md`](../global/METODO.md) and are t
 2. **The state lives in the project repository, not in the session.** Progress is in `tasks.md` (a ticked task with its evidence, and one commit per task). A different agent can continue with no prior context.
 3. **Short rules, standards on demand.** The global rules are brief and only *index* ("Before X, read Y"). The detail is in `standards/` and is read only when doing that task, so context is not spent on every session.
 4. **Pragmatism.** KISS, YAGNI and SOLID: the simplest solution that works, only what is needed today. A standard is not demanded before the need it solves appears.
-5. **A human decides what matters.** Merges, publishing repositories and product decisions belong to the owner, as do review findings of severity High or Critical, every security finding and those that require choosing a behavior. The agent fixes the rest of the code findings without waiting and summarizes them.
+5. **A human decides what matters.** Merges, publishing repositories and product decisions belong to the owner, as do review findings of severity High or Critical, every security finding and those that require choosing a behavior. The agent fixes the rest of the code findings without waiting and summarizes them. In the automatic mode, which only the owner turns on, it also fixes the Medium, Low and Info findings of an independent security review.
 
 ## Rule layers (general to specific)
 

@@ -18,7 +18,7 @@ Cada agente cuyos permisos instala `ia_dev setup` DEBE (MUST) pedir confirmació
 ## ADDED Requirements
 
 ### Requirement: Push de ramas de trabajo en Claude Code
-En Claude Code, el hook NO DEBE (MUST NOT) pedir confirmación para un `git push` a `origin` cuyas referencias explícitas tienen todas destino `feat/` o `fix/`, sin otras opciones que las de seguimiento y verbosidad. Cualquier otro push DEBE (MUST) pedirla o negarse.
+En Claude Code, el hook NO DEBE (MUST NOT) pedir confirmación cuando la línea entera es un `git push` literal a `origin` de ramas `feat/` o `fix/` con su mismo nombre, con a lo sumo `-C`, las opciones de seguimiento y verbosidad y `2>&1`. Cualquier otro push DEBE (MUST) pedirla o negarse.
 
 #### Scenario: Rama de trabajo
 - **CUANDO** el agente intenta ejecutar `git push -u origin feat/RQ-035-x`
@@ -28,8 +28,8 @@ En Claude Code, el hook NO DEBE (MUST NOT) pedir confirmación para un `git push
 - **CUANDO** el agente intenta ejecutar `git push origin feat/x:main`, `git push origin feat/x main` o `git push`
 - **ENTONCES** pide confirmación
 
-#### Scenario: Borrado, otro remoto u opción
-- **CUANDO** el agente intenta ejecutar `git push origin :feat/x`, `git push otro feat/x` o `git push --delete origin feat/x`
+#### Scenario: Línea con algo más
+- **CUANDO** el push va encadenado, redirigido, entre comillas, con variables o con una sustitución
 - **ENTONCES** pide confirmación
 
 #### Scenario: Forzado

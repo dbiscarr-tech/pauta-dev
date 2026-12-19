@@ -51,10 +51,10 @@ Los hallazgos de la revisión de código de severidad Media, Baja o Info que el 
 - **ENTONCES** el agente lo anota como «Se deja como está» con la razón, sin esperar al dueño
 
 ### Requirement: Hallazgos que esperan al dueño
-Un hallazgo NO DEBE (MUST NOT) corregirse sin la decisión del dueño cuando es de severidad Alta o Crítica, cuando proviene de la revisión de seguridad (de cualquier severidad), o cuando corregirlo exige elegir un comportamiento o una regla de negocio que el requerimiento y el `design.md` no definen. Su decisión DEBE (MUST) quedar en «Pendiente» hasta que el dueño decida, y mientras tanto la tarea de revisión NO DEBE (MUST NOT) marcarse, el change NO DEBE (MUST NOT) archivarse y el requerimiento NO DEBE (MUST NOT) pasar a ✅.
+Un hallazgo NO DEBE (MUST NOT) corregirse sin el dueño cuando es Alto o Crítico, cuando es de seguridad (salvo lo que libera el modo automático) o cuando exige elegir un comportamiento o una regla de negocio no definidos. Queda en «Pendiente» y, mientras tanto, la tarea de revisión no se marca, el change no se archiva y el requerimiento no pasa a ✅.
 
 #### Scenario: Hallazgo de seguridad
-- **CUANDO** la revisión de seguridad reporta un hallazgo, aunque sea de severidad Baja
+- **CUANDO** la revisión de seguridad reporta un hallazgo, aunque sea Bajo, sin modo automático
 - **ENTONCES** queda en «Pendiente» y el agente se lo muestra al dueño y espera
 
 #### Scenario: Corrección que exige elegir comportamiento
@@ -62,7 +62,7 @@ Un hallazgo NO DEBE (MUST NOT) corregirse sin la decisión del dueño cuando es 
 - **ENTONCES** queda en «Pendiente» y el agente presenta las opciones al dueño
 
 #### Scenario: Hallazgo alto
-- **CUANDO** la revisión de código reporta un hallazgo de severidad Alta
+- **CUANDO** una revisión reporta un hallazgo de severidad Alta, con o sin modo automático
 - **ENTONCES** queda en «Pendiente» y el change no se archiva hasta que el dueño decida
 
 ### Requirement: Resumen visible de la revisión
@@ -96,7 +96,7 @@ Al cerrar una revisión, si una decisión de Diego corrige algo que ya corrigió
 - **ENTONCES** el agente no propone ninguna regla
 
 ### Requirement: Revisión de seguridad de los cambios a agentes
-La revisión de seguridad DEBE (MUST) aplicarse también cuando el diff cambia reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, y DEBE (MUST) comprobar que el cambio respeta los privilegios mínimos y el tratamiento del texto externo como dato. Un hallazgo de esta revisión DEBE (MUST) esperar la decisión del dueño, como todo hallazgo de seguridad.
+La revisión de seguridad DEBE (MUST) aplicarse también cuando el diff cambia reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, y DEBE (MUST) comprobar que el cambio respeta los privilegios mínimos y el tratamiento del texto externo como dato. Un hallazgo de esta revisión DEBE (MUST) esperar la decisión del dueño, salvo lo que libera el modo automático.
 
 #### Scenario: Diff que da más permisos a un agente
 - **CUANDO** el diff concede a un agente un permiso de producción o de push a `main`
@@ -292,3 +292,18 @@ La revisión de seguridad DEBE (MUST) aplicarse también cuando el diff cambia r
 #### Scenario: Regla que deja omitir un control
 - **CUANDO** el diff solo agrega a un estándar que el agente puede omitir una comprobación de seguridad
 - **ENTONCES** se aplica la lente de seguridad
+
+### Requirement: Hallazgos de seguridad en modo automático
+En modo automático y con revisión de seguridad independiente («sí»), los hallazgos de seguridad Medios, Bajos e Info marcados delegables DEBEN (MUST) corregirse sin esperar al dueño. Dejar como está uno Medio o Bajo DEBE (MUST) esperarlo. `review.md` DEBE (MUST) anotar que el dueño activó el modo.
+
+#### Scenario: Hallazgo medio de seguridad
+- **CUANDO** en modo automático una revisión independiente reporta un hallazgo Medio con una corrección que no exige elegir
+- **ENTONCES** el agente lo corrige, anota «Corregido (delegado)» y lo lista en el PR
+
+#### Scenario: Revisión parcial
+- **CUANDO** la revisión de seguridad es «parcial» o «no»
+- **ENTONCES** todos sus hallazgos esperan al dueño
+
+#### Scenario: Aceptar el riesgo
+- **CUANDO** el agente cree que un hallazgo Medio de seguridad no merece corrección
+- **ENTONCES** lo deja en «Pendiente» con su razón

@@ -24,9 +24,11 @@ Propuestas por el agente, que se aprueban con este change:
 - **Al llegar a algo crítico**, pregunta en el momento y sigue con lo que no depende de la respuesta.
 - **Decisiones propias:** van en «Decisiones del agente» del `design.md` y se listan en el PR.
 
-**Push de ramas (hook).** No pregunta solo si se cumple todo: remoto `origin` escrito; una o más referencias, cada una con destino que calza `^(feat|fix)/[\w./-]+$`; sin origen vacío (`:feat/x` borra); ninguna opción fuera de `-u`, `--set-upstream`, `-q`, `--quiet`, `-v`, `--verbose`; sin opciones globales de `git` salvo `-C`; y sin sustituciones (`$(…)`, comillas invertidas, `$((…))`) ni `xargs` en ese comando, porque lo que agregan no se ve. Todo lo demás pregunta, incluido `git push` a secas, porque el hook no lee la rama actual. El hook no responde `allow` (aprobaría la línea entera): deja el comando a los permisos propios de Claude Code, que en modo automático lo ejecutan.
+**Push de ramas (hook).** No pregunta solo si la **línea entera**, escrita literalmente, es `git [-C <ruta>] push [-u|--set-upstream|-q|--quiet|-v|--verbose] origin <ramas feat/ o fix/> [2>&1]`. Se compara el texto, no los comandos analizados: nada se puede agregar, expandir ni encadenar. Todo lo demás pregunta. El hook no responde `allow`: deja el comando a los permisos propios de Claude Code.
 
-**Lo que el hook no ve** (además de lo que ya dice el README): la configuración de git (`remote.origin.url`, `pushurl`, `push.default`, `mirror`), variables de entorno como `GIT_SSH_COMMAND` y los hooks `pre-push`.
+Decisión del dueño (2026-12-19), tras la revisión (C1, C2, C3, S1, S2). La primera versión juzgaba cada comando analizado y dejaba pasar formas que terminaban en `main` o en otro servidor. Se descartó parcharlas una por una: el hook no es un shell.
+
+**Lo que el hook no ve:** la configuración de git (`remote.origin.url`, `pushurl`, `push.default`, `mirror`), aunque la cambie un comando anterior, variables de entorno ya puestas en la sesión, los hooks `pre-push` y un `git` que sea alias o función.
 
 ## Arquitectura
 
