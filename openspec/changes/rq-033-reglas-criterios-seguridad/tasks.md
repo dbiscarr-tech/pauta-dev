@@ -17,7 +17,7 @@
 - [x] 3.1 Tests de las reglas nuevas en `src/content.test.ts` — cuatro tests «RQ-033»
 - [x] 3.2 `npm run check` en verde — lint, typecheck, test y build en verde
 - [ ] 3.3 `/revisar-cambio` con código y seguridad, `review.md` con la decisión por hallazgo
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+- [x] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR` — `env -i`, `--agente claude-code`: 38 archivos, «Everything is up to date» (salida 0), reglas nuevas presentes en la copia
 - [ ] 3.5 `openspec validate --strict` y change archivado
 - [ ] 3.6 RQ-033 en ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #30` y CI en verde
