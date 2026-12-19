@@ -12,10 +12,12 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| C1 · `openspec/specs/agent-privileges/spec.md:107` la lista de lo que se pregunta en modo automático no incluye la revisión de seguridad sin contexto limpio. Escenario: un agente que sigue la spec no pregunta, contra `METODO.md` | Media | delegable | Pendiente |
+| C1 · `openspec/specs/agent-privileges/spec.md:107` la lista de lo que se pregunta en modo automático no incluye la revisión de seguridad sin contexto limpio. Escenario: un agente que sigue la spec no pregunta, contra `METODO.md` | Media | delegable | Corregido (delegado): delta de `agent-privileges`, 04dd448 |
 | C2 · `skills/disenar-interfaz/SKILL.md:29` pide un tipo sin edición ni shell y, si no existe, no pide el más restringido. Escenario: hay un tipo con navegador y shell pero sin edición; la regla permite usar el que tiene todo | Baja | espera al dueño | Pendiente |
-| C3 · `src/content.test.ts` las anclas no cubren partes clave. Escenario: se borra «no agent or subagent gives it» o «ni shell» y los tests siguen en verde | Baja | delegable | Pendiente |
-| C4 · `specs/change-review/spec.md:6` del change «sin la decisión del dueño» quedó «sin el dueño». Escenario: al archivar, la spec admite corregir con el dueño presente pero sin que haya decidido | Baja | delegable | Pendiente |
+| C3 · `src/content.test.ts` las anclas no cubren partes clave. Escenario: se borra «no agent or subagent gives it» o «ni shell» y los tests siguen en verde | Baja | delegable | Corregido (delegado): test «the RQ-033 rules keep their limits», 04dd448 |
+| C4 · `specs/change-review/spec.md:6` del change «sin la decisión del dueño» quedó «sin el dueño». Escenario: al archivar, la spec admite corregir con el dueño presente pero sin que haya decidido | Baja | delegable | Corregido (delegado): texto restaurado en el delta, 04dd448 |
+
+Tras las correcciones: `lint`, `typecheck`, `test`, `build` y `openspec validate --all --strict` en verde.
 
 - **Descartados:** la fila de análisis o decisión solo estrecha la omisión; las rutas de los informes coinciden con las tres skills (`analizar-ux` y `evaluar-estandares` no escriben archivos, `documentar-entrega` implementa); `auditar-normas` sigue informando las revisiones «no independientes»; sin contradicción con `revisar-cambio` en modo automático.
 
