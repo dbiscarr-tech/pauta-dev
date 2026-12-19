@@ -10,8 +10,8 @@
 - [x] 2.0 Diego aprueba retomarlo y el gasto — evidencia: 2026-12-18, «sí, avanza con el 021»
 - [ ] 2.1 Fijar casos, rangos y la referencia excluida · verifica: owner en DEV — fijados en `design.md`; falta el visto de Diego
 - [x] 2.2 Arnés: ejecución aislada sin credenciales, esfuerzo fijo y skill de un commit fijo — evidencia: prueba del sandbox y corrida de humo (0,38 USD, sin error)
-- [ ] 2.3 Correr 15 casos × 3 modelos × 3 repeticiones — 118 de 135 al llegar al tope de 55 USD (dos repeticiones completas y 28 de la tercera); falta que Diego acepte cerrar así
-- [ ] 2.4 Confirmar y comparar los hallazgos a ciegas; Diego decide los dudosos · verifica: owner en DEV
+- [x] 2.3 Correr 15 casos × 3 modelos × 3 repeticiones — evidencia: 118 de 135 al llegar al tope de 55 USD; Diego aceptó cerrar así (2026-12-19)
+- [ ] 2.4 Confirmar y comparar los hallazgos a ciegas; Diego decide los dudosos · verifica: owner en DEV — juzgados 245; falta que Diego revise 4 dudosos y la muestra
 - [ ] 2.5 Actualizar `docs/evaluacion-revisor.md` y registrar la decisión de Diego
 
 ## 3. Definición de terminado

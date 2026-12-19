@@ -1,6 +1,6 @@
 # Evaluación del modelo revisor (RQ-021)
 
-Estado: **ensayo hecho, sin decisión**. La skill `/revisar-cambio` sigue en `model: opus`.
+Estado: **estudio hecho, decisión pendiente de Diego**. La skill `/revisar-cambio` sigue en `model: opus`.
 
 ## Ensayo (2026-12-16)
 
@@ -46,3 +46,21 @@ Script y respuestas completas: `~/Proyectos/lab-orquestacion/reviewer_model.py` 
 | Revisiones | 40 | 39 | 39 |
 | Costo medio por revisión (USD) | 0,04 | 0,40 | 0,97 |
 | Tiempo mediano (s) | 107 | 62 | 88 |
+
+## Estudio completo: hallazgos confirmados (2026-12-19)
+
+Juez: Opus (Fable necesitaba créditos de uso y no había; decisión de Diego), a ciegas, sobre los 245 hallazgos marcados Alto o Medio. Confirmó 230, rechazó 11 y dejó 4 dudosos (los 4 de Haiku). Sonnet como segundo juez en RQ-009 coincidió en 16 de 16. Costo del juez: unos 8,5 USD.
+
+Defectos distintos Altos o Medios confirmados (53 en total):
+
+| | Haiku | Sonnet | Opus |
+| --- | --- | --- | --- |
+| Por repetición (1 y 2) | 9 y 7 | 33 y 27 | 32 y 35 |
+| Unión de las dos repeticiones | 11 | 38 | 40 |
+| Precisión (confirmados sobre juzgados) | 69 % | 99 % | 100 % |
+
+Entre Sonnet y Opus: 29 en común, 9 solo de Sonnet y 11 solo de Opus. El único Alto lo hallaron los dos.
+
+**Según la regla fijada antes de correr:** Opus no llega a confirmar 15 % más que Sonnet (+12 % en el promedio por repetición, +5 % en la unión), así que Sonnet pasaría a ser el revisor y Opus quedaría para seguridad. Haiku no entra: no halla todos los Altos y Medios.
+
+**Límites:** el juez es uno de los modelos medidos y confirmó el 94 %; el segundo juez solo vio un caso. No se juzgó lo que los revisores marcaron Bajo o Info, así que un defecto hallado con severidad baja no cuenta. El +12 % por repetición está cerca del umbral y las dos repeticiones se cruzan (en la primera Sonnet halló uno más). No se midió la clasificación «delegable / espera al dueño».
