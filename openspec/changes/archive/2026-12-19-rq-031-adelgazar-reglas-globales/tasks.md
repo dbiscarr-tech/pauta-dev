@@ -21,4 +21,4 @@
 - [x] 3.4 `ia_dev setup` y `doctor` en un home desechable (con `CLAUDE_CONFIG_DIR` desechable); y dos sesiones de prueba con esas reglas (change de infraestructura y encargo a un subagente) donde se ve que el agente lee el archivo y cumple la regla. Evidencia: `setup` y `doctor` al día en un home desechable; sesiones sin interfaz con solo las reglas de la rama (`--setting-sources project`), tabla en `design.md`. En los 2 encargos fuera del modo orquestador, con las reglas cargadas, faltaron el plazo y el aviso de inicio.
 - [x] 3.5 `openspec validate --strict` y archivar el change. Evidencia: `openspec validate --all --strict` 18/18 y change archivado.
 - [x] 3.6 RQ-031 a ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila de `docs/REQUIREMENTS.md`.
-- [ ] 3.7 PR con `Closes #23` y CI en verde.
+- [x] 3.7 PR con `Closes #23` y CI en verde. Evidencia: PR #38, check en verde.
