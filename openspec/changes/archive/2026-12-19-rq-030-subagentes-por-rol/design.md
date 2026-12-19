@@ -39,5 +39,6 @@ La regla de qué se instala queda en `src/domain/` (pura); los datos, en `agente
 ## Risks / Trade-offs
 
 - Que Claude Code lea `agents/` desde `CLAUDE_CONFIG_DIR` no está documentado → se comprueba en una sesión real antes de cerrar.
+- Claude Code 2.1.353 en macOS no entrega `Grep` ni `Glob` aunque se declaren: se busca con la shell. Quedan declaradas para las instalaciones que sí las tienen.
 - El nombre de un campo cambia y se ignora sin error → prueba real y `claude --debug`.
 - La compactación del implementador puede perder detalle del encargo → las tareas son acotadas y la sesión verifica cada una con `check` y el diff.
