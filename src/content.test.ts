@@ -356,3 +356,11 @@ test("/disenar-interfaz keeps the guards of the walkthrough", () => {
   }
 });
 
+
+test("the container rules keep their anchors and the index points to them", () => {
+  const standard = read("standards/infrastructure.md");
+  for (const anchor of ["### Construcción de la imagen", "### Imagen de release", "### Imagen base", "### Verificación de la imagen", "### Ejecución del contenedor", "--mount=type=secret", "digest", "SIGTERM"]) {
+    assert.ok(standard.includes(anchor), `infrastructure.md keeps "${anchor}"`);
+  }
+  assert.ok(read("global/METODO.md").includes("~/.claude/standards/infrastructure.md"), "METODO.md index");
+});

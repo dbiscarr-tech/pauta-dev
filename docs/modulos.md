@@ -28,6 +28,7 @@ El repositorio tiene dos partes: el **contenido** (lo que se instala) y el **ins
 | `observability.md` | Logs, trazas, métricas y errores |
 | `integrations.md` | Integraciones, webhooks, correo, tareas en segundo plano, reglas y skills para agentes |
 | `ui.md` | Tokens, componentes, móvil, accesibilidad, formularios |
+| `infrastructure.md` | Imágenes de contenedor: construcción, release, base, verificación, ejecución |
 | `delivery.md` | Dependencias, versionado, publicación, decisiones |
 | `shared-kit.md` | Módulos compartidos entre apps (el kit compartido) |
 

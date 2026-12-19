@@ -6,19 +6,26 @@
 
 ## 2. Catálogo
 
-- [ ] 2.1 Test de anclas en `src/content.test.ts` (entradas e índice)
-- [ ] 2.2 Escribir `standards/infrastructure.md` con las entradas aprobadas
-- [ ] 2.3 Índice de `global/METODO.md` y tablas de `standards/README.md` y `docs/modulos.md`
-- [ ] 2.4 Punteros desde `standards/architecture.md`, la plantilla `CLAUDE.md` de `nuevo-proyecto` y las áreas de `evaluar-estandares`
+- [x] 2.1 Test de anclas en `src/content.test.ts` (entradas e índice)
+  - Evidencia: test «the container rules keep their anchors and the index points to them», en rojo antes de crear el archivo
+- [x] 2.2 Escribir `standards/infrastructure.md` con las entradas aprobadas
+  - Evidencia: `standards/infrastructure.md`; el test de anclas en verde
+- [x] 2.3 Índice de `global/METODO.md` y tablas de `standards/README.md` y `docs/modulos.md`
+  - Evidencia: índice de `global/METODO.md`, `standards/README.md` y `docs/modulos.md`
+- [x] 2.4 Punteros desde `standards/architecture.md`, la plantilla `CLAUDE.md` de `nuevo-proyecto` y las áreas de `evaluar-estandares`
+  - Evidencia: `standards/architecture.md`, plantilla `CLAUDE.md` y descripción de `evaluar-estandares`
 
 ## 3. Verificación de los estándares
 
-- [ ] 3.1 Construcción, imagen de release, imagen base, verificación y ejecución: cada entrada tiene cuándo se exige y cómo se comprueba, probado con al menos un `Dockerfile` real
+- [x] 3.1 Construcción, imagen de release, imagen base, verificación y ejecución: cada entrada tiene cuándo se exige y cómo se comprueba, probado con al menos un `Dockerfile` real
+  - Evidencia: las cinco entradas adoptadas tienen «Cuándo se exige» y «Verificación»; usuario, secretos, escaneo y `docker stop` probados sobre imágenes reales (`docs/evaluacion-contenedores.md`). El job de CI aún no existe en ningún proyecto
 
 ## 4. Cierre
 
-- [ ] 4.1 Tests de la lógica central y del comportamiento clave
-- [ ] 4.2 `npm run check` en verde
+- [x] 4.1 Tests de la lógica central y del comportamiento clave
+  - Evidencia: `src/content.test.ts`
+- [x] 4.2 `npm run check` en verde
+  - Evidencia: `npm run check`: 249 de 249
 - [ ] 4.3 `/revisar-cambio` (código y seguridad) por un agente o modelo distinto
 - [ ] 4.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
 - [ ] 4.5 `openspec validate --strict` y archivar el change

@@ -1,6 +1,6 @@
 ---
 name: evaluar-estandares
-description: Busca en el catálogo ~/.claude/standards el estándar que corresponde a una necesidad de un change (API, datos, identidad, seguridad, observabilidad, integraciones, interfaz, entrega) y, si no está adoptado, investiga estándares vigentes, aplicaciones modernas y sus librerías, y entrega opciones con una recomendación y el borrador de la entrada del catálogo. No decide ni escribe el catálogo. Usar al escribir la sección «Estándares» de un design.md, o cuando el dueño pregunte qué estándar usar para algo.
+description: Busca en el catálogo ~/.claude/standards el estándar que corresponde a una necesidad de un change (API, datos, identidad, seguridad, observabilidad, integraciones, interfaz, entrega, infraestructura) y, si no está adoptado, investiga estándares vigentes, aplicaciones modernas y sus librerías, y entrega opciones con una recomendación y el borrador de la entrada del catálogo. No decide ni escribe el catálogo. Usar al escribir la sección «Estándares» de un design.md, o cuando el dueño pregunte qué estándar usar para algo.
 argument-hint: '"<necesidad>" (p. ej. "firmar webhooks salientes", "formato de montos")'
 ---
 

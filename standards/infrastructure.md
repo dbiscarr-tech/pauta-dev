@@ -1,0 +1,49 @@
+# Infraestructura
+
+Reglas para construir y desplegar infraestructura. Formato y estados: `README.md`.
+
+## Contenedores
+
+El porqué de estas reglas, con lo que se midió: `docs/evaluacion-contenedores.md` del repositorio de pauta-dev.
+
+### Construcción de la imagen
+- Estándar: «Building best practices» de Docker y «Docker Security Cheat Sheet» de OWASP · Estado: adoptado (2026-12-19)
+- Cuándo se exige: todo `Dockerfile` cuya imagen se despliega o se distribuye
+- Descartado: una sola etapa con las herramientas de construcción; secretos en `ARG`, `ENV` o en un archivo que se borra después
+- Implementación: varias etapas. Primero lo que casi no cambia (manifiestos e instalación de dependencias) y después el código. `USER` sin privilegios (con UID numérico si la base no trae usuarios) y código que ese usuario no puede modificar. `.dockerignore` que excluye al menos `.git` y `.env`. Secretos de construcción solo con `--mount=type=secret` (exige BuildKit; algunos servicios de construcción usan el constructor clásico). Un secreto que llegó a una imagen se reemplaza por otro
+- Verificación: la imagen corre con un usuario que no es root; `docker history` no muestra secretos
+
+### Imagen de release
+- Estándar: «Building best practices» de Docker · Estado: adoptado (2026-12-19)
+- Cuándo se exige: la imagen que se despliega o se distribuye; no las de desarrollo ni las de tareas de operación, que no se publican como release
+- Descartado: herramientas «por si acaso»; para depurar se usa una etapa o una imagen aparte
+- Implementación: la etapa final lleva solo el programa, su runtime y las dependencias de producción: sin compilador, fuentes, dependencias de desarrollo, herramientas de depuración, cachés, pruebas ni registros, y sin el gestor de paquetes del runtime si la imagen no lo usa al ejecutar (en Node, quitar `npm`, `npx` y `yarn`: traen sus propias vulnerabilidades). Los paquetes del sistema, solo los necesarios, con `apt-get update`, `install --no-install-recommends` y borrado de las listas en un mismo `RUN`; borrar en una capa posterior no reduce la imagen. `.dockerignore` deja fuera todo lo que la construcción no usa
+- Verificación: el CI informa el tamaño en cada construcción (no bloquea); en el contenido de la imagen no hay nada de lo anterior
+
+### Imagen base
+- Estándar: imagen oficial de una versión LTS, fijada por versión y digest, con actualización automática (Dependabot `docker`) · Estado: adoptado (2026-12-19)
+- Cuándo se exige: la misma condición de la construcción
+- Descartado: etiqueta flotante; digest sin actualización automática (deja de recibir parches); Alpine en Node (sus binarios `musl` son «Experimental» según `docker-node`), salvo necesidad medida de tamaño y dependencias nativas probadas
+- Implementación: un binario estático va sobre una base vacía o sin distribución, con los certificados raíz; lo que necesita runtime (Node, Python), sobre la variante Debian `slim`. Las imágenes endurecidas o sin distribución para runtimes quedan en evaluación
+- Verificación: cada `FROM` lleva digest y el repositorio tiene la actualización automática de `docker`
+
+### Verificación de la imagen
+- Estándar: escaneo con Trivy en el CI · Estado: adoptado (2026-12-19)
+- Cuándo se exige: imagen que se despliega; en los PR que tocan el `Dockerfile`, las dependencias o la base, y cada semana sobre la imagen desplegada
+- Descartado: fallar por vulnerabilidades sin arreglo (bloquea sin que haya qué hacer)
+- Implementación: el CI construye la imagen; falla con vulnerabilidades altas o críticas que ya tienen arreglo y revisa la configuración del `Dockerfile`. El escaneo semanal corre aunque el código no cambie y, si hay arreglos, se reconstruye. Una excepción lleva motivo y fecha de vencimiento. Trivy y sus acciones se fijan por digest o SHA (en marzo de 2026 se publicaron versiones maliciosas)
+- Verificación: el job existe en el CI del proyecto y está en verde
+
+### Ejecución del contenedor
+- Estándar: «Docker Security Cheat Sheet» de OWASP · Estado: adoptado (2026-12-19)
+- Cuándo se exige: al definir el arranque de la imagen, un despliegue o un `compose`
+- Descartado: forma shell en `CMD` o `ENTRYPOINT`; `npm start` como comando
+- Implementación: `CMD` y `ENTRYPOINT` en forma exec. La aplicación atiende `SIGTERM` y termina las peticiones en curso (Node no está hecho para ser el PID 1: atiende la señal o usa un proceso de inicio como `--init` o tini). La verificación de salud se declara donde la lee la plataforma (sondas del orquestador o del servicio administrado; `HEALTHCHECK` para Docker y Compose). Límites de memoria y CPU; sin modo privilegiado ni socket de Docker; sistema de archivos de solo lectura y sin capacidades extra donde la plataforma lo permita
+- Verificación: `docker stop` termina antes del plazo, sin `SIGKILL` (código de salida distinto de 137)
+
+### Firma y procedencia (SBOM y atestaciones)
+- Estándar: atestaciones de procedencia y SBOM · Estado: en evaluación (2026-12-19)
+- Cuándo se exige: cuando otra parte deba comprobar el origen de la imagen
+- Descartado: —
+- Implementación: las atestaciones de GitHub en repositorios privados exigen Enterprise Cloud
+- Verificación: —

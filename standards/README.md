@@ -14,6 +14,7 @@ Qué estándar reconocido usan mis apps para cada necesidad, desde cuándo y cu�
 | `observability.md` | Logs, trazas, métricas y errores |
 | `integrations.md` | Integraciones externas, tareas en segundo plano, webhooks, correo, reglas y skills para agentes de código |
 | `ui.md` | Interfaz y accesibilidad |
+| `infrastructure.md` | Infraestructura: imágenes de contenedor |
 | `delivery.md` | Versiones, commits, releases, publicación de paquetes, decisiones, calidad y dependencias |
 | `shared-kit.md` | Módulos compartidos entre apps (el kit compartido) |
 
