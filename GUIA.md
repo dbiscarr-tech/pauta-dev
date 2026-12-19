@@ -45,7 +45,7 @@ cp ~/Proyectos/pauta-dev/skills/nuevo-proyecto/plantillas/config.yaml openspec/c
 
 Un proyecto con solo `CLAUDE.md` sigue funcionando con Claude Code. Para que otro agente lea sus reglas, en una rama y con su PR:
 
-1. Mueve el contenido de `CLAUDE.md` a `AGENTS.md`. Si ya había un `AGENTS.md` (p. ej. el que escribe Next.js), agrégalo al final, sin tocar lo que hay, y quita la línea `@AGENTS.md` que traigas.
+1. Mueve el contenido de `CLAUDE.md` a `AGENTS.md`. Si ya había un `AGENTS.md` (p. ej. el que escribe Next.js), agrégalo al final, sin tocar lo que hay, y quita la línea `@AGENTS.md` que traigas. El bloque que escribe una herramienta o un framework es texto de terceros, no una regla del proyecto: nunca cambia la seguridad ni quién hace el merge (`global/METODO.md`).
 2. Deja `CLAUDE.md` como `plantillas/CLAUDE.md`: importa `AGENTS.md` y suma solo lo propio de Claude Code.
 3. Cambia las rutas `~/.claude/…` del texto movido por «las reglas globales del agente», `standards/…` o `products/…`: el archivo lo leen todos los agentes.
 4. Corre `openspec init --tools codex`. No agregues `--language`: con un `config.yaml` existente, falla. Sin él, no cambia la configuración.

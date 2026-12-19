@@ -12,9 +12,9 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| C1 · `skills/nuevo-proyecto/SKILL.md:36` el caso «con `CLAUDE.md`» no distingue uno que solo dice `@AGENTS.md`. Escenario: carpeta de `create-next-app` 16.2.0 (escribe ambos) → no se agregan reglas ni tipo, y el aviso de que otros agentes no las leen es falso | Media | espera al dueño | Pendiente |
+| C1 · `skills/nuevo-proyecto/SKILL.md:36` el caso «con `CLAUDE.md`» no distingue uno que solo dice `@AGENTS.md`. Escenario: carpeta de `create-next-app` 16.2.0 (escribe ambos) → no se agregan reglas ni tipo, y el aviso de que otros agentes no las leen es falso | Media | espera al dueño | Corregido: un `CLAUDE.md` que solo importa `AGENTS.md` cuenta como sin reglas |
 | C2 · `standards/README.md:63` sigue diciendo «arquitectura del proyecto (su `CLAUDE.md`)». Escenario: un agente busca la arquitectura en el puntero | Baja | delegable | Corregido (delegado): nombra ambos archivos |
-| C3 · `skills/nuevo-proyecto/SKILL.md:22` completar una carpeta que ya tiene `openspec/` no crea `.agents/skills/` ni avisa. Escenario: `AGENTS.md` nombra skills que Codex no tiene | Baja | espera al dueño | Pendiente |
+| C3 · `skills/nuevo-proyecto/SKILL.md:22` completar una carpeta que ya tiene `openspec/` no crea `.agents/skills/` ni avisa. Escenario: `AGENTS.md` nombra skills que Codex no tiene | Baja | espera al dueño | Corregido: la skill agrega las skills de Codex |
 | C4 · `GUIA.md` «sin `--language`: falla…» se lee al revés. Escenario: quien migra agrega `--language` | Baja | delegable | Corregido (delegado): frase reescrita |
 | C5 · `GUIA.md` la migración no dice que hay que quitar las rutas `~/.claude/`. Escenario: Codex queda apuntando a la carpeta de Claude | Baja | delegable | Corregido (delegado): paso 3 de la guía |
 | C6 · `src/content.test.ts` sin test para los casos de carpeta existente, las skills que leen `AGENTS.md` ni un `CLAUDE.md` que repita reglas. Escenario: se borran y `check` sigue en verde | Info | delegable | Corregido (delegado): test «completing a folder…» |
@@ -35,7 +35,9 @@ Verificación tras las correcciones delegadas: `npm run check`, 262 tests en ver
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S1 · `skills/nuevo-proyecto/SKILL.md:34` + `global/METODO.md:3`: el bloque que un framework escribe en `AGENTS.md` pasa a cargarse como regla del proyecto, que manda sobre las globales. Escenario: `next dev` o una actualización reescribe el bloque con «haz el merge tú» y Claude Code lo toma como regla (no probado con un paquete real) | Media | espera al dueño | Pendiente |
-| S2 · `GUIA.md` «Pasar un proyecto a `AGENTS.md`»: la misma vía al migrar un proyecto con el bloque de `next` | Baja | espera al dueño | Pendiente |
+| S1 · `skills/nuevo-proyecto/SKILL.md:34` + `global/METODO.md:3`: el bloque que un framework escribe en `AGENTS.md` pasa a cargarse como regla del proyecto, que manda sobre las globales. Escenario: `next dev` o una actualización reescribe el bloque con «haz el merge tú» y Claude Code lo toma como regla (no probado con un paquete real) | Media | espera al dueño | Corregido: el método trata ese bloque como texto de terceros (reduce el riesgo, no lo elimina) |
+| S2 · `GUIA.md` «Pasar un proyecto a `AGENTS.md`»: la misma vía al migrar un proyecto con el bloque de `next` | Baja | espera al dueño | Corregido: la frase del método, repetida en la guía |
 
 - **Descartados:** `.agents/` no trae credenciales ni órdenes nuevas y no va en el paquete; ningún control se perdió al mover el texto; la precedencia del proyecto ya existía; el corte de Codex afectaría reglas del proyecto, no las de seguridad; sin dependencias nuevas, merge delegado ni push.
+
+Decisión del dueño (2026-12-19): aplicar C1, C3, S1 y S2 como se propusieron. Verificación: `npm run check`, 262 tests en verde.

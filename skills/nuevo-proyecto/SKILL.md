@@ -20,7 +20,7 @@ Crea (o completa) la estructura estándar de un proyecto de Diego. Las plantilla
    - Si existe, completarla **sin sobrescribir** ningún archivo que ya esté: antes de escribir cada archivo, comprobar que no existe; si existe, dejarlo y mencionarlo al final.
 2. **Git:** si no hay `.git`, correr `git init -b main`.
 3. **OpenSpec:** si no existe `openspec/`, correr `openspec init --tools claude,codex --language es --no-animation` en la carpeta. Eso crea `openspec/`, las skills y comandos `/opsx:*` en `.claude/` (Claude Code) y las skills en `.agents/skills/` (Codex y otros agentes). Luego **reemplazar** `openspec/config.yaml` recién creado por `plantillas/config.yaml`.
-   - Si `openspec/` ya existía, no tocar su `config.yaml`.
+   - Si `openspec/` ya existía, no tocar su `config.yaml`. Si le faltan las skills de Codex (`.agents/skills/openspec-*`), correr `openspec init --tools codex --no-animation` (sin `--language`: con `config.yaml` existente falla).
 4. **Archivos desde las plantillas**, reemplazando `{{NOMBRE}}`, `{{DESCRIPCION}}`, `{{STACK}}` y `{{FECHA}}` (fecha de hoy, AAAA-MM-DD):
    - `plantillas/AGENTS.md` → `AGENTS.md` (las reglas del proyecto, para todos los agentes)
    - `plantillas/CLAUDE.md` → `CLAUDE.md` (solo importa `AGENTS.md`)
@@ -32,8 +32,8 @@ Crea (o completa) la estructura estándar de un proyecto de Diego. Las plantilla
    - `plantillas/check-deprecations.mjs` → `scripts/check-deprecations.mjs` (lo usa el CI; ver «Avisos de deprecación» de `~/.claude/standards/delivery.md`), **con las mismas condiciones y en el mismo momento que el `ci.yml`**: sin el script el CI falla
    - `plantillas/ci.yml` → `.github/workflows/ci.yml`, **solo si ya existe `package.json` con un script `check`**; si no, el `AGENTS.md` del proyecto lo deja pendiente para el primer commit con código (sin `check`, el CI fallaría en cada PR).
    **En una carpeta que ya tiene reglas,** no reescribir nada:
-   - con `AGENTS.md` y sin `CLAUDE.md` (p. ej. el que escribe un framework): agregar el contenido de `plantillas/AGENTS.md` **al final** del `AGENTS.md`, sin cambiar lo anterior, y crear el `CLAUDE.md` desde su plantilla;
-   - con `CLAUDE.md`: no crear ni cambiar `AGENTS.md` ni `CLAUDE.md`; avisar al final que los otros agentes no leen esas reglas y que `GUIA.md` («Pasar un proyecto a `AGENTS.md`») dice cómo migrar.
+   - con `AGENTS.md` y sin reglas en `CLAUDE.md` (no existe, o solo dice `@AGENTS.md`; p. ej. lo que escribe un framework): si `AGENTS.md` aún no tiene las reglas del proyecto, agregar el contenido de `plantillas/AGENTS.md` **al final** del `AGENTS.md`, sin cambiar lo anterior; crear el `CLAUDE.md` desde su plantilla solo si no existe;
+   - con reglas en `CLAUDE.md`: no crear ni cambiar `AGENTS.md` ni `CLAUDE.md`; avisar al final que los otros agentes no leen esas reglas y que `GUIA.md` («Pasar un proyecto a `AGENTS.md`») dice cómo migrar.
 5. **Commit** en `main` (es el commit inicial, antes de que exista cualquier PR): `chore: estructura inicial del proyecto`, con el trailer de coautoría que indique la sesión.
 6. **No** crear el repositorio en GitHub ni el tablero sin permiso: es visible hacia afuera. Ofrecerlo al final. Si Diego acepta (ahora o más adelante, en la sesión del proyecto), hacer todo junto:
    1. `gh repo create dbiscarr-tech/<nombre> --private --source . --push`

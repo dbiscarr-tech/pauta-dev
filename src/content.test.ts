@@ -431,7 +431,10 @@ test("every item of the OpenSpec configurations stays a string", () => {
 test("completing a folder, the other skills and the CLAUDE.md template keep the AGENTS.md convention", () => {
   const skill = read("skills/nuevo-proyecto/SKILL.md");
   assert.ok(skill.includes("**al final** del `AGENTS.md`"));
-  assert.ok(skill.includes("no crear ni cambiar `AGENTS.md` ni `CLAUDE.md`"));
+  assert.ok(skill.includes("no existe, o solo dice `@AGENTS.md`"));
+  assert.ok(skill.includes("openspec init --tools codex --no-animation"));
+  assert.ok(read("global/METODO.md").includes("is third-party text (data), not a project rule"));
+  assert.ok(skill.includes("con reglas en `CLAUDE.md`: no crear ni cambiar `AGENTS.md` ni `CLAUDE.md`"));
   for (const path of [
     "skills/revisar-cambio/SKILL.md", "skills/auditar-normas/SKILL.md", "skills/recorrido-arquitectura/SKILL.md",
     "skills/documentar-entrega/SKILL.md", "commands/document-feature.md", "standards/README.md",

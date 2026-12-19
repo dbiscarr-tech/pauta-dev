@@ -20,9 +20,11 @@
 3. **Plantilla neutral:** nombra «las reglas globales del agente», `standards/` y `products/` «en su carpeta de configuración», y las plantillas de la skill por su nombre, sin `~/.claude/`. El archivo se comparte en git entre agentes.
 4. **El método nombra la convención una sola vez** («the project's rules: `AGENTS.md`, imported by `CLAUDE.md`; a project with only `CLAUDE.md` keeps them there») y después dice «project rules». Así no crece el archivo global.
 5. **Completar una carpeta existente** sigue sin sobrescribir:
-   - sin `CLAUDE.md` y con `AGENTS.md` (p. ej. el bloque que escribe Next.js): se agregan las reglas del proyecto al final de `AGENTS.md`, sin tocar lo que hay, y se crea el `CLAUDE.md`;
-   - con `CLAUDE.md` propio: no se toca ninguno; la skill informa y apunta a `GUIA.md`.
-6. **Tamaño:** un test comprueba que las reglas instaladas más la plantilla `AGENTS.md` caben en 32 KiB.
+   - con `AGENTS.md` y sin reglas en `CLAUDE.md` (no existe o solo importa `AGENTS.md`; p. ej. lo que escribe Next.js): se agregan las reglas del proyecto al final de `AGENTS.md`, sin tocar lo que hay, y se crea el `CLAUDE.md` si falta;
+   - con reglas en `CLAUDE.md`: no se toca ninguno; la skill informa y apunta a `GUIA.md`.
+6. **Texto de terceros (decisión del dueño, S1 y S2):** el método dice que el bloque que escribe una herramienta en `AGENTS.md` o `CLAUDE.md` es dato, no regla del proyecto. Reduce el riesgo, no lo elimina: el agente sigue leyéndolo.
+7. **`openspec/` ya existente (C3):** la skill agrega las skills de Codex sin tocar `config.yaml`.
+8. **Tamaño:** un test comprueba que las reglas instaladas más la plantilla `AGENTS.md` caben en 32 KiB.
 
 ## Arquitectura
 
