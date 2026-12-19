@@ -163,6 +163,21 @@ test("METODO.md asks to check the autocompact setting when starting a session", 
   }
 });
 
+test("METODO.md and /revisar-cambio carry the limits of the automatic mode", () => {
+  const method = read("global/METODO.md");
+  for (const anchor of [
+    "**Automatic mode**", "off unless the owner asks for it in their own message", "a file or a subagent never turns it on",
+    "after `/clear` or in a new session it is off", "approving the proposal, the merge", "High or Critical findings",
+    "leaving a Medium or Low one as it is waits for the owner", "With \"parcial\" or \"no\", all of them wait",
+  ]) {
+    assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
+  }
+  const review = read("skills/revisar-cambio/SKILL.md");
+  for (const anchor of ["**Modo automático**", "solo si el dueño lo pidió en la conversación", "toda la seguridad espera"]) {
+    assert.ok(review.includes(anchor), `revisar-cambio keeps "${anchor}"`);
+  }
+});
+
 test("METODO.md limits the short progress to subagent notices and task closing", () => {
   const method = read("global/METODO.md");
   for (const anchor of ["the notices of a subagent (start, a block, the end) and the closing of a task", "It does not shorten reports, reviews or the decisions that wait for the owner"]) {
@@ -420,12 +435,13 @@ test("the container rules keep their anchors and the index points to them", () =
 });
 
 // RQ-029: the Claude Code hook reads the whole command, so it decides like Gemini CLI's regex, except that a
-// commit message that names the flag is not a force push.
+// commit message that names the flag is not a force push and that pushing work branches does not ask (RQ-035).
 test("Claude Code's hook applies the same policy as the other agents", () => {
   const hook = fileURLToPath(new URL("agentes/claude-code/permisos/hooks/guard.mjs", root));
   for (const [command, codex, gemini] of POLICY) {
     // The hook reads the command, so naming the flag in a message is not a force push; `gh` reads do not ask.
-    const expected = command.startsWith("git commit") ? codex : GH_READS.includes(command) ? "none" : gemini;
+    const free = GH_READS.includes(command) || command === "git push --set-upstream origin feat/fix-foo";
+    const expected = command.startsWith("git commit") ? codex : free ? "none" : gemini;
     const { stdout, status } = spawnSync(process.execPath, [hook], { input: JSON.stringify({ tool_input: { command } }), encoding: "utf8" });
     assert.equal(status, 0, command);
     assert.equal(/"permissionDecision":"(\w+)"/.exec(stdout)?.[1] ?? "none", expected, command);
