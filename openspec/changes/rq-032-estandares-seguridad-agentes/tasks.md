@@ -1,6 +1,7 @@
 ## 1. Catálogo y revisión
 
-- [ ] 1.1 Test de anclas en `src/content.test.ts` para las tres entradas y la viñeta de la revisión; se comprueba viéndolo en rojo
+- [x] 1.1 Test de anclas en `src/content.test.ts` para las tres entradas y la viñeta de la revisión; se comprueba viéndolo en rojo
+  - Evidencia: test «the security criteria of RQ-032…», en rojo antes de escribir las entradas
 - [ ] 1.2 Agregar las tres entradas a `standards/security.md` con el formato de `standards/README.md`; se comprueba con el test de anclas
 - [ ] 1.3 Agregar la viñeta al paso 3 de `skills/revisar-cambio/SKILL.md`; se comprueba con el test de anclas
 - [ ] 1.4 Fila de RQ-032 en `docs/REQUIREMENTS.md`, enlazada a #18, #25 y #27; se comprueba leyéndola
