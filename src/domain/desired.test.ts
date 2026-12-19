@@ -141,3 +141,14 @@ test("a rules list of one file is installed identical to that file", () => {
 test("a null rules list installs no rules file", () => {
   assert.ok(!byDest(["claude-code"], BASE).has("/home/ana/.claude/CLAUDE.md"));
 });
+
+test("a permissions source ending in / is installed as a folder, only with permissions in the profile", () => {
+  const claude = { ...ADAPTERS["claude-code"]!, permisos: { origen: "permisos/", destino: "{dir}/skills/pauta-dev-permisos" } };
+  const content = new Map([...CONTENT, ["agentes/claude-code/permisos/hooks/guard.mjs", new TextEncoder().encode("// hook\n")]]);
+  const dests = (profile: typeof PERSONAL) =>
+    buildDesiredFiles({ agents: [resolveAgentDir(claude, {}, HOME)], profile, content, home: HOME, sharedRoot: SHARED_ROOT }).files.map(
+      (file) => file.dest,
+    );
+  assert.ok(dests(PERSONAL).includes("/home/ana/.claude/skills/pauta-dev-permisos/hooks/guard.mjs"));
+  assert.ok(!dests(BASE).some((dest) => dest.includes("pauta-dev-permisos")));
+});

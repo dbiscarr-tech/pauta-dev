@@ -1,0 +1,278 @@
+// PreToolUse hook installed by `ia_dev setup` in Claude Code: applies the pauta-dev permissions policy to
+// each Bash command line. It reads the line much as a shell would, but it is not a shell and not a security
+// boundary: what a script, an alias or `sh -c` runs is not seen.
+
+/** Splits a command line into its commands (lists of words), including those inside $( ) and backticks. */
+function commandsOf(source) {
+  const commands = [];
+  scan(source, 0, "", commands);
+  return commands;
+}
+
+/** Index after the "))" that closes the arithmetic opened at `open`, or -1 if those are two subshells. */
+function arithmeticEnd(source, open) {
+  let depth = 0;
+  for (let i = open; i < source.length; i += 1) {
+    if (source[i] === "(") depth += 1;
+    else if (source[i] === ")" && --depth === 0) return source[i - 1] === ")" ? i + 1 : -1;
+  }
+  return -1;
+}
+
+/** Reads the substitutions of a text that is otherwise data. */
+function substitutions(text, commands) {
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === "\\") i += 1;
+    else if (text.startsWith("$(", i) && text[i + 2] !== "(") i = scan(text, i + 2, ")", commands) - 1;
+    else if (text[i] === "`") i = scan(text, i + 1, "`", commands) - 1;
+  }
+}
+
+/** Reads from `start` until `closer` (")", "`" or "" for the end) and returns the index after it. */
+function scan(source, start, closer, commands) {
+  let words = [];
+  let word = null;
+  let depth = 0;
+  let heredocs = [];
+  let redirected = false;
+  const add = (text) => (word = (word ?? "") + text);
+  const endWord = () => {
+    if (word !== null) {
+      // The target of a redirection is not an argument of the command.
+      if (redirected) redirected = false;
+      else words.push(word);
+    }
+    word = null;
+  };
+  const endCommand = () => {
+    endWord();
+    if (words.length > 0) commands.push(words);
+    words = [];
+    redirected = false;
+  };
+
+  let i = start;
+  while (i < source.length) {
+    const char = source[i];
+    if (char === closer && (closer !== ")" || depth === 0)) {
+      endCommand();
+      return i + 1;
+    }
+    const arithmetic = source.startsWith("$((", i) ? i + 1 : word === null && source.startsWith("((", i) ? i : -1;
+    const closed = arithmetic < 0 ? -1 : arithmeticEnd(source, arithmetic);
+    if (closed >= 0) {
+      add("");
+      substitutions(source.slice(arithmetic + 2, closed - 2), commands);
+      i = closed;
+    } else if (char === "\\") {
+      if (source[i + 1] !== "\n") add(source[i + 1] ?? "");
+      i += 2;
+    } else if (source.startsWith("$'", i)) {
+      // ANSI-C quoting: a backslash also escapes the closing quote.
+      add("");
+      for (i += 2; i < source.length && source[i] !== "'"; i += 1) add(source[i] === "\\" ? (source[++i] ?? "") : source[i]);
+      i += 1;
+    } else if (char === "'") {
+      const end = source.indexOf("'", i + 1);
+      add(source.slice(i + 1, end < 0 ? source.length : end));
+      i = end < 0 ? source.length : end + 1;
+    } else if (char === '"') {
+      add("");
+      for (i += 1; i < source.length && source[i] !== '"'; ) {
+        if (source[i] === "\\") {
+          add(source[i + 1] ?? "");
+          i += 2;
+        } else if (source.startsWith("$(", i)) i = scan(source, i + 2, ")", commands);
+        else if (source[i] === "`") i = scan(source, i + 1, "`", commands);
+        else add(source[i++]);
+      }
+      i += 1;
+    } else if (source.startsWith("$(", i)) {
+      add("");
+      i = scan(source, i + 2, ")", commands);
+    } else if (char === "`") {
+      add("");
+      i = scan(source, i + 1, "`", commands);
+    } else if (char === "#" && word === null) {
+      const end = source.indexOf("\n", i);
+      i = end < 0 ? source.length : end;
+    } else if (source.startsWith("<<<", i)) {
+      endWord();
+      redirected = true;
+      i += 3;
+    } else if (source.startsWith("<<", i) && words[0] !== "let") {
+      endWord();
+      const match = /^<<-?[ \t]*(["']?)(\\?)([\w.-]+)\1/.exec(source.slice(i));
+      if (match) heredocs.push({ delimiter: match[3], expands: !match[1] && !match[2] });
+      i += match ? match[0].length : 2;
+    } else if (char === "\n") {
+      endCommand();
+      i += 1;
+      // Heredoc bodies are data, except the substitutions of those whose delimiter is not quoted.
+      for (const { delimiter, expands } of heredocs) {
+        while (i < source.length) {
+          const end = source.indexOf("\n", i);
+          const line = source.slice(i, end < 0 ? source.length : end);
+          if (line.trim() === delimiter) {
+            i += line.length + 1;
+            break;
+          }
+          // Inside $( ) bash also closes the heredoc on "EOF)": leave the ")" to be read.
+          if (closer === ")" && line.trimStart().startsWith(`${delimiter})`)) {
+            i += line.indexOf(delimiter) + delimiter.length;
+            break;
+          }
+          const substitution = expands ? /(?<!\\)(\$\(|`)/.exec(line) : null;
+          if (substitution) {
+            const from = i + substitution.index + substitution[0].length;
+            i = scan(source, from, substitution[0] === "`" ? "`" : ")", commands);
+          } else i += line.length + 1;
+        }
+      }
+      heredocs = [];
+    } else if (char === "<" || char === ">" || source.startsWith("&>", i)) {
+      // A number right before the operator is its file descriptor, not an argument.
+      if (word !== null && /^\d+$/.test(word)) word = null;
+      endWord();
+      const operator = /^(&>>?|>>|>&|>\||<>|<&|<|>)/.exec(source.slice(i))[0];
+      // "<(" and ">(" are process substitutions: what is inside is a command.
+      redirected = source[i + operator.length] !== "(";
+      i += operator.length;
+    } else if (";&|()".includes(char)) {
+      if (char === "(") depth += 1;
+      if (char === ")") depth -= 1;
+      endCommand();
+      i += 1;
+    } else if (char === " " || char === "\t") {
+      endWord();
+      i += 1;
+    } else {
+      add(char);
+      i += 1;
+    }
+  }
+  endCommand();
+  return i;
+}
+
+const ASSIGNMENT = /^[A-Za-z_]\w*\+?=/;
+const KEYWORDS = new Set(["{", "}", "!", "if", "then", "elif", "else", "while", "until", "do"]);
+const WRAPPERS = new Set(["command", "builtin", "nohup", "time", "nice", "timeout", "stdbuf", "noglob", "env", "sudo", "xargs", "exec"]);
+// The options of each wrapper whose value is the next word.
+const SHORT_WITH_VALUE = {
+  sudo: "ugCDhprtTU",
+  timeout: "sk",
+  env: "uCS",
+  nice: "n",
+  stdbuf: "ioe",
+  xargs: "InPLdEsa",
+  exec: "a",
+};
+const LONG_WITH_VALUE = new Set(["--user", "--group", "--signal", "--kill-after", "--unset", "--chdir", "--adjustment", "--max-args", "--max-procs"]);
+
+/** Whether a wrapper option takes the next word as its value ("-u root", not "-uroot"). */
+function takesNext(wrapper, option) {
+  if (option.startsWith("--")) return LONG_WITH_VALUE.has(option);
+  const letters = option.slice(1);
+  const first = [...letters].findIndex((letter) => SHORT_WITH_VALUE[wrapper]?.includes(letter));
+  return first >= 0 && first === letters.length - 1;
+}
+const GIT_OPTIONS_WITH_VALUE = new Set(["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env"]);
+
+/** Drops what may come before the program: keywords, variable assignments and wrappers with their options. */
+function program(words) {
+  let i = 0;
+  let wrapper = "";
+  while (i < words.length) {
+    const word = words[i];
+    if (KEYWORDS.has(word) || ASSIGNMENT.test(word)) i += 1;
+    else if (word === "command" && /^-[vV]$/.test(words[i + 1] ?? "")) return { name: "", args: [] };
+    else if (WRAPPERS.has(word)) {
+      wrapper = word;
+      i += 1;
+    } else if (wrapper && word.startsWith("-")) i += takesNext(wrapper, word) ? 2 : 1;
+    else if (wrapper && /^\d+(\.\d+)?[smhd]?$/.test(word)) i += 1;
+    else break;
+  }
+  const [name = "", ...args] = words.slice(i);
+  return { name: name.slice(name.lastIndexOf("/") + 1), args };
+}
+
+const deny = (reason) => ({ decision: "deny", reason });
+const ask = (reason) => ({ decision: "ask", reason });
+
+function judgeGit(args) {
+  let i = 0;
+  while (args[i]?.startsWith("-")) i += GIT_OPTIONS_WITH_VALUE.has(args[i]) ? 2 : 1;
+  const [subcommand, ...rest] = args.slice(i);
+  if (subcommand === "commit") return ask("Commits need the owner's approval");
+  if (subcommand !== "push") return null;
+  // "+ref" and --mirror overwrite the remote too; git accepts a long option cut short.
+  const forced = rest.some((arg) => /^(--force(-w[\w-]*)?(=|$)|--mir|-[A-Za-z]*f[A-Za-z]*$|\+)/.test(arg));
+  return forced ? deny("Force pushes are not allowed; ask the owner") : ask("Pushing publishes work");
+}
+
+function judgeRm(args) {
+  const end = args.indexOf("--");
+  const options = end < 0 ? args : args.slice(0, end);
+  const has = (short, long) =>
+    options.some((arg) => (arg.length > 2 && long.startsWith(arg)) || (/^-[A-Za-z]+$/.test(arg) && short.test(arg)));
+  return has(/[rR]/, "--recursive") && has(/f/, "--force") ? deny("Recursive forced deletes are not allowed; ask the owner") : null;
+}
+
+/** The agent turning this policy off asks first. */
+function judgeClaude(args) {
+  const [group, action] = args.filter((arg) => !arg.startsWith("-"));
+  const off = /^plugins?$/.test(group ?? "") && ["disable", "uninstall", "remove", "rm"].includes(action);
+  return off ? ask("Turning a plugin off needs the owner's approval") : null;
+}
+
+/** What `find` runs with -exec and the like. */
+function judgeFind(args) {
+  const run = [];
+  for (let i = 0; i < args.length; i += 1) {
+    if (!/^-(exec|ok)(dir)?$/.test(args[i])) continue;
+    const end = args.findIndex((arg, at) => at > i && (arg === ";" || arg === "+"));
+    run.push(args.slice(i + 1, end < 0 ? args.length : end));
+  }
+  return strictest(run.map(judge));
+}
+
+/** A denial wins over a question. */
+function strictest(entries) {
+  const found = entries.filter(Boolean);
+  return found.find((entry) => entry.decision === "deny") ?? found[0] ?? null;
+}
+
+function judge(words) {
+  const { name, args } = program(words);
+  if (name === "git") return judgeGit(args);
+  if (name === "rm") return judgeRm(args);
+  if (name === "find") return judgeFind(args);
+  if (name === "claude") return judgeClaude(args);
+  if (name === "gh") return ask("GitHub actions are visible outside the machine");
+  if (["kill", "pkill", "killall"].includes(name)) return ask("Stopping processes needs confirmation");
+  return null;
+}
+
+/** The strictest decision over every command of the line, or null to leave it to Claude Code. */
+function decide(line) {
+  return strictest(commandsOf(line).map(judge));
+}
+
+// A failure here (unreadable input included) ends with a non-zero code, and hooks.json blocks on failure.
+let input = "";
+for await (const chunk of process.stdin) input += chunk;
+const command = JSON.parse(input).tool_input.command;
+const result = decide(command);
+if (result) {
+  process.stdout.write(
+    JSON.stringify({
+      hookSpecificOutput: {
+        hookEventName: "PreToolUse",
+        permissionDecision: result.decision,
+        permissionDecisionReason: `pauta-dev: ${result.reason}`,
+      },
+    }),
+  );
+}
