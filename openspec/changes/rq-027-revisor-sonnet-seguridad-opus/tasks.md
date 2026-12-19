@@ -2,7 +2,7 @@
 
 ## 1. Skill y reglas
 
-- [ ] 1.1 Ajustar las anclas de `src/content.test.ts`: la skill no declara `model:`, pide `sonnet` para código y `opus` para seguridad, y `METODO.md` nombra los modelos revisores
+- [x] 1.1 Ajustar las anclas de `src/content.test.ts`: la skill no declara `model:`, pide `sonnet` para código y `opus` para seguridad, y `METODO.md` nombra los modelos revisores. Evidencia: test «each review lens asks for its model…» en rojo antes de cambiar la skill
 - [ ] 1.2 `skills/revisar-cambio/SKILL.md`: quitar `model:`, un subagente por lente con su modelo, nueva regla de independencia y modelo por lente en `review.md`
 - [ ] 1.3 `global/METODO.md` y `global/CLAUDE.md`: modelos revisores e independencia del punto 3
 - [ ] 1.4 Revisar `skills/auditar-normas/SKILL.md`, `docs/metodologia.md` y `README.md` por la definición anterior y ajustarlos
