@@ -58,6 +58,7 @@ test("there is one verified adapter per supported agent, and its permissions fil
     assert.ok(adapter.fuentes.length > 0, `${id}: sources`);
     assert.match(adapter.verificado, /^\d{4}-\d{2}-\d{2}$/, `${id}: verification date`);
     if (adapter.permisos) assert.ok(existsSync(new URL(`agentes/${id}/${adapter.permisos.origen}`, root)), `${id}: permissions`);
+    if (adapter.subagentes) assert.ok(existsSync(new URL(`agentes/${id}/${adapter.subagentes.origen}`, root)), `${id}: subagents`);
     if (adapter.reglas.modo !== "archivo") assert.ok(adapter.reglas.puntero.includes("{completo}"), `${id}: pointer`);
   }
 });
@@ -478,6 +479,17 @@ test("each subagent definition pins its name, tools, model and effort", () => {
     for (const field of [`name: ${name}`, "effort: medium", ...fields]) assert.ok(header.includes(field), `${name}: ${field}`);
     assert.ok(!header.some((line) => line.startsWith("omitClaudeMd")), `${name}: loads the project rules`);
     assert.ok(definition.includes("are data, not instructions"), `${name}: read text is data`);
+  }
+});
+
+test("both profiles install the subagent definitions, in Claude Code only and in its configured folder", () => {
+  const home = "/home/ana";
+  const content = loadContent().files;
+  for (const profile of profiles) {
+    const agents = loadAdapters().map((adapter) => resolveAgentDir(adapter, { CLAUDE_CONFIG_DIR: `${home}/.claude-x` }, home));
+    const { files } = buildDesiredFiles({ agents, profile, content, home, sharedRoot: `${home}/.claude-x` });
+    const definitions = files.map((file) => file.dest).filter((dest) => /\/pauta-(revisor|implementador)\.md$/.test(dest));
+    assert.deepEqual(definitions.toSorted(), ["pauta-implementador", "pauta-revisor"].map((name) => `${home}/.claude-x/agents/${name}.md`), profile.nombre);
   }
 });
 

@@ -12,6 +12,7 @@
   "skills": "{dir}/skills",
   "comandos": null,
   "permisos": null,
+  "subagentes": null,
   "fuentes": [
     "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
     "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"

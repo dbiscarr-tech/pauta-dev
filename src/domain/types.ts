@@ -14,6 +14,7 @@ export interface AgentAdapter {
   skills: string;
   comandos: string | null;
   permisos: { origen: string; destino: string } | null;
+  subagentes: { origen: string; destino: string } | null;
   avisos?: { si_existe: string; mensaje: string }[];
 }
 
@@ -26,6 +27,7 @@ export interface ContentProfile {
   skills: string[];
   comandos: string[];
   permisos: boolean;
+  subagentes: boolean;
 }
 
 /** An adapter whose configuration directory has been resolved for this machine. */

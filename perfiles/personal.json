@@ -15,5 +15,6 @@
     "revisar-cambio"
   ],
   "comandos": ["document-feature"],
-  "permisos": true
+  "permisos": true,
+  "subagentes": true
 }

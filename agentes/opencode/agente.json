@@ -15,6 +15,7 @@
     "origen": "opencode.jsonc",
     "destino": "{dir}/opencode.jsonc"
   },
+  "subagentes": null,
   "fuentes": [
     "https://opencode.ai/docs/rules/",
     "https://opencode.ai/docs/skills/",

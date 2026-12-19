@@ -40,6 +40,7 @@ const PROFILE: ContentProfile = {
   skills: ["revisar-cambio"],
   comandos: [],
   permisos: false,
+  subagentes: false,
 };
 const CLAUDE: AgentAdapter = {
   id: "claude-code",
@@ -49,6 +50,7 @@ const CLAUDE: AgentAdapter = {
   skills: "{dir}/skills",
   comandos: null,
   permisos: null,
+  subagentes: null,
 };
 
 function setup(previous: Manifest | null = readManifest(home)) {

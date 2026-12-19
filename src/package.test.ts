@@ -57,7 +57,7 @@ test("the release workflow publishes with trusted publishing and provenance, wit
   assert.ok(sbom !== -1 && ghRelease !== -1 && sbom < ghRelease && ghRelease < publish, "the SBOM and the GitHub Release must come before npm publish");
 });
 
-test("the sales model is not in the public package", () => {
+test("the public package ships the subagent definitions and not the sales model", () => {
   assert.ok(!packageJson.files.includes("products"));
   type Pack = { files: { path: string }[] };
   const out = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: root, encoding: "utf8" })) as Pack[] | Record<string, Pack>;
@@ -65,5 +65,6 @@ test("the sales model is not in the public package", () => {
   const pack = Array.isArray(out) ? out[0] : Object.values(out)[0];
   const paths = pack!.files.map((file) => file.path);
   assert.ok(paths.length > 0);
+  for (const name of ["pauta-revisor", "pauta-implementador"]) assert.ok(paths.includes(`agentes/claude-code/subagentes/${name}.md`), name);
   assert.deepEqual(paths.filter((path) => path.startsWith("products/")), []);
 });
