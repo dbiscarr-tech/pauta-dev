@@ -147,27 +147,26 @@ test("METODO.md carries the delegation rules of the orchestrator mode", () => {
   const method = read("global/METODO.md");
   for (const anchor of [
     "whoever researches or analyzes only reads", "whoever reviews writes only `review.md`",
-    "without committing, publishing or production credentials", "about 100 words", "a subagent does not launch others",
+    "without committing, publishing or production credentials", "about 100 words", "understood without the conversation", "how long it should take",
+    "the start, a block and the end", "one worktree per subagent", "do not depend on each other", "a subagent does not launch others",
     "except the review by lenses of `/revisar-cambio`", "read-only agent type", "the session puts it in the PR",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }
 });
 
-test("the orchestration annex carries the procedure and METODO.md says when to read it", () => {
+test("the orchestrator annex carries the procedure and METODO.md says when to read it", () => {
   const annex = read("standards/method-orchestration.md");
   for (const anchor of [
-    "Self-contained implementation", "how long it should take", "the start, a block and the end",
-    "one worktree per subagent", "do not depend on each other", "is the only one that marks `tasks.md` and commits",
+    "is the only one that marks `tasks.md` and commits", "the implementer model set in",
     "without trusting the subagent's \"done\"",
   ]) {
     assert.ok(annex.includes(anchor), `method-orchestration.md keeps "${anchor}"`);
   }
   const method = read("global/METODO.md");
   for (const anchor of [
-    "**before writing any assignment, read `~/.claude/standards/method-orchestration.md`**",
-    "**Assigning work to a subagent, or orchestrator mode**",
-    "if that file cannot be read, do not use this mode",
+    "Before entering this mode, read `~/.claude/standards/method-orchestration.md`",
+    "if it cannot be read, do not use this mode",
     "**Tools by role**", "**Definitions**", "**One level**", "A subagent that finds a decision that is not its own returns it and stops",
     "does not run in DEV anything that needs the owner's privileges",
   ]) {

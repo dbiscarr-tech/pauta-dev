@@ -12,19 +12,19 @@ Por cada parte del método movida a otro archivo, `global/METODO.md` DEBE (MUST)
 - **CUANDO** el `proposal.md` declara el tipo infraestructura y configuración
 - **ENTONCES** el agente lee `standards/method-change-types.md` antes de aplicar el change
 
-#### Scenario: Encargo a un subagente
-- **CUANDO** la sesión va a encargar trabajo a un subagente
+#### Scenario: Modo orquestador
+- **CUANDO** la sesión va a entrar en modo orquestador
 - **ENTONCES** lee antes `standards/method-orchestration.md`
 
-#### Scenario: App web sin subagentes
+#### Scenario: App web sin modo orquestador
 - **CUANDO** el change es de app web, lo aplica la sesión y todas sus verificaciones son del agente en local
 - **ENTONCES** las reglas cargadas bastan y no hace falta leer ninguno de los dos archivos
 
 ### Requirement: Los límites de seguridad no salen del método
-Las herramientas por rol, las definiciones de subagentes, el límite de un solo nivel, la sección «Security» y el punto 3 de la «Definición de terminado» DEBEN (MUST) seguir en `global/METODO.md`.
+Las reglas de los encargos a subagentes, la sección «Security» y el punto 3 de la «Definición de terminado» DEBEN (MUST) seguir en `global/METODO.md`.
 
 #### Scenario: Archivo condicional sin leer
-- **CUANDO** un agente encarga trabajo sin haber leído el archivo de orquestación
+- **CUANDO** un agente encarga trabajo fuera del modo orquestador
 - **ENTONCES** las reglas cargadas igual limitan las herramientas por rol y prohíben que un subagente lance otros
 
 ### Requirement: Archivo condicional ilegible
