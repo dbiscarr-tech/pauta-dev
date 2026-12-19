@@ -9,7 +9,7 @@ Adaptar el método a proyectos que no son una app web (infraestructura y configu
 `global/METODO.md` DEBE (MUST) tener una sección «Change types» con los tipos app web, infraestructura y configuración, biblioteca compartida, metodología o contenido, análisis o decisión y trámite. Cada tipo DEBE (MUST) decir su gate, dónde se prueba y su nivel de OpenSpec. Un proyecto sin tipo declarado DEBE (MUST) tratarse como app web, con la «Definición de terminado» actual sin cambios.
 
 #### Scenario: Proyecto sin tipo declarado
-- **CUANDO** el `CLAUDE.md` de un proyecto no declara tipo ni el `proposal.md` de un change declara otro
+- **CUANDO** las reglas de un proyecto (`AGENTS.md` o `CLAUDE.md`) no declaran tipo ni el `proposal.md` de un change declara otro
 - **ENTONCES** el change es de tipo app web y rigen los siete puntos de la «Definición de terminado» como están
 
 #### Scenario: Change de otro tipo
@@ -56,4 +56,4 @@ Las plantillas de `/nuevo-proyecto` DEBEN (MUST) permitir declarar el tipo del p
 
 #### Scenario: Proyecto nuevo de infraestructura
 - **CUANDO** se crea un proyecto con `/nuevo-proyecto` y se elige infraestructura y configuración
-- **ENTONCES** su `CLAUDE.md` declara el tipo y su `docs/REQUIREMENTS.md` incluye ⏸ en los estados
+- **ENTONCES** su `AGENTS.md` declara el tipo y su `docs/REQUIREMENTS.md` incluye ⏸ en los estados

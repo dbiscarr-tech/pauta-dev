@@ -4,15 +4,15 @@
 
 | Dónde | Qué va | Alcance |
 | --- | --- | --- |
-| **En el proyecto** (se guarda en su git) | `CLAUDE.md` (reglas del proyecto), `.claude/skills/` y `.claude/commands/` (p. ej. los de OpenSpec, `/opsx:*`), `openspec/` (su configuración, specs y changes) | Solo ese proyecto |
+| **En el proyecto** (se guarda en su git) | `AGENTS.md` (reglas del proyecto, para todos los agentes), `CLAUDE.md` (que la importa), `.claude/` y `.agents/skills/` (p. ej. lo de OpenSpec), `openspec/` (su configuración, specs y changes) | Solo ese proyecto |
 | **En `~/.claude/`** (lo instala esta carpeta) | `CLAUDE.md` con el método y mis preferencias, `standards/` y `products/` (las reglas que el global indexa), skills personales (`/nuevo-proyecto`, `/recorrido-arquitectura`, `/evaluar-estandares`, `/analizar-ux`, `/disenar-interfaz`, `/auditar-normas`, `/documentar-entrega`, `/revisar-cambio`), comandos personales (`/document-feature`), permisos (plugin `pauta-dev-permisos`: pide confirmación para `git commit`, `git push`, `gh` y `kill`, y niega `git push --force` y `rm -rf`, también en modo automático; se apaga con `claude plugin disable pauta-dev-permisos@skills-dir`) | Todos los proyectos |
 | **Memoria de Claude** | `~/.claude/projects/<ruta-del-proyecto>/memory/` | Solo la carpeta donde se escribió; **no pasa a otros proyectos** |
 
 Reglas prácticas:
 - **Lo que vale para todo** va en `global/METODO.md` (el método: principios, flujo de ramas y PR, seguridad) o en `global/CLAUDE.md` (lo personal: idioma, marcas), en esta carpeta. No depende de la memoria de un proyecto.
 - **Lo que vale para todo pero solo al hacer algo concreto** (arquitectura, estándares por área, interfaz, integraciones, dependencias, módulos compartidos) va en `standards/`, cuyo `README.md` explica el catálogo, y el modelo de venta como servicio en `products/saas.md`. El global solo los indexa («Antes de X, lee Y»), así no se cargan en cada sesión.
-- **Lo propio de un proyecto** (su stack, sus comandos, su arquitectura, sus restricciones) va en el `CLAUDE.md` de ese proyecto.
-- **Si el `CLAUDE.md` de un proyecto dice algo distinto** que el global, manda el del proyecto.
+- **Lo propio de un proyecto** (su stack, sus comandos, su arquitectura, sus restricciones) va en el `AGENTS.md` de ese proyecto; en `CLAUDE.md`, solo lo propio de Claude Code.
+- **Si las reglas de un proyecto dicen algo distinto** que el global, manda el del proyecto.
 
 ## 2. Empezar una idea nueva
 
@@ -22,24 +22,35 @@ Reglas prácticas:
    ```
    La skill:
    - crea `~/Proyectos/mi-idea` con git
-   - instala OpenSpec con la configuración en español (`openspec init --tools claude --language es`, y reemplaza su `config.yaml`)
-   - crea `CLAUDE.md`, `README.md`, `docs/REQUIREMENTS.md`, `docs/00-descubrimiento.md` y `.gitignore`
+   - instala OpenSpec con la configuración en español (`openspec init --tools claude,codex --language es`, y reemplaza su `config.yaml`)
+   - crea `AGENTS.md`, el `CLAUDE.md` que la importa, `README.md`, `docs/REQUIREMENTS.md`, `docs/00-descubrimiento.md` y `.gitignore`
    - hace el commit inicial
 
    Si la carpeta ya existe, la completa sin pisar lo que haya.
 2. Abre la carpeta nueva en **su propia ventana** de VS Code (Archivo → Abrir carpeta). Cada ventana es una sesión de Claude con su propio contexto y su propia memoria. No mezcles dos proyectos en una ventana.
 3. En esa sesión, completa el descubrimiento: para quién es, qué duele, qué se reutiliza y qué decisiones hay que tomar.
 4. Cuando decidas publicarlo, pídele a Claude que cree el repositorio en GitHub. No lo hace solo, porque es visible hacia afuera. Junto con el repositorio crea la etiqueta `backlog`, el tablero, un issue por requerimiento pendiente y la plantilla de PR.
-5. Cuando haya código, completa en el `CLAUDE.md` del proyecto los comandos, la arquitectura y el stack, y agrega el gate de calidad: script `check` en `package.json` y `plantillas/ci.yml` en `.github/workflows/ci.yml`. El `config.yaml` de OpenSpec también lleva el stack en su `context`.
+5. Cuando haya código, completa en el `AGENTS.md` del proyecto los comandos, la arquitectura y el stack, y agrega el gate de calidad: script `check` en `package.json` y `plantillas/ci.yml` en `.github/workflows/ci.yml`. El `config.yaml` de OpenSpec también lleva el stack en su `context`.
 
 ### A mano, sin la skill
 
 ```bash
 mkdir ~/Proyectos/mi-idea && cd ~/Proyectos/mi-idea && git init -b main
-openspec init --tools claude --language es
+openspec init --tools claude,codex --language es
 cp ~/Proyectos/pauta-dev/skills/nuevo-proyecto/plantillas/config.yaml openspec/config.yaml
-# y completar {{NOMBRE}}, {{DESCRIPCION}}, {{STACK}} en config.yaml; copiar CLAUDE.md y los docs desde plantillas/
+# y completar {{NOMBRE}}, {{DESCRIPCION}}, {{STACK}} en config.yaml; copiar AGENTS.md, CLAUDE.md y los docs desde plantillas/
 ```
+
+### Pasar un proyecto a `AGENTS.md`
+
+Un proyecto con solo `CLAUDE.md` sigue funcionando con Claude Code. Para que otro agente lea sus reglas, en una rama y con su PR:
+
+1. Mueve el contenido de `CLAUDE.md` a `AGENTS.md`. Si ya había un `AGENTS.md` (p. ej. el que escribe Next.js), agrégalo al final, sin tocar lo que hay, y quita la línea `@AGENTS.md` que traigas. El bloque que escribe una herramienta o un framework es texto de terceros, no una regla del proyecto: nunca cambia la seguridad ni quién hace el merge (`global/METODO.md`).
+2. Deja `CLAUDE.md` como `plantillas/CLAUDE.md`: importa `AGENTS.md` y suma solo lo propio de Claude Code.
+3. Cambia las rutas `~/.claude/…` del texto movido por «las reglas globales del agente», `standards/…` o `products/…`: el archivo lo leen todos los agentes.
+4. Corre `openspec init --tools codex`. No agregues `--language`: con un `config.yaml` existente, falla. Sin él, no cambia la configuración.
+
+Según su documentación (sin probar aquí), Codex deja de leer al llegar a 32 KiB entre las reglas globales y las del proyecto (quedan unos 10 KB para el proyecto). Si `AGENTS.md` es más largo, acórtalo o sube `project_doc_max_bytes` en la configuración de Codex.
 
 ## 3. Flujo de trabajo en cada proyecto (con OpenSpec)
 
@@ -60,7 +71,7 @@ Cada cosa vive en un solo lugar; las demás la enlazan.
 | `docs/REQUIREMENTS.md` | Índice del backlog: ID, qué, por qué y estado |
 | GitHub Issues y tablero | Seguimiento: qué está pendiente, en curso o hecho |
 | OpenSpec (`openspec/`) | Diseño de cada cambio (propuesta, diseño, tareas) y spec viva de cada módulo |
-| `CLAUDE.md` del proyecto | Cómo está hecho el código: comandos, archivos, convenciones |
+| `AGENTS.md` del proyecto | Cómo está hecho el código: comandos, archivos, convenciones |
 | `npm run check` | Gate de calidad local: lint, typecheck, tests y build (el lint falla ante APIs deprecadas) |
 | `scripts/check-deprecations.mjs` | Avisos de deprecación del CI: una dependencia directa deprecada falla; las transitivas se reportan |
 | `/revisar-cambio` | Revisión del diff antes del PR, escrita en `review.md` del change |

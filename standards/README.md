@@ -60,7 +60,7 @@ Un monolito modular sobre PostgreSQL alcanza para mis apps. No van por defecto: 
 De lo más general a lo más concreto; cada nivel respeta los de arriba:
 1. principios (este archivo y `~/.claude/CLAUDE.md`);
 2. catálogo (estos archivos);
-3. arquitectura del proyecto (su `CLAUDE.md`);
+3. arquitectura del proyecto (en sus reglas, `AGENTS.md` o `CLAUDE.md`);
 4. decisiones del proyecto (su `docs/decisiones.md`);
 5. change de OpenSpec (su `design.md`);
 6. implementación.
