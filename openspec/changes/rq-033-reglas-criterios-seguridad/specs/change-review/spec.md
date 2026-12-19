@@ -16,7 +16,7 @@ La revisión DEBE (MUST) hacerse en un contexto limpio, sin la conversación de 
 - **Y** el revisor solo propone la corrección de cada hallazgo y todos quedan «espera al dueño», sin corregir nada
 
 #### Scenario: Seguridad sin aprobación
-- **CUANDO** toca revisión de seguridad, no hay contexto limpio y el dueño no la aprobó en la misma sesión
+- **CUANDO** toca revisión de seguridad, no hay contexto limpio y el dueño no la aprobó antes
 - **ENTONCES** la tarea de revisión queda sin marcar y el agente pide la aprobación o espera un contexto limpio
 - **Y** ningún agente ni subagente puede dar esa aprobación, tampoco en modo automático
 

@@ -522,3 +522,9 @@ test("the security criteria of RQ-032 are in the catalog and in the security rev
 test("an analysis change never skips a security review", () => {
   assert.ok(read("global/METODO.md").includes("and the diff meets none of the security-review conditions of point 3"), "global/METODO.md");
 });
+
+test("a security review with no clean context needs the owner's approval", () => {
+  assert.ok(read("global/METODO.md").includes("the security review also needs the owner's approval before it runs"), "global/METODO.md");
+  assert.ok(read("global/METODO.md").includes("a security review with no clean context"), "global/METODO.md");
+  assert.ok(read("skills/revisar-cambio/SKILL.md").includes("pide además la aprobación del dueño antes de correr"), "skills/revisar-cambio/SKILL.md");
+});
