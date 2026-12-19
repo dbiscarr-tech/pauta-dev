@@ -443,3 +443,19 @@ test("completing a folder, the other skills and the CLAUDE.md template keep the 
   }
   assert.doesNotMatch(read("skills/nuevo-proyecto/plantillas/CLAUDE.md"), /^## /m, "it does not repeat the rules");
 });
+
+// RQ-032: security criteria that kept coming back in reviews, and the review that checks them.
+test("the security criteria of RQ-032 are in the catalog and in the security review", () => {
+  const anchors: Array<[string, string[]]> = [
+    ["standards/security.md", [
+      "### Excepciones a un control de seguridad", "el agente no aprueba la suya",
+      "### Solo lectura de los subagentes", "tipo de agente de solo lectura",
+      "### Controles de seguridad parciales", "enumera lo que no cubre",
+    ]],
+    ["skills/revisar-cambio/SKILL.md", ["excepciones, solo lectura y controles parciales", "lancen subagentes o declaren un control parcial", "aunque parezcan endurecimiento"]],
+    ["global/METODO.md", ["rules that exempt a security control, launch subagents or declare a partial control"]],
+  ];
+  for (const [file, list] of anchors) {
+    for (const anchor of list) assert.ok(read(file).includes(anchor), `${file} keeps "${anchor}"`);
+  }
+});
