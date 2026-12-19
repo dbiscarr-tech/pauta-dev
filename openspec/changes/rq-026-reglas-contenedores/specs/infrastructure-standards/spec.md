@@ -28,3 +28,7 @@ El catálogo DEBE (MUST) exigir que la imagen que se despliega o se distribuye n
 #### Scenario: Imagen de desarrollo
 - **CUANDO** la imagen es de desarrollo o de tareas de operación y no se publica como release
 - **ENTONCES** esta regla no se le exige
+
+#### Scenario: Base de un producto de terceros
+- **CUANDO** la imagen parte de la imagen de un producto de terceros que trae compilador u otros archivos que no usa
+- **ENTONCES** la regla se exige a lo que agrega el `Dockerfile`, y las vulnerabilidades de la base siguen contando en la verificación

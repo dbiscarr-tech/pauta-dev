@@ -2,7 +2,8 @@
 
 - [x] 1.1 Contrastar los `Dockerfile` existentes con el borrador; construir los que se pueda y medir tamaño, tiempo, contenido sobrante, cierre con `docker stop` y vulnerabilidades. Detalle en el laboratorio privado; en `docs/evaluacion-contenedores.md`, método, resultado y límites sin nombrar proyectos
   - Evidencia: `docs/evaluacion-contenedores.md` y `contenedores/RESULTADOS.md` del laboratorio privado; lo hizo la sesión (Sonnet)
-- [ ] 1.2 Llevar a Diego lo que el contraste cambie del borrador
+- [x] 1.2 Llevar a Diego lo que el contraste cambie del borrador
+  - Evidencia: Diego aprobó la excepción para bases de terceros («por el momento») y pidió considerar el digest con actualización automática, la reconstrucción periódica y el escaneo en cada construcción (2026-12-19)
 
 ## 2. Catálogo
 
