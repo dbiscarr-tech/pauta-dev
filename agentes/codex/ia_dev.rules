@@ -5,13 +5,6 @@
 
 # Ask before actions that are hard to undo or visible to others.
 prefix_rule(
-    pattern = ["git", "commit"],
-    decision = "prompt",
-    justification = "Commits are Diego's call",
-    match = ["git commit -m fix"],
-    not_match = ["git status"],
-)
-prefix_rule(
     pattern = ["git", "push"],
     decision = "prompt",
     justification = "Pushing publishes work",

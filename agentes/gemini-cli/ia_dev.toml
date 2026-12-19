@@ -8,12 +8,6 @@
 # Ask before actions that are hard to undo or visible to others.
 [[rule]]
 toolName = "run_shell_command"
-commandPrefix = "git commit"
-decision = "ask_user"
-priority = 100
-
-[[rule]]
-toolName = "run_shell_command"
 commandPrefix = "git push"
 decision = "ask_user"
 priority = 100
