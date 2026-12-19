@@ -1,6 +1,7 @@
 ## 1. Contraste
 
-- [ ] 1.1 Contrastar los `Dockerfile` existentes con el borrador; construir los que se pueda y medir tamaño, tiempo, contenido sobrante, cierre con `docker stop` y vulnerabilidades. Detalle en el laboratorio privado; en `docs/evaluacion-contenedores.md`, método, resultado y límites sin nombrar proyectos
+- [x] 1.1 Contrastar los `Dockerfile` existentes con el borrador; construir los que se pueda y medir tamaño, tiempo, contenido sobrante, cierre con `docker stop` y vulnerabilidades. Detalle en el laboratorio privado; en `docs/evaluacion-contenedores.md`, método, resultado y límites sin nombrar proyectos
+  - Evidencia: `docs/evaluacion-contenedores.md` y `contenedores/RESULTADOS.md` del laboratorio privado; lo hizo la sesión (Sonnet)
 - [ ] 1.2 Llevar a Diego lo que el contraste cambie del borrador
 
 ## 2. Catálogo
