@@ -167,7 +167,8 @@ test("the orchestration annex carries the procedure and METODO.md says when to r
   for (const anchor of [
     "or assigning any work to a subagent, read `~/.claude/standards/method-orchestration.md`",
     "if it cannot be read, do not use this mode",
-    "**Tools by role**", "**Definitions**", "**One level**",
+    "**Tools by role**", "**Definitions**", "**One level**", "A subagent that finds a decision that is not its own returns it and stops",
+    "does not run in DEV anything that needs the owner's privileges",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }
