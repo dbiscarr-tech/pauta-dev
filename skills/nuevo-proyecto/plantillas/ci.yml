@@ -1,4 +1,4 @@
-# Quality gate (global CLAUDE.md): the same `npm run check` as before a PR, plus OpenSpec and the production
+# Quality gate (the agent's global rules): the same `npm run check` as before a PR, plus OpenSpec and the production
 # dependencies, on every PR and push to main. Adjust the Node version to the project.
 name: CI
 

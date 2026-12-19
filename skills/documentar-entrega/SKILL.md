@@ -21,7 +21,7 @@ Deja en `docs/entrega/` lo que un equipo que no conoce el proyecto ni a su autor
   - juicio del autor (riesgos, recomendaciones, orden sugerido): dentro de `<!-- manual -->` … `<!-- /manual -->`.
 - **Decir lo que no existe.** Lo que el lector esperaría y no está (sesión, pantalla de administración, sincronización automática, métricas, pruebas de carga) se nombra como «No existe», no se omite.
 - **Sin credenciales** ni URLs con contraseña, ni datos personales reales. Si una credencial pasó por la sesión, el documento solo dice que hay que revocarla.
-- **Marcas:** las reglas de «Marcas» del `CLAUDE.md` global, si las tiene, valen también aquí.
+- **Marcas:** las reglas de «Marcas» de las reglas globales del agente, si las tiene, valen también aquí.
 - **Idioma:** el del resto de la documentación del proyecto (por omisión, español).
 
 ## Pasos
@@ -85,7 +85,7 @@ Lo que no pase se corrige en el documento. Si revela un problema del código, va
 
 ### 5. Cerrar
 - Enlazar `docs/entrega/README.md` desde el `README.md` del proyecto.
-- `npm run check`, commit `docs: …` y PR según el flujo del `CLAUDE.md` global (quién hace el merge lo fija «Who decides the merge» de las reglas del método). Es documentación: no lleva requerimiento, issue ni change de OpenSpec.
+- `npm run check`, commit `docs: …` y PR según el flujo de las reglas globales del agente (quién hace el merge lo fija «Who decides the merge» de las reglas del método). Es documentación: no lleva requerimiento, issue ni change de OpenSpec.
 - En el chat: qué se escribió, qué correcciones salieron del paso 4 y la lista de lo que el dueño tiene que mirar antes de entregar: los bloques `manual`, cada «por confirmar» y lo que haya que revocar o definir.
 
 ## Actualizar

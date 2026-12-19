@@ -53,7 +53,7 @@ operations:
     guidance:
       - Seguir las reglas del proyecto, AGENTS.md y CLAUDE.md (rama por requerimiento, tests, nada de commits a main).
       - Marcar cada tarea al completarla, con su evidencia, y commitearla en ese momento («Workflow» de las reglas globales del agente).
-      - Al empezar a aplicar (solo la sesión principal), leer solo `modelSettings.<modelo>.autoCompactWindow` de los ajustes del agente; si existe y no es `auto`, avisar al dueño y sugerir `/autocompact auto`; si falta o no se puede leer, no decir nada; no cambiarlo («Model» de las reglas globales del agente).
+      - Al empezar a aplicar (solo la sesión principal), leer solo `modelSettings.<modelo>.autoCompactWindow` de los ajustes del agente (solo Claude Code); si existe y no es `auto`, avisar al dueño y sugerir `/autocompact auto`; si falta o no se puede leer, no decir nada; no cambiarlo («Model» de las reglas globales del agente).
   archive:
     guidance:
       - Archivar dentro del mismo PR del requerimiento, antes de pedir el merge.
