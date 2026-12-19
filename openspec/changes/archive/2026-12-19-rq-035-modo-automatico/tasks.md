@@ -19,4 +19,4 @@
 - [x] 3.4 `ia_dev setup` y `doctor` en un home temporal (sin tocar la configuración real) — evidencia: `env -i HOME=<tmp> … setup --agente claude-code` y `doctor` (exit 0); el hook instalado no responde en `feat/x` y pregunta en `main`
 - [x] 3.5 `openspec validate --all --strict` y change archivado — evidencia: `openspec validate --all --strict` 17/17; archivado en este commit
 - [x] 3.6 RQ-035 en ✅ en `docs/REQUIREMENTS.md` — evidencia: fila RQ-035 en ✅
-- [ ] 3.7 PR con `Closes #33` y CI en verde
+- [x] 3.7 PR con `Closes #33` y CI en verde — evidencia: PR #35, CI en verde
