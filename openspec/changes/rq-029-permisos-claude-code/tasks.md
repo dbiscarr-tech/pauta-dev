@@ -9,13 +9,13 @@
 
 ## 3. Documentación y verificación del estándar
 
-- [ ] 3.1 `README.md` y `GUIA.md`: qué se instala, qué no cubre, versiones y cómo apagarlo
-- [ ] 3.2 «Agentes de código» (`standards/security.md`): comprobar que el diff no da credenciales ni push a `main`
+- [x] 3.1 `README.md` y `GUIA.md`: qué se instala, qué no cubre, versiones y cómo apagarlo — secciones «Agent permissions» del README y fila de `~/.claude/` en GUIA.md
+- [x] 3.2 «Agentes de código» (`standards/security.md`): comprobar que el diff no da credenciales ni push a `main` — el diff solo agrega un hook que restringe comandos: no toca credenciales, CI ni permite push a `main`
 
 ## 4. Cierre
 
-- [ ] 4.1 Tests de la lógica central (Definición de terminado, punto 1)
-- [ ] 4.2 `npm run check` en verde
+- [x] 4.1 Tests de la lógica central (Definición de terminado, punto 1) — `src/claude-permissions.test.ts`, `desired.test.ts` y `content.test.ts`
+- [x] 4.2 `npm run check` en verde — `npm run check` en verde
 - [ ] 4.3 `/revisar-cambio` (código y seguridad) y decisiones en `review.md`
 - [ ] 4.4 `ia_dev setup` y `doctor` en un HOME y `CLAUDE_CONFIG_DIR` desechables; en una sesión de Claude Code de prueba, el hook pregunta, niega y bloquea al fallar, también en modo automático
 - [ ] 4.5 `openspec validate --strict` y archivar el change
