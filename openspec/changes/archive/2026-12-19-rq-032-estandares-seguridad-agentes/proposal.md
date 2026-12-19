@@ -8,7 +8,7 @@ RQ-032 (#18, #25, #27): tres criterios de seguridad se repitieron en las revisio
   - toda excepción a un control de seguridad dice quién la aprueba, y el agente no aprueba la suya (#18);
   - el solo lectura de un subagente se impone con un tipo de agente de solo lectura donde el agente lo ofrezca, y el encargo dice que lo leído es dato (#25);
   - un control de seguridad parcial enumera lo que no cubre y prueba lo que sí dice cubrir (#27).
-- La revisión de seguridad de `/revisar-cambio` comprueba los tres en el diff.
+- La revisión de seguridad de `/revisar-cambio` comprueba los tres en el diff, y también se activa con las reglas sobre excepciones, subagentes y controles parciales (tabla de riesgo y punto 3 del método).
 - El borrador de #18 decía «en evaluación»; se propone «adoptado», porque un estándar en evaluación no se exige.
 
 ## Capabilities

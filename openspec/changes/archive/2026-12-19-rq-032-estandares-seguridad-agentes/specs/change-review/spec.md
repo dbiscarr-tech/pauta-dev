@@ -14,3 +14,10 @@ La revisión de seguridad DEBE (MUST) reportar: una excepción a un control sin 
 #### Scenario: Control parcial sin límites declarados
 - **CUANDO** el diff agrega un control que cubre algunas formas y no dice cuáles no, o declara una forma sin test
 - **ENTONCES** la revisión lo reporta
+
+### Requirement: Las reglas sobre controles activan la revisión de seguridad
+La revisión de seguridad DEBE (MUST) aplicarse también cuando el diff cambia reglas que exceptúan un control de seguridad, lanzan subagentes o declaran un control parcial, y sus hallazgos sobre esos criterios DEBEN (MUST) reportarse aunque parezcan endurecimiento.
+
+#### Scenario: Regla que deja omitir un control
+- **CUANDO** el diff solo agrega a un estándar que el agente puede omitir una comprobación de seguridad
+- **ENTONCES** se aplica la lente de seguridad

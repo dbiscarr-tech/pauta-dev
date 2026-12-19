@@ -452,7 +452,8 @@ test("the security criteria of RQ-032 are in the catalog and in the security rev
       "### Solo lectura de los subagentes", "tipo de agente de solo lectura",
       "### Controles de seguridad parciales", "enumera lo que no cubre",
     ]],
-    ["skills/revisar-cambio/SKILL.md", ["excepciones, solo lectura y controles parciales"]],
+    ["skills/revisar-cambio/SKILL.md", ["excepciones, solo lectura y controles parciales", "lancen subagentes o declaren un control parcial", "aunque parezcan endurecimiento"]],
+    ["global/METODO.md", ["rules that exempt a security control, launch subagents or declare a partial control"]],
   ];
   for (const [file, list] of anchors) {
     for (const anchor of list) assert.ok(read(file).includes(anchor), `${file} keeps "${anchor}"`);

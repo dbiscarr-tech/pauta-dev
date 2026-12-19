@@ -24,8 +24,12 @@
   - Evidencia: `src/content.test.ts`
 - [x] 3.2 `npm run check` en verde
   - Evidencia: `npm run check`: 263 de 263
-- [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
-- [ ] 3.5 `openspec validate --strict` y archivar el change
-- [ ] 3.6 RQ-032 en ✅
+- [x] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
+  - Evidencia: `review.md`: código `claude-sonnet-5-5` y seguridad `claude-opus-5-5` en contexto limpio; 8 hallazgos, todos corregidos (2 delegados, 6 con decisión del dueño)
+- [x] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+  - Evidencia: `env -i HOME=<desechable>`: `setup --agente claude-code --yes` escribe 38 archivos y `doctor` dice «Everything is up to date»
+- [x] 3.5 `openspec validate --strict` y archivar el change
+  - Evidencia: validación sin fallos; archivado en `openspec/changes/archive/2026-12-19-rq-032-estandares-seguridad-agentes`
+- [x] 3.6 RQ-032 en ✅
+  - Evidencia: `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #18`, `Closes #25` y `Closes #27`, y CI en verde
