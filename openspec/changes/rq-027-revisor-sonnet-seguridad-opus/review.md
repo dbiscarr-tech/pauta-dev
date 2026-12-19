@@ -13,9 +13,11 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
 | C1 · `skills/revisar-cambio/SKILL.md:35` «sin hallazgos duplicados» no dice qué fila queda si las dos lentes dan el mismo defecto. Escenario: código lo marca «delegable» y seguridad «espera al dueño»; la sesión conserva la de código y corrige sin el dueño (mismo defecto que S1) | Baja | espera al dueño | Pendiente |
-| C2 · `skills/revisar-cambio/SKILL.md:32` el «Encargo» no pide plazo ni cómo saber que terminó, que `METODO.md` y la spec exigen. Escenario: un agente que sigue la skill lanza el subagente sin plazo y no sabe cuándo revisarlo ni avisar | Baja | delegable | Pendiente |
+| C2 · `skills/revisar-cambio/SKILL.md:32` el «Encargo» no pide plazo ni cómo saber que terminó, que `METODO.md` y la spec exigen. Escenario: un agente que sigue la skill lanza el subagente sin plazo y no sabe cuándo revisarlo ni avisar | Baja | delegable | Corregido (delegado): el encargo pide plazo y aviso, commit `c745e52` |
 | C3 · `skills/revisar-cambio/SKILL.md:11` y `:31` «prefiere otro agente o modelo» choca con «lanza siempre `model: opus`». Escenario: el change lo implementó Opus; la seguridad corre con Opus, queda «parcial» y la skill no dice si pedir otro modelo | Info | espera al dueño | Pendiente |
-| C4 · `docs/REQUIREMENTS.md:33` RQ-027 sigue en 📋 y dice «Por resolver» algo que el `design.md` ya decidió. Escenario: quien lee la fila cree que no se ha empezado | Info | delegable | Pendiente |
+| C4 · `docs/REQUIREMENTS.md:33` RQ-027 sigue en 📋 y dice «Por resolver» algo que el `design.md` ya decidió. Escenario: quien lee la fila cree que no se ha empezado | Info | delegable | Corregido (delegado): fila en 🔨 con lo decidido, commit `c745e52` |
+
+Verificación tras lo delegado: `npm run check` en verde en `c745e52`.
 
 - **Descartados:** el delta de spec quita el orden de preferencia y el «no separar en diffs pequeños» (decisiones 2 y 5 del design); el título «Lentes en paralelo opcionales» quedó viejo sin cambiar el comportamiento; «One level» ya exceptúa las lentes; `auditar-normas` sigue informando «no» y «parcial»; no hay otro texto vigente que fije Opus como revisor. No recalculó las cifras de la evaluación ni corrió `check` completo.
 
