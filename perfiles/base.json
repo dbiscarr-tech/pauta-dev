@@ -13,5 +13,6 @@
     "revisar-cambio"
   ],
   "comandos": [],
-  "permisos": false
+  "permisos": false,
+  "subagentes": true
 }

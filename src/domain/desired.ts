@@ -133,6 +133,11 @@ export function buildDesiredFiles(input: DesiredInput): DesiredInstall {
       else add(path(destino), adapter.id, packageFile(source));
     }
 
+    if (profile.subagentes && adapter.subagentes) {
+      const { origen, destino } = adapter.subagentes;
+      addFolder(`agentes/${adapter.id}/${origen}`, path(destino), adapter.id);
+    }
+
     for (const notice of adapter.avisos ?? []) notices.push({ path: path(notice.si_existe), message: notice.mensaje });
   }
 

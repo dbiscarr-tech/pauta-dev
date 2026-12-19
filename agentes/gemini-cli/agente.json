@@ -16,6 +16,7 @@
     "origen": "ia_dev.toml",
     "destino": "{dir}/policies/ia_dev.toml"
   },
+  "subagentes": null,
   "fuentes": [
     "https://geminicli.com/docs/cli/gemini-md/",
     "https://geminicli.com/docs/cli/skills/",

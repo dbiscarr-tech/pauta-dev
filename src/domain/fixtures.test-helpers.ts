@@ -34,6 +34,7 @@ export const PERSONAL: ContentProfile = {
   skills: ["auditar-normas", "revisar-cambio"],
   comandos: ["document-feature"],
   permisos: true,
+  subagentes: true,
 };
 
 export const BASE: ContentProfile = {
@@ -45,6 +46,7 @@ export const BASE: ContentProfile = {
   skills: ["revisar-cambio"],
   comandos: [],
   permisos: false,
+  subagentes: false,
 };
 
 const POINTER = "Antes de cada tarea, lee y sigue las reglas globales de {completo}.";
@@ -58,6 +60,7 @@ export const ADAPTERS: Record<string, AgentAdapter> = {
     skills: "{dir}/skills",
     comandos: "{dir}/commands",
     permisos: null,
+    subagentes: null,
   },
   opencode: {
     id: "opencode",
@@ -67,6 +70,7 @@ export const ADAPTERS: Record<string, AgentAdapter> = {
     skills: "{dir}/skills",
     comandos: null,
     permisos: { origen: "opencode.jsonc", destino: "{dir}/opencode.jsonc" },
+    subagentes: null,
   },
   codex: {
     id: "codex",
@@ -76,6 +80,7 @@ export const ADAPTERS: Record<string, AgentAdapter> = {
     skills: "~/.agents/skills",
     comandos: null,
     permisos: null,
+    subagentes: null,
     avisos: [{ si_existe: "{dir}/AGENTS.override.md", mensaje: "Codex: AGENTS.override.md tapa a AGENTS.md." }],
   },
   "otro-agents": {
@@ -86,6 +91,7 @@ export const ADAPTERS: Record<string, AgentAdapter> = {
     skills: "~/.agents/skills",
     comandos: null,
     permisos: null,
+    subagentes: null,
   },
   cursor: {
     id: "cursor",
@@ -95,6 +101,7 @@ export const ADAPTERS: Record<string, AgentAdapter> = {
     skills: "{dir}/skills",
     comandos: null,
     permisos: null,
+    subagentes: null,
   },
   windsurf: {
     id: "windsurf",
@@ -109,6 +116,7 @@ export const ADAPTERS: Record<string, AgentAdapter> = {
     skills: "{dir}/skills",
     comandos: null,
     permisos: null,
+    subagentes: null,
   },
 };
 

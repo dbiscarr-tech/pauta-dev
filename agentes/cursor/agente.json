@@ -14,6 +14,7 @@
   "skills": "{dir}/skills",
   "comandos": null,
   "permisos": null,
+  "subagentes": null,
   "fuentes": [
     "https://cursor.com/docs/context/rules",
     "https://cursor.com/docs/context/skills"

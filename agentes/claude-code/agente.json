@@ -15,13 +15,18 @@
     "origen": "permisos/",
     "destino": "{dir}/skills/pauta-dev-permisos"
   },
+  "subagentes": {
+    "origen": "subagentes/",
+    "destino": "{dir}/agents"
+  },
   "fuentes": [
     "https://code.claude.com/docs/en/memory",
     "https://code.claude.com/docs/en/skills",
     "https://code.claude.com/docs/en/permissions",
     "https://code.claude.com/docs/en/plugins/loading",
-    "https://code.claude.com/docs/en/hooks"
+    "https://code.claude.com/docs/en/hooks",
+    "https://code.claude.com/docs/en/sub-agents"
   ],
-  "notas": "Lee ~/.claude/CLAUDE.md siempre, aunque el proyecto tenga AGENTS.md. Los comandos de ~/.claude/commands siguen funcionando (se unificaron con las skills). CLAUDE_CONFIG_DIR: verificado en el referente morluto/rea, no en la documentación oficial. Permisos: un plugin en {dir}/skills (se carga solo, sin tocar settings.json) con un hook PreToolUse; `onFailure` exige la 2.1.295; que el plugin se cargue desde CLAUDE_CONFIG_DIR se comprobó en la 2.1.353, no está documentado.",
+  "notas": "Lee ~/.claude/CLAUDE.md siempre, aunque el proyecto tenga AGENTS.md. Los comandos de ~/.claude/commands siguen funcionando (se unificaron con las skills). CLAUDE_CONFIG_DIR: verificado en el referente morluto/rea, no en la documentación oficial. Permisos: un plugin en {dir}/skills (se carga solo, sin tocar settings.json) con un hook PreToolUse; `onFailure` exige la 2.1.295; que el plugin se cargue desde CLAUDE_CONFIG_DIR se comprobó en la 2.1.353, no está documentado. Subagentes: definiciones en {dir}/agents; `autoCompactWindow` exige la 2.1.296 (antes se ignora).",
   "verificado": "2026-12-19"
 }

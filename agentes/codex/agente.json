@@ -15,6 +15,7 @@
     "origen": "ia_dev.rules",
     "destino": "{dir}/rules/ia_dev.rules"
   },
+  "subagentes": null,
   "avisos": [
     {
       "si_existe": "{dir}/AGENTS.override.md",

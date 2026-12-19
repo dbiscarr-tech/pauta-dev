@@ -43,6 +43,7 @@ The full list of conditions is the **Definition of done** in [`global/METODO.md`
 | `commands/` | Personal commands (`/document-feature`). | `~/.claude/commands/` |
 | `agentes/<id>/agente.json` | Adapter per agent: where it reads rules, skills and commands, and its official sources with the verification date. | (read by the installer) |
 | `agentes/…` permission files | The permissions policy for Claude Code (`permisos/`, a plugin with a hook), Codex (`ia_dev.rules`), Gemini CLI (`ia_dev.toml`) and opencode (`opencode.jsonc`). | each agent's config folder |
+| `agentes/claude-code/subagentes/` | Subagent definitions `pauta-revisor` (no file editing) and `pauta-implementador`, with their tools, model and effort, in both profiles. Claude Code only. | `~/.claude/agents/` |
 | `perfiles/` | What each profile installs. | (read by the installer) |
 | `src/` | The installer (Node.js 24 and TypeScript). | package `pauta-dev` |
 | `docs/` | The method, the modules, the dependencies and how to use everything. | (read only) |
@@ -147,7 +148,7 @@ Standards and products are installed once, in `~/.claude/standards` and `~/.clau
 
 To add a new agent:
 1. Find in its official documentation where it reads its global rules, its skills and its configuration, and which variable changes its directory.
-2. Create `agentes/<id>/agente.json` with those paths, the sources and the verification date, and its permissions file if it has one. Add the `id` to the list in `src/content.test.ts`.
+2. Create `agentes/<id>/agente.json` with those paths, the sources and the verification date, and its permissions file if it has one; declare `subagentes` (`null`, or the folder with its definitions and where they go). Add the `id` to the list in `src/content.test.ts`.
 3. Permissions: the policy in "Agent permissions" (confirm `git push`, `gh` commands that write and `kill`; deny `git push --force` and `rm -rf`; let it read `~/.claude/`). If the agent reads it from its own file, install it with `permisos` in its `agente.json`; if it shares a file with the user's settings, leave it to configure by hand and document it here.
 4. Test with `node dist/cli.js setup --agente <id> --dry-run`, then install it; check that the agent loads the rules and all the skills.
 5. Test it by taking a change halfway through.

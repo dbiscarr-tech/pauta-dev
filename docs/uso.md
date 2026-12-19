@@ -36,8 +36,8 @@ CODEX_HOME=~/.codex-cliente ia_dev setup --agente codex
 
 | Perfil | Instala |
 | --- | --- |
-| `personal` | Reglas globales, estándares, productos, las 8 skills, `/document-feature` y permisos. |
-| `base` | El método (`METODO.md`), los estándares y 6 skills genéricas (`analizar-ux`, `disenar-interfaz`, `documentar-entrega`, `evaluar-estandares`, `recorrido-arquitectura`, `revisar-cambio`); sin preferencias personales ni modelo de venta. |
+| `personal` | Reglas globales, estándares, productos, las 8 skills, `/document-feature`, permisos y las definiciones de subagentes (solo Claude Code, en `agents/`). |
+| `base` | El método (`METODO.md`), los estándares y 6 skills genéricas (`analizar-ux`, `disenar-interfaz`, `documentar-entrega`, `evaluar-estandares`, `recorrido-arquitectura`, `revisar-cambio`); sin preferencias personales ni modelo de venta. También instala las definiciones de subagentes (solo Claude Code). |
 
 El modelo de venta (`products/`) no viaja en el paquete de npm: con `npx pauta-dev`, el perfil `personal` instala todo lo demás y avisa que faltan los productos. Para instalarlos hay que correr `setup` desde un clon.
 

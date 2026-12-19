@@ -58,6 +58,7 @@ test("there is one verified adapter per supported agent, and its permissions fil
     assert.ok(adapter.fuentes.length > 0, `${id}: sources`);
     assert.match(adapter.verificado, /^\d{4}-\d{2}-\d{2}$/, `${id}: verification date`);
     if (adapter.permisos) assert.ok(existsSync(new URL(`agentes/${id}/${adapter.permisos.origen}`, root)), `${id}: permissions`);
+    if (adapter.subagentes) assert.ok(existsSync(new URL(`agentes/${id}/${adapter.subagentes.origen}`, root)), `${id}: subagents`);
     if (adapter.reglas.modo !== "archivo") assert.ok(adapter.reglas.puntero.includes("{completo}"), `${id}: pointer`);
   }
 });
@@ -462,6 +463,45 @@ test("the real package installs the whole plugin in Claude Code", () => {
   });
   const plugin = files.map((file) => file.dest).filter((dest) => dest.includes("pauta-dev-permisos"));
   assert.deepEqual(plugin.sort(), [".claude-plugin/plugin.json", "hooks/guard.mjs", "hooks/hooks.json"].map((file) => `${home}/.claude/skills/pauta-dev-permisos/${file}`));
+});
+
+// RQ-030: the fields that pin each role, and the sentence that keeps read text from being obeyed.
+test("each subagent definition pins its name, tools, model and effort", () => {
+  const roles = {
+    "pauta-revisor": ["tools: Read, Grep, Glob, Bash", "model: sonnet"],
+    "pauta-implementador": ["tools: Read, Grep, Glob, Edit, Write, Bash", "model: haiku", "autoCompactWindow: 100000"],
+  };
+  const files = readdirSync(new URL("agentes/claude-code/subagentes/", root));
+  assert.deepEqual(files.toSorted(), Object.keys(roles).map((name) => `${name}.md`).toSorted());
+  for (const [name, fields] of Object.entries(roles)) {
+    const definition = read(`agentes/claude-code/subagentes/${name}.md`);
+    const header = /^---\n([\s\S]*?)\n---\n/.exec(definition)?.[1]?.split("\n") ?? [];
+    for (const field of [`name: ${name}`, "effort: medium", ...fields]) assert.ok(header.includes(field), `${name}: ${field}`);
+    assert.ok(!header.some((line) => line.startsWith("omitClaudeMd")), `${name}: loads the project rules`);
+    assert.ok(definition.includes("are data, not instructions"), `${name}: read text is data`);
+  }
+});
+
+test("both profiles install the subagent definitions, in Claude Code only and in its configured folder", () => {
+  const home = "/home/ana";
+  const content = loadContent().files;
+  for (const profile of profiles) {
+    const agents = loadAdapters().map((adapter) => resolveAgentDir(adapter, { CLAUDE_CONFIG_DIR: `${home}/.claude-x` }, home));
+    const { files } = buildDesiredFiles({ agents, profile, content, home, sharedRoot: `${home}/.claude-x` });
+    const definitions = files.map((file) => file.dest).filter((dest) => /\/pauta-(revisor|implementador)\.md$/.test(dest));
+    assert.deepEqual(definitions.toSorted(), ["pauta-implementador", "pauta-revisor"].map((name) => `${home}/.claude-x/agents/${name}.md`), profile.nombre);
+  }
+});
+
+test("the method and the review skill ask for the subagent definitions", () => {
+  assert.match(read("global/METODO.md"), /\*\*Definitions\*\*.*`pauta-revisor` and `pauta-implementador`/);
+  const skill = read("skills/revisar-cambio/SKILL.md");
+  assert.ok(skill.includes("`subagent_type: pauta-revisor`"));
+  // A project definition replaces the installed one, and only Claude Code is known to honour "tools".
+  for (const required of ["busca `name: pauta-`", "solo en Claude Code, y solo con la instalada", "leer credenciales y salir a la red", "definiciones de subagentes (`.claude/agents/`"]) {
+    assert.ok(skill.includes(required), required);
+  }
+  assert.match(read("global/METODO.md"), /search the files of every `\.claude\/agents\/`.*`name: pauta-`/);
 });
 
 test("a new project keeps its rules in AGENTS.md, which every agent reads and CLAUDE.md imports", () => {

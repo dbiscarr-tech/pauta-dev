@@ -15,6 +15,7 @@ function adapter(directorio: AgentAdapter["directorio"]): AgentAdapter {
     skills: "{dir}/skills",
     comandos: null,
     permisos: null,
+    subagentes: null,
   };
 }
 
