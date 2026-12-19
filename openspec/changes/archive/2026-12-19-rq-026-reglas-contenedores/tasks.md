@@ -35,4 +35,5 @@
   - Evidencia: validación sin fallos; spec `infrastructure-standards` con su `## Purpose`
 - [x] 4.6 RQ-026 en ✅
   - Evidencia: `docs/REQUIREMENTS.md`
-- [ ] 4.7 PR con `Closes #15` y CI en verde
+- [x] 4.7 PR con `Closes #15` y CI en verde
+  - Evidencia: PR #17, CI en verde
