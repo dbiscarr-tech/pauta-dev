@@ -21,17 +21,17 @@ El porqué de estas reglas, con lo que se midió: `docs/evaluacion-contenedores.
 - Verificación: el CI informa el tamaño en cada construcción (no bloquea); en el contenido de la imagen no hay nada de lo anterior
 
 ### Imagen base
-- Estándar: imagen oficial de una versión LTS, fijada por versión y digest, con actualización automática (Dependabot `docker` o Renovate) · Estado: adoptado (2026-12-19)
+- Estándar: imagen oficial de una versión con soporte (LTS donde la hay), fijada por versión y digest, con actualización automática (Dependabot `docker` o Renovate) · Estado: adoptado (2026-12-19)
 - Cuándo se exige: la misma condición de la construcción
 - Descartado: etiqueta flotante; digest sin actualización automática (deja de recibir parches); Alpine en Node (sus binarios `musl` son «Experimental» según `docker-node`), salvo necesidad medida de tamaño y dependencias nativas probadas
-- Implementación: un binario estático va sobre una base vacía o sin distribución, con los certificados raíz; lo que necesita runtime (Node, Python), sobre la variante Debian `slim`. Las imágenes endurecidas o sin distribución para runtimes quedan en evaluación. La base va escrita entera en la línea `FROM`, con etiqueta y digest: Dependabot no actualiza la que llega por un `ARG`
+- Implementación: un binario estático va sobre una base vacía o sin distribución, con los certificados raíz; lo que necesita runtime (Node, Python), sobre la variante Debian `slim`. Las imágenes endurecidas o sin distribución para runtimes quedan en evaluación. La base va escrita entera en la línea `FROM`, con etiqueta y digest: Dependabot no actualiza la que llega por un `ARG`. La base vacía o sin distribución de un binario estático cumple la regla. Con una base de un producto de terceros (excepción por ahora, 2026-12-19) vale la imagen que publica el fabricante, con etiqueta, digest y actualización automática
 - Verificación: cada `FROM` que trae una imagen de un registro lleva digest (no aplica a `scratch` ni a una etapa anterior) y la actualización automática del repositorio alcanza a todas las bases
 
 ### Verificación de la imagen
 - Estándar: escaneo con Trivy en el CI · Estado: adoptado (2026-12-19)
 - Cuándo se exige: imagen que se despliega; se escanea cada vez que se construye: en los PR que tocan el `Dockerfile`, las dependencias o la base, en cada release y en una reconstrucción semanal
 - Descartado: fallar por vulnerabilidades sin arreglo (bloquea sin que haya qué hacer)
-- Implementación: el CI construye la imagen; falla con vulnerabilidades altas o críticas que ya tienen arreglo y revisa la configuración del `Dockerfile`. La reconstrucción semanal corre aunque el código no cambie, sin caché y con `--pull`, para tomar parches. Una excepción lleva motivo y fecha de vencimiento. Trivy y sus acciones se fijan por digest o SHA (en marzo de 2026 se publicaron versiones maliciosas)
+- Implementación: el CI construye la imagen; falla con vulnerabilidades altas o críticas que ya tienen arreglo y revisa la configuración del `Dockerfile`. La reconstrucción semanal corre aunque el código no cambie, sin caché: vuelve a escanear y toma los parches de los paquetes que instala el `Dockerfile`. Con el digest fijado, los parches de la base llegan solo por el PR de actualización automática. La reconstrucción semanal no publica: los arreglos salen por el release normal. Una excepción lleva motivo, fecha de vencimiento y la aprobación del dueño, anotada en el PR; el agente no la agrega por su cuenta. Trivy y sus acciones se fijan por digest o SHA (en marzo de 2026 se publicaron versiones maliciosas)
 - Verificación: el job existe en el CI del proyecto y está en verde
 
 ### Ejecución del contenedor

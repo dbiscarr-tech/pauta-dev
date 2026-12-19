@@ -27,8 +27,10 @@
   - Evidencia: `src/content.test.ts`
 - [x] 4.2 `npm run check` en verde
   - Evidencia: `npm run check`: 249 de 249
-- [ ] 4.3 `/revisar-cambio` (código y seguridad) por un agente o modelo distinto
-- [ ] 4.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+- [x] 4.3 `/revisar-cambio` (código y seguridad) por un agente o modelo distinto
+  - Evidencia: `review.md`: subagente Claude Opus 5.5 en contexto limpio; 6 hallazgos, 3 corregidos (delegados) y 3 con decisión de Diego
+- [x] 4.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+  - Evidencia: `env -i HOME=<desechable>`: `setup --agente claude-code --yes` crea `standards/infrastructure.md` y `doctor` dice «Everything is up to date»
 - [ ] 4.5 `openspec validate --strict` y archivar el change
 - [ ] 4.6 RQ-026 en ✅
 - [ ] 4.7 PR con `Closes #15` y CI en verde

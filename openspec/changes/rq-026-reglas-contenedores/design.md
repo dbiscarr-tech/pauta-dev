@@ -12,7 +12,7 @@ El catálogo solo dice que la app corre en Docker con salida `standalone` (`stan
 - **Un solo archivo, `standards/infrastructure.md`,** con la sección «Contenedores». Se divide solo si crece.
 - **Un solo escáner, Trivy,** que ya se usa en otro proyecto propio y cubre imagen y configuración; no se agrega un linter aparte. En marzo de 2026 publicaron versiones maliciosas de Trivy y de sus acciones: se fija por digest o SHA, igual que cualquier otra acción o imagen del CI.
 
-- **Cambios tras el contraste (Diego, 2026-12-19):** con una base de un producto de terceros, la regla de release se exige solo a lo que agrega el `Dockerfile` (excepción por ahora); la imagen se reconstruye cada semana y se escanea en cada construcción; la base va literal en `FROM`, porque Dependabot no resuelve un `ARG` (según issues y PR de otros proyectos, no su documentación oficial). Las entradas vigentes son las de `standards/infrastructure.md`; las de abajo son el borrador aprobado.
+- **Cambios tras el contraste (Diego, 2026-12-19):** con una base de un producto de terceros, la regla de release se exige solo a lo que agrega el `Dockerfile` (excepción por ahora); la imagen se reconstruye cada semana y se escanea en cada construcción; la base va literal en `FROM`, porque Dependabot no resuelve un `ARG` (según issues y PR de otros proyectos, no su documentación oficial). Tras la revisión, Diego aprobó extender la excepción a la imagen base, que la reconstrucción semanal no publique y que toda excepción al escaneo lleve su aprobación. Las entradas vigentes son las de `standards/infrastructure.md`; las de abajo son el borrador aprobado.
 
 ## Arquitectura
 
