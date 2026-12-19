@@ -131,7 +131,7 @@ Only Claude Code has been used with this method. The other columns come from eac
 
 | | Claude Code | opencode | Codex | Gemini CLI | Cursor ¹ | Copilot CLI | Windsurf ² |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Rules and catalog | yes | yes | yes | yes | alternative: paste a pointer by hand | yes | alternative: pointer to the full copy |
+| Rules and catalog | yes | yes | yes | yes; project rules need `context.fileName` ³ | alternative: paste a pointer by hand | yes | alternative: pointer to the full copy |
 | Skills | yes | yes | yes | yes | yes | yes | yes |
 | Subagents with their own model | yes, with `pauta-*` installed | supported, `pauta-*` not installed | supported, `pauta-*` not installed | supported, `pauta-*` not installed | supported, `pauta-*` not installed | supported, `pauta-*` not installed | supported (experimental), `pauta-*` not installed |
 | Read-only reviewer | partial: the shell stays | alternative: by permissions | no: inherits the sandbox | alternative: by tool list | alternative: `readonly` | alternative: by tool list | alternative: by tool list |
@@ -139,9 +139,11 @@ Only Claude Code has been used with this method. The other columns come from eac
 | Permissions installed | yes | yes | yes | yes | no: by hand | no: by hand | no: by hand |
 | Session audit (`/auditar-normas`) | yes | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only | no: git and GitHub only |
 
-Without a browser, the screen walkthrough is not done and the agent says so. Without a clean context for review, the rules for a non-independent review apply.
+Only Claude Code gets a reviewer definition installed: in the others, read-only is a rule of conduct unless you create such an agent yourself (the table shows how each one could restrict it).
 
-¹ cursor.com redirects its documentation to docs.grok.com; those pages are the source. ² Devin Local, the successor in its documentation.
+Without a browser, `/disenar-interfaz` does not walk the screens, and the test in the running app is not skipped: the owner runs it. Without a clean context for review, the rules for a non-independent review apply.
+
+¹ cursor.com redirects its documentation to docs.grok.com; those pages are the source. ² Devin Local, the successor in its documentation. ³ Gemini CLI reads `GEMINI.md`; `/nuevo-proyecto` adds `AGENTS.md` in `.gemini/settings.json`, and in an existing project you add it yourself.
 
 ### Agent permissions
 

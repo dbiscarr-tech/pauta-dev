@@ -21,6 +21,7 @@ Crea (o completa) la estructura estándar de un proyecto de Diego. Las plantilla
 2. **Git:** si no hay `.git`, correr `git init -b main`.
 3. **OpenSpec:** si no existe `openspec/`, correr `openspec init --tools <agentes> --language es --no-animation` en la carpeta, con los agentes que Diego usa (si no dice otra cosa, `--tools claude,codex`; también `opencode`, `gemini`, `cursor`, `github-copilot` y `devin`; la lista vigente, en `openspec init --help`). Eso crea `openspec/`, las skills y comandos `/opsx:*` en `.claude/` (Claude Code) y las skills en la carpeta de cada uno de los otros (p. ej. `.agents/skills/` de Codex). Luego **reemplazar** `openspec/config.yaml` recién creado por `plantillas/config.yaml`.
    - Si `openspec/` ya existía, no tocar su `config.yaml`. Si le faltan las skills de alguno de los agentes que Diego usa (p. ej. `.agents/skills/openspec-*` de Codex), correr `openspec init` solo con los que faltan (p. ej. `openspec init --tools codex --no-animation`; sin `--language`: con `config.yaml` existente falla).
+   - Si Gemini CLI está entre los agentes y no existe `.gemini/settings.json`, crearlo con `{"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}}` (sin eso no lee `AGENTS.md`); si ya existe, no tocarlo y avisarlo al final.
 4. **Archivos desde las plantillas**, reemplazando `{{NOMBRE}}`, `{{DESCRIPCION}}`, `{{STACK}}` y `{{FECHA}}` (fecha de hoy, AAAA-MM-DD):
    - `plantillas/AGENTS.md` → `AGENTS.md` (las reglas del proyecto, para todos los agentes)
    - `plantillas/CLAUDE.md` → `CLAUDE.md` (solo importa `AGENTS.md`)

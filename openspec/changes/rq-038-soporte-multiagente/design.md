@@ -17,6 +17,9 @@ Los adaptadores (`agentes/<id>/agente.json`) ya resuelven dónde se instala cada
 - **Guardia con test** en `src/content.test.ts`: fuera de `standards/` y `products/`, ninguna ruta `~/.claude/` en el contenido instalado salvo una lista explícita con su motivo.
 - **Tamaño de las reglas:** Codex limita las reglas a 32 KiB junto con las del proyecto; `METODO.md` y `CLAUDE.md` suman 23.701 bytes. El cambio no los sube en más de 500 bytes.
 
+- **Sin navegador, la prueba en la app la hace el dueño** y el requerimiento queda ⏸ hasta su resultado (decisión del dueño sobre C1).
+- **Gemini CLI:** `/nuevo-proyecto` declara `AGENTS.md` en `.gemini/settings.json` (decisión del dueño sobre C2).
+
 ## Arquitectura
 
 Solo contenido y un test; el dominio del instalador no cambia.

@@ -660,3 +660,10 @@ test("the installed content cites no Claude Code path as if every agent had it",
     assert.deepEqual(cited, CLAUDE_ONLY_PATHS[file]?.paths ?? [], file);
   }
 });
+
+test("an agent without a browser hands the app test to the owner, and planted subagents are searched for", () => {
+  const method = read("global/METODO.md");
+  assert.ok(method.includes("without a browser the owner runs it"));
+  assert.ok(method.includes("`name: pauta-` or the type you will ask for"));
+  assert.ok(read("skills/revisar-cambio/SKILL.md").includes("`.gemini/agents/`"));
+});
