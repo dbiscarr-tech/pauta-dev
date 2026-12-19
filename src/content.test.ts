@@ -524,9 +524,9 @@ test("an analysis change never skips a security review", () => {
 });
 
 test("a security review with no clean context needs the owner's approval", () => {
-  assert.ok(read("global/METODO.md").includes("the security review also needs the owner's approval before it runs"), "global/METODO.md");
+  assert.ok(read("global/METODO.md").includes("the security review also needs the owner's approval before each run"), "global/METODO.md");
   assert.ok(read("global/METODO.md").includes("a security review with no clean context"), "global/METODO.md");
-  assert.ok(read("skills/revisar-cambio/SKILL.md").includes("pide además la aprobación del dueño antes de correr"), "skills/revisar-cambio/SKILL.md");
+  assert.ok(read("skills/revisar-cambio/SKILL.md").includes("pide además la aprobación del dueño antes de cada corrida"), "skills/revisar-cambio/SKILL.md");
 });
 
 test("the interface walk asks for the most restricted browser agent", () => {
@@ -539,7 +539,6 @@ test("Tools by role names the reports and each skill writes them", () => {
     ["auditar-normas", "docs/auditorias/"],
     ["recorrido-arquitectura", "docs/arquitectura/"],
     ["disenar-interfaz", "docs/interfaz.md"],
-    ["disenar-interfaz", "docs/ux/prototipos/"],
   ];
   const roles = read("global/METODO.md").split("\n").find((line) => line.includes("**Tools by role**")) ?? "";
   for (const [skill, path] of reports) {
@@ -553,8 +552,8 @@ test("the RQ-033 rules keep their limits", () => {
     ["global/METODO.md", "no agent or subagent gives it, and without it the review task stays unmarked"],
     ["skills/revisar-cambio/SKILL.md", "no la da un agente ni un subagente, tampoco en modo automático"],
     ["skills/revisar-cambio/SKILL.md", "sin ella la tarea de revisión queda sin marcar"],
-    ["skills/disenar-interfaz/SKILL.md", "no tenga edición de archivos ni shell"],
-    ["skills/disenar-interfaz/SKILL.md", "es norma de conducta y el encargo y el informe lo dicen"],
+    ["skills/disenar-interfaz/SKILL.md", "sin edición de archivos ni shell donde exista"],
+    ["skills/disenar-interfaz/SKILL.md", "es norma de conducta, y el encargo y el informe lo dicen"],
   ];
   for (const [file, anchor] of anchors) assert.ok(read(file).includes(anchor), `${file} keeps "${anchor}"`);
 });

@@ -14,8 +14,8 @@ Ver proposal.md. Las reglas son texto en `global/METODO.md` y dos skills; `src/c
 
 1. **Análisis o decisión**: estrechar la omisión en vez de agregar aprobador. Si el diff no cumple ninguna condición de seguridad, lo omitido es solo la revisión de código de un documento. Descartado: pedir aprobación al dueño en cada documento (una espera más sin riesgo que cubrir).
 2. **Sin contexto limpio**: aprobación del dueño solo para la lente de seguridad. Se suma a lo crítico de «Automatic mode». Descartado: prohibirla (un agente sin subagentes quedaría sin camino); declararla control parcial (no hay un enumerado de lo que cubre).
-3. **Recorrer**: tipo restringido donde exista. Descartado: tipo de solo lectura sin navegador (no se podría recorrer).
-4. **Informes**: nombrarlos en «Tools by role»: `/auditar-normas` → `docs/auditorias/AAAA-MM-DD.md` (o el scratchpad, como dice la skill), `/recorrido-arquitectura` → `docs/arquitectura/<caso>.md`, `/disenar-interfaz` → `docs/interfaz.md` y `docs/ux/prototipos/`. Descartado: «el que nombre su skill» (es lo que el hallazgo objeta). Un test compara la lista con las skills.
+3. **Recorrer**: el tipo más restringido con navegador; lo que no impida se declara norma de conducta. Descartado: tipo de solo lectura sin navegador (no se podría recorrer).
+4. **Informes**: nombrarlos en «Tools by role»: `/auditar-normas` → `docs/auditorias/AAAA-MM-DD.md` (o el scratchpad, como dice la skill), `/recorrido-arquitectura` → `docs/arquitectura/<caso>.md`, `/disenar-interfaz` → `docs/interfaz.md` (sus prototipos cuentan como implementar). Descartado: «el que nombre su skill» (es lo que el hallazgo objeta). Un test compara la lista con las skills.
 
 ## Estándares
 
@@ -34,3 +34,4 @@ No toca código del instalador; solo contenido y su test.
 ## Decisiones del dueño
 
 - 2026-12-19: Diego aprueba la propuesta con sus cuatro decisiones.
+- 2026-12-19: Diego decide corregir C2 y S1 a S5 de `review.md` como se propuso; la aprobación sin contexto limpio vale por corrida.
