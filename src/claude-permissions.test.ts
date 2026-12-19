@@ -1,0 +1,85 @@
+// RQ-029: runs the hook that `ia_dev setup` installs in Claude Code, as Claude Code does (JSON on stdin).
+import { strict as assert } from "node:assert";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const plugin = new URL("../agentes/claude-code/permisos/", import.meta.url);
+const guard = fileURLToPath(new URL("hooks/guard.mjs", plugin));
+
+const run = (input: string) => spawnSync(process.execPath, [guard], { input, encoding: "utf8" });
+
+function decision(command: string): string {
+  const result = run(JSON.stringify({ tool_name: "Bash", tool_input: { command } }));
+  assert.equal(result.status, 0, result.stderr);
+  if (result.stdout === "") return "none";
+  const output = JSON.parse(result.stdout) as { hookSpecificOutput: { permissionDecision: string } };
+  return output.hookSpecificOutput.permissionDecision;
+}
+
+const CASES: Record<string, string[]> = {
+  ask: [
+    "git commit -m x",
+    "git push origin main",
+    "git -C ../otro push",
+    "git -c user.name=x --no-pager commit",
+    "npm test && git commit -m x",
+    "npm test; gh pr list",
+    "echo x | xargs kill",
+    "GIT_TRACE=1 git push",
+    "timeout 30 git push",
+    "/usr/bin/git push",
+    "(cd sub && git commit -m x)",
+    "if true; then pkill node; fi",
+    "echo \"$(gh api user)\"",
+    "git commit -m \"$(cat <<'EOF'\ndon't run rm -rf here (yet)\nEOF\n)\"",
+    "git push --follow-tags",
+    "killall node",
+  ],
+  deny: [
+    "git push --force",
+    "git push -f origin main",
+    "git push origin main --force-with-lease",
+    "git -C ../otro push -uf origin x",
+    "git commit -m x && git push -f",
+    "rm -rf build",
+    "rm -fr build",
+    "rm -r -f build",
+    "cd x\nrm -Rf build",
+    "echo `rm -rf build`",
+    "sudo rm --recursive --force build",
+  ],
+  none: [
+    "git status",
+    "git log --grep 'git push'",
+    "echo \"git push --force\"",
+    "echo hola # rm -rf build",
+    "cat <<EOF > notas.txt\nrm -rf build\nEOF",
+    "rm -r build",
+    "rm -f a.txt",
+    "rm -- -rf",
+    "ls 2>&1",
+    "",
+  ],
+};
+
+for (const [expected, commands] of Object.entries(CASES)) {
+  test(`the hook answers ${expected}`, () => {
+    for (const command of commands) assert.equal(decision(command), expected, JSON.stringify(command));
+  });
+}
+
+test("the hook fails on input it cannot read, so Claude Code blocks the command", () => {
+  assert.notEqual(run("no es json").status, 0);
+});
+
+test("the plugin runs that script on Bash and blocks when it fails", () => {
+  const config = JSON.parse(readFileSync(new URL("hooks/hooks.json", plugin), "utf8")) as {
+    hooks: { PreToolUse: Array<{ matcher: string; hooks: Array<{ args: string[]; onFailure: string }> }> };
+  };
+  const [entry] = config.hooks.PreToolUse;
+  assert.equal(entry?.matcher, "Bash");
+  assert.deepEqual(entry?.hooks[0]?.args, ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"]);
+  assert.equal(entry?.hooks[0]?.onFailure, "block");
+});

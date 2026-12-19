@@ -30,7 +30,7 @@ export default defineConfig([
   {
     // Templates copied into other projects: plain JavaScript outside tsconfig, so type-aware rules cannot
     // run on them. Only the type-checked rules are turned off; the non-typed recommended rules still apply.
-    files: ["skills/**/*.mjs"],
+    files: ["skills/**/*.mjs", "agentes/**/*.mjs"],
     extends: [tseslint.configs.disableTypeChecked],
     languageOptions: { parserOptions: { projectService: false } },
     // disableTypeChecked also drops these base-rule equivalents; keep the ones that need no types.

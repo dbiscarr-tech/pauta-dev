@@ -1,7 +1,7 @@
 ## 1. Hook
 
-- [ ] 1.1 Tests y `agentes/claude-code/permisos/hooks/guard.mjs`: decide deny, ask o nada según la política y los casos de la spec
-- [ ] 1.2 `plugin.json` y `hooks.json` del plugin
+- [x] 1.1 Tests y `agentes/claude-code/permisos/hooks/guard.mjs`: decide deny, ask o nada según la política y los casos de la spec — `node --test src/claude-permissions.test.ts`: 5 tests en verde
+- [x] 1.2 `plugin.json` y `hooks.json` del plugin — test «the plugin runs that script on Bash and blocks when it fails»
 
 ## 2. Instalador
 
