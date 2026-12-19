@@ -427,3 +427,16 @@ test("every item of the OpenSpec configurations stays a string", () => {
     assert.deepEqual(broken, [], path);
   }
 });
+
+test("completing a folder, the other skills and the CLAUDE.md template keep the AGENTS.md convention", () => {
+  const skill = read("skills/nuevo-proyecto/SKILL.md");
+  assert.ok(skill.includes("**al final** del `AGENTS.md`"));
+  assert.ok(skill.includes("no crear ni cambiar `AGENTS.md` ni `CLAUDE.md`"));
+  for (const path of [
+    "skills/revisar-cambio/SKILL.md", "skills/auditar-normas/SKILL.md", "skills/recorrido-arquitectura/SKILL.md",
+    "skills/documentar-entrega/SKILL.md", "commands/document-feature.md", "standards/README.md",
+  ]) {
+    assert.ok(read(path).includes("AGENTS.md"), path);
+  }
+  assert.doesNotMatch(read("skills/nuevo-proyecto/plantillas/CLAUDE.md"), /^## /m, "it does not repeat the rules");
+});

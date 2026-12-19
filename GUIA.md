@@ -47,9 +47,10 @@ Un proyecto con solo `CLAUDE.md` sigue funcionando con Claude Code. Para que otr
 
 1. Mueve el contenido de `CLAUDE.md` a `AGENTS.md`. Si ya había un `AGENTS.md` (p. ej. el que escribe Next.js), agrégalo al final, sin tocar lo que hay, y quita la línea `@AGENTS.md` que traigas.
 2. Deja `CLAUDE.md` como `plantillas/CLAUDE.md`: importa `AGENTS.md` y suma solo lo propio de Claude Code.
-3. Corre `openspec init --tools codex` (sin `--language`: falla si ya hay `config.yaml`, y no lo cambia).
+3. Cambia las rutas `~/.claude/…` del texto movido por «las reglas globales del agente», `standards/…` o `products/…`: el archivo lo leen todos los agentes.
+4. Corre `openspec init --tools codex`. No agregues `--language`: con un `config.yaml` existente, falla. Sin él, no cambia la configuración.
 
-Codex deja de leer al llegar a 32 KiB entre las reglas globales y las del proyecto (quedan unos 10 KB para el proyecto). Si `AGENTS.md` es más largo, acórtalo o sube `project_doc_max_bytes` en la configuración de Codex.
+Según su documentación (sin probar aquí), Codex deja de leer al llegar a 32 KiB entre las reglas globales y las del proyecto (quedan unos 10 KB para el proyecto). Si `AGENTS.md` es más largo, acórtalo o sube `project_doc_max_bytes` en la configuración de Codex.
 
 ## 3. Flujo de trabajo en cada proyecto (con OpenSpec)
 

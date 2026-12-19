@@ -25,5 +25,5 @@ RQ-028 (#19): el método promete que cualquier agente retoma un change, pero `/n
 
 ## Impact
 
-- `skills/nuevo-proyecto/` (skill y plantillas), `global/METODO.md`, las skills que leen las reglas del proyecto, `GUIA.md`, `README.md`, `docs/metodologia.md`, `src/content.test.ts`, y en este repositorio `AGENTS.md`, `CLAUDE.md` y `.agents/skills/`.
+- `skills/nuevo-proyecto/` (skill y plantillas), `global/METODO.md`, las skills que leen las reglas del proyecto, `GUIA.md`, `standards/README.md`, `docs/metodologia.md`, `src/content.test.ts`, y en este repositorio `AGENTS.md`, `CLAUDE.md` y `.agents/skills/`.
 - Sin cambios en el instalador. Necesidades: entrega e integraciones (reglas y skills para agentes de código).
