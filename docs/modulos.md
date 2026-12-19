@@ -39,7 +39,7 @@ Cada entrada sigue el formato de `standards/README.md`: estándar, estado (adopt
 
 | Skill | Para qué |
 | --- | --- |
-| `/nuevo-proyecto` | Crea un proyecto en `~/Proyectos` con git, OpenSpec en español, `CLAUDE.md`, README y descubrimiento (incluye `plantillas/`). |
+| `/nuevo-proyecto` | Crea un proyecto en `~/Proyectos` con git, OpenSpec en español, `AGENTS.md` y `CLAUDE.md`, README y descubrimiento (incluye `plantillas/`). |
 | `/evaluar-estandares` | Busca el estándar de una necesidad y, si no existe, investiga y recomienda opciones. No escribe el catálogo. |
 | `/recorrido-arquitectura` | Analiza un caso de uso de punta a punta y lo contrasta con las reglas de arquitectura. No modifica código. |
 | `/analizar-ux` | Analiza la experiencia de uso y la carga cognitiva de un change con pantallas y entrega el borrador de la sección «Experiencia de uso». No modifica nada. |
@@ -92,6 +92,6 @@ Agentes con límites propios (Cursor, Windsurf) reciben un *puntero* corto a las
 | Carpeta | Contenido |
 | --- | --- |
 | `openspec/` | Config, specs vivas (una por capacidad, en `openspec/specs/`) y changes de este repositorio. No se publica en el paquete. |
-| `.claude/` | Skills y comandos de OpenSpec para este repositorio. No se publica. |
+| `.claude/`, `.agents/` | Skills y comandos de OpenSpec para este repositorio. No se publican. |
 | `docs/` | Descubrimiento, requerimientos, decisiones, informes de pilotos y evaluaciones, y esta documentación. |
 | `.github/` | CI, release, Dependabot y plantilla de PR. |

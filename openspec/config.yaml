@@ -1,6 +1,6 @@
 schema: spec-driven
 
-# The context and rules below are shown to the AI when it creates artifacts. The full conventions are in CLAUDE.md, the agent's global rules and standards/ (this repository is its source).
+# The context and rules below are shown to the AI when it creates artifacts. The full conventions are in AGENTS.md, the agent's global rules and standards/ (this repository is its source).
 context: |
   Proyecto: pauta-dev. Fuente única de las reglas, los estándares y las skills de Diego para sus agentes de código, con el instalador que los deja disponibles en cada agente.
 
@@ -47,7 +47,7 @@ rules:
 operations:
   apply:
     guidance:
-      - Seguir CLAUDE.md (rama por requerimiento, tests, nada de commits a main).
+      - Seguir AGENTS.md (rama por requerimiento, tests, nada de commits a main).
       - Marcar cada tarea al completarla, con su evidencia, y commitearla en ese momento («Workflow» de las reglas globales del agente).
       - Al empezar a aplicar (solo la sesión principal), leer solo `modelSettings.<modelo>.autoCompactWindow` de los ajustes del agente; si existe y no es `auto`, avisar al dueño y sugerir `/autocompact auto`; si falta o no se puede leer, no decir nada; no cambiarlo («Model» de las reglas globales del agente).
   archive:

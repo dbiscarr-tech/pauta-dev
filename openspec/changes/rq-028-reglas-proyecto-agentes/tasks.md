@@ -12,9 +12,9 @@
 
 ## 3. Este repositorio y documentación
 
-- [ ] 3.1 Reglas de este repositorio a `AGENTS.md`, `CLAUDE.md` con el import y `openspec init --tools codex`, comprobando antes en una copia que no cambia `openspec/config.yaml`
-- [ ] 3.2 `GUIA.md` (incluye cómo migrar un proyecto y el límite de Codex), `README.md` y `docs/metodologia.md`
-- [ ] 3.3 «Reglas y skills para agentes de código» (`standards/integrations.md`): comprobar que las reglas y skills no suman sintaxis propia de un agente fuera del `@AGENTS.md`
+- [x] 3.1 Reglas de este repositorio a `AGENTS.md`, `CLAUDE.md` con el import y `openspec init --tools codex`, comprobando antes en una copia que no cambia `openspec/config.yaml` — ensayado en un clon: `openspec init --tools codex --no-animation` solo crea `.agents/`; `AGENTS.md` pesa 3,8 KB
+- [x] 3.2 `GUIA.md` (incluye cómo migrar un proyecto y el límite de Codex), `README.md` y `docs/metodologia.md` — guía «Pasar un proyecto a `AGENTS.md`»; `openspec init --tools codex` sin `--language` probado sobre un `config.yaml` existente (no lo cambia; con `--language` falla)
+- [x] 3.3 «Reglas y skills para agentes de código» (`standards/integrations.md`): comprobar que las reglas y skills no suman sintaxis propia de un agente fuera del `@AGENTS.md` — el diff de `global/`, `skills/` y `commands/` no suma sintaxis propia de un agente; el único `@AGENTS.md` está en la plantilla y el `CLAUDE.md` del proyecto
 
 ## 4. Cierre
 
