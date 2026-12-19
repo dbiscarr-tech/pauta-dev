@@ -9,6 +9,25 @@ function commandsOf(source) {
   return commands;
 }
 
+/** Index after the "))" that closes the arithmetic opened at `open`, or -1 if those are two subshells. */
+function arithmeticEnd(source, open) {
+  let depth = 0;
+  for (let i = open; i < source.length; i += 1) {
+    if (source[i] === "(") depth += 1;
+    else if (source[i] === ")" && --depth === 0) return source[i - 1] === ")" ? i + 1 : -1;
+  }
+  return -1;
+}
+
+/** Reads the substitutions of a text that is otherwise data. */
+function substitutions(text, commands) {
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === "\\") i += 1;
+    else if (text.startsWith("$(", i) && text[i + 2] !== "(") i = scan(text, i + 2, ")", commands) - 1;
+    else if (text[i] === "`") i = scan(text, i + 1, "`", commands) - 1;
+  }
+}
+
 /** Reads from `start` until `closer` (")", "`" or "" for the end) and returns the index after it. */
 function scan(source, start, closer, commands) {
   let words = [];
@@ -39,7 +58,13 @@ function scan(source, start, closer, commands) {
       endCommand();
       return i + 1;
     }
-    if (char === "\\") {
+    const arithmetic = source.startsWith("$((", i) ? i + 1 : word === null && source.startsWith("((", i) ? i : -1;
+    const closed = arithmetic < 0 ? -1 : arithmeticEnd(source, arithmetic);
+    if (closed >= 0) {
+      add("");
+      substitutions(source.slice(arithmetic + 2, closed - 2), commands);
+      i = closed;
+    } else if (char === "\\") {
       if (source[i + 1] !== "\n") add(source[i + 1] ?? "");
       i += 2;
     } else if (source.startsWith("$'", i)) {
@@ -75,7 +100,7 @@ function scan(source, start, closer, commands) {
       endWord();
       redirected = true;
       i += 3;
-    } else if (source.startsWith("<<", i)) {
+    } else if (source.startsWith("<<", i) && words[0] !== "let") {
       endWord();
       const match = /^<<-?[ \t]*(["']?)(\\?)([\w.-]+)\1/.exec(source.slice(i));
       if (match) heredocs.push({ delimiter: match[3], expands: !match[1] && !match[2] });
@@ -132,21 +157,41 @@ function scan(source, start, closer, commands) {
 
 const ASSIGNMENT = /^[A-Za-z_]\w*\+?=/;
 const KEYWORDS = new Set(["{", "}", "!", "if", "then", "elif", "else", "while", "until", "do"]);
-const WRAPPERS = new Set(["command", "builtin", "nohup", "time", "nice", "timeout", "stdbuf", "noglob", "env", "sudo", "xargs"]);
+const WRAPPERS = new Set(["command", "builtin", "nohup", "time", "nice", "timeout", "stdbuf", "noglob", "env", "sudo", "xargs", "exec"]);
+// The options of each wrapper whose value is the next word.
+const SHORT_WITH_VALUE = {
+  sudo: "ugCDhprtTU",
+  timeout: "sk",
+  env: "uCS",
+  nice: "n",
+  stdbuf: "ioe",
+  xargs: "InPLdEsa",
+  exec: "a",
+};
+const LONG_WITH_VALUE = new Set(["--user", "--group", "--signal", "--kill-after", "--unset", "--chdir", "--adjustment", "--max-args", "--max-procs"]);
+
+/** Whether a wrapper option takes the next word as its value ("-u root", not "-uroot"). */
+function takesNext(wrapper, option) {
+  if (option.startsWith("--")) return LONG_WITH_VALUE.has(option);
+  const letters = option.slice(1);
+  const first = [...letters].findIndex((letter) => SHORT_WITH_VALUE[wrapper]?.includes(letter));
+  return first >= 0 && first === letters.length - 1;
+}
 const GIT_OPTIONS_WITH_VALUE = new Set(["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env"]);
 
 /** Drops what may come before the program: keywords, variable assignments and wrappers with their options. */
 function program(words) {
   let i = 0;
-  let wrapped = false;
+  let wrapper = "";
   while (i < words.length) {
     const word = words[i];
     if (KEYWORDS.has(word) || ASSIGNMENT.test(word)) i += 1;
     else if (word === "command" && /^-[vV]$/.test(words[i + 1] ?? "")) return { name: "", args: [] };
     else if (WRAPPERS.has(word)) {
-      wrapped = true;
+      wrapper = word;
       i += 1;
-    } else if (wrapped && (word.startsWith("-") || /^\d+(\.\d+)?[smhd]?$/.test(word))) i += 1;
+    } else if (wrapper && word.startsWith("-")) i += takesNext(wrapper, word) ? 2 : 1;
+    else if (wrapper && /^\d+(\.\d+)?[smhd]?$/.test(word)) i += 1;
     else break;
   }
   const [name = "", ...args] = words.slice(i);
@@ -162,21 +207,49 @@ function judgeGit(args) {
   const [subcommand, ...rest] = args.slice(i);
   if (subcommand === "commit") return ask("Commits need the owner's approval");
   if (subcommand !== "push") return null;
-  const forced = rest.some((arg) => /^--force(-with-lease)?(=|$)/.test(arg) || /^-[A-Za-z]*f[A-Za-z]*$/.test(arg));
+  // "+ref" and --mirror overwrite the remote too; git accepts a long option cut short.
+  const forced = rest.some((arg) => /^(--force(-w[\w-]*)?(=|$)|--mir|-[A-Za-z]*f[A-Za-z]*$|\+)/.test(arg));
   return forced ? deny("Force pushes are not allowed; ask the owner") : ask("Pushing publishes work");
 }
 
 function judgeRm(args) {
   const end = args.indexOf("--");
   const options = end < 0 ? args : args.slice(0, end);
-  const has = (short, long) => options.some((arg) => arg === long || (/^-[A-Za-z]+$/.test(arg) && short.test(arg)));
+  const has = (short, long) =>
+    options.some((arg) => (arg.length > 2 && long.startsWith(arg)) || (/^-[A-Za-z]+$/.test(arg) && short.test(arg)));
   return has(/[rR]/, "--recursive") && has(/f/, "--force") ? deny("Recursive forced deletes are not allowed; ask the owner") : null;
+}
+
+/** The agent turning this policy off asks first. */
+function judgeClaude(args) {
+  const [group, action] = args.filter((arg) => !arg.startsWith("-"));
+  const off = /^plugins?$/.test(group ?? "") && ["disable", "uninstall", "remove", "rm"].includes(action);
+  return off ? ask("Turning a plugin off needs the owner's approval") : null;
+}
+
+/** What `find` runs with -exec and the like. */
+function judgeFind(args) {
+  const run = [];
+  for (let i = 0; i < args.length; i += 1) {
+    if (!/^-(exec|ok)(dir)?$/.test(args[i])) continue;
+    const end = args.findIndex((arg, at) => at > i && (arg === ";" || arg === "+"));
+    run.push(args.slice(i + 1, end < 0 ? args.length : end));
+  }
+  return strictest(run.map(judge));
+}
+
+/** A denial wins over a question. */
+function strictest(entries) {
+  const found = entries.filter(Boolean);
+  return found.find((entry) => entry.decision === "deny") ?? found[0] ?? null;
 }
 
 function judge(words) {
   const { name, args } = program(words);
   if (name === "git") return judgeGit(args);
   if (name === "rm") return judgeRm(args);
+  if (name === "find") return judgeFind(args);
+  if (name === "claude") return judgeClaude(args);
   if (name === "gh") return ask("GitHub actions are visible outside the machine");
   if (["kill", "pkill", "killall"].includes(name)) return ask("Stopping processes needs confirmation");
   return null;
@@ -184,8 +257,7 @@ function judge(words) {
 
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {
-  const found = commandsOf(line).map(judge).filter(Boolean);
-  return found.find((entry) => entry.decision === "deny") ?? found[0] ?? null;
+  return strictest(commandsOf(line).map(judge));
 }
 
 // A failure here (unreadable input included) ends with a non-zero code, and hooks.json blocks on failure.

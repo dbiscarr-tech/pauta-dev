@@ -36,3 +36,4 @@ La regla de la política vive en el hook (contenido que se instala); el dominio 
 ## Decisiones del dueño
 
 - 2026-12-19: Diego aprobó la propuesta, con confirmación en cada `git commit` y bloqueo del comando si el hook falla.
+- 2026-12-19: en la revisión de seguridad, Diego decidió que Claude Code niegue también `+refspec`, `--mirror` y `--force-w…` (más estricto que los otros agentes; borrar una rama con `:rama` sigue preguntando), pida confirmación para `claude plugin disable|uninstall` y cubra `find -exec` y `exec`; `eval` y las variables quedan como límite declarado.

@@ -16,7 +16,7 @@
 
 - [x] 4.1 Tests de la lógica central (Definición de terminado, punto 1) — `src/claude-permissions.test.ts`, `desired.test.ts` y `content.test.ts`
 - [x] 4.2 `npm run check` en verde — `npm run check` en verde
-- [ ] 4.3 `/revisar-cambio` (código y seguridad) y decisiones en `review.md`
+- [x] 4.3 `/revisar-cambio` (código y seguridad) y decisiones en `review.md` — `review.md`: código (Sonnet) y seguridad (Opus), sin filas pendientes
 - [ ] 4.4 `ia_dev setup` y `doctor` en un HOME y `CLAUDE_CONFIG_DIR` desechables; en una sesión de Claude Code de prueba, el hook pregunta, niega y bloquea al fallar, también en modo automático
 - [ ] 4.5 `openspec validate --strict` y archivar el change
 - [ ] 4.6 RQ-029 ✅ en `docs/REQUIREMENTS.md`

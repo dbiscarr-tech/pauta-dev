@@ -32,11 +32,13 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo. Si 
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S1 · guard.mjs — `<<` dentro de `(( ))` se toma como heredoc y oculta las líneas siguientes. Escenario: `((x=1<<2))` y en la línea siguiente `git push --force` → sin respuesta | Media | espera al dueño | Pendiente |
-| S2 · guard.mjs — el agente puede apagar el plugin sin confirmación. Escenario: `claude plugin disable pauta-dev-permisos@skills-dir` → sin respuesta | Media | espera al dueño | Pendiente |
-| S3 (y C1) · guard.mjs — las opciones con valor de un envoltorio ocultan el programa, contra lo que promete el README. Escenario: `sudo -u root rm -rf x`, `xargs -I {} rm -rf {}` → sin respuesta | Media | espera al dueño | Pendiente |
-| S4 (y C8) · guard.mjs y README — `git push origin +main`, `--mirror`, `:main` y las opciones abreviadas (`--force-w`) no se niegan, y el README sugiere que `+main` sí. Escenario: `git push origin +main` → solo pregunta | Baja | espera al dueño | Pendiente |
-| S5 (y C2) · README — límites sin declarar: `find -exec`, `exec`, `eval`, variables, `$'…'`. Escenario: `find . -exec rm -rf {} +` → sin respuesta | Media | espera al dueño | Pendiente |
-| S6 · hooks.json — el bloqueo al fallar no existe antes de la 2.1.295 (ya declarado; sin cambio propuesto) | Info | espera al dueño | Pendiente |
+| S1 · guard.mjs — `<<` dentro de `(( ))` se toma como heredoc y oculta las líneas siguientes. Escenario: `((x=1<<2))` y en la línea siguiente `git push --force` → sin respuesta | Media | espera al dueño | Corregido: `(( ))`, `$(( ))` y `let` no abren heredoc |
+| S2 · guard.mjs — el agente puede apagar el plugin sin confirmación. Escenario: `claude plugin disable pauta-dev-permisos@skills-dir` → sin respuesta | Media | espera al dueño | Corregido: pide confirmación; editar los archivos queda declarado |
+| S3 (y C1) · guard.mjs — las opciones con valor de un envoltorio ocultan el programa, contra lo que promete el README. Escenario: `sudo -u root rm -rf x`, `xargs -I {} rm -rf {}` → sin respuesta | Media | espera al dueño | Corregido: tabla de opciones con valor por envoltorio |
+| S4 (y C8) · guard.mjs y README — `git push origin +main`, `--mirror`, `:main` y las opciones abreviadas (`--force-w`) no se niegan, y el README sugiere que `+main` sí. Escenario: `git push origin +main` → solo pregunta | Baja | espera al dueño | Corregido: se niegan `+refspec`, `--mirror`, `--force-w…` y las abreviadas de `rm`; `:rama` sigue preguntando |
+| S5 (y C2) · README — límites sin declarar: `find -exec`, `exec`, `eval`, variables, `$'…'`. Escenario: `find . -exec rm -rf {} +` → sin respuesta | Media | espera al dueño | Corregido: cubre `find -exec` y `exec`; `eval`, variables y `$'…'` declarados |
+| S6 · hooks.json — el bloqueo al fallar no existe antes de la 2.1.295 (ya declarado; sin cambio propuesto) | Info | espera al dueño | Se deja como está: ya está declarado |
 
 - **Descartados:** el hook nunca responde `allow`, así que no afloja permisos; que una regla `deny` del usuario siga ganando es plausible pero no se probó; sin inyección (sin shell ni `eval`); escribir en `~/.claude/` ya permitía cambiar ajustes.
+
+`npm run check` tras las correcciones: en verde.
