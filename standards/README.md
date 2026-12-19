@@ -18,6 +18,8 @@ Qué estándar reconocido usan mis apps para cada necesidad, desde cuándo y cu�
 | `delivery.md` | Versiones, commits, releases, publicación de paquetes, decisiones, calidad y dependencias |
 | `shared-kit.md` | Módulos compartidos entre apps (el kit compartido) |
 
+Los archivos `method-*.md` de esta carpeta no son entradas del catálogo: son anexos del método, que sus reglas mandan leer cuando aplica.
+
 El modelo de las apps que se venden como servicio está aparte, en `~/.claude/products/saas.md`.
 
 ## Formato de una entrada

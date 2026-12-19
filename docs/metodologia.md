@@ -18,7 +18,7 @@ The rules themselves live in [`global/METODO.md`](../global/METODO.md) and are t
 | --- | --- | --- |
 | Method | `global/METODO.md` → the agent's global rules file | All projects |
 | Personal preferences | `global/CLAUDE.md` (the `personal` profile only), appended to the same file | All projects |
-| Standards per area | `standards/` → `~/.claude/standards/` | Read when touching that area |
+| Standards per area | `standards/` → `~/.claude/standards/` | Read when touching that area; the `method-*.md` annexes, when the method says so |
 | Sales model | `products/saas.md` (`personal` profile only) | Apps sold as a service |
 | Project rules | each project's `AGENTS.md`, imported by its `CLAUDE.md` (a project with only `CLAUDE.md` keeps them there) | Only that project (overrides the global ones) |
 | Agent memory | `~/.claude/projects/<path>/memory/` | Only that folder |

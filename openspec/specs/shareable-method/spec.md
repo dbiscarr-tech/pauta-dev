@@ -18,7 +18,7 @@ El paquete DEBE (MUST) traer `global/METODO.md` con el método de trabajo (flujo
 - **Y** la regla de mínimo privilegio remite a ese valor: el agente solo mergea un PR con el CI en verde y la Definición de terminado cumplida, y nunca hace push directo a `main`
 
 ### Requirement: Preferencias personales separadas
-`global/CLAUDE.md` DEBE (MUST) contener solo lo personal de Diego (idioma, marcas y los valores que fija para el método). El perfil `personal` DEBE (MUST) instalar `METODO.md` y `CLAUDE.md` en ese orden, y el contenido de las reglas instaladas NO DEBE (MUST NOT) perder ninguna regla que hoy tiene.
+`global/CLAUDE.md` DEBE (MUST) contener solo lo personal de Diego (idioma, marcas y los valores que fija para el método). El perfil `personal` DEBE (MUST) instalar `METODO.md` y `CLAUDE.md` en ese orden, y lo instalado (las reglas y los anexos `standards/method-*.md` que ellas mandan leer) NO DEBE (MUST NOT) perder ninguna regla.
 
 #### Scenario: Reglas personales completas
 - **CUANDO** se instala `personal`
