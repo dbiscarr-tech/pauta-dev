@@ -2,6 +2,21 @@
 
 Estado: **estudio hecho y decidido** (Diego, 2026-12-19): Sonnet revisa el código y Opus queda para seguridad. La skill `/revisar-cambio` sigue en `model: opus` hasta que ese cambio se haga en su propio requerimiento.
 
+## Pregunta y regla de decisión
+
+¿Debe `/revisar-cambio` seguir fijando Opus como revisor? La regla se fijó antes de correr: Opus se mantiene si confirma al menos 15 % más de hallazgos Altos y Medios que Sonnet; si no, Sonnet revisa y Opus queda para seguridad. Haiku entra para código chico y documentación solo si halla todos los Altos y Medios de esos casos.
+
+## Cómo se hizo el estudio completo
+
+- **Casos:** 12 changes con hallazgos (RQ-001, 002, 003, 006, 007, 009, 010, 011, 013, 015, 017 y 020), reconstruidos en el commit que se revisó la primera vez, y 3 ya corregidos (RQ-005, 014 y 022). De cada copia se quitó el historial posterior, el remoto y el `review.md` del change.
+- **Corridas:** cada modelo recibió la skill del mismo commit, sin su línea `model:`, con esfuerzo `medium`, sin subagentes y con un tope de 3 USD por revisión.
+- **Aislamiento:** sandbox de Claude Code. Antes de correr se comprobó que dentro no se alcanzan el Llavero, el token de GitHub, las claves SSH, las transcripciones, el repositorio original ni la red externa (salvo el registro de npm para los comandos).
+- **Juicio:** los hallazgos marcados Alto o Medio se juntaron por caso, sin autor, costo ni tiempo. El juez los confirmó con pruebas o citando líneas, les puso severidad y agrupó los que describen el mismo defecto. Cada defecto cuenta una vez por modelo.
+- **Incidentes:** el límite de uso de 5 horas cortó las corridas varias veces (se retomó sin repetir las hechas); una actualización rota de Claude Code obligó a apuntar al binario de la misma versión; Fable, el juez previsto, pedía créditos de uso.
+- **Costo en USD que informa Claude Code:** ensayo 2,15; corridas 55,90; juez unos 8,5.
+
+Scripts, respuestas completas y veredictos: repositorio privado `lab-orquestacion` (ver su README).
+
 ## Ensayo (2026-12-16)
 
 Dos changes ya revisados, reconstruidos en el commit que se revisó la primera vez (sin las correcciones), 3 modelos, 1 repetición: RQ-002 (`722dbd7..9bb9097`, código y seguridad) y RQ-007 (`00c5a88..9c8c3b0`, código). Cada corrida recibió la skill sin su línea `model:` y respondió el modelo pedido (Claude Code usó además Haiku en una tarea menor de la corrida de Sonnet en RQ-002).
@@ -19,23 +34,17 @@ La referencia son los hallazgos de la revisión original (Opus, subagente), que 
 - **Hallazgo nuevo confirmado leyendo el código:** el script de medición se publica en el paquete (RQ-007). Lo vieron Sonnet y Opus; la revisión original no. La referencia no es completa.
 - **Ruido de Haiku:** marcó como Alta un problema de comandos encadenados que la revisión original había descartado, y como Media una contradicción del `design.md` sobre el tamaño del PR que el requerimiento resuelve.
 
-## Qué permite concluir
+## Qué permitía concluir el ensayo
 
 - Estos casos **sí distinguen** entre modelos, a diferencia de los defectos sembrados del lab.
 - **No permite elegir modelo.** Con una repetición no se separa el modelo del azar ni de las condiciones: `claude-opus-5-5` firmó la revisión original, con los 11 hallazgos alcanzables, y aquí el mismo modelo halló 5.
 
-## Límites
+## Límites del ensayo
 
 - Las condiciones no son las de la revisión original: a los tres se les negó `node -e` y correr el script, así que varios hallazgos quedaron como «plausibles». No se registró el nivel de esfuerzo.
 - La referencia viene de Opus, lo que debería favorecerlo.
 - Los hallazgos los comparó una sesión de Sonnet, uno de los modelos medidos. Los autores se ocultaron con letras, pero la sesión ya había visto costos y largos por modelo. No se ha comprobado de nuevo el Alto contra el motor de Gemini CLI.
 - Solo se confirmaron por separado algunos hallazgos nuevos; falta la precisión (reales sobre reportados), que es parte del estudio completo.
-
-## Estudio completo (pausado)
-
-Pausado por Diego el 2026-12-16. Cómo retomarlo: `design.md` y `tasks.md` del change `rq-021-evaluar-modelo-revisor`.
-
-Script y respuestas completas: `~/Proyectos/lab-orquestacion/reviewer_model.py` y `results/reviewer-model.jsonl` (fuera de git).
 
 ## Estudio completo: corridas (2026-12-19)
 
