@@ -15,15 +15,21 @@ function scan(source, start, closer, commands) {
   let word = null;
   let depth = 0;
   let heredocs = [];
+  let redirected = false;
   const add = (text) => (word = (word ?? "") + text);
   const endWord = () => {
-    if (word !== null) words.push(word);
+    if (word !== null) {
+      // The target of a redirection is not an argument of the command.
+      if (redirected) redirected = false;
+      else words.push(word);
+    }
     word = null;
   };
   const endCommand = () => {
     endWord();
     if (words.length > 0) commands.push(words);
     words = [];
+    redirected = false;
   };
 
   let i = start;
@@ -36,6 +42,11 @@ function scan(source, start, closer, commands) {
     if (char === "\\") {
       if (source[i + 1] !== "\n") add(source[i + 1] ?? "");
       i += 2;
+    } else if (source.startsWith("$'", i)) {
+      // ANSI-C quoting: a backslash also escapes the closing quote.
+      add("");
+      for (i += 2; i < source.length && source[i] !== "'"; i += 1) add(source[i] === "\\" ? (source[++i] ?? "") : source[i]);
+      i += 1;
     } else if (char === "'") {
       const end = source.indexOf("'", i + 1);
       add(source.slice(i + 1, end < 0 ? source.length : end));
@@ -62,31 +73,52 @@ function scan(source, start, closer, commands) {
       i = end < 0 ? source.length : end;
     } else if (source.startsWith("<<<", i)) {
       endWord();
+      redirected = true;
       i += 3;
     } else if (source.startsWith("<<", i)) {
       endWord();
-      const match = /^<<-?[ \t]*(["']?)\\?([\w.-]+)\1/.exec(source.slice(i));
-      if (match) heredocs.push(match[2]);
+      const match = /^<<-?[ \t]*(["']?)(\\?)([\w.-]+)\1/.exec(source.slice(i));
+      if (match) heredocs.push({ delimiter: match[3], expands: !match[1] && !match[2] });
       i += match ? match[0].length : 2;
     } else if (char === "\n") {
       endCommand();
       i += 1;
-      // Heredoc bodies are data, not commands.
-      for (const delimiter of heredocs) {
+      // Heredoc bodies are data, except the substitutions of those whose delimiter is not quoted.
+      for (const { delimiter, expands } of heredocs) {
         while (i < source.length) {
           const end = source.indexOf("\n", i);
           const line = source.slice(i, end < 0 ? source.length : end);
-          i = end < 0 ? source.length : end + 1;
-          if (line.trim() === delimiter) break;
+          if (line.trim() === delimiter) {
+            i += line.length + 1;
+            break;
+          }
+          // Inside $( ) bash also closes the heredoc on "EOF)": leave the ")" to be read.
+          if (closer === ")" && line.trimStart().startsWith(`${delimiter})`)) {
+            i += line.indexOf(delimiter) + delimiter.length;
+            break;
+          }
+          const substitution = expands ? /(?<!\\)(\$\(|`)/.exec(line) : null;
+          if (substitution) {
+            const from = i + substitution.index + substitution[0].length;
+            i = scan(source, from, substitution[0] === "`" ? "`" : ")", commands);
+          } else i += line.length + 1;
         }
       }
       heredocs = [];
+    } else if (char === "<" || char === ">" || source.startsWith("&>", i)) {
+      // A number right before the operator is its file descriptor, not an argument.
+      if (word !== null && /^\d+$/.test(word)) word = null;
+      endWord();
+      const operator = /^(&>>?|>>|>&|>\||<>|<&|<|>)/.exec(source.slice(i))[0];
+      // "<(" and ">(" are process substitutions: what is inside is a command.
+      redirected = source[i + operator.length] !== "(";
+      i += operator.length;
     } else if (";&|()".includes(char)) {
       if (char === "(") depth += 1;
       if (char === ")") depth -= 1;
       endCommand();
       i += 1;
-    } else if (char === " " || char === "\t" || char === "<" || char === ">") {
+    } else if (char === " " || char === "\t") {
       endWord();
       i += 1;
     } else {
@@ -110,6 +142,7 @@ function program(words) {
   while (i < words.length) {
     const word = words[i];
     if (KEYWORDS.has(word) || ASSIGNMENT.test(word)) i += 1;
+    else if (word === "command" && /^-[vV]$/.test(words[i + 1] ?? "")) return { name: "", args: [] };
     else if (WRAPPERS.has(word)) {
       wrapped = true;
       i += 1;

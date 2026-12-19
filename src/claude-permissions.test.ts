@@ -36,6 +36,14 @@ const CASES: Record<string, string[]> = {
     "git commit -m \"$(cat <<'EOF'\ndon't run rm -rf here (yet)\nEOF\n)\"",
     "git push --follow-tags",
     "killall node",
+    "env git push",
+    "nohup git push",
+    "nice -n 5 git push",
+    "command git push",
+    "cat <<A <<B\nx\nA\ny\nB\ngit push",
+    "cat <<-EOF\n\tx\n\tEOF\ngit push",
+    "cat <<< 'x'; git push",
+    "diff <(git status) <(gh pr list)",
   ],
   deny: [
     "git push --force",
@@ -49,6 +57,13 @@ const CASES: Record<string, string[]> = {
     "cd x\nrm -Rf build",
     "echo `rm -rf build`",
     "sudo rm --recursive --force build",
+    "x=$(cat <<EOF\nfoo\nEOF); git push -f",
+    "2>/dev/null rm -rf x",
+    ">out git push -f",
+    "git push 2>&1 -f",
+    "git push &>log -f",
+    "echo $'don\\'t'; rm -rf x",
+    "cat <<EOF\n$(rm -rf x)\nEOF",
   ],
   none: [
     "git status",
@@ -60,6 +75,9 @@ const CASES: Record<string, string[]> = {
     "rm -f a.txt",
     "rm -- -rf",
     "ls 2>&1",
+    "command -v gh >/dev/null && echo ok",
+    "cat <<'EOF'\n$(rm -rf x)\nEOF",
+    "echo hola > rm",
     "",
   ],
 };
@@ -76,10 +94,12 @@ test("the hook fails on input it cannot read, so Claude Code blocks the command"
 
 test("the plugin runs that script on Bash and blocks when it fails", () => {
   const config = JSON.parse(readFileSync(new URL("hooks/hooks.json", plugin), "utf8")) as {
-    hooks: { PreToolUse: Array<{ matcher: string; hooks: Array<{ args: string[]; onFailure: string }> }> };
+    hooks: { PreToolUse: Array<{ matcher: string; hooks: Array<{ type: string; command: string; args: string[]; onFailure: string }> }> };
   };
   const [entry] = config.hooks.PreToolUse;
   assert.equal(entry?.matcher, "Bash");
+  assert.equal(entry?.hooks[0]?.type, "command");
+  assert.equal(entry?.hooks[0]?.command, "node");
   assert.deepEqual(entry?.hooks[0]?.args, ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"]);
   assert.equal(entry?.hooks[0]?.onFailure, "block");
 });

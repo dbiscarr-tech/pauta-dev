@@ -5,6 +5,9 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { resolveAgentDir } from "./domain/agent-dir.ts";
+import { buildDesiredFiles } from "./domain/desired.ts";
+import { loadAdapters, loadContent } from "./infrastructure/package.ts";
 import type { AgentAdapter, ContentProfile } from "./domain/types.ts";
 
 const root = new URL("../", import.meta.url);
@@ -387,4 +390,18 @@ test("Claude Code's hook applies the same policy as the other agents", () => {
     assert.equal(status, 0, command);
     assert.equal(/"permissionDecision":"(\w+)"/.exec(stdout)?.[1] ?? "none", expected, command);
   }
+});
+
+test("the real package installs the whole plugin in Claude Code", () => {
+  const home = "/home/ana";
+  const adapter = loadAdapters().find((entry) => entry.id === "claude-code")!;
+  const { files } = buildDesiredFiles({
+    agents: [resolveAgentDir(adapter, {}, home)],
+    profile: profiles.find((profile) => profile.nombre === "personal")!,
+    content: loadContent().files,
+    home,
+    sharedRoot: `${home}/.claude`,
+  });
+  const plugin = files.map((file) => file.dest).filter((dest) => dest.includes("pauta-dev-permisos"));
+  assert.deepEqual(plugin.sort(), [".claude-plugin/plugin.json", "hooks/guard.mjs", "hooks/hooks.json"].map((file) => `${home}/.claude/skills/pauta-dev-permisos/${file}`));
 });

@@ -12,13 +12,15 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo. Si 
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| C3 · guard.mjs `program` — `command -v gh` se toma como uso de `gh`. Escenario: `command -v gh && echo ok` → pide confirmación | Baja | delegable | Pendiente |
-| C4 · guard.mjs heredoc — no reconoce `EOF)` como cierre dentro de `$( )`. Escenario: `x=$(cat <<EOF … EOF); git push -f` → sin respuesta | Baja | delegable | Pendiente |
-| C5 · guard.mjs redirecciones — el destino queda como palabra. Escenario: `2>/dev/null rm -rf x` → sin respuesta; `git push 2>&1 -f` → pregunta en vez de negar | Baja | delegable | Pendiente |
-| C6 · guard.mjs — mal leídos `$'…\'…'` y los `$( )` de un heredoc sin comillas. Escenario: `echo $'don\'t'; rm -rf x` → sin respuesta | Baja | delegable | Pendiente |
-| C7 · tests — no detectarían un plugin que no carga o no arranca. Escenario: `"command": "nod"` en hooks.json → tests en verde y todo Bash bloqueado | Baja | delegable | Pendiente |
+| C3 · guard.mjs `program` — `command -v gh` se toma como uso de `gh`. Escenario: `command -v gh && echo ok` → pide confirmación | Baja | delegable | Corregido (delegado): `command -v` no decide; casos en los tests |
+| C4 · guard.mjs heredoc — no reconoce `EOF)` como cierre dentro de `$( )`. Escenario: `x=$(cat <<EOF … EOF); git push -f` → sin respuesta | Baja | delegable | Corregido (delegado): reconoce `EOF)` dentro de `$( )`; casos en los tests |
+| C5 · guard.mjs redirecciones — el destino queda como palabra. Escenario: `2>/dev/null rm -rf x` → sin respuesta; `git push 2>&1 -f` → pregunta en vez de negar | Baja | delegable | Corregido (delegado): descarta redirecciones con su destino; casos en los tests |
+| C6 · guard.mjs — mal leídos `$'…\'…'` y los `$( )` de un heredoc sin comillas. Escenario: `echo $'don\'t'; rm -rf x` → sin respuesta | Baja | delegable | Corregido (delegado): lee `$'…'` y las sustituciones de heredocs sin comillas; casos en los tests |
+| C7 · tests — no detectarían un plugin que no carga o no arranca. Escenario: `"command": "nod"` en hooks.json → tests en verde y todo Bash bloqueado | Baja | delegable | Corregido (delegado): comprueba `type`, `command` y el plugin con el paquete real; casos en los tests |
 
 - **Descartados:** el instalador incluye `.claude-plugin/`; el perfil `base` quita los archivos; `doctor` y la CLI no suponen un solo archivo; sin cuelgues con entradas grandes; `sh -c`, scripts y alias son límites declarados.
+
+`npm run check` tras las correcciones: en verde (258 tests).
 
 ## 2. Revisión de seguridad
 
