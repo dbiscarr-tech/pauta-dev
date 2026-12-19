@@ -18,10 +18,10 @@
 
 ## 4. Cierre
 
-- [ ] 4.1 Tests de la lógica central (Definición de terminado, punto 1)
-- [ ] 4.2 `npm run check` en verde
+- [x] 4.1 Tests de la lógica central (Definición de terminado, punto 1) — 3 tests nuevos en `src/content.test.ts`
+- [x] 4.2 `npm run check` en verde — `npm run check`: 261 en verde
 - [ ] 4.3 `/revisar-cambio` (código y seguridad) y decisiones en `review.md`
-- [ ] 4.4 `ia_dev setup` y `doctor` en un HOME desechable; en una sesión de prueba de Claude Code, un proyecto nuevo carga las reglas de `AGENTS.md`. La carga en Codex se anota como `pending pilot` en `docs/verificacion.md`
+- [x] 4.4 `ia_dev setup` y `doctor` en un HOME desechable; en una sesión de prueba de Claude Code, un proyecto nuevo carga las reglas de `AGENTS.md`. La carga en Codex se anota como `pending pilot` en `docs/verificacion.md` — `setup` y `doctor` (todo al día, salida 0) en HOME y `CLAUDE_CONFIG_DIR` desechables; en `claude -p` 2.1.353 un proyecto con las plantillas carga `AGENTS.md` por el import y con `AGENTS.md` solo bajo otro `CLAUDE.md` no carga; Codex anotado en `docs/verificacion.md`
 - [ ] 4.5 `openspec validate --strict` y archivar el change
 - [ ] 4.6 RQ-028 ✅ en `docs/REQUIREMENTS.md`
 - [ ] 4.7 PR con `Closes #19` y CI en verde
