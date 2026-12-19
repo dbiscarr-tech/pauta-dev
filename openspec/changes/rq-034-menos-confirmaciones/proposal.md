@@ -1,6 +1,6 @@
 ## Why
 
-RQ-034 (#32). El dueño: «me pregunta confirmaciones demasiado, lo que enlentece el trabajo». La política de permisos pide confirmación en cada `git commit` y en cualquier `gh`, aunque solo lea, mientras el método manda un commit por tarea. Al pasar por el hook de Claude Code los 10.989 comandos de las sesiones de 21 días (simulación: el hook se instaló después), habría preguntado unas 1.840 veces: 870 por commits y unas 630 por lecturas con `gh`.
+RQ-034 (#32). El dueño: «me pregunta confirmaciones demasiado, lo que enlentece el trabajo». La política de permisos pide confirmación en cada `git commit` y en cualquier `gh`, aunque solo lea, mientras el método manda un commit por tarea. Al pasar por el hook de Claude Code los 10.989 comandos de las sesiones de 21 días (simulación: el hook se instaló después), habría preguntado unas 1.840 veces: 870 en comandos con commit y unas 630 en lecturas con `gh`. Con la política nueva la misma simulación da unas 810 preguntas (cerca de 55 % menos): 450 de ellas por `git push`, que antes quedaba oculto en comandos `commit && push`.
 
 Además, el método dice cuándo preguntar, pero no cuándo seguir sin hacerlo, y el agente ofrece en el chat pasos que no cambian nada («dime si quieres que lo mida»).
 
