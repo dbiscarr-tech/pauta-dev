@@ -9,8 +9,8 @@
 
 ## 2. Verificación de estándares
 
-- [ ] 2.1 Excepciones: la revisión de seguridad comprueba que cada excepción del diff diga quién la aprueba y tenga esa aprobación
-- [ ] 2.2 Solo lectura: la revisión de seguridad comprueba el tipo pedido y el aviso de datos en cada encargo que cambie el diff
+- [x] 2.1 Excepciones: la revisión de seguridad comprueba que cada excepción del diff diga quién la aprueba y tenga esa aprobación — comprobado en la revisión de seguridad (`review.md`, sección 2): cumple
+- [x] 2.2 Solo lectura: la revisión de seguridad comprueba el tipo pedido y el aviso de datos en cada encargo que cambie el diff — comprobado en la revisión de seguridad (`review.md`, sección 2): cumple
 
 ## 3. Definición de terminado
 
