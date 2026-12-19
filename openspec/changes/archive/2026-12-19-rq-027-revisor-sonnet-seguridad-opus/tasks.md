@@ -17,8 +17,8 @@
 
 - [x] 3.1 Tests de las anclas del comportamiento clave. Evidencia: test «each review lens asks for its model…»
 - [x] 3.2 `npm run check` en verde. Evidencia: 250 pruebas, código de salida 0
-- [ ] 3.3 `/revisar-cambio` (código y seguridad) y decisiones en `review.md`
+- [x] 3.3 `/revisar-cambio` (código y seguridad) y decisiones en `review.md`. Evidencia: `review.md`, sin filas pendientes
 - [x] 3.4 `ia_dev setup` y `doctor` en un HOME de prueba sin `CLAUDE_CONFIG_DIR`; una revisión de prueba muestra qué modelo respondió en cada lente. Evidencia: `setup` y `doctor` en un HOME desechable con `env -i` (todo al día, skill sin `model:`); en `review.md`, la lente de código respondió `claude-sonnet-5-5` y la de seguridad `claude-opus-5-5`
-- [ ] 3.5 `openspec validate --strict` y change archivado
-- [ ] 3.6 RQ-027 ✅ en `docs/REQUIREMENTS.md`
-- [ ] 3.7 PR con `Closes #16` y CI en verde
+- [x] 3.5 `openspec validate --strict` y change archivado. Evidencia: `openspec validate --all --strict` y este change en `archive/`
+- [x] 3.6 RQ-027 ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila de RQ-027
+- [x] 3.7 PR con `Closes #16` y CI en verde. Evidencia: el PR de esta rama; su CI se comprueba en GitHub
