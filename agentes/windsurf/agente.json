@@ -17,8 +17,10 @@
   "subagentes": null,
   "fuentes": [
     "https://docs.devin.ai/desktop/cascade/memories",
-    "https://docs.devin.ai/desktop/cascade/skills"
+    "https://docs.devin.ai/desktop/cascade/skills",
+    "https://docs.devin.ai/cli/subagents.md",
+    "https://docs.devin.ai/cli/reference/commands.md"
   ],
-  "notas": "La documentación de Windsurf redirige a Devin Desktop. global_rules.md admite 6.000 caracteres: por eso lleva un puntero a la copia completa. También lee skills de ~/.config/devin/skills, ~/.agents/skills y, si está activada la compatibilidad, ~/.claude/skills. Permisos: no se instalan; viven en los ajustes de la app (`windsurf.cascadeCommandsAllowList` y `DenyList`), junto a los del usuario (RQ-002).",
+  "notas": "La documentación de Windsurf redirige a Devin Desktop. global_rules.md admite 6.000 caracteres: por eso lleva un puntero a la copia completa. También lee skills de ~/.config/devin/skills, ~/.agents/skills y, si está activada la compatibilidad, ~/.claude/skills. Permisos: no se instalan; viven en los ajustes de la app (`windsurf.cascadeCommandsAllowList` y `DenyList`), junto a los del usuario (RQ-002). Capacidades (2026-12-19, solo documentación): Devin Local (sucesor): subagentes experimentales en ~/.config/devin/agents (Markdown, con modelo y herramientas); /model, /clear y /compact; navegador y autocompact no documentados.",
   "verificado": "2026-10-25"
 }

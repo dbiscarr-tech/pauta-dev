@@ -633,3 +633,37 @@ test("the RQ-033 rules keep their limits", () => {
   ];
   for (const [file, anchor] of anchors) assert.ok(read(file).includes(anchor), `${file} keeps "${anchor}"`);
 });
+
+// ~/.claude/standards/ and ~/.claude/products/ are rewritten on install (domain/rewrite.ts). Any other
+// ~/.claude/ path only exists for Claude Code, so each one must be listed here with its reason.
+const CLAUDE_ONLY_PATHS: Record<string, { paths: string[]; reason: string }> = {
+  "global/METODO.md": { paths: ["~/.claude/CLAUDE.md"], reason: "example next to another agent's path" },
+  "global/CLAUDE.md": { paths: ["~/.claude/CLAUDE.md"], reason: "example next to another agent's path" },
+  "skills/documentar-entrega/SKILL.md": { paths: ["~/.claude/…"], reason: "example of a path to leave out" },
+  "skills/auditar-normas/SKILL.md": {
+    paths: ["~/.claude/projects/<proyecto>/**/*.jsonl"],
+    reason: "Claude Code transcripts, declared limit",
+  },
+};
+
+test("the installed content cites no Claude Code path as if every agent had it", () => {
+  const files = ["global", "standards", "products", "skills", "commands"].flatMap((folder) =>
+    readdirSync(new URL(`${folder}/`, root), { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith(".md") || file.endsWith(".yaml") || file.endsWith(".yml"))
+      .map((file) => `${folder}/${file}`),
+  );
+  for (const file of files) {
+    const cited = [...read(file).matchAll(/(?:~|\$HOME)\/\.claude\/(?!standards\b|products\b)[^\s`)»,]*/g)].map(
+      ([path]) => path,
+    );
+    // Each exception is good for one occurrence, so the same path cannot come back somewhere else in the file.
+    assert.deepEqual(cited, CLAUDE_ONLY_PATHS[file]?.paths ?? [], file);
+  }
+});
+
+test("an agent without a browser hands the app test to the owner, and planted subagents are searched for", () => {
+  const method = read("global/METODO.md");
+  assert.ok(method.includes("without a browser the owner runs it"));
+  assert.ok(method.includes("`name: pauta-` or the type you will ask for"));
+  assert.ok(read("skills/revisar-cambio/SKILL.md").includes("`.gemini/agents/`"));
+});

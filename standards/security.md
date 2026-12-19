@@ -1,12 +1,12 @@
 # Seguridad
 
-Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/products/saas.md`; las credenciales, en «Security» de `~/.claude/CLAUDE.md`. Formato y estados: `README.md`.
+Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/products/saas.md`; las credenciales, en «Security» de las reglas globales del agente. Formato y estados: `README.md`.
 
 ### Verificación de seguridad
 - Estándar: OWASP ASVS 5.0, nivel 1 en todas las apps y nivel 2 en autenticación y permisos · Estado: adoptado (2026-09-29)
 - Cuándo se exige: siempre, proporcional a lo que toca el change
 - Descartado: —
-- Implementación: la revisión de seguridad de la Definición de terminado (`/revisar-cambio` o `/security-review`)
+- Implementación: la revisión de seguridad de la Definición de terminado (`/revisar-cambio`, o `/security-review` en Claude Code)
 - Verificación: el `design.md` nombra los requisitos ASVS que aplica y sus tests
 
 ### Cifrado de secretos en reposo

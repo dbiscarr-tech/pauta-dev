@@ -15,8 +15,10 @@
   "subagentes": null,
   "fuentes": [
     "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
-    "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills",
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli",
+    "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
   ],
-  "notas": "COPILOT_HOME confirmado para las instrucciones; para las skills la documentación solo nombra ~/.copilot/skills y ~/.agents/skills. Copilot en VS Code y en GitHub no se cubre: tienen su propia configuración. Permisos: no se instalan; el CLI solo niega comandos con `--deny-tool` por sesión, sin archivo persistente (RQ-002).",
+  "notas": "COPILOT_HOME confirmado para las instrucciones; para las skills la documentación solo nombra ~/.copilot/skills y ~/.agents/skills. Copilot en VS Code y en GitHub no se cubre: tienen su propia configuración. Permisos: no se instalan; el CLI solo niega comandos con `--deny-tool` por sesión, sin archivo persistente (RQ-002). Capacidades (2026-12-19, solo documentación): subagentes en ~/.copilot/agents (Markdown, con modelo y lista de herramientas); /model, /clear y /compact; navegador y autocompact sin confirmar.",
   "verificado": "2026-10-25"
 }
