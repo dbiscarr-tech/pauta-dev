@@ -24,6 +24,7 @@ const CASES: Record<string, string[]> = {
     "git -C ../otro push",
     "git push origin",
     "git push origin HEAD",
+    "git push origin feat/x -o:feat/y",
     "git push origin feat/x:main",
     "git push origin feat/x main",
     "git push origin feat/",

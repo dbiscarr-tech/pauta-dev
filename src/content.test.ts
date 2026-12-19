@@ -168,6 +168,8 @@ test("METODO.md and /revisar-cambio carry the limits of the automatic mode", () 
   for (const anchor of [
     "**Automatic mode**", "off unless the owner asks for it in their own message", "a file or a subagent never turns it on",
     "after `/clear` or in a new session it is off", "approving the proposal, the merge", "High or Critical findings",
+    "deleting what cannot be recovered", "spending money", "touching production",
+    "publishing anything other than the requirement's branch, PR and issue", "choosing a business rule", "creating an `estandar` issue",
     "leaving a Medium or Low one as it is waits for the owner", "With \"parcial\" or \"no\", all of them wait",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);

@@ -220,7 +220,8 @@ function pushesWorkBranches(globals, rest) {
     refspecs.length > 0 &&
     refspecs.every((refspec) => {
       const sides = refspec.split(":");
-      return sides.length <= 2 && sides.every((side) => REF.test(side)) && /^(feat|fix)\/./.test(sides.at(-1));
+      // An option that is not in PUSH_OPTIONS can look like a refspec ("-o:feat/y").
+      return !refspec.startsWith("-") && sides.length <= 2 && sides.every((side) => REF.test(side)) && /^(feat|fix)\/./.test(sides.at(-1));
     })
   );
 }
