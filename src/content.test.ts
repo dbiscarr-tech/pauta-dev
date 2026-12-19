@@ -1,8 +1,10 @@
 // Checks the package content itself (perfiles/, agentes/, skills/, global/) so a broken profile, adapter or
 // skill fails before publishing, not on someone's machine.
 import { strict as assert } from "node:assert";
+import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import type { AgentAdapter, ContentProfile } from "./domain/types.ts";
 
 const root = new URL("../", import.meta.url);
@@ -373,4 +375,16 @@ test("the container rules keep their anchors and the index points to them", () =
     assert.ok(standard.includes(anchor), `infrastructure.md keeps "${anchor}"`);
   }
   assert.ok(read("global/METODO.md").includes("~/.claude/standards/infrastructure.md"), "METODO.md index");
+});
+
+// RQ-029: the Claude Code hook reads the whole command, so it decides like Gemini CLI's regex, except that a
+// commit message that names the flag is not a force push.
+test("Claude Code's hook applies the same policy as the other agents", () => {
+  const hook = fileURLToPath(new URL("agentes/claude-code/permisos/hooks/guard.mjs", root));
+  for (const [command, codex, gemini] of POLICY) {
+    const expected = command.startsWith("git commit") ? codex : gemini;
+    const { stdout, status } = spawnSync(process.execPath, [hook], { input: JSON.stringify({ tool_input: { command } }), encoding: "utf8" });
+    assert.equal(status, 0, command);
+    assert.equal(/"permissionDecision":"(\w+)"/.exec(stdout)?.[1] ?? "none", expected, command);
+  }
 });

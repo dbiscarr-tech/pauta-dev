@@ -11,11 +11,17 @@
   },
   "skills": "{dir}/skills",
   "comandos": "{dir}/commands",
-  "permisos": null,
+  "permisos": {
+    "origen": "permisos/",
+    "destino": "{dir}/skills/pauta-dev-permisos"
+  },
   "fuentes": [
     "https://code.claude.com/docs/en/memory",
-    "https://code.claude.com/docs/en/skills"
+    "https://code.claude.com/docs/en/skills",
+    "https://code.claude.com/docs/en/permissions",
+    "https://code.claude.com/docs/en/plugins/loading",
+    "https://code.claude.com/docs/en/hooks"
   ],
-  "notas": "Lee ~/.claude/CLAUDE.md siempre, aunque el proyecto tenga AGENTS.md. Los comandos de ~/.claude/commands siguen funcionando (se unificaron con las skills). CLAUDE_CONFIG_DIR: verificado en el referente morluto/rea, no en la documentación oficial.",
-  "verificado": "2026-10-25"
+  "notas": "Lee ~/.claude/CLAUDE.md siempre, aunque el proyecto tenga AGENTS.md. Los comandos de ~/.claude/commands siguen funcionando (se unificaron con las skills). CLAUDE_CONFIG_DIR: verificado en el referente morluto/rea, no en la documentación oficial. Permisos: un plugin en {dir}/skills (se carga solo, sin tocar settings.json) con un hook PreToolUse; `onFailure` exige la 2.1.295; que el plugin se cargue desde CLAUDE_CONFIG_DIR se comprobó en la 2.1.353, no está documentado.",
+  "verificado": "2026-12-19"
 }

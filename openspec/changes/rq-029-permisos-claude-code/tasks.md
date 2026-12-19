@@ -5,7 +5,7 @@
 
 ## 2. Instalador
 
-- [ ] 2.1 `permisos` admite una carpeta (`desired.ts`, `agente.json`), con tests; `content.test.ts` comprueba que el hook cubre la misma política que `opencode.jsonc`
+- [x] 2.1 `permisos` admite una carpeta (`desired.ts`, `agente.json`), con tests; `content.test.ts` comprueba que el hook cubre la misma política que `opencode.jsonc` — `npm run check`: 257 tests en verde
 
 ## 3. Documentación y verificación del estándar
 

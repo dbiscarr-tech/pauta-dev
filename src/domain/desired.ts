@@ -126,7 +126,11 @@ export function buildDesiredFiles(input: DesiredInput): DesiredInstall {
     }
 
     if (profile.permisos && adapter.permisos) {
-      add(path(adapter.permisos.destino), adapter.id, packageFile(`agentes/${adapter.id}/${adapter.permisos.origen}`));
+      const { origen, destino } = adapter.permisos;
+      const source = `agentes/${adapter.id}/${origen}`;
+      // A source ending in "/" is a folder (Claude Code's permissions are a plugin of several files).
+      if (origen.endsWith("/")) addFolder(source, path(destino), adapter.id);
+      else add(path(destino), adapter.id, packageFile(source));
     }
 
     for (const notice of adapter.avisos ?? []) notices.push({ path: path(notice.si_existe), message: notice.mensaje });
