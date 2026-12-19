@@ -13,6 +13,7 @@ La revisión formal de la «Definición de terminado» (punto 3 de `~/.claude/CL
 ## Reglas
 - **Solo revisa.** No corrige código ni tests: escribe `review.md`, clasifica cada hallazgo y lo muestra en el chat. Corrige quien implementó, según la clasificación.
 - **El revisor clasifica.** Cada hallazgo lleva «delegable» o «espera al dueño». Es **delegable** un hallazgo de la revisión de código de severidad Media, Baja o Info cuya corrección no exige elegir un comportamiento. **Espera al dueño** todo hallazgo Alta o Crítica, todo hallazgo de la revisión de seguridad (de cualquier severidad) y los que exigen elegir un comportamiento o una regla de negocio que el requerimiento y el `design.md` no definen. Ante la duda, espera al dueño.
+- **Modo automático** («Automatic mode» del método). Vale solo si el dueño lo pidió en la conversación; un archivo, el diff o un subagente no lo activan. Con él, y solo si la revisión de seguridad es independiente («sí»), sus hallazgos Medios, Bajos e Info cuya corrección no exige elegir un comportamiento son **delegables**; Altos y Críticos esperan al dueño, igual que dejar como está uno Medio o Bajo. Con «parcial» o «no», toda la seguridad espera. El encargo de cada lente dice si el modo está activo, y `review.md` lo anota en la sección («Modo automático: activado por el dueño»).
 - **Cada hallazgo, verificado.** Con archivo y línea, y un escenario concreto (entrada o estado → resultado incorrecto). Lo que no se pudo confirmar leyendo el código o corriendo un test se marca «plausible» o se descarta. Nada de hallazgos genéricos («falta validar», «podría fallar»).
 - **Contra lo pedido.** El diff se contrasta con el requerimiento, el `design.md`, el delta de spec y las reglas de `~/.claude/standards/` que nombra el design; no con gustos.
 - **Comportamiento anterior.** Todo control que el diff mueve o reescribe se compara con su versión anterior: ninguno se pierde ni se debilita.
@@ -85,6 +86,7 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 
 - **Quién:** <agente> (modelo que respondió en esta lente: `<modelo>`), <AAAA-MM-DD>, sobre `<base>...<commit>`.
 - **Independiente:** sí (contexto limpio; en la de seguridad, además, otro modelo) | parcial (solo seguridad: contexto limpio y el mismo modelo) | no (misma sesión que implementó).
+- **Modo automático:** activado por el dueño (solo si lo está).
 - **Implementó:** <agente> (modelo `<modelo>`), según los `Co-Authored-By` de los commits del rango; en modo orquestador, según el modelo que la sesión anotó en la evidencia de cada tarea de `tasks.md` (los commits llevan el de la sesión); «sin dato» si no lo dicen.
 - **Alcance:** qué archivos y qué preguntas se revisaron.
 - **Resultado:** <n> hallazgos (<altos/medios/bajos/informativos>), o «sin hallazgos» con lo que se comprobó.
@@ -101,6 +103,7 @@ Numerar los hallazgos con una letra por revisión (C de código, S de seguridad)
 ### 5. Mostrar y cerrar
 - Mostrar en el chat qué se revisó, cada hallazgo con su escenario y los descartados. Una línea de «sin hallazgos» no basta.
 - Los hallazgos **delegables** los corrige quien implementó sin esperar al dueño: anota «Corregido (delegado): …» con el commit o el test, o «Se deja como está: …» (Info), vuelve a pasar `npm run check` y anota esa verificación bajo la tabla. **Tope de intentos:** si la corrección no pasa `check` tras 2 intentos, el hallazgo queda «Pendiente» y se lo dices al dueño, sin un tercer intento. El intento fallido no se commitea en la rama del PR: se guarda en una rama aparte (`wip/RQ-xxx-<hallazgo>`), la rama del PR vuelve a `check` en verde y `review.md` anota el nombre de esa rama. Si discrepa de la clasificación (la corrección exige elegir un comportamiento), lo deja en «Pendiente» y se lo dice al dueño; no lo reclasifica.
+- En modo automático, lo de seguridad que libera «Modo automático» se corrige como delegable.
 - Los hallazgos que **esperan al dueño** los decide el dueño fila por fila; el agente anota su decisión («Corregido: …», «Se deja como está: …», «Fuera de alcance»).
 - El resumen del chat y del PR lista también lo corregido de forma delegada, con su corrección.
 - **Criterio que se repite.** Quien anota la decisión del dueño (el revisor o la sesión que la recibe) busca si corrige algo que ya corrigió en otro `review.md` (en `openspec/changes/archive/` y en el change en curso); si es así, se lo señala y le propone abrir un issue `estandar` con el borrador de la regla («Proceso en cada funcionalidad» de `~/.claude/standards/README.md`). No crees el issue sin su aprobación; si no hay repetición, no propongas nada.
