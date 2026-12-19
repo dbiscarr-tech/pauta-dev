@@ -7,8 +7,8 @@
 
 ## 2. Método y skills
 
-- [ ] 2.1 `global/METODO.md` y `global/CLAUDE.md` nombran la convención, con ancla en `src/content.test.ts`
-- [ ] 2.2 Las skills y el comando que leen las reglas del proyecto (`revisar-cambio`, `auditar-normas`, `recorrido-arquitectura`, `documentar-entrega`, `document-feature`) leen `AGENTS.md` y `CLAUDE.md`. Se comprueba con `grep` de `CLAUDE.md` en `skills/` y `commands/`
+- [x] 2.1 `global/METODO.md` y `global/CLAUDE.md` nombran la convención, con ancla en `src/content.test.ts` — ancla «a project with only `CLAUDE.md` keeps them there»; `npm run check` 261 en verde
+- [x] 2.2 Las skills y el comando que leen las reglas del proyecto (`revisar-cambio`, `auditar-normas`, `recorrido-arquitectura`, `documentar-entrega`, `document-feature`) leen `AGENTS.md` y `CLAUDE.md`. Se comprueba con `grep` de `CLAUDE.md` en `skills/` y `commands/` — `grep CLAUDE.md skills commands`: solo quedan las reglas globales y los pares con `AGENTS.md`
 
 ## 3. Este repositorio y documentación
 

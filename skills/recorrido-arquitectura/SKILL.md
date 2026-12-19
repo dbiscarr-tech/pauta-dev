@@ -11,10 +11,10 @@ Sirve para aprender arquitectura sobre el código real y para dejar la foto «an
 ## Reglas
 - **Solo lectura.** No editar código, no crear ramas ni commits. El único archivo que se escribe es el informe (paso 6).
 - **No proponer refactor** salvo que el dueño lo pida. Las oportunidades de simplificación se anotan como observaciones.
-- **Cada afirmación con evidencia leída:** `archivo:línea` de código abierto en esta sesión, no de memoria ni del `CLAUDE.md` sin verificar. Lo que no se pudo confirmar se marca como duda («confirmar con la spec»).
+- **Cada afirmación con evidencia leída:** `archivo:línea` de código abierto en esta sesión, no de memoria ni de las reglas del proyecto sin verificar. Lo que no se pudo confirmar se marca como duda («confirmar con la spec»).
 - **La vara de medir** son, leídas al empezar (no copiadas aquí):
   - «Arquitectura del código», en `~/.claude/standards/architecture.md`;
-  - la sección de arquitectura del `CLAUDE.md` del proyecto;
+  - la sección de arquitectura de las reglas del proyecto (`AGENTS.md`, `CLAUDE.md`);
   - la spec viva del módulo en `openspec/specs/` si existe.
 
 ## Pasos

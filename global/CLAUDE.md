@@ -1,6 +1,6 @@
 # Preferencias personales de Diego (todos los proyectos)
 
-Se instala tras `METODO.md` (el método de trabajo, en inglés) en las reglas globales de cada agente de código (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, …) con `ia_dev setup`, desde `~/Proyectos/pauta-dev` (ver su README). Las reglas del `CLAUDE.md` de cada proyecto mandan sobre estas. Aquí va solo lo personal; el flujo, la Definición de terminado y la seguridad de los agentes están en `METODO.md`.
+Se instala tras `METODO.md` (el método de trabajo, en inglés) en las reglas globales de cada agente de código (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, …) con `ia_dev setup`, desde `~/Proyectos/pauta-dev` (ver su README). Las reglas de cada proyecto (`AGENTS.md` y `CLAUDE.md`) mandan sobre estas. Aquí va solo lo personal; el flujo, la Definición de terminado y la seguridad de los agentes están en `METODO.md`.
 
 ## Idioma
 - Responder siempre en español.
@@ -25,5 +25,5 @@ Además del índice de `METODO.md` (`~/.claude/products/` también se instala co
 - **Una app que se vende como servicio** (base por compañía, alta, versiones, `health`, encabezados de seguridad, límites de Vercel, migraciones, Chile): `~/.claude/products/saas.md`.
 
 ## Proyectos
-- Viven en `~/Proyectos/<nombre>`, cada uno con su git, su `CLAUDE.md` y su propia sesión de Claude Code.
-- Para empezar una idea nueva, usar la skill `/nuevo-proyecto`: crea el repositorio con git, OpenSpec, `CLAUDE.md` y README, y, ya con repositorio, la etiqueta `backlog`, el tablero de GitHub Project, los issues del backlog y `.github/pull_request_template.md`. La plantilla del CI de cada PR (el `check` más las validaciones de `METODO.md`) está en `skills/nuevo-proyecto/plantillas/ci.yml`.
+- Viven en `~/Proyectos/<nombre>`, cada uno con su git, sus reglas (`AGENTS.md`) y su propia sesión de Claude Code.
+- Para empezar una idea nueva, usar la skill `/nuevo-proyecto`: crea el repositorio con git, OpenSpec, `AGENTS.md`, `CLAUDE.md` y README, y, ya con repositorio, la etiqueta `backlog`, el tablero de GitHub Project, los issues del backlog y `.github/pull_request_template.md`. La plantilla del CI de cada PR (el `check` más las validaciones de `METODO.md`) está en `skills/nuevo-proyecto/plantillas/ci.yml`.

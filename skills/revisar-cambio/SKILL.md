@@ -41,8 +41,8 @@ Un agente que no permita elegir el modelo, o que no tenga subagentes, usa su pro
 
 ### 1. Preparar
 - Diff: el rango del argumento o `main...HEAD` (`git diff --stat` y luego `git diff`). Anotar el commit de la cabeza.
-- Contexto: `CLAUDE.md` del proyecto, la fila del requerimiento en `docs/REQUIREMENTS.md`, y del change de OpenSpec el `proposal.md`, el `design.md`, el delta de spec y el `tasks.md`.
-- Tipo del change: `Tipo:` del `proposal.md` o `Tipo de proyecto` del `CLAUDE.md` (app web si no hay). Revisar el diff con el gate y el «probado en…» de ese tipo en «Change types»; si el diff no cuadra con el tipo declarado (p. ej. código de app en un change de análisis), es un hallazgo.
+- Contexto: las reglas del proyecto (`AGENTS.md` y `CLAUDE.md`), la fila del requerimiento en `docs/REQUIREMENTS.md`, y del change de OpenSpec el `proposal.md`, el `design.md`, el delta de spec y el `tasks.md`.
+- Tipo del change: `Tipo:` del `proposal.md` o `Tipo de proyecto` de las reglas del proyecto (app web si no hay). Revisar el diff con el gate y el «probado en…» de ese tipo en «Change types»; si el diff no cuadra con el tipo declarado (p. ej. código de app en un change de análisis), es un hallazgo.
 - Quién llama al código cambiado (búsqueda por nombre) y sus tests.
 
 ### 2. Revisión de código

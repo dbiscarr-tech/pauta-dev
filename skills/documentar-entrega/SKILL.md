@@ -14,7 +14,7 @@ Deja en `docs/entrega/` lo que un equipo que no conoce el proyecto ni a su autor
   - nada de rutas fuera del repositorio (`~/.claude/…`, carpetas de otros proyectos), ni nombres de skills o comandos de agentes como si el lector los tuviera;
   - cada término propio del proyecto se explica la primera vez (qué es un «paquete de vacantes», qué es un RQ);
   - los comandos se copian completos, como se ejecutan desde la raíz.
-- **Hechos del código, no de memoria.** Cada dato (archivo, función, tope, variable de entorno, encabezado, ruta, versión, conteo de tests) se lee en esta sesión antes de escribirlo. El `CLAUDE.md`, el `README.md` y la memoria orientan, pero no son evidencia: pueden estar atrasados.
+- **Hechos del código, no de memoria.** Cada dato (archivo, función, tope, variable de entorno, encabezado, ruta, versión, conteo de tests) se lee en esta sesión antes de escribirlo. Las reglas del proyecto, el `README.md` y la memoria orientan, pero no son evidencia: pueden estar atrasados.
 - **Tres clases de contenido, siempre distinguibles:**
   - hecho comprobado en el código: texto normal;
   - lo que no se pudo confirmar leyendo el código (configuración del hosting, acuerdos con el cliente): marcado **«por confirmar»**;
@@ -33,7 +33,7 @@ Deja en `docs/entrega/` lo que un equipo que no conoce el proyecto ni a su autor
 
 ### 2. Leer el proyecto
 En este orden, anotando la evidencia (`archivo:línea`) de lo que después se afirma:
-1. `package.json` (scripts, versiones, `engines`, qué es dependencia de producción y qué de desarrollo), `README.md`, `CLAUDE.md`.
+1. `package.json` (scripts, versiones, `engines`, qué es dependencia de producción y qué de desarrollo), `README.md`, `AGENTS.md`, `CLAUDE.md`.
 2. `docs/` completo: requerimientos, descubrimiento, decisiones, operación.
 3. Estructura de `src/` y los tests de guardia (arquitectura, migraciones, encabezados, patrones de interfaz): qué regla hace cumplir cada uno y sus excepciones.
 4. Esquema de la base y migraciones.
