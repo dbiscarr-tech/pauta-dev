@@ -25,7 +25,7 @@ El porqué de estas reglas, con lo que se midió: `docs/evaluacion-contenedores.
 - Cuándo se exige: la misma condición de la construcción
 - Descartado: etiqueta flotante; digest sin actualización automática (deja de recibir parches); Alpine en Node (sus binarios `musl` son «Experimental» según `docker-node`), salvo necesidad medida de tamaño y dependencias nativas probadas
 - Implementación: un binario estático va sobre una base vacía o sin distribución, con los certificados raíz; lo que necesita runtime (Node, Python), sobre la variante Debian `slim`. Las imágenes endurecidas o sin distribución para runtimes quedan en evaluación. La base va escrita entera en la línea `FROM`, con etiqueta y digest: Dependabot no actualiza la que llega por un `ARG`
-- Verificación: cada `FROM` lleva digest y la actualización automática del repositorio alcanza a todas las bases
+- Verificación: cada `FROM` que trae una imagen de un registro lleva digest (no aplica a `scratch` ni a una etapa anterior) y la actualización automática del repositorio alcanza a todas las bases
 
 ### Verificación de la imagen
 - Estándar: escaneo con Trivy en el CI · Estado: adoptado (2026-12-19)
@@ -38,7 +38,7 @@ El porqué de estas reglas, con lo que se midió: `docs/evaluacion-contenedores.
 - Estándar: «Docker Security Cheat Sheet» de OWASP · Estado: adoptado (2026-12-19)
 - Cuándo se exige: al definir el arranque de la imagen, un despliegue o un `compose`
 - Descartado: forma shell en `CMD` o `ENTRYPOINT`; `npm start` como comando
-- Implementación: `CMD` y `ENTRYPOINT` en forma exec. La aplicación atiende `SIGTERM` y termina las peticiones en curso (Node no está hecho para ser el PID 1: atiende la señal o usa un proceso de inicio como `--init` o tini). La verificación de salud se declara donde la lee la plataforma (sondas del orquestador o del servicio administrado; `HEALTHCHECK` para Docker y Compose). Límites de memoria y CPU; sin modo privilegiado ni socket de Docker; sistema de archivos de solo lectura y sin capacidades extra donde la plataforma lo permita
+- Implementación: `CMD` y `ENTRYPOINT` en forma exec. La aplicación atiende `SIGTERM` y termina las peticiones en curso (en Node el manejador es obligatorio: no está hecho para ser el PID 1 y, si además se usa un proceso de inicio como `--init` o tini, este solo reenvía la señal y no lo reemplaza). La verificación de salud se declara donde la lee la plataforma (sondas del orquestador o del servicio administrado; `HEALTHCHECK` para Docker y Compose). Límites de memoria y CPU; sin modo privilegiado ni socket de Docker; sistema de archivos de solo lectura y sin capacidades extra donde la plataforma lo permita
 - Verificación: `docker stop` termina antes del plazo, sin `SIGKILL` (código de salida distinto de 137)
 
 ### Firma y procedencia (SBOM y atestaciones)

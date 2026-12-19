@@ -13,7 +13,7 @@ Las reglas están en `standards/infrastructure.md`. Aquí va por qué dicen lo q
 
 ## Resultado
 
-- **El gestor de paquetes del runtime:** en las tres imágenes de Node que no lo usan, todas las vulnerabilidades altas o críticas con arreglo del runtime venían del npm que trae la base (22 en cada una). Al quitarlo quedaron en cero; el tamaño no cambia si se borra en una capa posterior.
+- **El gestor de paquetes del runtime:** en las tres imágenes de Node que no lo usan, todas las vulnerabilidades altas o críticas con arreglo del runtime venían del npm que trae la base (22 en cada una). Se probó quitarlo en una de ellas y quedaron en cero; las que vienen de la propia app siguen (3 en la app web). El tamaño no cambia si se borra en una capa posterior.
 - **Digest sin actualización automática:** una base fijada traía 242 vulnerabilidades altas o críticas con arreglo; la misma etiqueta, ese día, traía 2. La mayoría (209 en la imagen construida) son cabeceras del kernel, que no se ejecutan en el contenedor.
 - **Base de un producto de terceros:** trae compilador y archivos que no se usan al ejecutar, y no se pueden quitar sin reconstruir el producto.
 - **Cierre:** dos de tres servicios no terminaron en 30 segundos y murieron con `SIGKILL`; el tercero terminó en 0,1 segundos.
