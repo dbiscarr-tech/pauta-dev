@@ -25,7 +25,7 @@ This is the loop the rules ask every agent to follow, shown for a requirement `R
 2. **Branch.** `feat/RQ-042-export`; the issue moves to *In Progress* on the project board.
 3. **Propose.** `/opsx:propose` writes `proposal.md`, the spec deltas, `design.md` (with the standards it applies) and `tasks.md`. The agent stops and waits for your approval.
 4. **Apply, one task at a time.** For each task the agent implements it (in orchestrator mode, meant for large changes, a fresh subagent on a cheaper model does, and the session verifies the diff and runs `npm run check`), ticks it in `tasks.md` with its evidence (the test or command that shows it) and commits.
-5. **Review.** `/revisar-cambio` reviews the diff with another agent or model, in a clean context, and writes `review.md`: each finding is marked either *delegable* (the agent fixes it) or *waits for the owner*.
+5. **Review.** `/revisar-cambio` reviews the diff in a clean context (by default, Sonnet for code and Opus for security) and writes `review.md`: each finding is marked either *delegable* (the agent fixes it) or *waits for the owner*.
 6. **Close.** `openspec validate --strict`, the change is archived in the same PR, the row turns ✅, and the PR carries `Closes #N`.
 7. **Merge.** You do it, with CI green.
 
