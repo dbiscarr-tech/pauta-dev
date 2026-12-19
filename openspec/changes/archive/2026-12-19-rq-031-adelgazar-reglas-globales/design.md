@@ -18,10 +18,10 @@
 - **Si el archivo no se puede leer:** con un tipo declarado, el agente avisa al dueño y no omite ningún punto de la «Definición de terminado»; en orquestación, aplica el change él mismo. Falla hacia el lado estricto.
 - **Lo que se queda aunque trate de subagentes:** «Tools by role», «Definitions» y «One level». Son límites de seguridad y no pueden depender de que el agente lea otro archivo. La cláusula que omite la revisión en «análisis o decisión» sí se mueve: sin leer el archivo no hay omisión.
 - **Las reglas de los encargos se quedan en `METODO.md`** (decisión del dueño tras las pruebas): fuera del modo orquestador no se leía el anexo (0 de 5). Las cuatro viñetas se fundieron en «Assignments», sin quitar obligaciones.
-- **Resultado medido:** reglas instaladas de 25.995 a 23.381 bytes (2,6 KB, 10 %), menos que lo estimado.
+- **Resultado medido:** reglas instaladas de 25.995 a 23.701 bytes (2,3 KB, 9 %), menos que lo estimado.
 - **Dos límites volvieron a `METODO.md`** al comparar el diff (tarea 2.2): el subagente devuelve la decisión que no es suya, y en infraestructura el agente no ejecuta en DEV lo que pide privilegios del dueño.
 - **Punto 3 sin cambios.** El issue lo proponía como repetición de `/revisar-cambio`, pero es la puerta de seguridad y la leen también los agentes que no activan la skill.
-- **`CLAUDE.md`:** solo se quita lo repetido dentro de las reglas instaladas que no cambia nada si cambia el método. Los valores de merge y modelos se quedan: fijan la preferencia del dueño aunque el valor por defecto del método cambie.
+- **`CLAUDE.md` queda como estaba:** se quitó el paréntesis de hallazgos y la revisión de seguridad mostró que fija la preferencia del dueño (S1). La frase de la tarea `owner` volvió a `METODO.md` (S2).
 
 ## Arquitectura
 

@@ -34,7 +34,9 @@ Verificación de lo corregido: `npm run check` 276/276 y `openspec validate --al
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S1 · global/CLAUDE.md:13 ya no dice que toda la seguridad espera al dueño; solo remite a `METODO.md`. Escenario: cambia o se edita el valor por defecto del método → nada fija la preferencia y el agente corrige hallazgos de seguridad sin decisión | Baja | espera al dueño | Pendiente |
-| S2 · standards/method-change-types.md: «una tarea marcada `owner` no se marca sin el resultado del dueño» quedó solo en el anexo. Escenario (plausible): app web sin tipo, tarea `verifies: owner in DEV`, anexo ausente o sin leer → el agente la marca sola | Baja | espera al dueño | Pendiente |
+| S1 · global/CLAUDE.md:13 ya no dice que toda la seguridad espera al dueño; solo remite a `METODO.md`. Escenario: cambia o se edita el valor por defecto del método → nada fija la preferencia y el agente corrige hallazgos de seguridad sin decisión | Baja | espera al dueño | Corregido: se restauró el texto (aprobado por el dueño) |
+| S2 · standards/method-change-types.md: «una tarea marcada `owner` no se marca sin el resultado del dueño» quedó solo en el anexo. Escenario (plausible): app web sin tipo, tarea `verifies: owner in DEV`, anexo ausente o sin leer → el agente la marca sola | Baja | espera al dueño | Corregido: la frase volvió a `METODO.md` (aprobado por el dueño) |
+
+Verificación de lo corregido: `npm run check` en verde.
 
 - **Descartados:** los límites de los encargos siguen en `METODO.md`; la omisión de revisión en «análisis» falla hacia lo estricto; sin anexo no hay modo orquestador; los dos perfiles instalan `standards/`; la carpeta compartida está tan expuesta como el archivo de reglas; no hay excepción sin quién la apruebe, ni credenciales, push a `main` o merge delegado.

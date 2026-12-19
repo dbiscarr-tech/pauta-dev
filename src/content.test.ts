@@ -140,6 +140,7 @@ test("each review lens asks for its model when it is launched, not in the frontm
     assert.ok(review.includes(anchor), `revisar-cambio keeps "${anchor}"`);
   }
   assert.ok(read("global/METODO.md").includes("**Review models**: Sonnet for the code review, Opus for the security review"));
+  assert.ok(read("global/CLAUDE.md").includes("toda la revisión de seguridad y los que exigen elegir una regla de negocio me esperan"));
   assert.ok(read("global/CLAUDE.md").includes("**Modelos revisores**: Sonnet revisa el código y Opus la seguridad"));
 });
 
@@ -170,6 +171,7 @@ test("the orchestrator annex carries the procedure and METODO.md says when to re
     "if it cannot be read, do not use this mode",
     "**Tools by role**", "**Definitions**", "**One level**", "An implementing subagent that finds a decision that is not its own returns it and stops",
     "does not run in DEV anything that needs the owner's privileges",
+    "A task marked `owner` is not ticked until the owner's result is in its evidence",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }
