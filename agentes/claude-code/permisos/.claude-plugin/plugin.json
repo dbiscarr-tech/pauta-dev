@@ -1,5 +1,5 @@
 {
   "name": "pauta-dev-permisos",
   "version": "1.0.0",
-  "description": "Asks before git commit, git push, gh and kill; denies git push --force and rm -rf (installed by pauta-dev)."
+  "description": "Asks before git push, gh commands that write and kill; denies git push --force and rm -rf (installed by pauta-dev)."
 }

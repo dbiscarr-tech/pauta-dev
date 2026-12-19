@@ -41,3 +41,4 @@ Solo contenido que se instala; el dominio del instalador no cambia.
 - Un commit en `main` o con un secreto ya no se detiene al commitear; el `push` sigue preguntando.
 - Una lista de lecturas puede quedar corta ante comandos nuevos de `gh`: en ese caso pregunta, que es el lado seguro.
 - La regla del método es de conducta: ningún control la impone.
+- En modo orquestador, un subagente que commitee por su cuenta ya no se detiene; queda la norma «without committing». El dueño lo aceptó el 2026-12-19 (S2).

@@ -14,8 +14,8 @@
 
 - [x] 3.1 Tests de la lógica central y del comportamiento clave — tests de 1.2, 1.3 y 2.1
 - [x] 3.2 `npm run check` en verde — 264 tests, 0 fallos, y build
-- [ ] 3.3 `/revisar-cambio`: código y seguridad
+- [x] 3.3 `/revisar-cambio`: código y seguridad — `review.md`: código (Sonnet) y seguridad (Opus), todos los hallazgos con decisión
 - [x] 3.4 Probar `ia_dev setup` y `doctor` en una carpeta desechable (sin `CLAUDE_CONFIG_DIR`) — 4 agentes, «Everything is up to date»; el hook instalado no responde a `git commit` ni a `gh pr view` y pregunta en `gh pr merge`
-- [ ] 3.5 `openspec validate --strict` y archivar el change
-- [ ] 3.6 RQ-034 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.5 `openspec validate --strict` y archivar el change — change archivado y `openspec validate --all --strict`
+- [x] 3.6 RQ-034 en ✅ en `docs/REQUIREMENTS.md` — fila en ✅
 - [ ] 3.7 PR con `Closes #32` y CI en verde
