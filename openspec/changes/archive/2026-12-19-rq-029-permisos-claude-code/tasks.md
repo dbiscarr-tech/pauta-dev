@@ -17,7 +17,7 @@
 - [x] 4.1 Tests de la lógica central (Definición de terminado, punto 1) — `src/claude-permissions.test.ts`, `desired.test.ts` y `content.test.ts`
 - [x] 4.2 `npm run check` en verde — `npm run check` en verde
 - [x] 4.3 `/revisar-cambio` (código y seguridad) y decisiones en `review.md` — `review.md`: código (Sonnet) y seguridad (Opus), sin filas pendientes
-- [ ] 4.4 `ia_dev setup` y `doctor` en un HOME y `CLAUDE_CONFIG_DIR` desechables; en una sesión de Claude Code de prueba, el hook pregunta, niega y bloquea al fallar, también en modo automático
-- [ ] 4.5 `openspec validate --strict` y archivar el change
-- [ ] 4.6 RQ-029 ✅ en `docs/REQUIREMENTS.md`
+- [x] 4.4 `ia_dev setup` y `doctor` en un HOME y `CLAUDE_CONFIG_DIR` desechables; en una sesión de Claude Code de prueba, el hook pregunta, niega y bloquea al fallar, también en modo automático — 2026-12-19, 2.1.353: `setup` y `doctor` en carpeta desechable, sin `settings.json`; en sesiones `claude -p` en modo `auto` (plugin cargado con `--plugin-dir`): `git status` corre, `commit` y `plugin disable` quedan sin aprobación, `push --force` y `rm -rf` negados, hook roto bloquea, regla `deny` del usuario gana. El diálogo de confirmación interactivo no se vio.
+- [x] 4.5 `openspec validate --strict` y archivar el change — validado y archivado en este commit
+- [x] 4.6 RQ-029 ✅ en `docs/REQUIREMENTS.md` — fila marcada en este commit
 - [ ] 4.7 PR con `Closes #20` y CI en verde
