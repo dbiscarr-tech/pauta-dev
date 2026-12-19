@@ -43,6 +43,7 @@ The full list of conditions is the **Definition of done** in [`global/METODO.md`
 | `commands/` | Personal commands (`/document-feature`). | `~/.claude/commands/` |
 | `agentes/<id>/agente.json` | Adapter per agent: where it reads rules, skills and commands, and its official sources with the verification date. | (read by the installer) |
 | `agentes/…` permission files | The permissions policy for Claude Code (`permisos/`, a plugin with a hook), Codex (`ia_dev.rules`), Gemini CLI (`ia_dev.toml`) and opencode (`opencode.jsonc`). | each agent's config folder |
+| `agentes/claude-code/subagentes/` | Subagent definitions `pauta-revisor` (no file editing) and `pauta-implementador`, with their tools, model and effort, in both profiles. Claude Code only. | `~/.claude/agents/` |
 | `perfiles/` | What each profile installs. | (read by the installer) |
 | `src/` | The installer (Node.js 24 and TypeScript). | package `pauta-dev` |
 | `docs/` | The method, the modules, the dependencies and how to use everything. | (read only) |
