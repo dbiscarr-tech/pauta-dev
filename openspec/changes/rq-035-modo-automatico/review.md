@@ -15,11 +15,13 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo. El 
 | C1 · `guard.mjs` (`judgeFind`) pierde la marca de sustitución. Escenario: `find . -maxdepth 0 -exec git push origin "feat/a$(echo :main)" \;` no pregunta y empuja a `main` | Alta | espera al dueño | Pendiente |
 | C2 · `guard.mjs` no decodifica los escapes de `$'…'`. Escenario: `git push origin feat/a$'\x3amain'` no pregunta y empuja a `main` | Alta | espera al dueño | Pendiente |
 | C3 · `guard.mjs` corta el comando en `> >(…)`. Escenario: `git push origin feat/x > >(tee log) main` no pregunta y empuja también `main` | Alta | espera al dueño | Pendiente |
-| C4 · `global/CLAUDE.md:13` sigue diciendo que toda la seguridad espera. Escenario: modo activo, dos reglas opuestas | Media | delegable | Pendiente |
-| C5 · Specs vivas sin modificar contradicen el modo. Escenario: al archivar, la spec exige preguntar y no preguntar | Media | delegable | Pendiente |
-| C6 · `revisar-cambio` «Consolidar» dice que la fila S espera, sin excepción del modo | Baja | delegable | Pendiente |
-| C7 · `guard.mjs`: `-o:feat/y` pasa como referencia. Escenario: `git push origin feat/x -o:feat/y` no pregunta | Baja | delegable | Pendiente |
-| C8 · `content.test.ts` no ancla toda la lista de lo crítico. Escenario: quitar «touching production» deja el test en verde | Baja | delegable | Pendiente |
+| C4 · `global/CLAUDE.md:13` sigue diciendo que toda la seguridad espera. Escenario: modo activo, dos reglas opuestas | Media | delegable | Corregido (delegado): excepción en `global/CLAUDE.md`, commit b673731 |
+| C5 · Specs vivas sin modificar contradicen el modo. Escenario: al archivar, la spec exige preguntar y no preguntar | Media | delegable | Corregido (delegado): delta de spec ampliado, commit b673731 |
+| C6 · `revisar-cambio` «Consolidar» dice que la fila S espera, sin excepción del modo | Baja | delegable | Corregido (delegado): «Consolidar» nombra la excepción, commit b673731 |
+| C7 · `guard.mjs`: `-o:feat/y` pasa como referencia. Escenario: `git push origin feat/x -o:feat/y` no pregunta | Baja | delegable | Corregido (delegado): una opción no pasa como referencia, con test, commit b673731 |
+| C8 · `content.test.ts` no ancla toda la lista de lo crítico. Escenario: quitar «touching production» deja el test en verde | Baja | delegable | Corregido (delegado): anclas de la lista completa, commit b673731 |
+
+Verificación tras C4 a C8: `npm run check` 266/266 y `openspec validate --all --strict` 17/17.
 
 - **Descartados:** `push.default`, `pushurl` y `GIT_CONFIG_*` (límites declarados; ver S1); `env -S`, `sh -c` y alias (ya no se veían); `git push origin main:feat/x` (destino permitido por el design); `--force` y `+ref` siguen negados.
 
