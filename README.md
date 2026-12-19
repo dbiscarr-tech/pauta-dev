@@ -148,7 +148,7 @@ Standards and products are installed once, in `~/.claude/standards` and `~/.clau
 
 To add a new agent:
 1. Find in its official documentation where it reads its global rules, its skills and its configuration, and which variable changes its directory.
-2. Create `agentes/<id>/agente.json` with those paths, the sources and the verification date, and its permissions file if it has one. Add the `id` to the list in `src/content.test.ts`.
+2. Create `agentes/<id>/agente.json` with those paths, the sources and the verification date, and its permissions file if it has one; declare `subagentes` (`null`, or the folder with its definitions and where they go). Add the `id` to the list in `src/content.test.ts`.
 3. Permissions: the policy in "Agent permissions" (confirm `git push`, `gh` commands that write and `kill`; deny `git push --force` and `rm -rf`; let it read `~/.claude/`). If the agent reads it from its own file, install it with `permisos` in its `agente.json`; if it shares a file with the user's settings, leave it to configure by hand and document it here.
 4. Test with `node dist/cli.js setup --agente <id> --dry-run`, then install it; check that the agent loads the rules and all the skills.
 5. Test it by taking a change halfway through.

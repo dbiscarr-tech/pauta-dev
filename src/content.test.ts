@@ -493,6 +493,11 @@ test("both profiles install the subagent definitions, in Claude Code only and in
   }
 });
 
+test("the method and the review skill ask for the subagent definitions", () => {
+  assert.match(read("global/METODO.md"), /\*\*Definitions\*\*.*`pauta-revisor` and `pauta-implementador`/);
+  assert.ok(read("skills/revisar-cambio/SKILL.md").includes("`subagent_type: pauta-revisor`"));
+});
+
 test("a new project keeps its rules in AGENTS.md, which every agent reads and CLAUDE.md imports", () => {
   const rules = read("skills/nuevo-proyecto/plantillas/AGENTS.md");
   assert.match(read("skills/nuevo-proyecto/plantillas/CLAUDE.md"), /^@AGENTS\.md$/m);
