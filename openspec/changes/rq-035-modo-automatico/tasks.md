@@ -16,7 +16,7 @@
 - [x] 3.1 Tests de la lógica central (los de 1.1 y 1.2) — evidencia: tests de 1.1 y 1.2
 - [x] 3.2 `npm run check` en verde — evidencia: `npm run check`, 266/266
 - [ ] 3.3 `/revisar-cambio`: código y seguridad, hallazgos decididos
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home temporal (sin tocar la configuración real)
+- [x] 3.4 `ia_dev setup` y `doctor` en un home temporal (sin tocar la configuración real) — evidencia: `env -i HOME=<tmp> … setup --agente claude-code` y `doctor` (exit 0); el hook instalado no responde en `feat/x` y pregunta en `main`
 - [ ] 3.5 `openspec validate --all --strict` y change archivado
 - [ ] 3.6 RQ-035 en ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #33` y CI en verde
