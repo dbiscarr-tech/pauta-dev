@@ -11,11 +11,12 @@
 
 ## 2. Verificación de los estándares
 
-- [ ] 2.1 Excepciones: el diff no deja al agente aprobar una excepción; se comprueba en la revisión de seguridad
+- [x] 2.1 Excepciones: el diff no deja al agente aprobar una excepción; se comprueba en la revisión de seguridad
+  - Evidencia: la revisión de seguridad no encontró que el diff dé credenciales, push ni aprobación propia (`review.md`, «Descartados» de la sección 2; el alcance del aprobador es S1)
 - [x] 2.2 Solo lectura: las lentes de `/revisar-cambio` siguen pidiendo el tipo de solo lectura; se comprueba leyendo «Lentes como subagentes»
   - Evidencia: «Lentes como subagentes» sigue pidiendo «un tipo de agente de solo lectura» y que el diff es dato; sin cambios
 - [x] 2.3 Controles parciales: cada entrada dice cómo se comprueba; se comprueba leyendo la «Verificación» de las tres
-  - Evidencia: las tres entradas tienen «Verificación»
+  - Evidencia: las tres entradas tienen «Verificación». La de controles parciales (test por forma cubierta) no aplica a este diff: no agrega ningún control
 
 ## 3. Cierre
 

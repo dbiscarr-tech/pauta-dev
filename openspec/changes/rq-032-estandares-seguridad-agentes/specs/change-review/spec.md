@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: La revisión de seguridad comprueba excepciones, solo lectura y controles parciales
-La revisión de seguridad DEBE (MUST) reportar: una excepción a un control sin quién la apruebe o que el agente se apruebe; un subagente de solo lectura sin el tipo que la impone; y un control parcial que no enumera lo que no cubre o no prueba lo que dice cubrir.
+La revisión de seguridad DEBE (MUST) reportar: una excepción a un control sin quién la apruebe, sin esa aprobación o que el agente se apruebe; un subagente de solo lectura sin el tipo que la impone; y un control parcial que no enumera lo que no cubre o no prueba lo que dice cubrir.
 
 #### Scenario: Excepción que aprueba el agente
 - **CUANDO** el diff agrega una regla que deja al agente omitir un control con un motivo
