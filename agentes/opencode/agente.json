@@ -19,8 +19,10 @@
   "fuentes": [
     "https://opencode.ai/docs/rules/",
     "https://opencode.ai/docs/skills/",
-    "https://opencode.ai/docs/config/"
+    "https://opencode.ai/docs/config/",
+    "https://opencode.ai/docs/agents/",
+    "https://opencode.ai/docs/tui/"
   ],
-  "notas": "OPENCODE_CONFIG_DIR suma un directorio después del global, no lo reemplaza: no sirve como perfil del agente. Si no hay AGENTS.md global, usa ~/.claude/CLAUDE.md. También lee skills de ~/.claude/skills y ~/.agents/skills (OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1 lo apaga).",
+  "notas": "OPENCODE_CONFIG_DIR suma un directorio después del global, no lo reemplaza: no sirve como perfil del agente. Si no hay AGENTS.md global, usa ~/.claude/CLAUDE.md. También lee skills de ~/.claude/skills y ~/.agents/skills (OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1 lo apaga). Capacidades (2026-12-19, solo documentación): subagentes en ~/.config/opencode/agents (Markdown, con modelo y permisos); /models y /new; compactación automática configurable; navegador por MCP.",
   "verificado": "2026-10-25"
 }

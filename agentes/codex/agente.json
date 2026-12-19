@@ -25,8 +25,11 @@
   "fuentes": [
     "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
     "https://learn.chatgpt.com/docs/build-skills",
-    "https://learn.chatgpt.com/docs/agent-configuration/rules"
+    "https://learn.chatgpt.com/docs/agent-configuration/rules",
+    "https://learn.chatgpt.com/codex/agent-configuration/subagents",
+    "https://learn.chatgpt.com/codex/reference/slash-commands",
+    "https://learn.chatgpt.com/codex/browser"
   ],
-  "notas": "AGENTS.override.md tiene prioridad sobre AGENTS.md: si existe, el plan avisa. Límite combinado de 32 KiB (project_doc_max_bytes). Las skills de usuario solo se leen de $HOME/.agents/skills (CODEX_HOME no las mueve); con el mismo nombre en dos lugares muestra las dos. Permisos: reglas `prefix_rule` en `{dir}/rules/ia_dev.rules` (Codex carga todos los `.rules` de esa carpeta; la documentación marca las reglas como experimentales y no dice si respetan CODEX_HOME, ni qué pasa con un comando sin regla, ni si controlan la lectura de `~/.claude/`). Coinciden por prefijo exacto del comando.",
+  "notas": "AGENTS.override.md tiene prioridad sobre AGENTS.md: si existe, el plan avisa. Límite combinado de 32 KiB (project_doc_max_bytes). Las skills de usuario solo se leen de $HOME/.agents/skills (CODEX_HOME no las mueve); con el mismo nombre en dos lugares muestra las dos. Permisos: reglas `prefix_rule` en `{dir}/rules/ia_dev.rules` (Codex carga todos los `.rules` de esa carpeta; la documentación marca las reglas como experimentales y no dice si respetan CODEX_HOME, ni qué pasa con un comando sin regla, ni si controlan la lectura de `~/.claude/`). Coinciden por prefijo exacto del comando. Capacidades (2026-12-19, solo documentación): subagentes propios en ~/.codex/agents (TOML, con modelo; sin solo lectura por agente, heredan el sandbox); /model, /compact y /new (según la página de la app de escritorio); el CLI no trae navegador, va por MCP; autocompact no documentado.",
   "verificado": "2026-11-01"
 }

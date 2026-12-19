@@ -1,6 +1,6 @@
 ## 1. Relevamiento y guardia
 
-- [ ] 1.1 Comprobar en la documentación oficial de cada agente si tiene subagentes, elección de modelo, navegador y contexto limpio; anotar fuente y fecha en sus `notas`. Verifica: cada `agente.json` con fecha y fuentes
+- [x] 1.1 Comprobar en la documentación oficial de cada agente si tiene subagentes, elección de modelo, navegador y contexto limpio; anotar fuente y fecha en sus `notas`. Verifica: cada `agente.json` con fecha y fuentes. Evidencia: `notas` y `fuentes` de los seis adaptadores, documentación leída el 2026-12-19
 - [ ] 1.2 Test en `src/content.test.ts` que falla ante una ruta `~/.claude/` fuera de `standards/` y `products/` sin excepción declarada. Verifica: falla con el contenido actual
 
 ## 2. Contenido

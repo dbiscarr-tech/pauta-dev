@@ -17,8 +17,10 @@
   "subagentes": null,
   "fuentes": [
     "https://cursor.com/docs/context/rules",
-    "https://cursor.com/docs/context/skills"
+    "https://cursor.com/docs/context/skills",
+    "https://docs.grok.com/build/agents-window/subagents",
+    "https://docs.grok.com/build/modes-and-commands"
   ],
-  "notas": "Las reglas de usuario se guardan en la configuración de la app, no en un archivo: el plan muestra el puntero para pegarlo una vez. También lee skills de ~/.agents/skills, ~/.claude/skills y ~/.codex/skills; solo ~/.cursor/skills se sincroniza con los agentes en la nube. Permisos: no se instalan; el CLI los lee de `~/.cursor/cli-config.json`, que también guarda los ajustes del usuario, y el instalador no fusiona JSON (RQ-002).",
+  "notas": "Las reglas de usuario se guardan en la configuración de la app, no en un archivo: el plan muestra el puntero para pegarlo una vez. También lee skills de ~/.agents/skills, ~/.claude/skills y ~/.codex/skills; solo ~/.cursor/skills se sincroniza con los agentes en la nube. Permisos: no se instalan; el CLI los lee de `~/.cursor/cli-config.json`, que también guarda los ajustes del usuario, y el instalador no fusiona JSON (RQ-002). Capacidades (2026-12-19, solo documentación): cursor.com redirige su documentación a docs.grok.com (páginas «Grok Build» que usan rutas de Cursor): subagentes en ~/.cursor/agents (Markdown, con modelo y `readonly`); /model, /clear y /compact; navegador por MCP; autocompact no documentado.",
   "verificado": "2026-10-25"
 }
