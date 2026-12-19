@@ -140,7 +140,7 @@ Por cada ❌ que se repite y cada ❔ importante, sugerir cómo pasarlo a algo q
 Solo sugerencias.
 
 ### 5. Informe
-- Escribirlo en `docs/auditorias/AAAA-MM-DD.md` del proyecto, sin commitear. Si la rama actual tiene trabajo de otro requerimiento sin commitear, escribirlo en el scratchpad y decir dónde quedó.
+- Escribirlo en `docs/auditorias/AAAA-MM-DD.md` del proyecto, sin commitear. Si la rama actual tiene trabajo de otro requerimiento sin commitear, escribirlo en `<scratchpad>/AAAA-MM-DD.md` y decir dónde quedó.
 - Estructura:
   - encabezado: alcance, commit y fecha;
   - «Resumen»: conteo ✅/❌/❔ y lo más importante (3 a 5 puntos);
