@@ -148,7 +148,8 @@ test("METODO.md carries the delegation rules of the orchestrator mode", () => {
   for (const anchor of [
     "whoever researches or analyzes only reads", "whoever reviews writes only `review.md`",
     "without committing, publishing or production credentials", "about 100 words", "understood without the conversation", "how long it should take",
-    "the start, a block and the end", "one worktree per subagent", "do not depend on each other", "a subagent does not launch others",
+    "the start, a block and the end", "one worktree per subagent", "do not depend on each other",
+    "wait, redirect or stop", "Research may run in parallel", "integrates, verifies and commits one task at a time", "what to return", "a subagent does not launch others",
     "except the review by lenses of `/revisar-cambio`", "read-only agent type", "the session puts it in the PR",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
@@ -167,7 +168,7 @@ test("the orchestrator annex carries the procedure and METODO.md says when to re
   for (const anchor of [
     "Before entering this mode, read `~/.claude/standards/method-orchestration.md`",
     "if it cannot be read, do not use this mode",
-    "**Tools by role**", "**Definitions**", "**One level**", "A subagent that finds a decision that is not its own returns it and stops",
+    "**Tools by role**", "**Definitions**", "**One level**", "An implementing subagent that finds a decision that is not its own returns it and stops",
     "does not run in DEV anything that needs the owner's privileges",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
@@ -200,7 +201,7 @@ test("METODO.md and /revisar-cambio carry the limits of the automatic mode", () 
 
 test("METODO.md limits the short progress to subagent notices and task closing", () => {
   const method = read("global/METODO.md");
-  for (const anchor of ["the notices of a subagent (start, a block, the end) and the closing of a task", "It does not shorten reports, reviews or the decisions that wait for the owner"]) {
+  for (const anchor of ["the notices of a subagent (start, a block, the end) and the closing of a task", "This brevity does not shorten reports, reviews or the decisions that wait for the owner"]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }
 });
@@ -211,7 +212,7 @@ test("METODO.md names the change types and says when to read their annex", () =>
     "## Change types", "Tipo de proyecto", "Infrastructure and configuration", "Shared library", "Method or content",
     "Analysis or decision", "Procedure (paperwork)", "⏸",
     "read `~/.claude/standards/method-change-types.md`", "a type other than web app",
-    "a verification is not done by the agent locally", "skip no point of the Definition of done",
+    "a verification is not done by the agent locally", "skip no point of the Definition of done", "with a declared type tell the owner",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }

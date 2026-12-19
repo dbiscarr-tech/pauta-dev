@@ -22,6 +22,7 @@ RQ-031 (#23). Las reglas globales (`METODO.md` y `CLAUDE.md`, 26 KB) se cargan e
 
 ### Modified Capabilities
 
+- `shareable-method`: una regla puede estar en un anexo del método.
 - `change-types`: la tabla de tipos vive en un archivo de lectura condicional y no en `global/METODO.md`.
 
 ## Impact

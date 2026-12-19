@@ -33,6 +33,7 @@ El repositorio tiene dos partes: el **contenido** (lo que se instala) y el **ins
 | `infrastructure.md` | Imágenes de contenedor: construcción, release, base, verificación, ejecución |
 | `delivery.md` | Dependencias, versionado, publicación, decisiones |
 | `shared-kit.md` | Módulos compartidos entre apps (el kit compartido) |
+| `method-*.md` | Anexos del método (tipos de change, modo orquestador); no son entradas del catálogo |
 
 Cada entrada sigue el formato de `standards/README.md`: estándar, estado (adoptado / en evaluación / descartado, con fecha), cuándo se exige, alternativas descartadas, implementación y verificación.
 

@@ -64,7 +64,7 @@ Qué tocar según lo que quieras cambiar:
 | Quiero… | Edito… |
 | --- | --- |
 | Una preferencia personal para todos los proyectos | `global/CLAUDE.md` (o el estándar que corresponda) |
-| Una regla del método, para todos | `global/METODO.md` (en inglés) |
+| Una regla del método, para todos | `global/METODO.md` (en inglés), o su anexo `standards/method-*.md` |
 | Un estándar nuevo | `standards/<área>.md` con el formato de `standards/README.md`, vía issue con etiqueta `estandar` |
 | Una skill | `skills/<nombre>/SKILL.md` + `perfiles/*.json` + tabla del `README.md` |
 | Un comando | `commands/<nombre>.md` + `perfiles/*.json` |
