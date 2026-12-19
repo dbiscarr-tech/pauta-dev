@@ -517,3 +517,8 @@ test("the security criteria of RQ-032 are in the catalog and in the security rev
     for (const anchor of list) assert.ok(read(file).includes(anchor), `${file} keeps "${anchor}"`);
   }
 });
+
+// RQ-033: the current rules meet the security criteria of RQ-032.
+test("an analysis change never skips a security review", () => {
+  assert.ok(read("global/METODO.md").includes("and the diff meets none of the security-review conditions of point 3"), "global/METODO.md");
+});

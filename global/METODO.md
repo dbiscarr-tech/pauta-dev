@@ -78,7 +78,7 @@ One method, several types of change. The project declares its type in its rules 
 | Infrastructure and configuration | the project's validations (config lint, plan or dry-run) | DEV, with who and where marked | full; short `design.md` |
 | Shared library | `npm run check` and contract tests | one consuming app | full |
 | Method or content | `npm run check` (anchor tests) | `ia_dev setup` and `doctor` in a throwaway home | full |
-| Analysis or decision | none: the deliverable is the document | none; the review (point 3) is skipped only if the deliverable does not touch rules, skills, standards or agent permissions, otherwise point 3 applies unchanged | light: `proposal.md` and `tasks.md`, `skip_specs: true` |
+| Analysis or decision | none: the deliverable is the document | none; the review (point 3) is skipped only if the deliverable does not touch rules, skills, standards or agent permissions and the diff meets none of the security-review conditions of point 3, otherwise point 3 applies unchanged | light: `proposal.md` and `tasks.md`, `skip_specs: true` |
 | Procedure (paperwork) | none | evidence in the issue | none |
 
 - **Points that do not apply**: for analysis or decision and for procedure, point 1 (automated tests) does not apply. Points 6 and 7 apply if the project has a repository and a PR; otherwise the change closes with its evidence in the issue. Every other point applies as written.
