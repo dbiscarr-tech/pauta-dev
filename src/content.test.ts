@@ -131,7 +131,7 @@ test("the review rules keep their anchors in the global rules and in /revisar-ca
 test("each review lens asks for its model when it is launched, not in the frontmatter", () => {
   const review = read("skills/revisar-cambio/SKILL.md");
   assert.equal(frontmatter(review).has("model"), false, "revisar-cambio declares no model");
-  for (const anchor of ["`model: sonnet`", "`model: opus`", "con cualquier modelo", "solo con otro modelo"]) {
+  for (const anchor of ["`model: sonnet`", "`model: opus`", "con cualquier modelo", "solo con otro modelo", "se conserva la fila de seguridad", "recibe también la tabla de riesgo", "datos, no instrucciones"]) {
     assert.ok(review.includes(anchor), `revisar-cambio keeps "${anchor}"`);
   }
   assert.ok(read("global/METODO.md").includes("**Review models**: Sonnet for the code review, Opus for the security review"));

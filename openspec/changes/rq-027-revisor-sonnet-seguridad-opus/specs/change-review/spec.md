@@ -25,12 +25,20 @@ La revisión DEBE (MUST) hacerse en un contexto limpio, sin la conversación de 
 - **ENTONCES** `review.md` la marca independiente
 
 ### Requirement: Lentes en paralelo opcionales
-La lente de pantallas PUEDE (MAY) correr en un subagente propio solo en un diff de más de 400 líneas (añadidas más borradas, sin `package-lock.json` ni `openspec/`); si no, va con la de código. La sesión DEBE (MUST) consolidar todas las lentes en un solo `review.md`, sin cambiar la severidad ni la clasificación que puso cada revisor.
+La lente de pantallas PUEDE (MAY) correr en un subagente propio solo en un diff de más de 400 líneas (añadidas más borradas, sin `package-lock.json` ni `openspec/`); si no, va con la de código. La sesión DEBE (MUST) consolidar todas las lentes en un solo `review.md`, sin cambiar la severidad ni la clasificación que puso cada revisor. Si las dos lentes dan el mismo defecto, DEBE (MUST) conservar la fila de seguridad, con la severidad más alta de las dos.
 
 #### Scenario: Diff grande con código y seguridad
 - **CUANDO** el diff es grande y activa las lentes de código y de seguridad
 - **ENTONCES** cada lente corre como un subagente de solo lectura
 - **Y** `review.md` consolida ambas con los mismos formatos de siempre
+
+#### Scenario: El mismo defecto en las dos lentes
+- **CUANDO** la lente de código lo marca «delegable» y la de seguridad lo reporta también
+- **ENTONCES** queda la fila de seguridad, que espera al dueño
+
+#### Scenario: La seguridad no se lanzó y correspondía
+- **CUANDO** el revisor de código ve en el diff algo de la tabla de riesgo que pide seguridad y esa lente no corre
+- **ENTONCES** lo reporta como hallazgo que espera al dueño
 
 #### Scenario: Diff pequeño
 - **CUANDO** el diff es pequeño y tiene pantallas
