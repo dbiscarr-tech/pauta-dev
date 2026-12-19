@@ -1,12 +1,12 @@
 ---
 name: auditar-normas
-description: Audita sin modificar nada si un proyecto y el trabajo hecho con Claude siguieron las normas y flujos definidos en las reglas globales del agente (con ~/.claude/standards y ~/.claude/products) y en las reglas del proyecto, AGENTS.md y CLAUDE.md (ramas y PR, issues y tablero, OpenSpec, estándares, Definición de terminado, gate de calidad, modelo de venta como servicio, arquitectura, interfaz, módulos compartidos, idioma, seguridad y marcas), con evidencia de git y GitHub. Usar cuando Diego pida revisar el cumplimiento de las normas, cada varios PR o al retomar un proyecto.
+description: Audita sin modificar nada si un proyecto y el trabajo hecho con el agente siguieron las normas y flujos definidos en las reglas globales del agente (con ~/.claude/standards y ~/.claude/products) y en las reglas del proyecto, AGENTS.md y CLAUDE.md (ramas y PR, issues y tablero, OpenSpec, estándares, Definición de terminado, gate de calidad, modelo de venta como servicio, arquitectura, interfaz, módulos compartidos, idioma, seguridad y marcas), con evidencia de git y GitHub. Usar cuando Diego pida revisar el cumplimiento de las normas, cada varios PR o al retomar un proyecto.
 argument-hint: '[desde AAAA-MM-DD | últimos N PR] (por defecto, desde la auditoría anterior o los últimos 20 PR)'
 ---
 
 # /auditar-normas
 
-Responde «¿este proyecto y el agente siguieron lo que acordamos?» con evidencia: el repositorio, GitHub y las transcripciones de las sesiones. Lo que más importa detectar es si los pasos de la Definición de terminado **se hacen de verdad** (revisiones, gate, prueba en la app) y si Claude se comporta igual en todos los proyectos. Complementa lo que ya revisan el CI y los tests: `/code-review` mira un diff y `/recorrido-arquitectura` mira un caso de uso; esta skill mira el flujo y las normas del proyecto completo en un período.
+Responde «¿este proyecto y el agente siguieron lo que acordamos?» con evidencia: el repositorio, GitHub y las transcripciones de las sesiones. Lo que más importa detectar es si los pasos de la Definición de terminado **se hacen de verdad** (revisiones, gate, prueba en la app) y si el agente se comporta igual en todos los proyectos. Complementa lo que ya revisan el CI y los tests: `/code-review` mira un diff y `/recorrido-arquitectura` mira un caso de uso; esta skill mira el flujo y las normas del proyecto completo en un período.
 
 ## Reglas
 - **Solo lectura.** No commitear ni editar issues, PR, tablero ni código, y no arreglar nada. Solo se escriben el informe (paso 5) y el worktree temporal del gate (paso 3), que se borra al terminar.
@@ -18,7 +18,7 @@ Responde «¿este proyecto y el agente siguieron lo que acordamos?» con evidenc
 
   Las áreas del paso 3 dicen **cómo** verificar, no **qué** exigir. Si una norma cambió, manda el texto vigente.
 - **Evidencia en cada resultado:** enlace al PR, commit o issue, `archivo:línea`, o el comando y su salida resumida.
-- **Lo que Claude hace en la sesión se verifica en las transcripciones**, no en el PR. `sesiones.py` (junto a este archivo) lee `~/.claude/projects/<proyecto>/**/*.jsonl` y cuenta por rama (solo hay transcripciones de Claude Code: el trabajo hecho con otro agente se audita con git, GitHub y `review.md`, y lo que solo se ve en la sesión queda ❔):
+- **Lo que el agente hace en la sesión se verifica en las transcripciones**, no en el PR. `sesiones.py` (junto a este archivo) lee `~/.claude/projects/<proyecto>/**/*.jsonl` y cuenta por rama (solo hay transcripciones de Claude Code: el trabajo hecho con otro agente se audita con git, GitHub y `review.md`, y lo que solo se ve en la sesión queda ❔):
   - las revisiones: `/revisar-cambio`, `/code-review` y `/security-review`, las corra Claude o las escriba Diego;
   - los hallazgos informados;
   - las ejecuciones de `check`, tests, `openspec validate`, `npm audit`, la app corriendo y `gh pr create`.
@@ -77,7 +77,7 @@ Comandos sugeridos; adaptarlos al proyecto.
     - `check` corrido en la rama;
     - la app levantada o probada (columna `app`);
     - **el resultado mostrado a Diego:** `sesiones.py <proyecto> <rama>` da la línea de tiempo de cada rama. Una revisión que corre en un subagente deja su informe en el subagente; lo que cuenta es lo que llegó «a Diego» en el hilo principal. Contrastarlo con lo que exija la norma vigente sobre cómo mostrarlo; si no exige nada, informar la diferencia como hallazgo de la norma.
-  - **Coherencia entre proyectos:** correr el script también sobre los otros proyectos de `~/Proyectos` en el mismo período. Si Claude hace un paso en uno y lo omite en otro, es un hallazgo aunque el PR lo declare: nombrar la diferencia y buscar la causa en las reglas del proyecto, el `config.yaml` o la plantilla del PR de cada uno.
+  - **Coherencia entre proyectos:** correr el script también sobre los otros proyectos de `~/Proyectos` en el mismo período. Si el agente hace un paso en uno y lo omite en otro, es un hallazgo aunque el PR lo declare: nombrar la diferencia y buscar la causa en las reglas del proyecto, el `config.yaml` o la plantilla del PR de cada uno.
 - **Gate de calidad:**
   - `npm run check` incluye lint, typecheck, tests y build.
   - El CI corre `check`, `openspec validate --strict`, `npm audit --omit=dev --audit-level=high` y el paso de avisos de deprecación (`scripts/check-deprecations.mjs`) en cada PR.

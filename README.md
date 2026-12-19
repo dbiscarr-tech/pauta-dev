@@ -133,7 +133,7 @@ Only Claude Code has been used with this method. The other columns come from eac
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Rules and catalog | yes | yes | yes | yes | alternative: paste a pointer by hand | yes | alternative: pointer to the full copy |
 | Skills | yes | yes | yes | yes | yes | yes | yes |
-| Subagents with their own model | yes, with `pauta-*` installed | alternative: the agent's own | alternative: the agent's own | alternative: the agent's own | alternative: the agent's own | alternative: the agent's own | alternative: the agent's own (experimental) |
+| Subagents with their own model | yes, with `pauta-*` installed | supported, `pauta-*` not installed | supported, `pauta-*` not installed | supported, `pauta-*` not installed | supported, `pauta-*` not installed | supported, `pauta-*` not installed | supported (experimental), `pauta-*` not installed |
 | Read-only reviewer | partial: the shell stays | alternative: by permissions | no: inherits the sandbox | alternative: by tool list | alternative: `readonly` | alternative: by tool list | alternative: by tool list |
 | Browser for testing screens | yes, with an extension or MCP | through MCP | through MCP | built in, off by default | through MCP | not confirmed | not documented |
 | Permissions installed | yes | yes | yes | yes | no: by hand | no: by hand | no: by hand |

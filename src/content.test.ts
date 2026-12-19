@@ -640,7 +640,10 @@ const CLAUDE_ONLY_PATHS: Record<string, { paths: string[]; reason: string }> = {
   "global/METODO.md": { paths: ["~/.claude/CLAUDE.md"], reason: "example next to another agent's path" },
   "global/CLAUDE.md": { paths: ["~/.claude/CLAUDE.md"], reason: "example next to another agent's path" },
   "skills/documentar-entrega/SKILL.md": { paths: ["~/.claude/…"], reason: "example of a path to leave out" },
-  "skills/auditar-normas/SKILL.md": { paths: ["~/.claude/projects/<proyecto>/**/*.jsonl"], reason: "Claude Code transcripts, declared limit" },
+  "skills/auditar-normas/SKILL.md": {
+    paths: ["~/.claude/projects/<proyecto>/**/*.jsonl"],
+    reason: "Claude Code transcripts, declared limit",
+  },
 };
 
 test("the installed content cites no Claude Code path as if every agent had it", () => {
@@ -650,8 +653,10 @@ test("the installed content cites no Claude Code path as if every agent had it",
       .map((file) => `${folder}/${file}`),
   );
   for (const file of files) {
-    for (const [path] of read(file).matchAll(/~\/\.claude\/(?!standards\b|products\b)[^\s`)»,]*/g)) {
-      assert.ok(CLAUDE_ONLY_PATHS[file]?.paths.includes(path), `${file} cites ${path}`);
-    }
+    const cited = [...read(file).matchAll(/(?:~|\$HOME)\/\.claude\/(?!standards\b|products\b)[^\s`)»,]*/g)].map(
+      ([path]) => path,
+    );
+    // Each exception is good for one occurrence, so the same path cannot come back somewhere else in the file.
+    assert.deepEqual(cited, CLAUDE_ONLY_PATHS[file]?.paths ?? [], file);
   }
 });
