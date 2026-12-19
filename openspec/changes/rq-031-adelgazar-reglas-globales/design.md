@@ -18,7 +18,7 @@
 - **Si el archivo no se puede leer:** con un tipo declarado, el agente avisa al dueño y no omite ningún punto de la «Definición de terminado»; en orquestación, aplica el change él mismo. Falla hacia el lado estricto.
 - **Lo que se queda aunque trate de subagentes:** «Tools by role», «Definitions» y «One level». Son límites de seguridad y no pueden depender de que el agente lea otro archivo. La cláusula que omite la revisión en «análisis o decisión» sí se mueve: sin leer el archivo no hay omisión.
 - **«Short progress» se queda en `METODO.md`** (se vio al aplicar): también regula el cierre de tarea en sesiones sin subagentes, que no leen el anexo.
-- **El índice «Before X, read Y» no cambia:** cada condición está donde se usa; repetirla gasta lo que se quiere ahorrar.
+- **La condición de orquestación va en «Delegation» y en el índice:** en la primera prueba, puesta en la viñeta del modo orquestador, la sesión que escribió un encargo no leyó el anexo. La de tipos no va al índice porque su prueba la leyó.
 - **Resultado medido:** reglas instaladas de 25.995 a 22702 bytes, menos que lo estimado.
 - **Dos límites volvieron a `METODO.md`** al comparar el diff (tarea 2.2): el subagente devuelve la decisión que no es suya, y en infraestructura el agente no ejecuta en DEV lo que pide privilegios del dueño.
 - **Punto 3 sin cambios.** El issue lo proponía como repetición de `/revisar-cambio`, pero es la puerta de seguridad y la leen también los agentes que no activan la skill.
@@ -38,3 +38,15 @@ No hay código de dominio. `src/domain/` no cambia.
 - [El agente no lee el archivo cuando la condición se cumple] → condición concreta en el método y sesiones de prueba antes del PR.
 - [Se pierde una frase al mover] → el texto se mueve literal y los tests comprueban cada ancla en su nuevo archivo.
 - [Un perfil propio sin `estandares`] → aplica la regla de «no se puede leer».
+
+## Pruebas de lectura (2026-12-19, sesiones sin interfaz, solo con las reglas de la rama)
+
+| Caso | Leyó el anexo |
+|---|---|
+| Change de infraestructura (`method-change-types.md`) | 1 de 1 |
+| Aplicar en modo orquestador (`method-orchestration.md`) | 3 de 3, antes de lanzar el subagente |
+| Redactar un encargo sin lanzarlo, condición en la viñeta del modo orquestador | 0 de 1 |
+| Redactar un encargo sin lanzarlo, condición en «Delegation» y en el índice | 0 de 2 |
+| Lanzar un subagente fuera del modo orquestador, mismo texto | 0 de 3 |
+
+**Pendiente de decisión del dueño:** qué hacer con las reglas de los encargos.

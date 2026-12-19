@@ -165,8 +165,9 @@ test("the orchestration annex carries the procedure and METODO.md says when to r
   }
   const method = read("global/METODO.md");
   for (const anchor of [
-    "or assigning any work to a subagent, read `~/.claude/standards/method-orchestration.md`",
-    "if it cannot be read, do not use this mode",
+    "**before writing any assignment, read `~/.claude/standards/method-orchestration.md`**",
+    "**Assigning work to a subagent, or orchestrator mode**",
+    "if that file cannot be read, do not use this mode",
     "**Tools by role**", "**Definitions**", "**One level**", "A subagent that finds a decision that is not its own returns it and stops",
     "does not run in DEV anything that needs the owner's privileges",
   ]) {
