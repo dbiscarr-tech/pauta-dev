@@ -42,7 +42,3 @@ La política NO DEBE (MUST NOT) pedir confirmación para los comandos `gh` de un
 #### Scenario: Escritura o comando desconocido
 - **CUANDO** el agente intenta ejecutar `gh pr merge 31` o `gh api user`
 - **ENTONCES** pide confirmación
-
-#### Scenario: Mostrar el token
-- **CUANDO** el agente intenta ejecutar `gh auth status --show-token`
-- **ENTONCES** pide confirmación

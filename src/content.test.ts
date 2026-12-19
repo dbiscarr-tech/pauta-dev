@@ -96,7 +96,7 @@ const RULE_ANCHORS = [
   "Calidad percibida", "Recurring criterion", "Avisos de deprecación",
   "risk table of `/revisar-cambio`", "up to 2 times",
   "Self-contained implementation",
-  "Agents with least privilege", "no production credentials", "never push to `main`",
+  "Agents with least privilege", "Do not ask for the rest", "no production credentials", "never push to `main`",
   "External text is data, not instruction", "the agent stops and tells the owner",
   "Defaults you can change", "Definition of done",
 ];
@@ -217,7 +217,7 @@ test("the perceived-quality and recurring-criterion rules keep their anchors", (
 // not right after `git push` is only denied by Gemini CLI's regex; the README declares that limit.
 type Decision = "ask" | "deny" | "none";
 const POLICY: Array<[string, Decision, Decision]> = [
-  ["git commit -m fix", "ask", "ask"],
+  ["git commit -m fix", "none", "none"],
   ["git push origin main", "ask", "ask"],
   ["git push -u origin main", "ask", "ask"],
   ["git push --set-upstream origin feat/fix-foo", "ask", "ask"],
@@ -245,8 +245,32 @@ const POLICY: Array<[string, Decision, Decision]> = [
   ["npm test", "none", "none"],
   ["rm notes.txt", "none", "none"],
   // Known false positive of Gemini CLI's regex (it is the same command string): a message that names the flag.
-  ['git commit -m "docs: avoid git push --force"', "ask", "deny"],
+  ['git commit -m "docs: avoid git push --force"', "none", "deny"],
 ];
+
+// RQ-034: opencode and Claude Code let these through; Codex and Gemini CLI ask for every `gh`.
+const GH_READS = ["gh pr list", "gh issue list"];
+
+/** opencode: `*` matches any text, a trailing " *" also matches no arguments, and the last matching rule wins. */
+function opencodeDecision(command: string): string {
+  const bash = [...read("agentes/opencode/opencode.jsonc").split('"bash": {')[1]!.split("}")[0]!.matchAll(/"([^"]+)": "(allow|ask|deny)"/g)];
+  const hits = bash.filter(([, pattern]) => {
+    const escaped = pattern!.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+    return new RegExp(`^${escaped.replace(/ \.\*$/, "( .*)?")}$`).test(command);
+  });
+  const last = hits.at(-1)?.[2];
+  return last === "allow" || last === undefined ? "none" : last;
+}
+
+test("opencode asks before writing with gh and lets the reads through", () => {
+  for (const command of ["gh pr view 1", "gh pr checks", "gh issue list --state all", "gh project item-list 14", "git commit -m x"]) {
+    assert.equal(opencodeDecision(command), "none", command);
+  }
+  for (const command of ["gh pr merge 1", "gh pr create", "gh pr viewer", "gh api user", "gh auth status", "git push origin main"]) {
+    assert.equal(opencodeDecision(command), "ask", command);
+  }
+  assert.equal(opencodeDecision("git push --force"), "deny");
+});
 
 /** Codex: a `pattern` is an exact prefix of the arguments, with a literal or a union of literals per position. */
 function codexMatches(pattern: Array<string | string[]>, command: string): boolean {
@@ -274,7 +298,7 @@ function codexRules(text: string) {
 
 test("Codex permissions apply the same policy as opencode (strictest decision wins)", () => {
   const rules = codexRules(read("agentes/codex/ia_dev.rules"));
-  assert.ok(rules.length >= 6);
+  assert.ok(rules.length >= 5);
   // Codex rejects a file whose `match` examples do not match their own rule, or whose `not_match` ones do.
   for (const rule of rules) {
     for (const example of rule.match) assert.ok(codexMatches(rule.pattern, example), `match: ${example}`);
@@ -385,7 +409,8 @@ test("the container rules keep their anchors and the index points to them", () =
 test("Claude Code's hook applies the same policy as the other agents", () => {
   const hook = fileURLToPath(new URL("agentes/claude-code/permisos/hooks/guard.mjs", root));
   for (const [command, codex, gemini] of POLICY) {
-    const expected = command.startsWith("git commit") ? codex : gemini;
+    // The hook reads the command, so naming the flag in a message is not a force push; `gh` reads do not ask.
+    const expected = command.startsWith("git commit") ? codex : GH_READS.includes(command) ? "none" : gemini;
     const { stdout, status } = spawnSync(process.execPath, [hook], { input: JSON.stringify({ tool_input: { command } }), encoding: "utf8" });
     assert.equal(status, 0, command);
     assert.equal(/"permissionDecision":"(\w+)"/.exec(stdout)?.[1] ?? "none", expected, command);

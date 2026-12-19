@@ -205,7 +205,6 @@ function judgeGit(args) {
   let i = 0;
   while (args[i]?.startsWith("-")) i += GIT_OPTIONS_WITH_VALUE.has(args[i]) ? 2 : 1;
   const [subcommand, ...rest] = args.slice(i);
-  if (subcommand === "commit") return ask("Commits need the owner's approval");
   if (subcommand !== "push") return null;
   // "+ref" and --mirror overwrite the remote too; git accepts a long option cut short.
   const forced = rest.some((arg) => /^(--force(-w[\w-]*)?(=|$)|--mir|-[A-Za-z]*f[A-Za-z]*$|\+)/.test(arg));
@@ -218,6 +217,22 @@ function judgeRm(args) {
   const has = (short, long) =>
     options.some((arg) => (arg.length > 2 && long.startsWith(arg)) || (/^-[A-Za-z]+$/.test(arg) && short.test(arg)));
   return has(/[rR]/, "--recursive") && has(/f/, "--force") ? deny("Recursive forced deletes are not allowed; ask the owner") : null;
+}
+
+// The `gh` commands that only read; any other one asks.
+const GH_READS = {
+  pr: ["view", "list", "checks", "diff", "status"],
+  issue: ["view", "list", "status"],
+  run: ["view", "list", "watch"],
+  repo: ["view", "list"],
+  release: ["view", "list"],
+  project: ["view", "list", "item-list", "field-list"],
+  label: ["list"],
+};
+
+function judgeGh([group, action]) {
+  const reads = Object.hasOwn(GH_READS, group) && GH_READS[group].includes(action);
+  return reads ? null : ask("GitHub actions are visible outside the machine");
 }
 
 /** The agent turning this policy off asks first. */
@@ -250,7 +265,7 @@ function judge(words) {
   if (name === "rm") return judgeRm(args);
   if (name === "find") return judgeFind(args);
   if (name === "claude") return judgeClaude(args);
-  if (name === "gh") return ask("GitHub actions are visible outside the machine");
+  if (name === "gh") return judgeGh(args);
   if (["kill", "pkill", "killall"].includes(name)) return ask("Stopping processes needs confirmation");
   return null;
 }

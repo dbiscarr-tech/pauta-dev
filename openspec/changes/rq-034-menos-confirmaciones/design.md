@@ -21,10 +21,11 @@ Ver proposal.md. La política vive en `agentes/claude-code/permisos/hooks/guard.
   | `repo`, `release` | `view`, `list` |
   | `project` | `view`, `list`, `item-list`, `field-list` |
   | `label` | `list` |
-  | `auth` | `status`, salvo con `-t` o `--show-token` |
 
 - **`gh api` sigue preguntando.** Distinguir lectura de escritura exige interpretar sus opciones; son pocos casos.
-- **Cómo se expresa en cada agente.** Claude Code: la lista en `guard.mjs`. opencode: reglas `allow` después de `gh *` (gana la última). Gemini CLI: reglas de mayor prioridad que la de `gh`. Codex: aplica la regla más estricta, así que la regla `gh` se reemplaza por reglas `prompt` que enumeran lo que escribe; si no se puede enumerar sin dejar huecos, Codex sigue preguntando en todo `gh` y se declara en el README. Antes de escribir se verifica en la documentación vigente de cada uno.
+- **Cómo se expresa en cada agente.** Claude Code: la lista en `guard.mjs`. opencode: reglas `allow` después de `gh *` (gana la última y cada comando encadenado se evalúa aparte, según su documentación). Codex: gana la regla más estricta y `allow` ejecuta fuera del sandbox, así que sigue preguntando en todo `gh`. Gemini CLI: su documentación no describe cómo evalúa comandos encadenados, así que un `allow` podría dejar pasar una escritura; sigue preguntando en todo `gh`. Verificado el 2026-12-19, sin probar en esos agentes.
+
+- **`gh auth status` pregunta.** Con `-t` muestra el token y son pocos casos.
 
 ## Arquitectura
 
