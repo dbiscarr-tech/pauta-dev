@@ -6,7 +6,7 @@ Definir cómo se revisa el diff de un change antes del PR: quién revisa, qué h
 ## Requirements
 
 ### Requirement: Revisor independiente
-La revisión DEBE (MUST) hacerse en un contexto limpio, sin la conversación de quien implementó: por otro agente, un subagente o una sesión nueva. La de código es independiente con cualquier modelo; la de seguridad, solo con otro modelo. En la misma sesión es «no independiente», y NINGÚN hallazgo DEBE (MUST NOT) corregirse sin la decisión del dueño.
+La revisión DEBE (MUST) hacerse en un contexto limpio, sin la conversación de quien implementó: otro agente, subagente o sesión nueva. La de código es independiente con cualquier modelo; la de seguridad, solo con otro modelo. En la misma sesión es «no independiente» y NINGÚN hallazgo DEBE (MUST NOT) corregirse sin la decisión del dueño; la de seguridad DEBE (MUST) además tener, en cada corrida, su aprobación previa anotada.
 
 #### Scenario: Revisión por otro modelo
 - **CUANDO** el change se implementó con un modelo y la revisión la hace un subagente con otro modelo
@@ -17,6 +17,11 @@ La revisión DEBE (MUST) hacerse en un contexto limpio, sin la conversación de 
 - **ENTONCES** `review.md` marca la revisión «no independiente»
 - **Y** el agente se lo informa al dueño en la conversación
 - **Y** el revisor solo propone la corrección de cada hallazgo y todos quedan «espera al dueño», sin corregir nada
+
+#### Scenario: Seguridad sin aprobación
+- **CUANDO** toca revisión de seguridad, no hay contexto limpio y el dueño no la aprobó antes
+- **ENTONCES** la tarea de revisión queda sin marcar y el agente pide la aprobación o espera un contexto limpio
+- **Y** ningún agente ni subagente puede dar esa aprobación, tampoco en modo automático
 
 #### Scenario: Contexto limpio con el mismo modelo
 - **CUANDO** el revisor es un subagente con contexto limpio pero del mismo modelo que implementó
@@ -172,11 +177,15 @@ Cada encargo a un subagente DEBE (MUST) indicar sus herramientas según el rol, 
 - **ENTONCES** el encargo pide solo lectura e indica el término esperado y el plazo
 
 ### Requirement: Roles de los subagentes
-Quien investiga o analiza DEBE (MUST) limitarse a leer, con un tipo de agente de solo lectura donde exista, salvo el informe que escribe su skill y el árbol temporal de `/auditar-normas`; escribir documentación cuenta como implementar. Quien revisa NO DEBE (MUST NOT) escribir fuera de `review.md`; sin OpenSpec devuelve el texto y la sesión lo pone en el PR. Quien implementa NO DEBE (MUST NOT) commitear, publicar ni usar credenciales de producción.
+Quien investiga o analiza DEBE (MUST) limitarse a leer, con un tipo de solo lectura donde exista, salvo el informe que su skill escribe en la ruta que las reglas nombran y el árbol temporal de `/auditar-normas`; documentar es implementar. Quien revisa NO DEBE (MUST NOT) escribir fuera de `review.md`; sin OpenSpec la sesión pone su texto en el PR. Quien implementa NO DEBE (MUST NOT) commitear, publicar ni usar credenciales de producción.
 
 #### Scenario: Revisión sin OpenSpec
 - **CUANDO** un subagente revisa un diff de un proyecto sin OpenSpec
 - **ENTONCES** devuelve el texto y la sesión lo pone en el PR, sin que el subagente escriba archivos
+
+#### Scenario: Informe de una skill
+- **CUANDO** un subagente corre `/recorrido-arquitectura`
+- **ENTONCES** el único archivo que puede escribir es su informe en `docs/arquitectura/`
 
 ### Requirement: Avisos y plazo de los subagentes
 La sesión DEBE (MUST) avisar a Diego el inicio, un bloqueo y el término de un subagente, con un avance breve de unas 100 palabras. El avance breve vale para esos avisos y el cierre de tarea; NO DEBE (MUST NOT) acortar los informes, las revisiones ni las decisiones que esperan a Diego. Pasado el plazo, la sesión DEBE (MUST) revisar el encargo y decidir esperar, redirigir o detener.

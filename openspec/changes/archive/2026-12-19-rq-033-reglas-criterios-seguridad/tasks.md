@@ -18,6 +18,6 @@
 - [x] 3.2 `npm run check` en verde — lint, typecheck, test y build en verde
 - [x] 3.3 `/revisar-cambio` con código y seguridad — `review.md`: 9 hallazgos, todos decididos
 - [x] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR` — `env -i`, `--agente claude-code`: 38 archivos, «Everything is up to date» (salida 0), reglas nuevas presentes en la copia
-- [ ] 3.5 `openspec validate --strict` y change archivado
-- [ ] 3.6 RQ-033 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.5 `openspec validate --strict` y change archivado — `validate --all --strict` en verde
+- [x] 3.6 RQ-033 en ✅ en `docs/REQUIREMENTS.md` — fila actualizada
 - [ ] 3.7 PR con `Closes #30` y CI en verde

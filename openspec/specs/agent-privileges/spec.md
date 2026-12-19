@@ -104,7 +104,7 @@ El modo automático DEBE (MUST) activarse solo cuando el dueño lo pide en la co
 - **ENTONCES** el modo está apagado hasta que el dueño lo pida
 
 ### Requirement: Qué se pregunta en modo automático
-En modo automático el agente DEBE (MUST) avanzar hasta el PR y preguntar solo ante lo crítico: aprobar la propuesta, mergear, borrar lo que no se recupera, gastar dinero, tocar producción, publicar fuera de la rama, el PR y el issue del requerimiento, elegir una regla de negocio, hallazgos Altos o Críticos y crear un issue `estandar`.
+En modo automático el agente DEBE (MUST) avanzar hasta el PR y preguntar solo ante lo crítico: aprobar la propuesta, mergear, borrar lo que no se recupera, gastar dinero, tocar producción, publicar fuera de la rama, el PR y el issue del requerimiento, elegir una regla de negocio, una revisión de seguridad sin contexto limpio, hallazgos Altos o Críticos y crear un issue `estandar`.
 
 #### Scenario: Paso del flujo
 - **CUANDO** toca publicar la rama o abrir el PR del requerimiento
