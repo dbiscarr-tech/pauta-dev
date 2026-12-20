@@ -776,3 +776,18 @@ test("METODO.md and the catalog carry the one-action-per-command rule and the lo
     assert.ok(security.includes(anchor), `security.md keeps "${anchor}"`);
   }
 });
+
+test("METODO.md and the catalog carry the routine-questions rule", () => {
+  const method = read("global/METODO.md");
+  for (const anchor of [
+    "announces and does", "opening the PR", "pushing the requirement's work branch", "launching the review of the Definition of done", "deleting branches already merged into `main`", "preparing the next step of the same requirement",
+    "read-only checks within its reach", "choose the recommended one and say why", "ask only if they change a behavior or a business rule", "unless you say otherwise", "never with a routine yes/no question", "the hook's confirmations stay",
+    "does not widen the agent over production",
+  ]) {
+    assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
+  }
+  const delivery = read("standards/delivery.md");
+  for (const anchor of ["### Preguntas al dueño", "ningún control la impone", "sigo con X salvo que digas otra cosa", "RQ-047"]) {
+    assert.ok(delivery.includes(anchor), `delivery.md keeps "${anchor}"`);
+  }
+});

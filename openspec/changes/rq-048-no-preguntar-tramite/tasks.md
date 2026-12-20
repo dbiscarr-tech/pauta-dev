@@ -2,10 +2,14 @@
 
 ## 1. Regla y catálogo
 
-- [ ] 1.1 Test de anclas de la lista de lo que no se pregunta y de lo que sigue esperando en `src/content.test.ts`; se comprueba viéndolo en rojo
-- [ ] 1.2 Lista y reglas de cierre, opciones técnicas y solo lectura en «Do not ask for the rest» de `global/METODO.md`; se comprueba con el test de anclas
-- [ ] 1.3 Entrada «Preguntas al dueño» en `standards/delivery.md`; se comprueba con el test de anclas, que es su verificación
-- [ ] 1.4 Ampliar RQ-047 (fila de `docs/REQUIREMENTS.md` e issue #68) con la medición de las preguntas de trámite
+- [x] 1.1 Test de anclas de la lista de lo que no se pregunta y de lo que sigue esperando en `src/content.test.ts`; se comprueba viéndolo en rojo
+  - Evidencia: test «METODO.md and the catalog carry the routine-questions rule», en rojo antes de la regla (`METODO.md keeps "announces and does"`)
+- [x] 1.2 Lista y reglas de cierre, opciones técnicas y solo lectura en «Do not ask for the rest» de `global/METODO.md`; se comprueba con el test de anclas
+  - Evidencia: lista, cierre del turno, opciones técnicas y solo lectura en «Do not ask for the rest» de `global/METODO.md`; test de anclas en verde
+- [x] 1.3 Entrada «Preguntas al dueño» en `standards/delivery.md`; se comprueba con el test de anclas, que es su verificación
+  - Evidencia: entrada «Preguntas al dueño» en `standards/delivery.md`; test de anclas en verde (54 de 54 en `content.test.ts`)
+- [x] 1.4 Ampliar RQ-047 (fila de `docs/REQUIREMENTS.md` e issue #68) con la medición de las preguntas de trámite
+  - Evidencia: fila RQ-047 de `docs/REQUIREMENTS.md` ampliada y comentario en el issue #68
 
 ## 2. Cierre
 
