@@ -9,6 +9,10 @@ Reduce las preguntas de trámite al dueño: el agente hace sin preguntar lo que 
 ### Requirement: Lo de trámite no se pregunta
 Dentro de la tarea pedida, el agente NO DEBE (MUST NOT) preguntar al dueño por abrir el PR, subir la rama de trabajo del requerimiento, lanzar la revisión de la Definición de terminado, borrar ramas ya fusionadas ni preparar el siguiente paso del mismo requerimiento: lo anuncia y lo hace.
 
+#### Scenario: Revisión de seguridad sin contexto limpio
+- **CUANDO** el change pide la lente de seguridad y no hay contexto limpio para hacerla
+- **ENTONCES** el agente no la lanza sin la aprobación del dueño, dada en su propio mensaje
+
 #### Scenario: Terminadas las tareas
 - **CUANDO** el agente termina las tareas de un change aprobado y `check` está en verde
 - **ENTONCES** sube la rama, lanza la revisión y abre el PR sin preguntar, y avisa lo que hizo
@@ -52,7 +56,11 @@ El agente DEBE (MUST) hacer por sí mismo las comprobaciones de solo lectura que
 
 #### Scenario: Estado de un host o de una VM
 - **CUANDO** el agente necesita saber si un túnel está activo o cómo va un paso
-- **ENTONCES** lo comprueba con un comando de solo lectura (`curl`, `az … show`, un log) antes de preguntar al dueño
+- **ENTONCES** lo comprueba con un comando de solo lectura sobre un host o recurso de la tarea (un `curl` GET sin datos de la sesión en la URL, `az … show`, un log) antes de preguntar al dueño
+
+#### Scenario: Secretos y producción
+- **CUANDO** la comprobación imprimiría secretos (`az keyvault secret show`, `appsettings list`, `--show-secrets`), leería producción o ejecutaría lo descargado
+- **ENTONCES** el agente no la hace por su cuenta y pide la autorización del dueño
 
 #### Scenario: Escritura en un sistema ajeno
 - **CUANDO** la acción escribe en una VM o en producción
