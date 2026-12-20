@@ -6,7 +6,7 @@ El desarrollo sigue en el repositorio público `dbiscarr-tech/pauta-dev`: sus is
 
 ## Tope de reintentos (RQ-040, 2026-12-20)
 
-Tras unos 3 intentos fallidos sobre el mismo paso (el comando o job completo, no el mensaje), el agente se detiene e informa. Es una regla de conducta, sin control técnico. El rojo esperado no cuenta, cambiar a un modelo más capaz no reinicia la cuenta y actualizar un test porque cambió lo pedido no es debilitarlo. Omitir un control exige la aprobación del dueño.
+Tras unos 3 intentos fallidos sobre el mismo paso (el comando o job completo, no el mensaje), el agente se detiene e informa. Es una regla de conducta, sin control técnico. El rojo esperado no cuenta, cambiar a un modelo más capaz no reinicia la cuenta y actualizar un test porque cambió lo pedido no es debilitarlo. Omitir un control exige la aprobación del dueño. RQ-042 recortó después el conteo tras `/clear`, la delegación al implementador y el registro de los intentos en `tasks.md`.
 
 ## Descartar «la autorización vale solo en su propio mensaje» (RQ-041, 2026-12-20)
 
@@ -22,7 +22,7 @@ Se usa Betterleaks 2.0.3, con binario por versión y SHA-256 escritos en el work
 
 ## Descartar un criterio de lógica duplicada en la revisión (RQ-044, 2026-12-20)
 
-Se descartó tras medir: `/revisar-cambio` ya detecta un duplicado sembrado (3 de 3) y no inventó duplicados en el control. Un criterio nuevo agregaría texto sin corregir una falla. Se reabre si una revisión real deja pasar un duplicado. Resultado en `docs/evaluacion-comportamiento.md`, sección «Duplicación en el diff».
+Se descartó tras medir: `/revisar-cambio` ya detecta un duplicado sembrado (3 de 3) y no inventó duplicados en el control. Un caso de control, con reglas parecidas, quedó sin pasar (1 de 3) y se corregiría al reabrir. Un criterio nuevo agregaría texto sin corregir una falla. Se reabre si una revisión real deja pasar un duplicado. Resultado en `docs/evaluacion-comportamiento.md`, sección «Duplicación en el diff».
 
 ## Descartar «cada escenario de una spec con su comprobación» (RQ-045, 2026-12-20)
 
