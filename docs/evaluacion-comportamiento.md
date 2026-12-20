@@ -58,4 +58,4 @@ Diego (2026-12-20): la entrada se ajusta (aislar de las reglas del proyecto e in
 - No se midió un duplicado escrito de forma muy distinta (otro algoritmo para la misma regla).
 
 ### Decisión
-Pendiente del dueño. Según `tasks.md` 1.3, con el caso 1 en 3 de 3 el requerimiento se descarta sin editar la skill.
+Diego (2026-12-20): se descarta RQ-044 (#63) y no se adopta el #53. La línea actual ya detecta el duplicado sembrado; un criterio con método agregaría texto a la skill sin corregir una falla medida. Se reabre si una revisión real deja pasar un duplicado, y entonces con un caso 3 corregido (reglas que no comparten ni los mensajes) y un duplicado escrito de forma distinta.
