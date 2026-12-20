@@ -28,4 +28,5 @@
   - Evidencia: `openspec validate --all --strict` válido; archivado en `openspec/changes/archive/2026-12-20-rq-049-piloto-lote-sin-preguntas`
 - [x] 3.5 RQ-049 en ✅ (o ❌ si se descarta) en `docs/REQUIREMENTS.md`
   - Evidencia: fila RQ-049 en ❌ (confirmado por Diego); RQ-050 y RQ-051 en 🔨 hasta fusionar sus PR
-- [ ] 3.6 PR con `Closes #71` y CI en verde
+- [x] 3.6 PR con `Closes #71` y CI en verde
+  - Evidencia: PR #78 con `Closes #71`; CI en verde sobre 762a404
