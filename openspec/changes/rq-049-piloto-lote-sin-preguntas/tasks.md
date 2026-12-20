@@ -3,8 +3,8 @@
 ## 1. Preparación
 
 - [ ] 1.1 El dueño elige los requerimientos A (lote) y B (sesión normal); se crean sus issues y se aprueban · verifies: owner
-- [ ] 1.2 Verificar las banderas de `claude -p` (`--permission-mode auto`, `--permission-prompts none`, `--max-budget-usd`, `--output-format json`, tope de turnos) con una corrida mínima en un worktree desechable
-  - Evidencia: salida del comando y qué bandera resultó cierta o falsa
+- [x] 1.2 Verificar las banderas de `claude -p` (`--permission-mode auto`, `--permission-prompts none`, `--max-budget-usd`, `--output-format json`, tope de turnos) con una corrida mínima en un worktree desechable
+  - Evidencia: `claude -p` 2.1.353 en un worktree desechable con `--permission-mode auto --permission-prompts none --max-budget-usd 0.5 --max-turns 2 --output-format json --no-session-persistence` terminó (`end_turn`, `permission_denials` vacío, costo 0,105 USD). Las banderas existen y el JSON trae costo y duración; `--max-turns` se acepta aunque no aparece en `--help`, pero no se probó que corte (el tope efectivo es `--max-budget-usd` más `timeout`). Worktree y rama borrados
 
 ## 2. Medición
 
