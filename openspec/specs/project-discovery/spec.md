@@ -1,8 +1,9 @@
-## Purpose
+# project-discovery Specification
 
+## Purpose
 Que antes de construir un proyecto nuevo estén escritos y aprobados qué es, qué no es, cuándo está terminado y cuál es su mayor riesgo.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Preguntas del descubrimiento
 El descubrimiento de un proyecto nuevo DEBE (MUST) preguntar qué no es, cómo se ve terminado, un usuario concreto por rol y situación, y el mayor riesgo con su prueba mínima, plazo y resultado que haría abandonar. NO DEBE (MUST NOT) pedir nombres de personas.
@@ -18,6 +19,6 @@ En un proyecto nuevo, el agente NO DEBE (MUST NOT) proponer el primer change sin
 - **CUANDO** se pide un change y el descubrimiento no tiene la aprobación anotada
 - **ENTONCES** el agente lo dice y pide completarlo o aprobarlo
 
-#### Scenario: Proyecto con changes
-- **CUANDO** el proyecto ya tiene changes archivados
+#### Scenario: Proyecto ya empezado
+- **CUANDO** el proyecto ya tiene código o changes de OpenSpec
 - **ENTONCES** no se le exige

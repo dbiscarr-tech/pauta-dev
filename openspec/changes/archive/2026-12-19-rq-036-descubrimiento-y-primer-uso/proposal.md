@@ -8,7 +8,7 @@ RQ-036 (#40): la plantilla de descubrimiento no pregunta qué queda fuera, cuán
 - En un proyecto nuevo no se propone el primer change hasta que el dueño apruebe el descubrimiento.
 - `/disenar-interfaz` mide una tarea de primer uso: usuario nuevo, base sin datos, pasos hasta el primer resultado útil.
 
-Fuera de alcance: umbrales de pasos; exigirlo a proyectos que ya tienen changes; criterios de difusión; la prueba de concepto (RQ-037).
+Fuera de alcance: umbrales de pasos; exigirlo a proyectos que ya tienen código o changes; criterios de difusión; la prueba de concepto (RQ-037).
 
 ## Capabilities
 

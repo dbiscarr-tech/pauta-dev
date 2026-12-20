@@ -682,5 +682,7 @@ test("/disenar-interfaz measures a first-use task", () => {
   assert.ok(skill.includes("**de primer uso**"));
   assert.ok(skill.includes("no hay umbral"));
   assert.ok(read("standards/ui.md").includes("con una tarea de primer uso"));
-  assert.ok(read("skills/nuevo-proyecto/plantillas/AGENTS.md").includes("No se exige si ya hay changes archivados"));
+  assert.ok(read("skills/nuevo-proyecto/plantillas/AGENTS.md").includes("No se exige si el proyecto ya tiene código o changes"));
+  assert.ok(read("skills/nuevo-proyecto/plantillas/config.yaml").includes("la línea `Aprobado:`"));
+  assert.ok(skill.includes("sin usar una cuenta real"));
 });
