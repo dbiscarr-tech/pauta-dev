@@ -13,7 +13,9 @@
 ## Decisions
 
 - **Intento:** cada nueva ejecución del paso tras un fallo, con o sin cambios en el código. El primer fallo no cuenta. Contar las repeticiones sin cambios evita reintentar indefinidamente algo intermitente.
-- **Mismo paso:** el mismo comando, test, job del CI o prueba en la app, aunque cambie el mensaje. Contar por mensaje reiniciaría la cuenta con cada error nuevo.
+- **Mismo paso:** el mismo comando, job del CI o prueba en la app, aunque cambie el mensaje. Contar por mensaje reiniciaría la cuenta con cada error nuevo.
+- **Cuenta:** por tarea; se cierra cuando el paso pasa. El rojo esperado no cuenta. El paso es el comando o job completo (decisión del dueño en la revisión, 2026-12-20).
+- **Excepciones:** omitir un control pide la aprobación del dueño; actualizar un test porque cambió lo pedido no es debilitarlo (decisión del dueño, 2026-12-20).
 - **Cambio de modelo:** subir a un modelo más capaz no reinicia la cuenta.
 - **Subagentes:** el implementador tiene el mismo tope y devuelve el paso; la sesión no abre otra cuenta delegándolo de nuevo.
 - **Registro:** los intentos quedan en la evidencia de la tarea en `tasks.md` (sin OpenSpec, en el PR), para que `/clear` no reinicie la cuenta.
