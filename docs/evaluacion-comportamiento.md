@@ -103,4 +103,4 @@ Repositorio inventado: una spec con 3 escenarios nuevos (descuento por volumen, 
 - El subagente carga las reglas globales de quien lo lanza.
 
 ### Decisión
-Pendiente del dueño. Según `tasks.md` 1.4, con las dos mediciones sin brecha el requerimiento se descarta sin editar reglas.
+Diego (2026-12-20): se descarta RQ-045 (#65) y no se adopta el #52. La revisión actual ya señala un escenario sin comprobación (3 de 3) y la cobertura está en el umbral; agregar una regla de evidencia por escenario sumaría texto sin corregir una falla medida. Se reabre si una revisión real deja pasar un escenario sin comprobación, y entonces con la detección medida en un change de reglas (donde la comprobación es una ancla de texto) y con una lectura estricta de «identificable».
