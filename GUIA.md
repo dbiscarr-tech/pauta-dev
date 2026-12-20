@@ -66,7 +66,7 @@ Según su documentación (sin probar aquí), Codex deja de leer al llegar a 32 K
 
 **Prueba de concepto** (pídela con esas palabras y con un plazo): responde «¿se puede?» con código desechable en una rama `poc/…`, sin PR, sin datos reales ni producción, y fuera del flujo completo, no de la seguridad. Si la idea sigue, entra al flujo normal («Proof of concept» de `global/METODO.md`).
 
-**Tope de reintentos:** tras 3 intentos fallidos sobre el mismo paso, el agente se detiene e informa qué falla, qué probó y qué propone. Solo tu mensaje le da 3 más, y nunca hace pasar un paso desactivando o debilitando su verificación; omitir un control exige tu aprobación («Retry cap» de `global/METODO.md`).
+**Verificación atascada:** si una verificación sigue fallando tras unos 3 intentos reales, el agente se detiene e informa qué falla, qué probó y qué propone. Nunca la hace pasar desactivándola o debilitándola; omitir un control exige tu aprobación («Stuck checks» de `global/METODO.md`).
 
 **Evaluar un prompt, agente o skill** (en evaluación: se hace si lo pides): una tabla de casos, cada uno corrido 3 veces en contexto limpio, con el umbral fijado antes («Evaluación de comportamiento no determinista» de `standards/integrations.md`).
 

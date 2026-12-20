@@ -25,7 +25,8 @@
 - [x] 3.2 `npm run check` en verde
   - Evidencia: `lint`, `typecheck`, `test` (283 de 283) y `build` en verde
 - [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+- [x] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+  - Evidencia: home desechable con `env -i`: 42 archivos, `doctor` al día y la regla nueva instalada; se repite si cambia el texto
 - [ ] 3.5 `openspec validate --strict` y archivar el change
 - [ ] 3.6 RQ-042 en ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #58` y CI en verde

@@ -203,7 +203,8 @@ test("METODO.md and /revisar-cambio carry the limits of the automatic mode", () 
 test("METODO.md carries the limits of a proof of concept", () => {
   const method = read("global/METODO.md");
   for (const anchor of [
-    "**Proof of concept**", "only when the owner asks for it in their own message with a deadline", "it lasts that session",
+    "**Proof of concept**", "no PR", "re-enters through the full flow", "at the deadline you stop and report", "(except `~/.claude/standards/security.md`)",
+    "in the requirement's issue", "only when the owner asks for it in their own message with a deadline", "it lasts that session",
     "never merged, renamed, rebased or cherry-picked", "not \"Security\"", "made-up data, test credentials, no production, nothing reachable by third parties",
     "`--ignore-scripts`", "Push only to a private remote where a push deploys and runs nothing with secrets", "always ask first, also in automatic mode",
   ]) {
