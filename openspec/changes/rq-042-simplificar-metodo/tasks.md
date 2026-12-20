@@ -2,8 +2,10 @@
 
 ## 1. Comparación
 
-- [ ] 1.1 Casos y resultados esperados de los dos brazos; se comprueba que están escritos antes de correr
-- [ ] 1.2 Aislamiento de cada brazo; se comprueba con una sesión que dice qué reglas cargó
+- [x] 1.1 Casos y resultados esperados de los dos brazos; se comprueba que están escritos antes de correr
+  - Evidencia: 8 casos con su resultado esperado, commiteados en el laboratorio antes de correr (`rq-042/casos.py`)
+- [x] 1.2 Aislamiento de cada brazo; se comprueba con una sesión que dice qué reglas cargó
+  - Evidencia: con `--append-system-prompt-file`, cada brazo dice ver solo su regla («Retry cap» o «Stuck checks») y ningún `AGENTS.md`
 - [ ] 1.3 Corridas y resultado en `docs/evaluacion-simplificacion.md`; se comprueba con la tabla por caso y brazo
 
 ## 2. Reglas
