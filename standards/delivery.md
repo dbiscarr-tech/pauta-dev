@@ -50,6 +50,13 @@ Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad est�
 - Implementación: hoy ninguna app los tiene; el gate es `npm run check`
 - Verificación: —
 
+### Tope de reintentos
+- Estándar: criterio propio de pauta-dev (sin norma externa): 3 intentos por paso · Estado: adoptado (2026-12-20)
+- Cuándo se exige: todo ciclo en que un agente corrige y vuelve a verificar (`check`, CI, tests, pruebas en la app)
+- Descartado: reintentar hasta que pase; contar por mensaje de error (cada error nuevo reinicia la cuenta)
+- Implementación: «Retry cap» en las reglas del método (`METODO.md`). Es norma de conducta: ningún control técnico cuenta los intentos
+- Verificación: test de anclas de `METODO.md` en el repositorio del método
+
 ### Avisos de deprecación
 - Estándar: criterio propio de pauta-dev (sin norma externa): `npm warn deprecated` del registro de npm, `@deprecated` de TypeScript y `DeprecationWarning` de Node · Estado: adoptado (2026-11-01)
 - Cuándo se exige: todo proyecto con `package.json` y CI

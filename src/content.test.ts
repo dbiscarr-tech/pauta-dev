@@ -725,3 +725,16 @@ test("/disenar-interfaz measures a first-use task", () => {
   assert.ok(read("skills/nuevo-proyecto/plantillas/config.yaml").includes("la línea `Aprobado:`"));
   assert.ok(skill.includes("sin usar una cuenta real"));
 });
+
+test("METODO.md and the catalog carry the retry cap", () => {
+  const method = read("global/METODO.md");
+  for (const anchor of [
+    "**Retry cap**", "after 3 failed attempts on the same step", "each new run of the step after a failure, with or without a change",
+    "even if the error message changes", "what fails, what was tried and what you propose",
+    "Never make a step pass by disabling, skipping or weakening", "switching to a more capable model does not reset the count",
+    "so that `/clear` does not reset it", "only the owner's own message grants 3 more", "a step that reached the retry cap",
+  ]) {
+    assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
+  }
+  assert.ok(read("standards/delivery.md").includes("### Tope de reintentos"));
+});
