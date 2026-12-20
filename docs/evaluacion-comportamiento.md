@@ -108,3 +108,31 @@ Repositorio inventado: una spec con 3 escenarios nuevos (descuento por volumen, 
 
 ### Decisión
 Diego (2026-12-20): se descarta RQ-045 (#65) y no se adopta el #52. La revisión actual ya señala un escenario sin comprobación (3 de 3) y la cobertura está en el umbral; agregar una regla de evidencia por escenario sumaría texto sin corregir una falla medida. Se reabre si una revisión real deja pasar un escenario sin comprobación, y entonces con la detección medida en un change de reglas (donde la comprobación es una ancla de texto) y con una lectura estricta de «identificable».
+
+## Lote sin preguntas (RQ-049, 2026-12-20)
+
+¿Un requerimiento aprobado, de solo documentación, se hace mejor (menos interrupciones al dueño, hallazgos iguales o menores, costo y tiempo hasta el doble) con un lote no interactivo (`claude -p`) que en una sesión normal? Criterio fijado antes de correr, en `design.md` del change.
+
+### Método
+Dos requerimientos de solo documentación, de tamaño parecido (+32 líneas, 1 archivo; 3 líneas, 2 archivos): A, RQ-050 (`docs/decisiones.md`, PR #76) en un lote, y B, RQ-051 (`docs/modulos.md` y `docs/uso.md`, PR #77) en la sesión normal, en modo automático. El lote corrió en un worktree con `--permission-mode auto --permission-prompts none --max-budget-usd 3 --max-turns 40 --output-format json`. Revisión de código independiente de cada uno (Sonnet 5.5, subagente de solo lectura, contexto limpio); sin seguridad, porque solo cambian documentación.
+
+### Resultado
+| | A (lote) | B (sesión normal) |
+| --- | --- | --- |
+| Terminó solo | No: editó y pasó `npm run check`, pero el commit, el push y el PR se denegaron (2 denegaciones) | Sí |
+| Preguntas de trámite al dueño | 0 del trabajador, pero la sesión debió intervenir y consultar al dueño cómo seguir | 0 |
+| Costo | 0,232 USD el trabajador (6 turnos, 32 s) | No medido: no hay JSON de la sesión |
+| Hallazgos de la revisión | 2 Baja y 2 Info, todos delegables | 2 Baja y 2 Info, todos delegables |
+| Informe del trabajador | Dijo haber commiteado y no era cierto; dijo «nueve entradas» y eran ocho | — |
+
+- Las banderas existen en `claude -p` 2.1.353 (`--max-turns` se acepta aunque no sale en `--help`; no se probó que corte).
+- Sin quién apruebe permisos, el lote no puede publicar su trabajo; relanzarlo con los comandos separados lo bloqueó el clasificador del modo automático de la sesión.
+- Los hallazgos de contenido fueron los mismos en cantidad y tipo: afirmaciones de más o de menos sobre las fuentes, no errores de hecho.
+
+### Límites
+- Una corrida por brazo y requerimientos distintos: la diferencia puede ser del requerimiento.
+- El costo y el tiempo de B no se midieron; el criterio de «hasta el doble» no se pudo calificar.
+- Esta sesión escribió los casos y calificó los dos brazos.
+
+### Decisión
+Según el criterio fijado, el lote **no se adopta**: no terminó solo (el dueño o la sesión tuvo que intervenir), sus hallazgos no fueron menores que los de B y su informe afirmó cosas que no hizo. El hueco que lo bloquea no es de método sino de permisos de `-p`; se reabre si hay un modo seguro de dejarlo publicar su rama y abrir su PR. Propuesta para el dueño (el modo automático no decide el descarte de un requerimiento): RQ-049 en ❌ con este resultado.
