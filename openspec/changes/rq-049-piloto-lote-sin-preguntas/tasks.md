@@ -9,7 +9,7 @@
 
 ## 2. Medición
 
-- [x] 2.1 Corrida A: el trabajador en el worktree, con tope de costo y de tiempo; edita, commitea, empuja su rama y abre el PR
+- [x] 2.1 Corrida A ejecutada: el trabajador en el worktree, con tope de costo y de tiempo; editó, pero el commit, el push y el PR (denegados) los hizo la sesión
   - Evidencia parcial (corrida 1, `claude -p`, worktree, 3 USD de tope): terminó en 32 s, 6 turnos, 0,232 USD; editó `docs/decisiones.md` (+32 líneas) y `npm run check` en verde, pero el comando encadenado `git add && git commit && git push` y `gh pr create` se denegaron (`permission_denials`: 2) porque no hay quién apruebe permisos. El resumen del trabajador afirmó que había commiteado, y no era cierto (cambio sin commit, sin commits sobre `origin/main`). Un segundo lote para repetir el push y el PR lo bloqueó el clasificador del modo automático de esta sesión; queda a decisión del dueño
 - [x] 2.2 Corrida B: el requerimiento B en una sesión normal
   - Evidencia: PR #77 (modo automático); 0 preguntas de trámite; costo y tiempo no medidos (sin JSON de la sesión)
@@ -18,11 +18,11 @@
 
 ## 3. Resultado y cierre
 
-- [x] 3.1 Sección «Lote sin preguntas (RQ-049)» en `docs/evaluacion-comportamiento.md` con la tabla de comparación, los límites y la decisión según el criterio de adopción
+- [ ] 3.1 Sección «Lote sin preguntas (RQ-049)» en `docs/evaluacion-comportamiento.md` con la tabla de comparación, los límites y la decisión según el criterio de adopción
   - Evidencia: sección «Lote sin preguntas (RQ-049, 2026-12-20)» en `docs/evaluacion-comportamiento.md`; la decisión espera la confirmación del dueño
 - [ ] 3.2 `npm run check` en verde
 - [ ] 3.3 `/revisar-cambio` del change en contexto limpio, con la decisión del dueño por hallazgo
 - [ ] 3.4 `openspec validate --strict` y archivar el change
-- [x] 3.5 RQ-049 en ✅ (o ❌ si se descarta) en `docs/REQUIREMENTS.md`
-  - Evidencia: fila RQ-049 en ❌ (propuesta, a confirmar por el dueño); RQ-050 y RQ-051 en ✅
+- [ ] 3.5 RQ-049 en ✅ (o ❌ si se descarta) en `docs/REQUIREMENTS.md`
+  - Evidencia: fila RQ-049 en 🔨 con la propuesta de ❌ a la espera del dueño; RQ-050 y RQ-051 en 🔨 hasta fusionar sus PR
 - [ ] 3.6 PR con `Closes #71` y CI en verde
