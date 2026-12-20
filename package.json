@@ -1,6 +1,6 @@
 {
   "name": "pauta-dev",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Installs the pauta working method for code agents (rules, standards and skills) into Claude Code, Codex, Gemini CLI, opencode, Cursor, Copilot and Windsurf",
   "type": "module",
   "bin": {
