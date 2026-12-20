@@ -1,7 +1,9 @@
 ## 1. Catálogo
 
-- [ ] 1.1 Test de anclas de la entrada en `src/content.test.ts`
-- [ ] 1.2 Escribir la entrada en `standards/integrations.md`
+- [x] 1.1 Test de anclas de la entrada en `src/content.test.ts`
+  - Evidencia: test «the behavior evaluation entry keeps its anchors», en rojo antes de escribir la entrada
+- [x] 1.2 Escribir la entrada en `standards/integrations.md`
+  - Evidencia: `standards/integrations.md`; `npm run check` 282 de 282
 
 ## 2. Piloto
 

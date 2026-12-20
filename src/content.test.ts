@@ -504,6 +504,14 @@ test("the container rules keep their anchors and the index points to them", () =
   assert.ok(read("global/METODO.md").includes("~/.claude/standards/infrastructure.md"), "METODO.md index");
 });
 
+test("the behavior evaluation entry keeps its anchors and stays under evaluation", () => {
+  const standard = read("standards/integrations.md");
+  const entry = standard.split("### Evaluación de comportamiento no determinista")[1]?.split("\n### ")[0] ?? "";
+  for (const anchor of ["en evaluación (2026-12-20)", "a pedido del dueño", "5 a 10 casos", "no deba ocurrir", "El umbral se fija antes de correr", "no se baja", "3 veces", "contexto limpio", "Datos inventados", "nunca reales ni credenciales", "se repite al cambiar el texto o el modelo"]) {
+    assert.ok(entry.includes(anchor), `integrations.md keeps "${anchor}"`);
+  }
+});
+
 // RQ-029: the Claude Code hook reads the whole command, so it decides like Gemini CLI's regex, except that a
 // commit message that names the flag is not a force push and that pushing work branches does not ask (RQ-035).
 test("Claude Code's hook applies the same policy as the other agents", () => {

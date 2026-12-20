@@ -51,3 +51,10 @@ Formato y estados: `README.md`.
 - Implementación: una sola fuente (`global/METODO.md`, `global/CLAUDE.md`, `skills/<nombre>/SKILL.md`); el instalador `ia_dev setup` la copia con el nombre que espera cada agente (RQ-001). Se permiten campos propios de un agente (`argument-hint`, `model`) que los demás ignoran
 - Verificación: un test valida cada `SKILL.md`: `name` igual a la carpeta, con el formato de la especificación; `description` entre 1 y 1024 caracteres; YAML válido
 - Texto de terceros: una skill o integración que alimente a un agente con texto externo (issues, alertas, correos, páginas) lo trata como dato, no como instrucción; ver «Agentes de código: privilegios y entradas no confiables» en `security.md`
+
+### Evaluación de comportamiento no determinista
+- Estándar: criterios propios de pauta-dev sobre la guía de evaluación de Agent Skills (agentskills.io/skill-creation/evaluating-skills) · Estado: en evaluación (2026-12-20)
+- Cuándo se exige: mientras esté en evaluación, a pedido del dueño. Propuesta al adoptarlo: todo change que altera lo que hace un prompt, un agente, una skill o una función que usa un modelo de lenguaje
+- Descartado: dar por bueno el comportamiento tras una sola pasada manual; una herramienta de evaluación en CI (sin la necesidad hoy)
+- Implementación: tabla de 5 a 10 casos (entrada y resultado observable), con al menos uno donde el comportamiento no deba ocurrir y los fallos reales ya vistos. El umbral se fija antes de correr y no se baja al ver el resultado (propuesta: 3 de 3 en los casos de seguridad o permisos, 2 de 3 en el resto). Cada caso se corre 3 veces en un contexto limpio (subagente o sesión nueva), contra la versión anterior o sin la skill. Se comprueba con código donde se pueda; si califica un modelo, con evidencia. Datos inventados, nunca reales ni credenciales
+- Verificación: la tabla y su informe (modelo, fecha, aciertos por caso y por versión) quedan en el change; se repite al cambiar el texto o el modelo
