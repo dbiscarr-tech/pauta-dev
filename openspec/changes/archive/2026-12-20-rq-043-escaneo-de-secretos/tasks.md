@@ -26,6 +26,8 @@
   - Evidencia: `review.md`: código (Sonnet) y dos pasadas de seguridad (Opus) en contexto limpio; 10 hallazgos, todos con decisión; las correcciones de S5 a S8 pasaron `check` y las pruebas de variantes, sin tercera pasada
 - [x] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
   - Evidencia: home desechable con `env -i`: `setup` escribe 42 archivos dentro de él, `doctor` dice «Everything is up to date», y la entrada y las reglas nuevas quedan instaladas
-- [ ] 3.5 `openspec validate --strict` y archivar el change
-- [ ] 3.6 RQ-043 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.5 `openspec validate --strict` y archivar el change
+  - Evidencia: `openspec validate --all --strict`: 24 de 24; change archivado con su `## Purpose` real
+- [x] 3.6 RQ-043 en ✅ en `docs/REQUIREMENTS.md`
+  - Evidencia: `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #61` y `Closes #51`, y CI en verde
