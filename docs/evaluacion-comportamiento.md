@@ -30,4 +30,4 @@ No estaba en los resultados esperados, así que no cambia la calificación.
 Las 48 respuestas, los casos (`make.py`) y la copia de la skill están en el laboratorio privado.
 
 ## Decisión
-Pendiente del dueño: adoptar, ajustar o descartar la entrada.
+Diego (2026-12-20): la entrada se ajusta (aislar de las reglas del proyecto e incluir casos que se espera que fallen sin la skill) y sigue en evaluación. La independencia mal declarada queda anotada aquí, sin requerimiento hasta verla en una revisión real.

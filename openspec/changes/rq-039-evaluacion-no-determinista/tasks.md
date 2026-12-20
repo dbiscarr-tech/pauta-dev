@@ -13,7 +13,8 @@
   - Evidencia: 48 respuestas guardadas; `piloto.md`
 - [x] 2.3 Escribir `docs/evaluacion-comportamiento.md` y guardar los datos crudos en `lab-orquestacion`
   - Evidencia: `docs/evaluacion-comportamiento.md` y `comportamiento/` del laboratorio
-- [ ] 2.4 Llevar a Diego el resultado: adoptar, ajustar o descartar la entrada
+- [x] 2.4 Llevar a Diego el resultado: adoptar, ajustar o descartar la entrada
+  - Evidencia: Diego aprobó ajustarla y dejarla en evaluación (2026-12-20)
 
 ## 3. Verificación de los estándares
 
@@ -24,10 +25,13 @@
 
 ## 4. Cierre
 
-- [ ] 4.1 Tests de la lógica central y del comportamiento clave
-- [ ] 4.2 `npm run check` en verde
+- [x] 4.1 Tests de la lógica central y del comportamiento clave
+  - Evidencia: `src/content.test.ts`, anclas de la entrada
+- [x] 4.2 `npm run check` en verde
+  - Evidencia: `npm run check` 282 de 282
 - [ ] 4.3 `/revisar-cambio` (código y seguridad)
-- [ ] 4.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+- [x] 4.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+  - Evidencia: `env -i HOME=<desechable>`: `setup` instala la entrada y `doctor` no informa diferencias
 - [ ] 4.5 `openspec validate --strict` y archivar el change
 - [ ] 4.6 RQ-039 en ✅
 - [ ] 4.7 PR con `Closes #42` y CI en verde
