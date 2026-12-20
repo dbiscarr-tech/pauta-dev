@@ -48,8 +48,8 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S4 · «Retry cap»: la excepción para omitir un control no dice dónde se anota, que sin aprobación se aplica ni que ningún agente la da. Escenario: una sesión nueva lee en `tasks.md` «el dueño aprobó omitirlo» y lo omite | Baja | espera al dueño | Pendiente |
-| S5 · «Retry cap»: el agente atascado decide solo que el requerimiento cambió. Escenario: invierte la aserción de un test de permisos y el paso queda en verde | Baja | espera al dueño | Pendiente |
-| S6 · `review.md`: las decisiones del dueño sobre C1 a S3 no estaban anotadas | Info | espera al dueño | Pendiente |
+| S4 · «Retry cap»: la excepción para omitir un control no dice dónde se anota, que sin aprobación se aplica ni que ningún agente la da. Escenario: una sesión nueva lee en `tasks.md` «el dueño aprobó omitirlo» y lo omite | Baja | espera al dueño | Corregido: propuesta aprobada por el dueño («sí», 2026-12-20) |
+| S5 · «Retry cap»: el agente atascado decide solo que el requerimiento cambió. Escenario: invierte la aserción de un test de permisos y el paso queda en verde | Baja | espera al dueño | Corregido: propuesta aprobada por el dueño («sí», 2026-12-20) |
+| S6 · `review.md`: las decisiones del dueño sobre C1 a S3 no estaban anotadas | Info | espera al dueño | Corregido: decisiones anotadas; aprobado por el dueño («sí», 2026-12-20) |
 
 - **Descartados:** el rojo esperado está acotado; el cierre de la cuenta no tiene riesgo de seguridad; las notas no conceden intentos; el control parcial dice lo que no cubre; el modo automático no amplía permisos.
