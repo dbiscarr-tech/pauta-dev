@@ -28,7 +28,7 @@ Reglas prácticas:
 
    Si la carpeta ya existe, la completa sin pisar lo que haya.
 2. Abre la carpeta nueva en **su propia ventana** de VS Code (Archivo → Abrir carpeta). Cada ventana es una sesión de Claude con su propio contexto y su propia memoria. No mezcles dos proyectos en una ventana.
-3. En esa sesión, completa el descubrimiento: para quién es, qué duele, qué se reutiliza y qué decisiones hay que tomar.
+3. En esa sesión, completa el descubrimiento: para quién es (un usuario concreto), qué duele, qué no es, cómo se ve terminado, el mayor riesgo y su prueba mínima, qué se reutiliza y qué decisiones hay que tomar. El primer change espera a que lo apruebes.
 4. Cuando decidas publicarlo, pídele a Claude que cree el repositorio en GitHub. No lo hace solo, porque es visible hacia afuera. Junto con el repositorio crea la etiqueta `backlog`, el tablero, un issue por requerimiento pendiente y la plantilla de PR.
 5. Cuando haya código, completa en el `AGENTS.md` del proyecto los comandos, la arquitectura y el stack, y agrega el gate de calidad: script `check` en `package.json` y `plantillas/ci.yml` en `.github/workflows/ci.yml`. El `config.yaml` de OpenSpec también lleva el stack en su `context`.
 
@@ -63,6 +63,8 @@ Según su documentación (sin probar aquí), Codex deja de leer al llegar a 32 K
 7. **Publicar:** cuando quieras llevar lo mergeado a los clientes, `npm run release` (en los proyectos que se venden como servicio).
 
 **Modo automático** (pídelo con esas palabras para un requerimiento): el agente avanza hasta el PR y solo te pregunta lo crítico. La propuesta la sigues aprobando y el merge es tuyo; los hallazgos de seguridad Medios, Bajos e Info se corrigen sin esperarte si la revisión fue independiente. No pasa a otra sesión ni sobrevive a `/clear` («Automatic mode» de `global/METODO.md`).
+
+**Prueba de concepto** (pídela con esas palabras y con un plazo): responde «¿se puede?» con código desechable en una rama `poc/…`, sin PR, sin datos reales ni producción, y fuera del flujo completo, no de la seguridad. Si la idea sigue, entra al flujo normal («Proof of concept» de `global/METODO.md`).
 
 ### Qué hace cada herramienta
 
