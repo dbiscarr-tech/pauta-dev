@@ -53,3 +53,5 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 | S6 · `review.md`: las decisiones del dueño sobre C1 a S3 no estaban anotadas | Info | espera al dueño | Corregido: decisiones anotadas; aprobado por el dueño («sí», 2026-12-20) |
 
 - **Descartados:** el rojo esperado está acotado; el cierre de la cuenta no tiene riesgo de seguridad; las notas no conceden intentos; el control parcial dice lo que no cubre; el modo automático no amplía permisos.
+
+- **Verificación final:** tras S4 y S5, `lint`, `typecheck`, `test` (283 de 283) y `build` en verde. No se corrió una tercera revisión: esas correcciones solo restringen la regla.
