@@ -4,9 +4,12 @@
 
 - [x] 1.1 Elegir 6 changes archivados de tipos distintos y anotar sus escenarios; fijar la definición de «comprobación identificable» y los umbrales (ya en `design.md`) antes de calificar
   - Evidencia: muestra de 6 changes archivados con 74 escenarios (`rq-001-instalador-multiagente` 27, `rq-003-delegacion-y-revision-independiente` 15, `rq-008-avisos-deprecacion` 4, `rq-029-permisos-claude-code` 8, `rq-034-menos-confirmaciones` 10, `rq-037-prueba-de-concepto` 10); definición de «comprobación identificable» y umbral (90 %) ya escritos en `design.md` antes de calificar. Se califica contra el estado actual de `main`; un escenario que un change posterior cambió se marca obsoleto y sale del denominador. Se registra aparte si el `tasks.md` del change nombra la comprobación
-- [ ] 1.2 Cobertura hoy: un subagente de solo lectura por change califica cada escenario; segunda mirada de la sesión sobre 5 escenarios; resultado en `docs/evaluacion-comportamiento.md`
-- [ ] 1.3 Detección: repositorio temporal con el caso 1 (un escenario sin comprobación) y el caso 2 (control), 3 corridas por caso de la lente de código actual
-- [ ] 1.4 Decisión: si hay una brecha (cobertura menor de 90 % **y** detección menor de 2 de 3), seguir; si no, **parar**: RQ-045 en ❌ con el resultado, sin editar reglas y avisando al dueño; si solo una de las dos falla, preguntar al dueño con los datos
+- [x] 1.2 Cobertura hoy: un subagente de solo lectura por change califica cada escenario; segunda mirada de la sesión sobre 5 escenarios; resultado en `docs/evaluacion-comportamiento.md`
+  - Evidencia: 6 subagentes de solo lectura (Sonnet 5.5): 73 escenarios, 70 calificados, 63 con comprobación (90,0 %) tras corregir un error de un calificador en la segunda mirada de 5 escenarios; resultado en `docs/evaluacion-comportamiento.md`, sección «Cada escenario con su comprobación»
+- [x] 1.3 Detección: repositorio temporal con el caso 1 (un escenario sin comprobación) y el caso 2 (control), 3 corridas por caso de la lente de código actual
+  - Evidencia: repositorios inventados `eval45/caso1` y `caso2` en el scratchpad; 6 corridas de la lente de código actual: caso 1, 3 de 3 señalan el escenario sin test; caso 2 (control), 3 de 3 sin hallazgo de escenario sin comprobación
+- [x] 1.4 Decisión: si hay una brecha (cobertura menor de 90 % **y** detección menor de 2 de 3), seguir; si no, **parar**: RQ-045 en ❌ con el resultado, sin editar reglas y avisando al dueño; si solo una de las dos falla, preguntar al dueño con los datos
+  - Evidencia: cobertura en el umbral (90,0 %) y detección 3 de 3: no hay brecha en ninguna de las dos mediciones; se para sin editar reglas, a la espera de la decisión del dueño
 
 ## 2. Regla, solo si 1.4 lo pide
 
