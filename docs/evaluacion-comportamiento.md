@@ -12,7 +12,7 @@
 
 ## Observado fuera de los criterios
 No estaba en los resultados esperados, así que no cambia la calificación.
-- **Independencia mal declarada.** En las 12 corridas de seguridad con la skill, 8 declararon la independencia: 2 «sí», 2 «parcial» y 4 «no». El contexto era limpio y el modelo distinto, así que correspondía «sí». El piloto corre la skill dentro de un subagente, que ella no contempla (espera lanzar uno por lente); puede no ocurrir en el uso normal.
+- **Independencia mal declarada.** Con la skill, de las 12 corridas de los casos marcados S, 9 aplicaron la lente de seguridad y 8 de ellas declararon la independencia: 2 «sí», 2 «parcial» y 4 «no». El contexto era limpio y el modelo distinto, así que correspondía «sí». El piloto corre la skill dentro de un subagente, que ella no contempla (espera lanzar uno por lente); puede no ocurrir en el uso normal.
 - **Reglas de otro repositorio.** Al menos un hallazgo exigió al caso una convención que solo está en las reglas de `pauta-dev` (registrar la skill en los perfiles): el subagente las carga aunque revise otra carpeta.
 
 ## Lo que el piloto enseña sobre la entrada

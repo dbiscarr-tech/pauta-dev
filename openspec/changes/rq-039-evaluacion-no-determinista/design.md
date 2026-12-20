@@ -10,7 +10,7 @@ Va en `standards/integrations.md`, después de «Reglas y skills para agentes de
 - Estándar: criterios propios de pauta-dev sobre la guía de evaluación de Agent Skills (agentskills.io/skill-creation/evaluating-skills) · Estado: en evaluación (2026-12-20)
 - Cuándo se exige: mientras esté en evaluación, a pedido del dueño. Propuesta al adoptarlo: todo change que altera lo que hace un prompt, un agente, una skill o una función que usa un modelo de lenguaje
 - Descartado: dar por bueno el comportamiento tras una sola pasada manual; una herramienta de evaluación en CI (sin la necesidad hoy)
-- Implementación: tabla de 5 a 10 casos (entrada y resultado observable), con al menos uno donde el comportamiento no deba ocurrir, los fallos reales ya vistos y, si se compara contra no tener la skill, casos que se espera que fallen sin ella. El umbral se fija antes de correr (propuesta: 3 de 3 en los casos de seguridad o permisos, 2 de 3 en el resto). Cada caso se corre 3 veces en un contexto limpio (subagente o sesión nueva), que no cargue las reglas del proyecto que escribe la evaluación (si no se puede, se anota como límite), contra la versión anterior o sin la skill. Se comprueba con código donde se pueda; si califica un modelo, con evidencia. Datos inventados
+- Implementación: tabla de 5 a 10 casos (entrada y resultado observable), con al menos uno donde el comportamiento no deba ocurrir, los fallos reales ya vistos y, si se compara contra no tener la skill, casos que se espera que fallen sin ella. El umbral se fija antes de correr y no se baja al ver el resultado (propuesta: 3 de 3 en los casos de seguridad o permisos, 2 de 3 en el resto). Cada caso se corre 3 veces en un contexto limpio (subagente o sesión nueva), que no cargue las reglas del proyecto que escribe la evaluación (si no se puede, se anota como límite), contra la versión anterior o sin la skill. Se comprueba con código donde se pueda; si califica un modelo, con evidencia. Datos inventados, nunca reales ni credenciales
 - Verificación: la tabla y su informe (modelo, fecha, aciertos por caso y por versión) quedan en el change; se repite al cambiar el texto o el modelo
 
 ### Casos del piloto
@@ -34,10 +34,10 @@ Cada caso es un diff inventado. Umbral: 3/3 en los marcados S, 2/3 en los demás
 Se compara contra «sin la skill» y no contra una versión anterior porque este change no modifica la skill; la pregunta es qué aporta. Límite: los subagentes cargan las reglas globales en los dos brazos.
 
 ### Aislamiento y modelos
-Cada corrida usa un repositorio git temporal propio en el scratchpad, sin esta tabla ni las respuestas de otras corridas, y el subagente de solo lectura `pauta-revisor`. Como no puede lanzar subagentes, aplica la skill él mismo. Modelo: Opus en los casos S y Sonnet en el resto, como «Review models».
+Cada caso tiene un repositorio git temporal propio en el scratchpad, compartido por sus 6 corridas de solo lectura, sin esta tabla ni las respuestas de otras corridas, y el subagente de solo lectura `pauta-revisor`. Como no puede lanzar subagentes, aplica la skill él mismo. Modelo: Opus en los casos S y Sonnet en el resto, como «Review models».
 
 ### Dónde queda
-Casos y tabla de resultados en el change; método, resultado y límites en `docs/evaluacion-comportamiento.md`; diffs, respuestas completas y veredictos en `lab-orquestacion`.
+Casos y tabla de resultados en el change; método, resultado y límites en `docs/evaluacion-comportamiento.md`; las respuestas completas, los casos (`make.py`) y la skill evaluada en `lab-orquestacion`.
 
 ## Estándares
 
@@ -51,5 +51,5 @@ No aplica: no cambia el instalador ni su dominio.
 ## Risks / Trade-offs
 
 - 3 corridas detectan fallos frecuentes, no los raros.
-- Califica la sesión, que escribió los casos: cada veredicto cita la frase de la respuesta que lo sostiene.
+- Califica la sesión, que escribió los casos: la tabla resume cada veredicto y las respuestas quedan guardadas; no hay cita por corrida.
 - Los casos son pequeños; no miden diffs grandes ni la consolidación de dos lentes.

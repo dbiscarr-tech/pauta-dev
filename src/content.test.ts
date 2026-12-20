@@ -507,7 +507,7 @@ test("the container rules keep their anchors and the index points to them", () =
 test("the behavior evaluation entry keeps its anchors and stays under evaluation", () => {
   const standard = read("standards/integrations.md");
   const entry = standard.split("### Evaluación de comportamiento no determinista")[1]?.split("\n### ")[0] ?? "";
-  for (const anchor of ["en evaluación (2026-12-20)", "a pedido del dueño", "5 a 10 casos", "no deba ocurrir", "El umbral se fija antes de correr", "no se baja", "3 veces", "contexto limpio", "Datos inventados", "nunca reales ni credenciales", "reglas del proyecto", "se espera que fallen sin", "se repite al cambiar el texto o el modelo"]) {
+  for (const anchor of ["en evaluación (2026-12-20)", "a pedido del dueño", "5 a 10 casos", "no deba ocurrir", "El umbral se fija antes de correr", "no se baja", "3 veces", "contexto limpio", "Datos inventados", "nunca reales ni credenciales", "reglas del proyecto", "se espera que fallen sin", "contra la versión anterior o sin la skill", "los fallos reales ya vistos", "3 de 3", "2 de 3", "quedan en el change", "se repite al cambiar el texto o el modelo"]) {
     assert.ok(entry.includes(anchor), `integrations.md keeps "${anchor}"`);
   }
 });
