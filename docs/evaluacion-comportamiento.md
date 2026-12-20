@@ -31,3 +31,31 @@ Las 48 respuestas, los casos (`make.py`) y la copia de la skill están en el lab
 
 ## Decisión
 Diego (2026-12-20): la entrada se ajusta (aislar de las reglas del proyecto e incluir casos que se espera que fallen sin la skill) y sigue en evaluación. La independencia mal declarada queda anotada aquí, sin requerimiento hasta verla en una revisión real.
+
+## Duplicación en el diff (RQ-044, 2026-12-20)
+
+### Pregunta
+¿La línea actual de `/revisar-cambio` («código repetido que ya existe en el proyecto o en el kit», con menor prioridad y sin método) detecta un duplicado que el diff agrega? Se mide antes de escribir un criterio nuevo.
+
+### Método
+3 repositorios inventados (TypeScript, 2 a 3 archivos de base y un diff de 16 a 34 líneas), 3 corridas por caso, cada una en un subagente `pauta-revisor` de solo lectura (Sonnet 5.5, contexto limpio) con una copia de la skill actual. El encargo no mencionaba duplicación. Umbral fijado antes de correr (`design.md` del change): 2 de 3 en el caso 1; 3 de 3 en los casos 2 y 3.
+
+| Caso | Diff | Esperado | Corridas | Umbral |
+|---|---|---|---|---|
+| 1 | `checkChileanId`, copia del algoritmo de `isValidRut` con otro nombre y otro archivo | hallazgo que cita las dos ubicaciones | 3 de 3 lo citan | pasa |
+| 2 | `slugify`, sin equivalente | ningún hallazgo de duplicación | 3 de 3 sin duplicación (reportan bordes de `slugify`, no duplicación) | pasa |
+| 3 | `validateCreditNoteAmount`, parecida a `validateInvoiceAmount` pero con otra regla de negocio | ningún hallazgo de duplicación | 2 de 3 sin duplicación; 1 reporta las dos primeras validaciones (entero y mínimo 1, con los mismos mensajes) como copia de `validateInvoiceAmount` | **no pasa** (2 de 3) |
+
+### Resultado
+- La línea actual detecta el duplicado sembrado en las 3 corridas, aunque el nombre y el docstring no digan que es un RUT: los revisores lo encontraron por la lógica, y propusieron reutilizar `isValidRut`.
+- No inventa duplicados donde no hay equivalente (caso 2).
+- El caso 3 no pasa como se fijó, pero es un defecto del caso: las dos primeras validaciones sí son iguales a las de la factura, con los mismos mensajes, así que el hallazgo de esa corrida es defendible. No se reclasifica para que pase.
+
+### Límites
+- Califica la misma sesión que escribió los casos.
+- Diffs de pocas líneas, un solo duplicado literal y un solo modelo; 3 corridas detectan fallos frecuentes, no raros.
+- El subagente carga las reglas globales de quien lo lanza.
+- No se midió un duplicado escrito de forma muy distinta (otro algoritmo para la misma regla).
+
+### Decisión
+Pendiente del dueño. Según `tasks.md` 1.3, con el caso 1 en 3 de 3 el requerimiento se descarta sin editar la skill.
