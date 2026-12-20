@@ -766,13 +766,13 @@ test("METODO.md and the catalog carry the stuck-check rule", () => {
 test("METODO.md and the catalog carry the one-action-per-command rule and the long-session notice", () => {
   const method = read("global/METODO.md");
   for (const anchor of [
-    "**One action per command**", "its own command", "never chained with other actions or hidden in a script", "`--body-file`", "does not avoid the confirmation the hook asks for",
+    "**One action per command**", "its own command", "never chained with other actions or hidden in a script", "as a literal line on its own", "keeps asking", "`--body-file`", "does not avoid the confirmation the hook asks for",
     "about 100 tool calls since the last `/clear`", "when closing a task", "the owner decides `/clear` or `/compact`",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }
   const security = read("standards/security.md");
-  for (const anchor of ["### Un comando por acción", "línea literal", "norma de conducta"]) {
+  for (const anchor of ["### Un comando por acción", "línea literal", "ningún control la impone", "una acción por confirmación"]) {
     assert.ok(security.includes(anchor), `security.md keeps "${anchor}"`);
   }
 });
