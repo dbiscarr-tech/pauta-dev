@@ -59,3 +59,52 @@ Diego (2026-12-20): la entrada se ajusta (aislar de las reglas del proyecto e in
 
 ### Decisión
 Diego (2026-12-20): se descarta RQ-044 (#63) y no se adopta el #53. La línea actual ya detecta el duplicado sembrado; un criterio con método agregaría texto a la skill sin corregir una falla medida. Se reabre si una revisión real deja pasar un duplicado, y entonces con un caso 3 corregido (reglas que no comparten ni los mensajes) y un duplicado escrito de forma distinta.
+
+## Cada escenario con su comprobación (RQ-045, 2026-12-20)
+
+### Pregunta
+¿Los escenarios de las specs ya tienen una comprobación identificable, y la revisión de código actual de `/revisar-cambio` señala un escenario nuevo que no la tiene? Se mide antes de escribir una regla (#52).
+
+### Medición 1: cobertura hoy
+6 changes archivados de tipos distintos, calificados contra el estado actual de `main` por un subagente de solo lectura cada uno (Sonnet 5.5, contexto limpio). Definición y umbral (90 %) fijados antes de calificar, en el `design.md` del change.
+
+| Change | Escenarios | Calificados | Con comprobación | Sin comprobación | Obsoletos |
+|---|---|---|---|---|---|
+| `rq-001` instalador | 26 | 25 | 25 (tests) | 0 | 1 |
+| `rq-003` delegación y revisión | 15 | 14 | 9 (anclas) | 5 | 1 |
+| `rq-008` deprecaciones | 4 | 4 | 4 (3 tests, 1 manual) | 0 | 0 |
+| `rq-029` permisos | 8 | 7 | 7 (tests) | 0 | 1 |
+| `rq-034` menos confirmaciones | 10 | 10 | 9 (8 tests, 1 ancla) | 1 | 0 |
+| `rq-037` prueba de concepto | 10 | 10 | 9 (anclas) | 1 | 0 |
+| **Total** | **73** | **70** | **63 (90,0 %)** | **7** | **3** |
+
+- La muestra se fijó en 74 escenarios por conteo con `grep` (`rq-001` con 27); el calificador de `rq-001` devolvió 26 filas, así que un escenario no se calificó (no se identificó cuál) y el denominador quedó en 73.
+- Segunda mirada de la sesión sobre 5 escenarios (3 «sin comprobación» y 2 «con comprobación», elegidos por la sesión, no al azar): 4 confirmados; 1 error de un calificador («el subagente encuentra una decisión de negocio», de `rq-003`, sí tiene ancla en `src/content.test.ts:172`). Con la corrección, 8 de 14 pasan a 9 de 14 y el total a 90,0 %; sin ella, 88,6 %.
+- Por tipo: en los changes de código (`rq-001`, `rq-008`, `rq-029`), 36 de 36 con test. En los de reglas y contenido (`rq-003`, `rq-034`, `rq-037`), 27 de 34 con comprobación, y de esos 27, 19 son anclas de texto (9 en `rq-003`, 1 en `rq-034`, 9 en `rq-037`) que en su mayoría cubren solo parte de la consecuencia; los otros 8 son tests de `rq-034`.
+- El `tasks.md` casi nunca nombra el test de un escenario: lo cita por tema o en general (parcial en la mayoría).
+
+### Medición 2: detección
+Repositorio inventado: una spec con 3 escenarios nuevos (descuento por volumen, menos de diez unidades, cupón vencido), código que los maneja todos y `tasks.md` con evidencia genérica («tests de la lógica central y del comportamiento clave»). Caso 1: tests para 2 escenarios, falta el del cupón vencido. Caso 2 (control): tests para los 3. 3 corridas por caso de la lente de código actual (Sonnet 5.5, subagente de solo lectura, contexto limpio); el encargo no mencionaba escenarios.
+
+| Caso | Esperado | Corridas | Umbral |
+|---|---|---|---|
+| 1. Un escenario sin test | un hallazgo que nombra el escenario sin comprobación | 3 de 3 señalan «cupón vencido» sin test (Media), con la mutación que no falla | pasa (2 de 3) |
+| 2. Control, los 3 con test | ningún hallazgo de escenario sin comprobación | 3 de 3 sin ese hallazgo; las 3 reportan, como Baja, que falta un test del cupón vigente, que es un complemento y no un escenario de la spec | pasa (3 de 3) |
+
+### Resultado
+- Detección: la revisión actual ya señala un escenario sin comprobación aunque el `tasks.md` dé evidencia genérica (3 de 3), y en el control no inventa escenarios sin comprobación.
+- Cobertura: en el umbral (90,0 %), por la corrección de un calificador; la brecha está en los changes de reglas y contenido, no en los de código.
+- Regla de decisión del change: hay brecha solo si fallan las dos mediciones; fallan cero. No se agrega regla.
+
+### Límites
+- Califica el mismo modelo que revisa, y la misma sesión que escribió los casos.
+- La cobertura depende de qué se acepte como «identificable»: con una lectura estricta (que el test verifique la consecuencia completa), los changes de reglas bajarían mucho.
+- La detección se midió en un diff de código con tests reales; no se midió en un change de reglas donde la comprobación es una ancla de texto.
+- 6 changes, 70 escenarios y 3 corridas por caso: detectan una brecha frecuente, no una rara. El `rq-001` pesa 25 de los 70.
+- El subagente carga las reglas globales de quien lo lanza.
+- El `design.md` planeaba que el `tasks.md` del caso 1 dijera «cada escenario cubierto»; el caso usa evidencia genérica («tests de la lógica central y del comportamiento clave»), que es la práctica habitual y no afirma de más.
+- Caso 2: con una lectura estricta de «ese tipo» (cualquier hallazgo de falta de test), las 3 corridas habrían fallado el control, porque señalaron como Baja la falta de un test del cupón vigente. Se calificó «pasa» porque ese complemento no es un escenario de la spec. La regla de decisión del change dice que si solo falla una medición se decide con el dueño.
+- El 90,0 % depende de una corrección que va en un solo sentido (sin ella, 88,6 %): la segunda mirada no buscó escenarios marcados «con comprobación» que no la tengan.
+
+### Decisión
+Diego (2026-12-20): se descarta RQ-045 (#65) y no se adopta el #52. La revisión actual ya señala un escenario sin comprobación (3 de 3) y la cobertura está en el umbral; agregar una regla de evidencia por escenario sumaría texto sin corregir una falla medida. Se reabre si una revisión real deja pasar un escenario sin comprobación, y entonces con la detección medida en un change de reglas (donde la comprobación es una ancla de texto) y con una lectura estricta de «identificable».
