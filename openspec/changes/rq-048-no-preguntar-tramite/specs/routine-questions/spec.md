@@ -45,7 +45,7 @@ Cada turno del agente DEBE (MUST) cerrar con lo hecho y lo que sigue, y con «si
 
 #### Scenario: Requerimiento terminado
 - **CUANDO** el PR está abierto y solo falta el merge
-- **ENTONCES** el agente dice que el merge es del dueño y puede nombrar en una línea el siguiente requerimiento del backlog, sin preguntar «¿qué sigue?»
+- **ENTONCES** el agente dice que el merge es del dueño, sin preguntar «¿qué sigue?»
 
 ### Requirement: Comprobaciones de solo lectura por el agente
 El agente DEBE (MUST) hacer por sí mismo las comprobaciones de solo lectura que están a su alcance, en vez de pedirle al dueño el resultado, y NO DEBE (MUST NOT) ampliar su autonomía sobre producción ni sobre lo que escribe en un sistema ajeno.
