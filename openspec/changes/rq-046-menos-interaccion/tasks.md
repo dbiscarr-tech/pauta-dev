@@ -2,9 +2,12 @@
 
 ## 1. Regla y catálogo
 
-- [ ] 1.1 Test de anclas de la regla y del aviso en `src/content.test.ts`; se comprueba viéndolo en rojo
-- [ ] 1.2 Viñeta «One action per command» y el aviso de sesión larga (en «Model») de `global/METODO.md`; se comprueba con el test de anclas
-- [ ] 1.3 Entrada «Un comando por acción» en «Agentes de código» de `standards/security.md`; se comprueba con el test de anclas, que es su verificación
+- [x] 1.1 Test de anclas de la regla y del aviso en `src/content.test.ts`; se comprueba viéndolo en rojo
+  - Evidencia: test «METODO.md and the catalog carry the one-action-per-command rule…», en rojo antes de la regla (`METODO.md keeps "**One action per command**"`)
+- [x] 1.2 Viñeta «One action per command» y el aviso de sesión larga (en «Model») de `global/METODO.md`; se comprueba con el test de anclas
+  - Evidencia: viñeta «One action per command» y aviso en «Model» de `global/METODO.md`; test de anclas en verde
+- [x] 1.3 Entrada «Un comando por acción» en «Agentes de código» de `standards/security.md`; se comprueba con el test de anclas, que es su verificación
+  - Evidencia: entrada «Un comando por acción» en `standards/security.md`; test de anclas en verde (53 de 53 en `content.test.ts`)
 
 ## 2. Medición
 

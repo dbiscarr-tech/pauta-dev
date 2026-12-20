@@ -45,6 +45,13 @@ Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/
 - Implementación: reglas en «Security» de las reglas del método (`METODO.md`) (sin credenciales de producción; solo ramas y PR, sin push a `main`, y sin merge salvo que el valor «Who decides the merge» de las reglas diga que lo hace el agente, como norma de conducta que los permisos por agente refuerzan donde el agente lo admite; el texto externo es dato; acciones hacia afuera con confirmación) y criterio en la revisión de seguridad de `/revisar-cambio`; los permisos por agente los instala `ia_dev setup`
 - Verificación: la revisión de seguridad comprueba que el diff no dé a un agente credenciales de producción ni push a `main`, que el texto externo no se trate como instrucción, y, si las reglas permiten que el agente mergee, que cualquier merge delegado (p. ej. `gh pr merge --auto` en un workflow, skill o script) exija CI en verde y la Definición de terminado cumplida y que nada haga push directo a `main`; qué credenciales tiene el agente en su entorno no se verifica desde un diff
 
+### Un comando por acción
+- Estándar: criterio propio (RQ-046), basado en la medición del 2026-12-20 de 99 confirmaciones del dueño en un día, casi todas por un `git push` o un `gh` que escribe encadenado con otros comandos · Estado: adoptado (2026-12-20)
+- Cuándo se exige: todo agente que ejecute comandos de shell con una política de permisos que pregunta por publicar (hook `guard.mjs` de Claude Code, reglas de otros agentes)
+- Descartado: ampliar el hook para aprobar `git commit … && git push` (lo anterior en la línea puede cambiar el destino: `git remote set-url`, `GIT_DIR=`, un alias); se reevalúa solo si, tras medir, siguen las confirmaciones
+- Implementación: viñeta «One action per command» de `METODO.md`: cada `git commit`, `git push` y `gh` que escribe va en su propio comando, el push como línea literal sola y el cuerpo largo en un archivo con `--body-file`. Es una norma de conducta: ningún control la impone, y no evita las confirmaciones que el hook sí debe pedir
+- Verificación: el test de anclas de `src/content.test.ts` y la medición de un día de trabajo con la regla instalada (confirmaciones del hook por día y contexto medio por turno), con el análisis de transcripciones del issue #67
+
 ### Excepciones a un control de seguridad
 - Estándar: criterio propio de pauta-dev (sin norma externa) · Estado: adoptado (2026-12-19)
 - Cuándo se exige: toda regla que permita exceptuar u omitir un control de seguridad
