@@ -22,6 +22,14 @@ Propuestas por el agente, que se aprueban con este change:
 - **Si la idea sigue:** se crea o retoma el requerimiento en una rama `feat/`; el código reutilizado se analiza primero y entra como código nuevo, con tests y revisión. La rama `poc/` no se mergea ni se renombra.
 - **Registro:** el issue, porque no hay PR ni change.
 
+Del dueño (2026-12-19), tras la revisión (S1 a S8); reemplazan lo anterior donde difieran:
+
+- La activación vale para la sesión. La nota del issue cita el mensaje del dueño, es registro y no autorización.
+- Sin issue o con repositorio público, el dueño dice dónde se anota. Al cerrar: issue con la respuesta, y fila en ✅ o ❌ en el siguiente PR.
+- `poc/` se sube solo a un remoto privado que no despliegue ramas ni corra workflows con secretos; el modo automático no la cubre.
+- `standards/security.md` sigue rigiendo; los paquetes se comprueban antes de instalar y los nuevos van con `--ignore-scripts`.
+- El código reutilizado entra en commits nuevos, nunca por merge, rebase ni cherry-pick.
+
 ## Arquitectura
 
 Solo contenido que se instala; el instalador no cambia.
