@@ -23,4 +23,5 @@
   - Evidencia: `openspec validate --all --strict`: 23 de 23; change archivado
 - [x] 2.6 RQ-040 en ✅ en `docs/REQUIREMENTS.md`
   - Evidencia: `docs/REQUIREMENTS.md`
-- [ ] 2.7 PR con `Closes #50` y CI en verde
+- [x] 2.7 PR con `Closes #50` y CI en verde
+  - Evidencia: PR #55, CI en verde
