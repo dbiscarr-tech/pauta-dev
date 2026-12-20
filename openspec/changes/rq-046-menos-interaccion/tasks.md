@@ -16,8 +16,10 @@
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests de la lógica central y del comportamiento clave: cada escenario de la spec contrastado con su ancla
-- [ ] 3.2 `npm run check` en verde
+- [x] 3.1 Tests de la lógica central y del comportamiento clave: cada escenario de la spec contrastado con su ancla
+  - Evidencia: commit y push en comandos aparte, `--body-file`, hook sin cambios, aviso a ~100 llamadas, sesión corta sin aviso y «el agente no limpia solo» tienen ancla en `content.test.ts`; «dos acciones independientes» queda cubierto por la viñeta («never chained»)
+- [x] 3.2 `npm run check` en verde
+  - Evidencia: `npm run check` en verde: lint, typecheck, test (285 de 285) y build
 - [ ] 3.3 `/revisar-cambio` (código y seguridad, porque cambia reglas) en contexto limpio
 - [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
 - [ ] 3.5 `openspec validate --strict` y archivar el change
