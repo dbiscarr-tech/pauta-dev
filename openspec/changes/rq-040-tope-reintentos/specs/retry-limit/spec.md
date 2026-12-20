@@ -14,6 +14,18 @@ Tras 3 intentos fallidos sobre el mismo paso de verificación, el agente DEBE (M
 - **ENTONCES** no hace un cuarto intento
 - **Y** informa qué falla, qué probó y qué propone, y deja el intento anotado
 
+#### Scenario: Qué cuenta como intento
+- **CUANDO** un paso falla por primera vez y el agente lo vuelve a ejecutar, con o sin cambios
+- **ENTONCES** cada nueva ejecución cuenta como un intento y el primer fallo no cuenta
+
+#### Scenario: Cambio de modelo o delegación
+- **CUANDO** el agente cambia a un modelo más capaz, o un subagente devuelve el paso y la sesión lo delega otra vez
+- **ENTONCES** la cuenta sigue y el subagente tiene el mismo tope
+
+#### Scenario: Sesión nueva
+- **CUANDO** el paso se retoma tras `/clear` o en otra sesión
+- **ENTONCES** la cuenta se lee de la evidencia de la tarea en `tasks.md` (sin OpenSpec, del PR)
+
 #### Scenario: El error cambia en el mismo paso
 - **CUANDO** el mismo paso vuelve a fallar con otro mensaje
 - **ENTONCES** la cuenta no vuelve a cero

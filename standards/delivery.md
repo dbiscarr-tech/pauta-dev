@@ -51,7 +51,7 @@ Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad est�
 - Verificación: —
 
 ### Tope de reintentos
-- Estándar: criterio propio de pauta-dev (sin norma externa): 3 intentos por paso · Estado: adoptado (2026-12-20)
+- Estándar: criterio propio de pauta-dev (sin norma externa): 3 intentos por paso (cada nueva ejecución tras un fallo; el primer fallo no cuenta) · Estado: adoptado (2026-12-20)
 - Cuándo se exige: todo ciclo en que un agente corrige y vuelve a verificar (`check`, CI, tests, pruebas en la app)
 - Descartado: reintentar hasta que pase; contar por mensaje de error (cada error nuevo reinicia la cuenta)
 - Implementación: «Retry cap» en las reglas del método (`METODO.md`). Es norma de conducta: ningún control técnico cuenta los intentos

@@ -733,8 +733,15 @@ test("METODO.md and the catalog carry the retry cap", () => {
     "even if the error message changes", "what fails, what was tried and what you propose",
     "Never make a step pass by disabling, skipping or weakening", "switching to a more capable model does not reset the count",
     "so that `/clear` does not reset it", "only the owner's own message grants 3 more", "a step that reached the retry cap",
+    "the first failure does not count", "stop and report", "An implementing subagent has the same cap and returns the step",
+    "delegating it again does not open a new count", "Note the attempts in the task's evidence (without OpenSpec, in the PR)",
+    "The cap of 2 for delegated review fixes stays",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }
-  assert.ok(read("standards/delivery.md").includes("### Tope de reintentos"));
+  const delivery = read("standards/delivery.md");
+  for (const anchor of ["### Tope de reintentos", "3 intentos por paso", "el primer fallo no cuenta"]) {
+    assert.ok(delivery.includes(anchor), `delivery.md keeps "${anchor}"`);
+  }
+  assert.ok(read("standards/method-orchestration.md").includes("that correction and the default model's runs count within the same retry cap"));
 });
