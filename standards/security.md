@@ -23,6 +23,14 @@ Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/
 - Implementación: `npm audit` ya corre en el CI de las apps; faltan Dependabot y el SBOM
 - Verificación: `.github/dependabot.yml` existe y `npm run release` adjunta el SBOM
 
+### Secretos en el repositorio
+- Estándar: escaneo de secretos del historial en el CI con Betterleaks (MIT), versión y SHA-256 fijos · Estado: adoptado (2026-12-20)
+- Cuándo se exige: todo proyecto con repositorio y CI
+- Descartado: confiar solo en la revisión y en la regla de no guardar credenciales; Gitleaks (congelado, solo parches de seguridad); TruffleHog (AGPL-3.0, y verificar envía las credenciales al proveedor); el escaneo de GitHub como único control (de pago en repositorios privados)
+- Implementación: paso «Secrets in the git history» de la plantilla `ci.yml` de `nuevo-proyecto` y del CI de este repositorio: historial completo (`fetch-depth: 0`), salida censurada, sin marcas en la línea que oculten un hallazgo y sin validar contra proveedores. Un hallazgo deja el job en rojo y un secreto real se revoca: borrarlo no basta. Un falso positivo se exceptúa con su huella en `.betterleaksignore`, con la aprobación del dueño según «Excepciones a un control de seguridad»; como la huella es un hash sin contexto, la anotación de la aprobación cita la huella, el archivo y la regla del hallazgo. La huella sale del reporte `-o -` con `--redact` (campo `match.fingerprint`); nunca se corre el escáner sin `--redact` en una terminal ni en el contexto de un agente. Subir la versión es manual (Dependabot no actualiza este binario): se cambian la versión y la suma en los dos workflows y se comprueba que el `.tar.gz` sigue trayendo `betterleaks` en su raíz
+- Verificación: el comando del workflow sale en rojo con un secreto de prueba en un repositorio desechable, y un test de anclas compara los dos workflows y fija el comando exacto
+- Límites (control parcial): se detecta después del push, así que el secreto ya salió; busca por patrones y no garantiza contraseñas genéricas ni formatos desconocidos; el log muestra la línea completa del hallazgo y el mensaje del commit, y `--redact` censura solo el valor que coincide con una regla: otro secreto de la misma línea, de formato desconocido, sale en claro; un agente podría agregar una huella sin aprobación, y la revisión de seguridad lo ve porque un cambio en `.betterleaksignore` la activa; no hay hook local
+
 ### Contacto de seguridad
 - Estándar: `security.txt` (RFC 9116) · Estado: adoptado (2026-09-29)
 - Cuándo se exige: apps públicas
@@ -42,7 +50,7 @@ Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/
 - Cuándo se exige: toda regla que permita exceptuar u omitir un control de seguridad
 - Descartado: que el agente apruebe su propia excepción con un motivo y una fecha
 - Implementación: la regla dice quién la aprueba: el dueño o la persona que fijen las reglas, nunca un agente ni un subagente (el agente no aprueba la suya ni la de otro); la aprobación queda anotada antes de la revisión en el `design.md` o en `review.md` del change (sin OpenSpec, en el PR) y después en el PR; sin ella, el control se aplica. Una prueba de concepto no tiene change ni PR: su aprobación queda en el issue del requerimiento (o donde diga el dueño), antes de empezar, citando su mensaje con la fecha. Esa anotación la escribe el agente y ninguna revisión la contrasta
-- Verificación: la revisión de seguridad de `/revisar-cambio` comprueba que cada excepción del diff diga quién la aprueba y tenga esa aprobación
+- Verificación: la revisión de seguridad de `/revisar-cambio` comprueba que cada excepción del diff diga quién la aprueba y tenga esa aprobación (y, si es una huella del escáner de secretos, que la nota cite la huella, el archivo y la regla)
 
 ### Solo lectura de los subagentes
 - Estándar: mínima agencia (OWASP Top 10 for Agentic Applications for 2026), criterio propio para subagentes · Estado: adoptado (2026-12-19)

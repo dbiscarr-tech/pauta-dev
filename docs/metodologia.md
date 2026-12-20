@@ -72,7 +72,7 @@ The complete and current source is `global/METODO.md`.
 ## Quality gate
 
 - **Local:** `npm run check` (lint, typecheck, tests with `node --test`, and build). Lint fails on a `@deprecated` API and tests run with `--throw-deprecation`.
-- **CI** (`.github/workflows/ci.yml`, on every PR and push to `main`): the same `check`, plus `openspec validate --all --strict`, `npm audit --omit=dev --audit-level=high` and the deprecation warnings of `npm ci` (`check-deprecations.mjs`): a **direct** deprecated dependency turns the job red; transitive ones are reported in the summary with who brings them. An exception goes in `.deprecations-allow`, with a reason and a date. Standard: "Avisos de deprecación" in `standards/delivery.md`.
+- **CI** (`.github/workflows/ci.yml`, on every PR and push to `main`): the same `check`, plus `openspec validate --all --strict`, `npm audit --omit=dev --audit-level=high`, the secret scan of the whole history ("Secretos en el repositorio" in `standards/security.md`) and the deprecation warnings of `npm ci` (`check-deprecations.mjs`): a **direct** deprecated dependency turns the job red; transitive ones are reported in the summary with who brings them. An exception goes in `.deprecations-allow`, with a reason and a date. Standard: "Avisos de deprecación" in `standards/delivery.md`.
 - Free private repositories have no branch protection: a red check is the signal not to merge.
 
 ## Models

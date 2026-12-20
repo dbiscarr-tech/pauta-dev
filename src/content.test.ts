@@ -279,6 +279,46 @@ test("the perceived-quality and recurring-criterion rules keep their anchors", (
   }
 });
 
+// RQ-043: both workflows scan the whole history with the same pinned scanner.
+test("the CI template and this repository's CI scan the git history for secrets", () => {
+  const step = (file: string) => {
+    const match = read(file).match(/ {6}- name: Secrets in the git history\n[\s\S]*?(?=\n {6}(?:#|- )|$)/);
+    assert.ok(match, `${file} has the secret scan step`);
+    assert.ok(read(file).includes("fetch-depth: 0"), `${file} checks out the whole history`);
+    return match[0].trimEnd();
+  };
+  const template = step("skills/nuevo-proyecto/plantillas/ci.yml");
+  assert.equal(step(".github/workflows/ci.yml"), template);
+  // The whole step, so nothing can be added after the command (`|| true`, `--exit-code 0`, `--config`, another `--ignore-file`).
+  const expected = [
+    "      - name: Secrets in the git history",
+    "        if: ${{ !cancelled() }}",
+    "        env:",
+    "          BETTERLEAKS_VERSION: 2.0.3",
+    "          BETTERLEAKS_SHA256: 08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac",
+    "        run: |",
+    '          file="betterleaks_${BETTERLEAKS_VERSION}_linux_x64.tar.gz"',
+    '          curl -sSfL --retry 3 -o "$RUNNER_TEMP/$file" "https://github.com/betterleaks/betterleaks/releases/download/v${BETTERLEAKS_VERSION}/$file"',
+    '          echo "${BETTERLEAKS_SHA256}  $RUNNER_TEMP/$file" | sha256sum -c -',
+    '          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" betterleaks',
+    "          args=(git . --redact --no-banner --no-color --no-allow-signatures --include=merges,commit-messages)",
+    "          # An exception is a value fingerprint the owner approved (standards/security.md).",
+    "          if [[ -f .betterleaksignore ]]; then args+=(--ignore-file .betterleaksignore); fi",
+    '          "$RUNNER_TEMP/betterleaks" "${args[@]}"',
+  ].join("\n");
+  assert.equal(template, expected, "the secret scan step is the approved one");
+  // Outside the step: no scanner variable, no way to let a failure through, no environment file written for it.
+  for (const file of ["skills/nuevo-proyecto/plantillas/ci.yml", ".github/workflows/ci.yml"]) {
+    const rest = read(file).replace(step(file), "");
+    assert.ok(!/BETTERLEAKS_|continue-on-error|GITHUB_ENV/.test(rest), `${file} sets nothing for the scanner outside its step`);
+  }
+  assert.ok(read("skills/revisar-cambio/SKILL.md").includes(".betterleaksignore"), "/revisar-cambio runs the security lens on an exception file");
+  assert.ok(read("skills/revisar-cambio/SKILL.md").includes("la huella, el archivo y la regla del hallazgo"), "the checklist asks the note to cite the fingerprint, the file and the rule");
+  assert.ok(read("global/METODO.md").includes(".betterleaksignore"), "METODO.md names the exception file in the review conditions");
+  assert.ok(read("standards/security.md").includes("### Secretos en el repositorio"));
+  assert.ok(read("global/METODO.md").includes("Secretos en el repositorio"));
+});
+
 // RQ-002: the same permissions policy as agentes/opencode/opencode.jsonc, in the agents that read it from a file.
 // Each row: command, decision in Codex, decision in Gemini CLI. Codex matches an exact prefix, so a flag that is
 // not right after `git push` is only denied by Gemini CLI's regex; the README declares that limit.
