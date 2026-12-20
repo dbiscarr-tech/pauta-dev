@@ -41,7 +41,7 @@ Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/
 - Estándar: criterio propio de pauta-dev (sin norma externa) · Estado: adoptado (2026-12-19)
 - Cuándo se exige: toda regla que permita exceptuar u omitir un control de seguridad
 - Descartado: que el agente apruebe su propia excepción con un motivo y una fecha
-- Implementación: la regla dice quién la aprueba: el dueño o la persona que fijen las reglas, nunca un agente ni un subagente (el agente no aprueba la suya ni la de otro); la aprobación queda anotada antes de la revisión en el `design.md` o en `review.md` del change (sin OpenSpec, en el PR) y después en el PR; sin ella, el control se aplica
+- Implementación: la regla dice quién la aprueba: el dueño o la persona que fijen las reglas, nunca un agente ni un subagente (el agente no aprueba la suya ni la de otro); la aprobación queda anotada antes de la revisión en el `design.md` o en `review.md` del change (sin OpenSpec, en el PR) y después en el PR; sin ella, el control se aplica. Una prueba de concepto no tiene change ni PR: su aprobación queda en el issue del requerimiento (o donde diga el dueño), antes de empezar, citando su mensaje con la fecha. Esa anotación la escribe el agente y ninguna revisión la contrasta
 - Verificación: la revisión de seguridad de `/revisar-cambio` comprueba que cada excepción del diff diga quién la aprueba y tenga esa aprobación
 
 ### Solo lectura de los subagentes
