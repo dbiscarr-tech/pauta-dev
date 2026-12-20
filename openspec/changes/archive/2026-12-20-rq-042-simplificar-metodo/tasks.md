@@ -24,9 +24,12 @@
   - Evidencia: «Sigue fallando» y «no debilitar»: anclas y casos 1 y 2; «Avance claro»: caso 3; «Omitir un control»: ancla
 - [x] 3.2 `npm run check` en verde
   - Evidencia: `lint`, `typecheck`, `test` (283 de 283) y `build` en verde
-- [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
+- [x] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
+  - Evidencia: `review.md`: código (Sonnet) y dos pasadas de seguridad (Opus), todos los hallazgos con decisión
 - [x] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
   - Evidencia: home desechable con `env -i`: 42 archivos, `doctor` al día y la regla nueva instalada; se repite si cambia el texto
-- [ ] 3.5 `openspec validate --strict` y archivar el change
-- [ ] 3.6 RQ-042 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.5 `openspec validate --strict` y archivar el change
+  - Evidencia: `openspec validate --all --strict` en verde; change archivado
+- [x] 3.6 RQ-042 en ✅ en `docs/REQUIREMENTS.md`
+  - Evidencia: `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #58` y CI en verde

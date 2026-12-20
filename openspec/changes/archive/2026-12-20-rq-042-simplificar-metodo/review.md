@@ -51,6 +51,6 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo. Las
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S6 · El delta de `retry-limit` quita «sin ese cambio aprobado, relajar la aserción sí es debilitarlo». Escenario: una edición futura quita el «only» de la regla y la revisión contra la spec viva no lo detecta | Baja | espera al dueño | Pendiente |
+| S6 · El delta de `retry-limit` quita «sin ese cambio aprobado, relajar la aserción sí es debilitarlo». Escenario: una edición futura quita el «only» de la regla y la revisión contra la spec viva no lo detecta | Baja | espera al dueño | Corregido: línea repuesta en el delta; aprobado por el dueño («si», 2026-12-20) |
 
 - **Descartados:** las pérdidas declaradas en el design; diferencias de redacción sin escenario de daño; no quedan menciones del tope anterior en `skills/`.

@@ -31,6 +31,7 @@ El agente NO DEBE (MUST NOT) hacer pasar un paso desactivando, omitiendo o debil
 #### Scenario: Cambia el comportamiento pedido
 - **CUANDO** el requerimiento o la spec que aprobó el dueño cambian lo que un test comprueba
 - **ENTONCES** actualizar el test no es debilitarlo
+- **Y** sin ese cambio aprobado, relajar la aserción sí es debilitarlo
 
 #### Scenario: Omitir un control
 - **CUANDO** un paso solo puede pasar omitiendo un control
