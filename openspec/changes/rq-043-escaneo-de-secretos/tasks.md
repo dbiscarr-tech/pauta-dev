@@ -18,10 +18,14 @@
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests: cada escenario de la spec contrastado con su comprobación
-- [ ] 3.2 `npm run check` en verde
-- [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+- [x] 3.1 Tests: cada escenario de la spec contrastado con su comprobación
+  - Evidencia: cada escenario de la spec tiene su comprobación: historial con secreto, sin hallazgos, falla otra verificación, log sin valor, suma distinta y excepción con la prueba de 2.4; las dos escenas de revisión (huella y paso) con anclas en el test; el paso completo comparado y visto fallar con 7 variantes
+- [x] 3.2 `npm run check` en verde
+  - Evidencia: `lint`, `typecheck`, `test` (284 de 284), `build` y `openspec validate --all --strict` (24 de 24) en verde
+- [x] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
+  - Evidencia: `review.md`: código (Sonnet) y dos pasadas de seguridad (Opus) en contexto limpio; 10 hallazgos, todos con decisión; las correcciones de S5 a S8 pasaron `check` y las pruebas de variantes, sin tercera pasada
+- [x] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+  - Evidencia: home desechable con `env -i`: `setup` escribe 42 archivos dentro de él, `doctor` dice «Everything is up to date», y la entrada y las reglas nuevas quedan instaladas
 - [ ] 3.5 `openspec validate --strict` y archivar el change
 - [ ] 3.6 RQ-043 en ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #61` y `Closes #51`, y CI en verde

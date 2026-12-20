@@ -39,3 +39,7 @@ Una excepción del escaneo DEBE (MUST) tener la aprobación del dueño anotada s
 #### Scenario: Cambio solo de una excepción
 - **CUANDO** un diff solo agrega una huella a `.betterleaksignore`
 - **ENTONCES** la revisión incluye la lente de seguridad y exige la aprobación anotada con la huella, el archivo y la regla
+
+#### Scenario: Cambio solo del paso o de la configuración
+- **CUANDO** un diff solo cambia el paso del escaneo o su configuración
+- **ENTONCES** la revisión incluye la lente de seguridad
