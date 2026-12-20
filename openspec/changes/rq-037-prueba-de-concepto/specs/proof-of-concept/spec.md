@@ -21,7 +21,7 @@ Las reglas DEBEN (MUST) tratar un trabajo como prueba de concepto solo si el due
 - **ENTONCES** el agente se detiene, entrega lo que sabe y el dueño decide si la extiende o la cierra
 
 ### Requirement: Límites de la excepción
-La prueba de concepto queda fuera del catálogo, OpenSpec, tests, revisión, PR y Definición de terminado, pero su código NO DEBE (MUST NOT) llegar a `main`, usar datos reales, tocar producción ni quedar accesible a terceros. La sección de seguridad del método DEBE (MUST) seguir rigiendo.
+La prueba de concepto queda fuera del catálogo, OpenSpec, tests, revisión, PR y Definición de terminado, pero su rama NO DEBE (MUST NOT) mergearse a `main`, ni la prueba usar datos reales, tocar producción ni quedar accesible a terceros. La sección de seguridad del método DEBE (MUST) seguir rigiendo.
 
 #### Scenario: Integración con un tercero
 - **CUANDO** la prueba usa un sistema externo

@@ -211,9 +211,19 @@ test("METODO.md carries the limits of a proof of concept", () => {
     "no PR, no merge, it never reaches `main`",
     'It is **not** exempt from "Security"',
     "no production, nothing reachable by third parties",
+    "made-up data only, test credentials and environments of third parties only",
+    "the agent does not offer it to skip a step",
+    "When the deadline passes, stop",
+    "exempt from the standards catalog, OpenSpec, tests, `check` and CI, `/revisar-cambio`, the PR and the Definition of done",
+    "nor from asking before outward-visible or hard-to-undo actions",
+    "with the requirement ID if the project uses them",
+    "never merged nor renamed",
+    "any reused code is analyzed first and enters as new code with tests and review",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }
+  assert.ok(read("standards/README.md").includes("La rama `poc/` no se mergea ni se renombra"));
+  assert.ok(read("standards/security.md").includes("su aprobación queda en el issue del requerimiento"));
 });
 
 test("METODO.md limits the short progress to subagent notices and task closing", () => {
