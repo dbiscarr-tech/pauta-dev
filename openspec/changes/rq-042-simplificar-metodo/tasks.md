@@ -11,14 +11,19 @@
 
 ## 2. Reglas
 
-- [ ] 2.1 Anclas nuevas en `src/content.test.ts`; se comprueba viéndolas en rojo
-- [ ] 2.2 Tres viñetas de `global/METODO.md`; se comprueba con el test de anclas
-- [ ] 2.3 «Tope de reintentos» en `standards/delivery.md` (verificación: test de anclas) y la mención en `standards/method-orchestration.md`
+- [x] 2.1 Anclas nuevas en `src/content.test.ts`; se comprueba viéndolas en rojo
+  - Evidencia: en rojo antes de la regla (3 tests: modo automático, prueba de concepto y «Stuck checks»)
+- [x] 2.2 Tres viñetas de `global/METODO.md`; se comprueba con el test de anclas
+  - Evidencia: las tres viñetas quedan en el texto del design; 283 de 283 tests; `METODO.md` pasa de 4.063 a 3.506 palabras
+- [x] 2.3 «Tope de reintentos» en `standards/delivery.md` (verificación: test de anclas) y la mención en `standards/method-orchestration.md`
+  - Evidencia: entrada reescrita y anexo actualizado; test de anclas en verde
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests del comportamiento clave: cada escenario de la spec con su ancla o su caso
-- [ ] 3.2 `npm run check` en verde
+- [x] 3.1 Tests del comportamiento clave: cada escenario de la spec con su ancla o su caso
+  - Evidencia: «Sigue fallando» y «no debilitar»: anclas y casos 1 y 2; «Avance claro»: caso 3; «Omitir un control»: ancla
+- [x] 3.2 `npm run check` en verde
+  - Evidencia: `lint`, `typecheck`, `test` (283 de 283) y `build` en verde
 - [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
 - [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
 - [ ] 3.5 `openspec validate --strict` y archivar el change
