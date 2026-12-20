@@ -13,8 +13,10 @@
 
 ## 2. Cierre
 
-- [ ] 2.1 Tests de la lógica central y del comportamiento clave: cada escenario de la spec contrastado con su ancla
-- [ ] 2.2 `npm run check` en verde
+- [x] 2.1 Tests de la lógica central y del comportamiento clave: cada escenario de la spec contrastado con su ancla
+  - Evidencia: lista de trámite, rama fusionada y sin fusionar, esperas del método, texto externo como dato, cierre «sigo con X», solo lectura, opciones técnicas y «el hook sigue» tienen ancla en `content.test.ts`; «requerimiento terminado» («the merge is the owner's») queda en la misma viñeta
+- [x] 2.2 `npm run check` en verde
+  - Evidencia: `npm run check` en verde: lint, typecheck, test (286 de 286) y build
 - [ ] 2.3 `/revisar-cambio` (código y seguridad, porque cambia reglas) en contexto limpio
 - [ ] 2.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
 - [ ] 2.5 `openspec validate --strict` y archivar el change
