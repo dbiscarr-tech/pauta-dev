@@ -32,4 +32,5 @@
   - Evidencia: `openspec validate --all --strict` en verde; change archivado
 - [x] 3.6 RQ-042 en ✅ en `docs/REQUIREMENTS.md`
   - Evidencia: `docs/REQUIREMENTS.md`
-- [ ] 3.7 PR con `Closes #58` y CI en verde
+- [x] 3.7 PR con `Closes #58` y CI en verde
+  - Evidencia: PR #60, CI en verde
