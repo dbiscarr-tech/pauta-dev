@@ -17,6 +17,8 @@ Responde «¿la aplicación entera se deja usar?». `/analizar-ux` mira un chang
 ## Tareas principales (los dos modos)
 De 3 a 5 por rol, en palabras del usuario y sin nombrar menús ni botones. Salen de `docs/interfaz.md`, del descubrimiento o de las specs. Las confirma el dueño; las supuestas se marcan.
 
+Una de ellas es **de primer uso**: un usuario nuevo, sin registros suyos, hasta su primer resultado útil (con los mismos datos de prueba aislados y una cuenta de prueba local sin registros, que se prepara antes; si la app solo entra con un proveedor externo y no hay cuenta de prueba, no se recorre y se dice, sin usar una cuenta real). Se informan sus pasos (clics y páginas, como en las demás tareas, y en la misma tabla de `docs/interfaz.md`), o que no se logra; no hay umbral.
+
 ## Modo diseñar (app sin pantallas)
 1. **Mapa:** cada página como lugar o vista según «Navegación» de `ui.md`, por rol.
 2. **Referencias:** una pantalla por tipo que la app use (listado, detalle, edición, inicio), con los componentes del kit que tenga.

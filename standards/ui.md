@@ -55,5 +55,5 @@ Formato y estados: `README.md`.
 - Estándar: criterios propios de pauta-dev sobre ISO 9241-210:2019 (diseño centrado en las personas) · Estado: en evaluación (2026-12-17); el recorrido se probó en un piloto y el diseño previo, no
 - Cuándo se exige: mientras esté en evaluación, a pedido del dueño. Propuesta al adoptarlo: diseñar antes de la primera pantalla de una app nueva; recorrer antes de la primera entrega y al cambiar el menú
 - Descartado: umbrales de clics o de alto (se informa la cifra) y pruebas con usuarios reales (sin la necesidad hoy)
-- Implementación: `/disenar-interfaz`; el resultado en `docs/interfaz.md` de la app
+- Implementación: `/disenar-interfaz`, con una tarea de primer uso entre las principales; el resultado en `docs/interfaz.md` de la app
 - Verificación: `docs/interfaz.md` con las tareas principales y la última medición

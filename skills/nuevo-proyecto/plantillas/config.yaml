@@ -21,6 +21,7 @@ context: |
 
 rules:
   proposal:
+    - "Si el proyecto no tiene código ni otros changes, no proponer sin que la línea `Aprobado:` de docs/00-descubrimiento.md tenga fecha; se escribe solo tras la aprobación del dueño en un mensaje propio (norma de conducta)."
     - Mantener los encabezados de la plantilla tal cual (## Why, ## What Changes, ## Capabilities, ## Impact); el contenido va en español.
     - "Si el tipo del change no es el del proyecto (`Tipo de proyecto` en las reglas del proyecto, AGENTS.md o CLAUDE.md; app web si no hay), declararlo en la primera línea: `Tipo: …` («Change types» de las reglas globales del agente)."
     - "Empezar Why citando el requerimiento (y su issue si existe): RQ-xxx (#N)."

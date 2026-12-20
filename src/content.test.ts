@@ -667,3 +667,22 @@ test("an agent without a browser hands the app test to the owner, and planted su
   assert.ok(method.includes("`name: pauta-` or the type you will ask for"));
   assert.ok(read("skills/revisar-cambio/SKILL.md").includes("`.gemini/agents/`"));
 });
+
+test("a new project's discovery asks for scope and risk and waits for the owner before the first change", () => {
+  const discovery = read("skills/nuevo-proyecto/plantillas/00-descubrimiento.md");
+  for (const anchor of ["Aprobado: pendiente", "## Qué no es", "**Un usuario concreto:**", "## Cómo se ve terminado", "## Mayor riesgo", "**Resultado que haría abandonar la idea:**"]) {
+    assert.ok(discovery.includes(anchor), `discovery keeps "${anchor}"`);
+  }
+  assert.ok(read("skills/nuevo-proyecto/plantillas/AGENTS.md").includes("no se propone el change"));
+  assert.ok(read("skills/nuevo-proyecto/SKILL.md").includes("nunca el agente por su cuenta"));
+});
+
+test("/disenar-interfaz measures a first-use task", () => {
+  const skill = read("skills/disenar-interfaz/SKILL.md");
+  assert.ok(skill.includes("**de primer uso**"));
+  assert.ok(skill.includes("no hay umbral"));
+  assert.ok(read("standards/ui.md").includes("con una tarea de primer uso"));
+  assert.ok(read("skills/nuevo-proyecto/plantillas/AGENTS.md").includes("No se exige si el proyecto ya tiene código o changes"));
+  assert.ok(read("skills/nuevo-proyecto/plantillas/config.yaml").includes("la línea `Aprobado:`"));
+  assert.ok(skill.includes("sin usar una cuenta real"));
+});
