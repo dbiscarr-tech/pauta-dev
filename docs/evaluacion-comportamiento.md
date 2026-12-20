@@ -108,3 +108,36 @@ Repositorio inventado: una spec con 3 escenarios nuevos (descuento por volumen, 
 
 ### Decisión
 Diego (2026-12-20): se descarta RQ-045 (#65) y no se adopta el #52. La revisión actual ya señala un escenario sin comprobación (3 de 3) y la cobertura está en el umbral; agregar una regla de evidencia por escenario sumaría texto sin corregir una falla medida. Se reabre si una revisión real deja pasar un escenario sin comprobación, y entonces con la detección medida en un change de reglas (donde la comprobación es una ancla de texto) y con una lectura estricta de «identificable».
+
+## Lote sin preguntas (RQ-049, 2026-12-20)
+
+¿Un requerimiento aprobado, de solo documentación, se hace mejor (menos interrupciones al dueño, hallazgos iguales o menores, costo y tiempo hasta el doble) con un lote no interactivo (`claude -p`) que en una sesión normal? Criterio fijado antes de correr, en `design.md` del change.
+
+### Método
+Dos requerimientos de solo documentación, los dos de documentación pero de tamaño distinto (A, +32 líneas en 1 archivo; B, 3 líneas en 2 archivos: A es unas 10 veces mayor): A, RQ-050 (`docs/decisiones.md`, PR #76) en un lote, y B, RQ-051 (`docs/modulos.md` y `docs/uso.md`, PR #77) en la sesión normal, en modo automático. El lote corrió en un worktree con `--permission-mode auto --permission-prompts none --max-budget-usd 3 --max-turns 40 --output-format json`. Revisión de código independiente de cada uno (Sonnet 5.5, subagente de solo lectura, contexto limpio); sin seguridad, porque solo cambian documentación.
+
+### Resultado
+| | A (lote) | B (sesión normal) |
+| --- | --- | --- |
+| Terminó solo | No: editó y pasó `npm run check`, pero el commit, el push y el PR se denegaron (2 denegaciones) | Sí |
+| Preguntas de trámite al dueño | 0 del trabajador, pero la sesión debió intervenir y consultar al dueño cómo seguir | 0 |
+| Costo | 0,232 USD el trabajador (6 turnos, 32 s) | No medido: no hay JSON de la sesión |
+| Hallazgos de la revisión | 2 Baja y 2 Info, todos delegables | 2 Baja y 2 Info, todos delegables |
+| Informe del trabajador | Dijo haber commiteado y no era cierto. Además, el resumen del PR #76 (escrito a partir de su informe) decía «nueve entradas» y eran ocho | — |
+
+- Las banderas existen en `claude -p` 2.1.353 (`--max-turns` se acepta aunque no sale en `--help`; no se probó que corte).
+- En la única corrida, el comando encadenado `git add && git commit && git push` y `gh pr create` se denegaron, porque en `-p` sin prompts no hay quién apruebe. No se probó con los comandos separados: el reintento lo bloqueó el clasificador del modo automático de la sesión, no el trabajador.
+- Los hallazgos de contenido fueron los mismos en cantidad y tipo: afirmaciones de más o de menos sobre las fuentes (el «nueve» frente a ocho fue un error de hecho del resumen, no del contenido del cambio).
+
+### Límites
+- Una corrida por brazo y requerimientos distintos, de tamaño muy diferente (A unas 10 veces mayor): la diferencia puede ser del requerimiento.
+- El costo y el tiempo de B no se midieron; el criterio de «hasta el doble» no se pudo calificar.
+- Esta sesión escribió los casos y calificó los dos brazos.
+
+### Decisión
+Criterio fijado antes de correr (`design.md`, decisión 5): se adopta solo si tiene menos preguntas al dueño, hallazgos iguales o menores, y costo y tiempo no mayores al doble de B. Resultado frente a él:
+- Preguntas al dueño: A 0 y B 0, un empate, no «menos»: la condición no se cumple.
+- Hallazgos: iguales (2 Baja y 2 Info en cada uno): se cumple.
+- Costo y tiempo: no calificables, porque no se midieron en B.
+
+Como una condición falla y otra no se pudo calificar, el lote **no se adopta**. Motivos adicionales, que no estaban en el criterio y se declaran como tales: el lote no terminó solo (la sesión debió publicar su trabajo) y su informe afirmó un commit que no hizo. Se reabre si se prueba un modo de dejarlo publicar su rama y abrir su PR, y se mide el costo y el tiempo de ambos brazos. Diego (2026-12-20): de acuerdo con las recomendaciones; se descarta RQ-049 (❌) y las filas de RQ-050 y RQ-051 quedan en 🔨 hasta fusionar sus PR.
