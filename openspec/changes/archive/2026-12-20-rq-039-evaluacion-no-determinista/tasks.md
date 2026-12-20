@@ -37,4 +37,5 @@
   - Evidencia: validación sin fallos; spec `behavior-evaluation` con su Purpose
 - [x] 4.6 RQ-039 en ✅
   - Evidencia: `docs/REQUIREMENTS.md`
-- [ ] 4.7 PR con `Closes #42` y CI en verde
+- [x] 4.7 PR con `Closes #42` y CI en verde
+  - Evidencia: PR #49, CI en verde
