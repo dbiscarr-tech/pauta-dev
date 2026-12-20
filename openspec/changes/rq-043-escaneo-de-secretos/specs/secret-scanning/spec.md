@@ -35,3 +35,7 @@ Una excepción del escaneo DEBE (MUST) tener la aprobación del dueño anotada s
 #### Scenario: Falso positivo
 - **CUANDO** el agente cree que un hallazgo es un falso positivo
 - **ENTONCES** pide la aprobación del dueño antes de exceptuarlo
+
+#### Scenario: Cambio solo de una excepción
+- **CUANDO** un diff solo agrega una huella a `.betterleaksignore`
+- **ENTONCES** la revisión incluye la lente de seguridad y exige la aprobación anotada con la huella, el archivo y la regla

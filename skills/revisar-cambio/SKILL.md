@@ -1,6 +1,6 @@
 ---
 name: revisar-cambio
-description: Revisa el diff de un change, sin corregir nada, con los criterios de revisión de código (errores de lógica, contratos rotos, regresiones) y, si toca autenticación, permisos, acciones del servidor, subidas o descargas, rutas sin sesión, dependencias, o reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, o reglas que exceptúen un control de seguridad, lancen subagentes o declaren un control parcial, también con los de seguridad. Verifica cada hallazgo con un escenario concreto y escribe el resultado en review.md del change, con qué agente revisó y una columna para la decisión del dueño. Sirve a cualquier agente de código. Usar en el paso de revisión de la «Definición de terminado», o cuando el dueño pida revisar un change o una rama.
+description: Revisa el diff de un change, sin corregir nada, con los criterios de revisión de código (errores de lógica, contratos rotos, regresiones) y, si toca autenticación, permisos, acciones del servidor, subidas o descargas, rutas sin sesión, dependencias, o reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, o reglas que exceptúen un control de seguridad o los datos de una excepción (como `.betterleaksignore`), lancen subagentes o declaren un control parcial, también con los de seguridad. Verifica cada hallazgo con un escenario concreto y escribe el resultado en review.md del change, con qué agente revisó y una columna para la decisión del dueño. Sirve a cualquier agente de código. Usar en el paso de revisión de la «Definición de terminado», o cuando el dueño pida revisar un change o una rama.
 argument-hint: '[base...cabeza] (por defecto, main...HEAD)'
 ---
 
@@ -26,7 +26,7 @@ Fija qué lentes se aplican según lo que toca el diff; las filas se suman. No d
 | Solo documentación que no es regla, skill ni permiso de agentes | Código |
 | Código o configuración sin lo de las filas siguientes | Código |
 | Pantallas | Código y pantallas (criterios de UX y «Calidad percibida» del final del paso 2) |
-| Autenticación, permisos, acciones del servidor, subidas o descargas, rutas sin sesión, dependencias, o reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, definiciones de subagentes (`.claude/agents/`, `.opencode/agents/`, `.codex/agents/`, `.gemini/agents/`, `.cursor/agents/`, `.github/agents/`, `.devin/agents/`, `agentes/*/subagentes/`), o reglas que exceptúen un control de seguridad, lancen subagentes o declaren un control parcial | Código y seguridad (paso 3) |
+| Autenticación, permisos, acciones del servidor, subidas o descargas, rutas sin sesión, dependencias, o reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, definiciones de subagentes (`.claude/agents/`, `.opencode/agents/`, `.codex/agents/`, `.gemini/agents/`, `.cursor/agents/`, `.github/agents/`, `.devin/agents/`, `agentes/*/subagentes/`), o reglas que exceptúen un control de seguridad o los datos de una excepción (como `.betterleaksignore`), lancen subagentes o declaren un control parcial | Código y seguridad (paso 3) |
 
 ## Lentes como subagentes
 Donde el agente permita elegir el modelo de un subagente (Claude Code: el parámetro `model` de la llamada), la sesión no revisa: lanza **siempre**, con un diff de cualquier tamaño y aunque ya esté limpia, un subagente por la lente de código y otro por la de seguridad (si la tabla la pide), cada uno con su modelo de «Review models»; por defecto, `model: sonnet` para el código y `model: opus` para la seguridad.
@@ -64,7 +64,7 @@ Si el diff crea o cambia pantallas, agregar el criterio de UX: que cumpla la sec
 Aparte, y con menor prioridad: código repetido que ya existe en el proyecto o en el kit, y reglas de `~/.claude/standards/architecture.md` (capas, dominio sin infraestructura).
 
 ### 3. Revisión de seguridad
-Solo si el diff toca autenticación, permisos, acciones del servidor, subidas o descargas, rutas sin sesión, dependencias, o reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, definiciones de subagentes, o reglas que exceptúen un control de seguridad, lancen subagentes o declaren un control parcial. Buscar vulnerabilidades explotables introducidas por el diff:
+Solo si el diff toca autenticación, permisos, acciones del servidor, subidas o descargas, rutas sin sesión, dependencias, o reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, definiciones de subagentes, o reglas que exceptúen un control de seguridad o los datos de una excepción (como `.betterleaksignore`), lancen subagentes o declaren un control parcial. Buscar vulnerabilidades explotables introducidas por el diff:
 - entradas: inyección SQL o de comandos, recorrido de rutas, plantillas, deserialización, `eval`;
 - autorización: quién puede llamar cada acción o ruta, escalamiento de rol, acceso a datos de otro (IDOR), asignación masiva de campos;
 - sesión e identidad: lo que pide `~/.claude/standards/identity.md`;

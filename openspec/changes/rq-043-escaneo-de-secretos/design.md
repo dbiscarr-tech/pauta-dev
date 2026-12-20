@@ -42,4 +42,5 @@ No aplica: no hay código de la aplicación nuevo, solo CI y contenido.
 - El escaneo ocurre después del push: el secreto ya salió y hay que revocarlo. No hay hook local (fuera de alcance).
 - Detecta por patrones: no garantiza encontrar contraseñas genéricas ni formatos desconocidos.
 - Dependabot no actualiza un binario bajado así: subir la versión es manual.
-- Las excepciones son huellas en `.betterleaksignore`; nada técnico impide que un agente agregue una sin aprobación: lo ve la revisión.
+- Las excepciones son huellas en `.betterleaksignore`; nada técnico impide que un agente agregue una sin aprobación: lo ve la revisión de seguridad, que se activa con un cambio en ese archivo y exige la anotación con la huella, el archivo y la regla del hallazgo.
+- `--redact` censura el valor que coincide con una regla, no el resto de la línea: se declara como límite.

@@ -48,7 +48,7 @@ jobs:
           echo "${BETTERLEAKS_SHA256}  $RUNNER_TEMP/$file" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" betterleaks
           args=(git . --redact --no-banner --no-color --no-allow-signatures --include=merges,commit-messages)
-          # An exception is a value fingerprint the owner approved (standards/security.md); the finding shows it.
+          # An exception is a value fingerprint the owner approved (standards/security.md).
           if [[ -f .betterleaksignore ]]; then args+=(--ignore-file .betterleaksignore); fi
           "$RUNNER_TEMP/betterleaks" "${args[@]}"
       # Last, so a deprecated dependency does not hide the lint and test results; it still runs if they fail.

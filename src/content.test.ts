@@ -294,13 +294,18 @@ test("the CI template and this repository's CI scan the git history for secrets"
     "BETTERLEAKS_VERSION: 2.0.3",
     "BETTERLEAKS_SHA256: 08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac",
     "sha256sum -c -",
-    "--redact",
-    "--no-allow-signatures",
-    "--include=merges,commit-messages",
+    // The exact command: a flag with a value (`--redact=10`) or one that validates must not slip in.
+    "args=(git . --redact --no-banner --no-color --no-allow-signatures --include=merges,commit-messages)",
     "--ignore-file .betterleaksignore",
   ];
   for (const anchor of anchors) assert.ok(template.includes(anchor), `the step keeps "${anchor}"`);
-  assert.ok(!template.includes("--validate"), "the scan sends nothing to providers");
+  assert.ok(!template.includes("--redact="), "the redaction stays at 100%");
+  assert.ok(!/--validate|--analyze|\s-[a-z]*[va]\b|BETTERLEAKS_(VALIDATE|ANALYZE|CONFIG|IGNORE)/.test(template), "the scan sends nothing to providers and takes no config from the environment");
+  const env = template.match(/ {8}env:\n((?: {10}\S.*\n)+)/);
+  assert.ok(env, "the step has an env block");
+  assert.deepEqual((env[1] ?? "").trim().split("\n").map((line) => line.trim().split(":")[0]), ["BETTERLEAKS_VERSION", "BETTERLEAKS_SHA256"], "the step env has only the version and the checksum");
+  assert.ok(read("skills/revisar-cambio/SKILL.md").includes(".betterleaksignore"), "/revisar-cambio runs the security lens on an exception file");
+  assert.ok(read("global/METODO.md").includes(".betterleaksignore"), "METODO.md names the exception file in the review conditions");
   assert.ok(read("standards/security.md").includes("### Secretos en el repositorio"));
   assert.ok(read("global/METODO.md").includes("Secretos en el repositorio"));
 });
