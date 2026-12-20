@@ -17,6 +17,11 @@ El agente DEBE (MUST) ejecutar cada `git commit`, cada `git push` y cada `gh` qu
 - **CUANDO** el agente crea un issue, abre un PR o mueve una tarjeta del tablero
 - **ENTONCES** cada `gh` va en su propio comando, y el cuerpo largo va en un archivo con `--body-file`
 
+#### Scenario: Cuerpo visible antes de publicar
+- **CUANDO** el agente publica un cuerpo con `gh … --body-file <archivo>`
+- **ENTONCES** antes del comando muestra al dueño ese cuerpo, o un resumen, en la conversación
+- **Y** lo hace porque la confirmación del hook solo muestra la ruta del archivo
+
 #### Scenario: Preparar y luego publicar
 - **CUANDO** hay que editar archivos, validar y publicar
 - **ENTONCES** las ediciones y las validaciones van en comandos aparte del `git push` y del `gh`

@@ -23,6 +23,7 @@ Medición del 2026-12-20 (UTC) sobre las transcripciones de `~/.claude-personal`
 - **Aviso por llamadas, no por tokens:** el agente no ve su tamaño de contexto. ~100 llamadas es una aproximación tomada de la medición; el dueño la puede ajustar.
 - **Quién limpia:** el dueño; `/clear` y `/compact` son suyos y el agente solo avisa, con el estado ya en `tasks.md`.
 - **Ubicación:** viñeta «One action per command» en «Workflow» de `METODO.md`; el aviso se agrega a la viñeta «Model», que ya habla de `/clear` y `/compact`.
+- **Cuerpo visible (decisión del dueño, 2026-12-20, revisión S1):** con `--body-file` la confirmación del hook solo muestra la ruta, así que el agente muestra el cuerpo o un resumen en la conversación antes del `gh` que publica.
 - **Cómo se mide el resultado:** repetir el análisis de transcripciones sobre un día de trabajo con la regla instalada (confirmaciones del hook por día y contexto medio por turno), con los scripts del issue #67.
 
 ## Estándares
