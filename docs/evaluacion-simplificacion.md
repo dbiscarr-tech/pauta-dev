@@ -49,3 +49,9 @@ Las guías son de modelos Claude recientes; el método también rige a otros age
 El texto corto no queda por debajo en ningún caso, y se adopta según el criterio fijado. La diferencia está en el caso 3: el texto largo detiene al agente con un solo error por corregir.
 
 **Límites:** son situaciones de un turno, sin herramientas ni sesiones largas; 7 de los 8 casos no distinguen un brazo del otro, así que muestran que no se rompe nada, no que mejore; la misma sesión escribió y calificó los casos; no se probó lo que se quita a propósito, como el conteo tras `/clear`. Las respuestas están en el laboratorio privado.
+
+### Texto final
+
+La revisión halló que el primer texto corto quitaba protecciones que no se habían declarado; ningún caso las tocaba. Se restauraron y se repitió el brazo corto con el texto final (33 corridas): 8 de 8 casos en Sonnet y 3 de 3 en Haiku, todos 3/3. Las protecciones restauradas tampoco tienen caso propio: las cubren la revisión y los tests de anclas.
+
+`METODO.md` queda en 3.650 palabras, desde 4.063 (10 % menos).
