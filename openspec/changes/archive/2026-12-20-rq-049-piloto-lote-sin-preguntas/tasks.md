@@ -24,7 +24,8 @@
   - Evidencia: 286 de 286
 - [x] 3.3 `/revisar-cambio` del change en contexto limpio, con la decisión del dueño por hallazgo
   - Evidencia: `review.md`: código (Sonnet 5.5, independiente, modo automático); 8 hallazgos, todos con decisión
-- [ ] 3.4 `openspec validate --strict` y archivar el change
+- [x] 3.4 `openspec validate --strict` y archivar el change
+  - Evidencia: `openspec validate --all --strict` válido; archivado en `openspec/changes/archive/2026-12-20-rq-049-piloto-lote-sin-preguntas`
 - [x] 3.5 RQ-049 en ✅ (o ❌ si se descarta) en `docs/REQUIREMENTS.md`
   - Evidencia: fila RQ-049 en ❌ (confirmado por Diego); RQ-050 y RQ-051 en 🔨 hasta fusionar sus PR
 - [ ] 3.6 PR con `Closes #71` y CI en verde
