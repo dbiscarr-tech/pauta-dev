@@ -50,7 +50,7 @@ Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/
 - Cuándo se exige: todo agente que ejecute comandos de shell con una política de permisos que pregunta por publicar (hook `guard.mjs` de Claude Code, reglas de otros agentes)
 - Descartado: ampliar el hook para aprobar `git commit … && git push` (lo anterior en la línea puede cambiar el destino: `git remote set-url`, `GIT_DIR=`, un alias); se reevalúa solo si, tras medir, siguen las confirmaciones
 - Implementación: viñeta «One action per command» de `METODO.md`: cada `git commit`, `git push` y `gh` que escribe va en su propio comando, el push como línea literal sola y el cuerpo largo en un archivo con `--body-file`, que el agente muestra al dueño (o un resumen) en la conversación antes del `gh` que lo publica, porque la confirmación del hook solo muestra la ruta del archivo. Es una norma de conducta: ningún control la impone, y no evita las confirmaciones que el hook sí debe pedir
-- Verificación: el test de anclas de `src/content.test.ts` y la medición de un día de trabajo con la regla instalada (confirmaciones del hook por día y contexto medio por turno), con el análisis de transcripciones del issue #67
+- Verificación: el test de anclas de `src/content.test.ts`; el efecto se mide aparte (RQ-047, #68): confirmaciones del hook por día y contexto medio por turno sobre un día de trabajo con la regla instalada, con el análisis de transcripciones del issue #67
 
 ### Excepciones a un control de seguridad
 - Estándar: criterio propio de pauta-dev (sin norma externa) · Estado: adoptado (2026-12-19)

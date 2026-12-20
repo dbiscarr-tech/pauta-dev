@@ -10,7 +10,7 @@ RQ-046 (#67): el trabajo con el agente exige demasiada interacción del dueño. 
 - `global/METODO.md` («Model»): el agente avisa al dueño al cerrar una tarea cuando la sesión lleva unas 100 llamadas a herramientas desde el último `/clear`, para que decida `/clear` o `/compact`.
 - `standards/security.md` («Agentes de código»): entrada que explica por qué (el hook solo reconoce el push como línea literal) y cómo se cumple.
 - El hook (`guard.mjs`) y la spec `agent-permissions` **no cambian**: la regla actual pide confirmación al push encadenado a propósito, porque lo que va antes puede cambiar el destino (`git remote set-url … && git push`).
-- Después de aplicar, se repite la medición sobre un día de trabajo; si siguen las confirmaciones por push, se evalúa en otro requerimiento ampliar el hook.
+- La medición del efecto, sobre un día de trabajo con la regla instalada, es el requerimiento aparte RQ-047 (#68); si siguen las confirmaciones por push, ese requerimiento evalúa ampliar el hook.
 
 Fuera de alcance: dejar pasar los `gh` de escritura (issue, PR, tablero) de este repositorio; cambia lo que el hook permite y se decide aparte.
 
