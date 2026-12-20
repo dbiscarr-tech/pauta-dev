@@ -30,4 +30,5 @@
   - Evidencia: `openspec validate --all --strict`: 24 de 24; change archivado con su `## Purpose` real
 - [x] 3.6 RQ-043 en ✅ en `docs/REQUIREMENTS.md`
   - Evidencia: `docs/REQUIREMENTS.md`
-- [ ] 3.7 PR con `Closes #61` y `Closes #51`, y CI en verde
+- [x] 3.7 PR con `Closes #61` y `Closes #51`, y CI en verde
+  - Evidencia: PR #62; CI en verde, y el paso «Secrets in the git history» corrió en Linux: suma OK y «no leaks found»
