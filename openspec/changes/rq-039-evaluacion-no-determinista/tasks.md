@@ -7,15 +7,20 @@
 
 ## 2. Piloto
 
-- [ ] 2.1 Preparar los 8 repositorios de caso, sin datos reales, antes de la primera corrida
-- [ ] 2.2 Correr 3 veces cada caso en los dos brazos y calificar con evidencia
-- [ ] 2.3 Escribir `docs/evaluacion-comportamiento.md` y guardar los datos crudos en `lab-orquestacion`
+- [x] 2.1 Preparar los 8 repositorios de caso, sin datos reales, antes de la primera corrida
+  - Evidencia: `make.py` del laboratorio; tests de los casos 1, 7 y 8 en verde
+- [x] 2.2 Correr 3 veces cada caso en los dos brazos y calificar con evidencia
+  - Evidencia: 48 respuestas guardadas; `piloto.md`
+- [x] 2.3 Escribir `docs/evaluacion-comportamiento.md` y guardar los datos crudos en `lab-orquestacion`
+  - Evidencia: `docs/evaluacion-comportamiento.md` y `comportamiento/` del laboratorio
 - [ ] 2.4 Llevar a Diego el resultado: adoptar, ajustar o descartar la entrada
 
 ## 3. Verificación de los estándares
 
-- [ ] 3.1 Entrada de evaluación: la tabla y su informe (modelo, fecha, aciertos por caso y por versión) están en el change
-- [ ] 3.2 Skills y reglas: la entrada no depende de una función de un solo agente
+- [x] 3.1 Entrada de evaluación: la tabla y su informe (modelo, fecha, aciertos por caso y por versión) están en el change
+  - Evidencia: `piloto.md`
+- [x] 3.2 Skills y reglas: la entrada no depende de una función de un solo agente
+  - Evidencia: la entrada dice «subagente o sesión nueva»
 
 ## 4. Cierre
 
