@@ -17,6 +17,17 @@ Comprobado el 2026-12-20 en los repositorios oficiales y con la API de GitHub:
 - **Excepciones** en el archivo de configuración de la herramienta, según «Excepciones a un control de seguridad»: las aprueba el dueño. Un secreto real se revoca; borrarlo no basta.
 - **La prueba con un secreto falso se hace en un repositorio desechable**, no en el historial público.
 
+## Comando comprobado (v2.0.3)
+
+`betterleaks git . --redact --no-banner --no-color --no-allow-signatures --include=merges,commit-messages`, más `--ignore-file .betterleaksignore` si existe. Sale con 1 ante un hallazgo.
+
+- `--no-allow-signatures`: sin él, un comentario en la línea oculta el hallazgo.
+- `--include`: sin él no revisa lo añadido en un merge ni los mensajes de commit.
+- Sin `--validate`: no envía nada a los proveedores.
+- Recorre todas las ramas descargadas: un secreto en otra rama también deja el PR en rojo.
+
+El dueño aprobó la propuesta con Betterleaks el 2026-12-20 («si»).
+
 ## Estándares
 
 - Seguridad: entrada nueva «Secretos en el repositorio» (este change); «Excepciones a un control de seguridad» y «Controles de seguridad parciales» (adoptadas).
@@ -31,4 +42,4 @@ No aplica: no hay código de la aplicación nuevo, solo CI y contenido.
 - El escaneo ocurre después del push: el secreto ya salió y hay que revocarlo. No hay hook local (fuera de alcance).
 - Detecta por patrones: no garantiza encontrar contraseñas genéricas ni formatos desconocidos.
 - Dependabot no actualiza un binario bajado así: subir la versión es manual.
-- La sintaxis de la v2 (comando, censura, configuración) no está confirmada: es la primera tarea. Si no cumple lo anterior, se vuelve al dueño antes de seguir.
+- Las excepciones son huellas en `.betterleaksignore`; nada técnico impide que un agente agregue una sin aprobación: lo ve la revisión.

@@ -2,7 +2,8 @@
 
 ## 1. Comprobar la herramienta
 
-- [ ] 1.1 Con el binario v2.0.3 descargado y su suma comprobada: comando para el historial, censura, código de salida y excepciones, probados en un repositorio desechable con un secreto falso; y escaneo del historial de este repositorio
+- [x] 1.1 Con el binario v2.0.3 descargado y su suma comprobada: comando para el historial, censura, código de salida y excepciones, probados en un repositorio desechable con un secreto falso; y escaneo del historial de este repositorio
+  - Evidencia: suma OK; en repositorio desechable detecta un secreto borrado, uno de un merge y uno en un mensaje, sin mostrar el valor, con salida 1; con `--ignore-file` la excepción se respeta; historial de este repositorio sin hallazgos. Comando en `design.md`
 
 ## 2. CI y catálogo
 
