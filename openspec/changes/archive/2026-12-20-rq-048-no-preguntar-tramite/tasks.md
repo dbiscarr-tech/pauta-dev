@@ -19,7 +19,10 @@
   - Evidencia: `npm run check` en verde: lint, typecheck, test (286 de 286) y build
 - [x] 2.3 `/revisar-cambio` (código y seguridad, porque cambia reglas) en contexto limpio
   - Evidencia: `review.md`: código (Sonnet) y seguridad (Opus) en contexto limpio e independientes, modo automático; 9 hallazgos, todos con decisión (7 corregidos de forma delegada; C1 y S1 por decisión del dueño, 2026-12-20); `npm run check` en verde tras las correcciones. Para caber en los 32 KiB de Codex se condensó el texto nuevo de `METODO.md`
-- [ ] 2.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
-- [ ] 2.5 `openspec validate --strict` y archivar el change
-- [ ] 2.6 RQ-048 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 2.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
+  - Evidencia: home desechable con `env -i`: `setup --agente claude-code` escribe 42 archivos, `doctor` dice «Everything is up to date» y la regla queda en el `CLAUDE.md` instalado
+- [x] 2.5 `openspec validate --strict` y archivar el change
+  - Evidencia: `openspec validate --strict` válido; change archivado en `openspec/changes/archive/2026-12-20-rq-048-no-preguntar-tramite`
+- [x] 2.6 RQ-048 en ✅ en `docs/REQUIREMENTS.md`
+  - Evidencia: fila RQ-048 en ✅ en `docs/REQUIREMENTS.md`
 - [ ] 2.7 PR con `Closes #70` y CI en verde
