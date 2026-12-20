@@ -42,6 +42,6 @@ Entrega: «Tope de reintentos» se reescribe. «Evaluación de comportamiento no
 
 ## Risks / Trade-offs
 
-- [El recorte total es chico: cerca de un 12 % de `METODO.md`] → es una primera tanda que prueba el método de comparar.
+- [El recorte total es chico: cerca de un 14 % de `METODO.md`] → es una primera tanda que prueba el método de comparar.
 - [8 casos y 3 corridas no detectan fallos raros] → se declara.
 - [Los tests de anclas fijan frases] → quedan pocas anclas por regla.
