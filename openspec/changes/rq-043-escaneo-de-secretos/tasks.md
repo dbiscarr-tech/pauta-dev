@@ -7,10 +7,14 @@
 
 ## 2. CI y catálogo
 
-- [ ] 2.1 Test de anclas en `src/content.test.ts` (versión, SHA-256, `fetch-depth: 0` y censura, iguales en los dos workflows), visto en rojo
-- [ ] 2.2 Paso de escaneo en `skills/nuevo-proyecto/plantillas/ci.yml` y `.github/workflows/ci.yml`
-- [ ] 2.3 Entrada «Secretos en el repositorio» en `standards/security.md` con sus límites, y mención en `global/METODO.md`
-- [ ] 2.4 Verificación del estándar: el comando del workflow sale en rojo con un secreto de prueba en un repositorio desechable
+- [x] 2.1 Test de anclas en `src/content.test.ts` (versión, SHA-256, `fetch-depth: 0` y censura, iguales en los dos workflows), visto en rojo
+  - Evidencia: Test «the CI template and this repository's CI scan the git history for secrets» en `src/content.test.ts`, visto en rojo («has the secret scan step») antes del paso
+- [x] 2.2 Paso de escaneo en `skills/nuevo-proyecto/plantillas/ci.yml` y `.github/workflows/ci.yml`
+  - Evidencia: paso «Secrets in the git history» idéntico en ambos workflows, con `fetch-depth: 0`; el test de anclas en verde
+- [x] 2.3 Entrada «Secretos en el repositorio» en `standards/security.md` con sus límites, y mención en `global/METODO.md`
+  - Evidencia: entrada «Secretos en el repositorio» (con «Límites») en `standards/security.md`; mención en `global/METODO.md` y `docs/metodologia.md`; el test de anclas las comprueba
+- [x] 2.4 Verificación del estándar: el comando del workflow sale en rojo con un secreto de prueba en un repositorio desechable
+  - Evidencia: el script del workflow (binario de macOS) en repositorio desechable: limpio sale 0; secreto falso en historial, merge y mensaje sale 1 sin mostrar el valor; suma incorrecta no ejecuta y sale 1; con `.betterleaksignore` solo se ignoran las huellas listadas
 
 ## 3. Cierre
 

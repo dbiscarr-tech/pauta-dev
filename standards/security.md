@@ -23,6 +23,14 @@ Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/
 - Implementación: `npm audit` ya corre en el CI de las apps; faltan Dependabot y el SBOM
 - Verificación: `.github/dependabot.yml` existe y `npm run release` adjunta el SBOM
 
+### Secretos en el repositorio
+- Estándar: escaneo de secretos del historial en el CI con Betterleaks (MIT), versión y SHA-256 fijos · Estado: adoptado (2026-12-20)
+- Cuándo se exige: todo proyecto con repositorio y CI
+- Descartado: confiar solo en la revisión y en la regla de no guardar credenciales; Gitleaks (congelado, solo parches de seguridad); TruffleHog (AGPL-3.0, y verificar envía las credenciales al proveedor); el escaneo de GitHub como único control (de pago en repositorios privados)
+- Implementación: paso «Secrets in the git history» de la plantilla `ci.yml` de `nuevo-proyecto` y del CI de este repositorio: historial completo (`fetch-depth: 0`), salida censurada, sin marcas en la línea que oculten un hallazgo y sin validar contra proveedores. Un hallazgo deja el job en rojo y un secreto real se revoca: borrarlo no basta. Un falso positivo se exceptúa con su huella en `.betterleaksignore`, con la aprobación del dueño según «Excepciones a un control de seguridad». Subir la versión es manual (Dependabot no actualiza este binario)
+- Verificación: el comando del workflow sale en rojo con un secreto de prueba en un repositorio desechable, y un test de anclas compara los dos workflows
+- Límites (control parcial): se detecta después del push, así que el secreto ya salió; busca por patrones y no garantiza contraseñas genéricas ni formatos desconocidos; un agente podría agregar una huella sin aprobación, y eso lo ve la revisión; no hay hook local
+
 ### Contacto de seguridad
 - Estándar: `security.txt` (RFC 9116) · Estado: adoptado (2026-09-29)
 - Cuándo se exige: apps públicas

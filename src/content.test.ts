@@ -279,6 +279,32 @@ test("the perceived-quality and recurring-criterion rules keep their anchors", (
   }
 });
 
+// RQ-043: both workflows scan the whole history with the same pinned scanner.
+test("the CI template and this repository's CI scan the git history for secrets", () => {
+  const step = (file: string) => {
+    const match = read(file).match(/ {6}- name: Secrets in the git history\n[\s\S]*?(?=\n {6}(?:#|- )|$)/);
+    assert.ok(match, `${file} has the secret scan step`);
+    assert.ok(read(file).includes("fetch-depth: 0"), `${file} checks out the whole history`);
+    return match[0].trimEnd();
+  };
+  const template = step("skills/nuevo-proyecto/plantillas/ci.yml");
+  assert.equal(step(".github/workflows/ci.yml"), template);
+  const anchors = [
+    "if: ${{ !cancelled() }}",
+    "BETTERLEAKS_VERSION: 2.0.3",
+    "BETTERLEAKS_SHA256: 08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac",
+    "sha256sum -c -",
+    "--redact",
+    "--no-allow-signatures",
+    "--include=merges,commit-messages",
+    "--ignore-file .betterleaksignore",
+  ];
+  for (const anchor of anchors) assert.ok(template.includes(anchor), `the step keeps "${anchor}"`);
+  assert.ok(!template.includes("--validate"), "the scan sends nothing to providers");
+  assert.ok(read("standards/security.md").includes("### Secretos en el repositorio"));
+  assert.ok(read("global/METODO.md").includes("Secretos en el repositorio"));
+});
+
 // RQ-002: the same permissions policy as agentes/opencode/opencode.jsonc, in the agents that read it from a file.
 // Each row: command, decision in Codex, decision in Gemini CLI. Codex matches an exact prefix, so a flag that is
 // not right after `git push` is only denied by Gemini CLI's regex; the README declares that limit.
