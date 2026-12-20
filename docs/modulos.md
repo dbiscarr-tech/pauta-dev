@@ -96,4 +96,4 @@ Agentes con límites propios (Cursor, Windsurf) reciben un *puntero* corto a las
 | `openspec/` | Config, specs vivas (una por capacidad, en `openspec/specs/`) y changes de este repositorio. No se publica en el paquete. |
 | `.claude/`, `.agents/` | Skills y comandos de OpenSpec para este repositorio. No se publican. |
 | `docs/` | Descubrimiento, requerimientos, decisiones, informes de pilotos y evaluaciones, y esta documentación. |
-| `.github/` | CI, release, Dependabot y plantilla de PR. |
+| `.github/` | CI, release, Dependabot y plantilla de PR. El CI corre `npm run check`, `openspec validate --all --strict`, `npm audit` de producción, el escaneo de secretos del historial (Betterleaks, un control parcial: `standards/security.md`) y los avisos de deprecación. |
