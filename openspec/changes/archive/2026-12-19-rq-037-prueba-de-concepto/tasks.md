@@ -17,4 +17,4 @@
 - [x] 3.4 `ia_dev setup` y `doctor` en un home temporal (sin tocar la configuración real) — evidencia: `env -i HOME=<tmp> … setup --agente claude-code` y `doctor`; la regla queda instalada
 - [x] 3.5 `openspec validate --all --strict` y change archivado — evidencia: `openspec validate --all --strict`; archivado en este commit
 - [x] 3.6 RQ-037 en ✅ en `docs/REQUIREMENTS.md` — evidencia: fila RQ-037 en ✅
-- [ ] 3.7 PR con `Closes #41` y CI en verde
+- [x] 3.7 PR con `Closes #41` y CI en verde — evidencia: PR #47, CI en verde
