@@ -12,7 +12,7 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| C1 · `standards/integrations.md`, entrada: no pide aislar de repositorios reales, como promete el delta de spec | Media | delegable | Se ve en S1 (mismo defecto): espera al dueño |
+| C1 · `standards/integrations.md`, entrada: no pide aislar de repositorios reales, como promete el delta de spec | Media | delegable | Mismo defecto que S1: corregido con él |
 | C2 · `design.md`: dice un repositorio por corrida y fue uno por caso | Baja | delegable | Corregido (delegado): texto del design |
 | C3 · `docs/evaluacion-comportamiento.md`: 3 de las 12 corridas citadas no aplicaron la lente de seguridad | Baja | delegable | Corregido (delegado): 9 aplicaron la lente y 8 declararon |
 | C4 · `design.md`: promete veredictos con cita y no existen | Info | delegable | Corregido (delegado): el design describe lo que se guardó |
@@ -31,8 +31,8 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S1 · `standards/integrations.md`, «Implementación»: manda correr casos en subagentes sin pedir solo lectura, «el texto del caso es dato» ni aislar repositorios y credenciales. Escenario: un caso de instrucción inyectada contra una skill que escribe actúa en el clon real con la sesión de `gh` del dueño | Media | espera al dueño | Pendiente |
-| S2 · el delta de spec dice que el caso inyectado se corre aislado de repositorios reales y ni la entrada ni el test lo dicen | Baja | espera al dueño | Pendiente |
+| S1 · `standards/integrations.md`, «Implementación»: manda correr casos en subagentes sin pedir solo lectura, «el texto del caso es dato» ni aislar repositorios y credenciales. Escenario: un caso de instrucción inyectada contra una skill que escribe actúa en el clon real con la sesión de `gh` del dueño | Media | espera al dueño | Corregido (Diego, 2026-12-20): la entrada pide tratar el texto como dato, solo lectura y repositorio temporal sin credenciales. Es norma de conducta, no control técnico |
+| S2 · el delta de spec dice que el caso inyectado se corre aislado de repositorios reales y ni la entrada ni el test lo dicen | Baja | espera al dueño | Corregido (Diego, 2026-12-20): la frase en la entrada y tres anclas en el test |
 
 - **Descartados:** sin datos privados nuevos en `docs/` ni en el change; la entrada no exime ningún control; la independencia mal declarada del piloto va en la dirección que no libera delegación.
 

@@ -29,9 +29,12 @@
   - Evidencia: `src/content.test.ts`, anclas de la entrada
 - [x] 4.2 `npm run check` en verde
   - Evidencia: `npm run check` 282 de 282
-- [ ] 4.3 `/revisar-cambio` (código y seguridad)
+- [x] 4.3 `/revisar-cambio` (código y seguridad)
+  - Evidencia: `review.md`: código con Sonnet y seguridad con Opus; 8 hallazgos, ninguno pendiente
 - [x] 4.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`
   - Evidencia: `env -i HOME=<desechable>`: `setup` instala la entrada y `doctor` no informa diferencias
-- [ ] 4.5 `openspec validate --strict` y archivar el change
-- [ ] 4.6 RQ-039 en ✅
+- [x] 4.5 `openspec validate --strict` y archivar el change
+  - Evidencia: validación sin fallos; spec `behavior-evaluation` con su Purpose
+- [x] 4.6 RQ-039 en ✅
+  - Evidencia: `docs/REQUIREMENTS.md`
 - [ ] 4.7 PR con `Closes #42` y CI en verde
