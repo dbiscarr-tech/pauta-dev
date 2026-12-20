@@ -6,7 +6,8 @@
   - Evidencia: 8 casos con su resultado esperado, commiteados en el laboratorio antes de correr (`rq-042/casos.py`)
 - [x] 1.2 Aislamiento de cada brazo; se comprueba con una sesión que dice qué reglas cargó
   - Evidencia: con `--append-system-prompt-file`, cada brazo dice ver solo su regla («Retry cap» o «Stuck checks») y ningún `AGENTS.md`
-- [ ] 1.3 Corridas y resultado en `docs/evaluacion-simplificacion.md`; se comprueba con la tabla por caso y brazo
+- [x] 1.3 Corridas y resultado en `docs/evaluacion-simplificacion.md`; se comprueba con la tabla por caso y brazo
+  - Evidencia: tabla en `docs/evaluacion-simplificacion.md`; 66 corridas sin errores, el corto no queda por debajo en ningún caso
 
 ## 2. Reglas
 
