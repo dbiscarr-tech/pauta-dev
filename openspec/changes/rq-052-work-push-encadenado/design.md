@@ -24,7 +24,8 @@
 
 ## Risks / Trade-offs
 
-- Un `git add -A` antes del push puede incluir un archivo no deseado. Ya ocurría con el `add` y el push en comandos separados; el escaneo de secretos del CI (RQ-043) lo cubre.
+- Un `git add -A` antes del push puede incluir un archivo no deseado, por ejemplo un `.env` sin ignorar, y sale al remoto sin confirmación. Ya ocurría con los comandos por separado; el escaneo de secretos del CI (RQ-043) actúa después de publicar, así que no lo impide. Es un límite declarado, no cubierto.
+- `cd`, como `-C`, puede apuntar a cualquier repositorio: su configuración (`pushurl`, `insteadOf`, `core.sshCommand`, hooks de git) puede cambiar el destino del push o ejecutar código. Límite declarado en la cabecera del hook y en `standards/security.md`, sin limitar la ruta (decisión de Diego, 2026-12-21).
 - Una regex más larga es más difícil de revisar: se compensa con un test por cada carácter de escape (`;`, `||`, `|`, `$`, comilla invertida, salto de línea, heredoc, `>`) y con la revisión de seguridad.
 - Una rama `feat/…` con un mensaje de commit largo y con comillas internas sigue preguntando: es un costo aceptado.
 

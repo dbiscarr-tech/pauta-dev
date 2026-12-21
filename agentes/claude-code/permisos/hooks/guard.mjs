@@ -274,6 +274,8 @@ function judge(words) {
 // their own name, optionally after up to three literal steps joined with `&&`: `cd <path>`, `git add <paths>` and
 // `git commit -m <simple message>` (RQ-052). It is matched against the text and not the parsed commands, so nothing
 // can be added to it, expanded in it or chained around it: the push is always the last step.
+// Limits it does not cover: `cd` (like `-C`) can point at any repository, whose own configuration (`pushurl`, `insteadOf`,
+// `core.sshCommand`, git hooks) may change where the push goes or run code; and `git add -A` publishes whatever is untracked.
 const WORK_BRANCH_PUSH =
   String.raw`git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+push(?:[ \t]+(?:-u|--set-upstream|-q|--quiet|-v|--verbose))*[ \t]+origin(?:[ \t]+(?:feat|fix)\/[\w.-][\w./-]*)+(?:[ \t]+2>&1)?`;
 const CHANGE_STEP = [
