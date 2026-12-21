@@ -1,0 +1,20 @@
+# Tasks
+
+## 1. Hook
+
+- [ ] 1.1 Tests en rojo en `src/claude-permissions.test.ts`: las secuencias aprobadas del spec no preguntan; cada variante con `;`, `||`, tubería, `>`, `$`, comilla invertida, salto de línea, heredoc, push no último, push a otra rama o remoto, `--force` y `+refspec` sigue preguntando o negándose
+- [ ] 1.2 Ampliar `WORK_PUSH` en `agentes/claude-code/permisos/hooks/guard.mjs` según la decisión 1 del design; los tests de 1.1 en verde y los existentes ajustados solo en lo que el spec cambia (`git commit -m x && git push origin feat/x` ya no pregunta)
+
+## 2. Reglas
+
+- [ ] 2.1 Ajustar la frase del hook en `global/METODO.md` («One action per command») y la entrada de `standards/security.md`; `src/content.test.ts` en verde
+
+## 3. Cierre
+
+- [ ] 3.1 Tests de la lógica central y del comportamiento clave
+- [ ] 3.2 `npm run check` en verde
+- [ ] 3.3 `/revisar-cambio` (código y seguridad, porque cambia permisos de agentes) en contexto limpio
+- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR`, y el hook instalado se prueba con una línea aprobada y una que debe preguntar
+- [ ] 3.5 `openspec validate --strict` y archivar el change
+- [ ] 3.6 RQ-052 en ✅ en `docs/REQUIREMENTS.md`
+- [ ] 3.7 PR con `Closes #81` y CI en verde
