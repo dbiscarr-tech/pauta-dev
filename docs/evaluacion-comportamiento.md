@@ -174,7 +174,7 @@ Como una condición falla y otra no se pudo calificar, el lote **no se adopta**.
 - Las preguntas bajaron 3 puntos (25 % a 22 %), también dentro del ruido.
 
 ### Límites
-- Una ventana corta y desigual: «después» tiene sesiones nuevas de solo unas horas, con otro mezcla de proyectos (más trabajo en `pauta-dev`, con más `gh`).
+- Una ventana corta y desigual: «después» tiene sesiones nuevas de solo unas horas, con otra mezcla de proyectos (más trabajo en `pauta-dev`, con más `gh`).
 - Sin la línea base original no se puede decir cuánto de la diferencia con los 99 se debe al método de conteo.
 - «Termina en `?`» sobrecuenta las preguntas de trámite.
 - El agente que midió es el mismo que escribió RQ-046.
