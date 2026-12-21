@@ -18,8 +18,9 @@
    - `git commit` con `-m`, `-qm` o `-q -m` y un mensaje entre comillas dobles `"[^"$\`\\\n]*"` o simples `'[^'\n]*'`.
    Alternativa descartada: analizar la línea con `commandsOf` y aprobar si todos los comandos son de la lista; es más flexible, pero reabre los riesgos de interpretar (comillas, sustituciones) que la regex evita.
 2. **El push va último y es el mismo `PUSH` de hoy.** Así `--force`, `+refspec`, `main`, otro remoto o varias ramas siguen cayendo en la regla de negación o confirmación existente; la regex no los acepta y `judge` los juzga como antes.
-3. **`cd` queda dentro porque el patrón medido es `cd <repo> && git push`.** `-C` ya se aceptaba; `cd` no agrega poder: el push va igual a `origin` de ese repositorio y de una rama `feat|fix/`.
-4. **`git commit` y `git add` no piden confirmación hoy**; la regex solo evita que, delante de un push, la línea completa pregunte. No se agrega ningún permiso nuevo para ellos solos.
+3. **El orden y la repetición de los pasos son libres** (hasta tres, en cualquier orden); no se fija `cd`, `add`, `commit` porque cada paso es inocuo por separado y fijar el orden no cierra ninguna vía. Un mensaje vacío (`-m ""`) pasa la regex, pero git aborta el commit y el `&&` corta el push.
+4. **`cd` queda dentro porque el patrón medido es `cd <repo> && git push`.** `-C` ya se aceptaba; `cd` no agrega poder: el push va igual a `origin` de ese repositorio y de una rama `feat|fix/`.
+5. **`git commit` y `git add` no piden confirmación hoy**; la regex solo evita que, delante de un push, la línea completa pregunte. No se agrega ningún permiso nuevo para ellos solos.
 
 ## Risks / Trade-offs
 
