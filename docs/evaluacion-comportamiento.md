@@ -141,3 +141,43 @@ Criterio fijado antes de correr (`design.md`, decisión 5): se adopta solo si ti
 - Costo y tiempo: no calificables, porque no se midieron en B.
 
 Como una condición falla y otra no se pudo calificar, el lote **no se adopta**. Motivos adicionales, que no estaban en el criterio y se declaran como tales: el lote no terminó solo (la sesión debió publicar su trabajo) y su informe afirmó un commit que no hizo. Se reabre si se prueba un modo de dejarlo publicar su rama y abrir su PR, y se mide el costo y el tiempo de ambos brazos. Diego (2026-12-20): de acuerdo con las recomendaciones; se descarta RQ-049 (❌) y las filas de RQ-050 y RQ-051 quedan en 🔨 hasta fusionar sus PR.
+
+## Menos interacción con el dueño (RQ-047, 2026-12-21)
+
+### Pregunta
+¿Bajaron las confirmaciones del hook `PreToolUse`, las preguntas de trámite y el contexto por turno después de instalar RQ-046 («una acción por comando» y aviso de sesión larga)?
+
+### Método
+- Datos: transcripciones de `~/.claude-personal` y `~/.claude-udp` (sin las carpetas de pruebas en `scratchpad`), del 2026-12-20 00:00 UTC al 2026-12-21.
+- Corte: la regla quedó instalada el 2026-12-20 a las 20:18 UTC (`CLAUDE.md` de las tres carpetas de configuración). «Antes» son los eventos previos al corte; «después», los posteriores. Una sesión que ya estaba abierta no leyó la regla: se informa aparte.
+- Confirmación del hook: decisión `accept` con `reasonCode` `hook:PreToolUse` y origen `user_temporary` (Diego aceptó lo que el hook preguntó). Cada una se asocia al comando que la provocó.
+- Pregunta de trámite: turno del agente que termina en `?` (cuenta todas las preguntas, no solo las de trámite).
+- Contexto: entrada + caché leída + caché creada por turno del agente principal.
+- Los scripts de la línea base del 2026-12-20 no se conservaron: este conteo se reconstruyó y da más confirmaciones que la línea base para el mismo día (177 contra 99), así que **solo se compara con sus propios números**. Se normaliza por 100 llamadas a herramientas, porque las dos ventanas no duran lo mismo.
+
+### Resultado
+
+| | Antes (hasta 20:18 UTC) | Después (sesiones nuevas) | Después (sesiones ya abiertas) |
+|---|---|---|---|
+| Llamadas a herramientas | 945 | 904 | 119 |
+| Confirmaciones del hook | 81 (8,6 por 100) | 105 (11,6 por 100) | 25 (21,0 por 100) |
+| …de `git push`, encadenado o no | 57 | 49 | 20 |
+| …de `gh` que escribe | 11 | 35 | 0 |
+| Turnos que cierran con pregunta | 96 de 389 (25 %) | 65 de 300 (22 %) | 17 de 30 |
+| Contexto medio por turno | 177 k | 169 k | 218 k |
+| Turnos con más de 150 k | 59 % | 52 % | 63 % |
+
+- Las confirmaciones **no bajaron**: subieron de 8,6 a 11,6 por 100 llamadas. Los `gh` que escriben (`issue create`, `pr create`, `project item-edit`) subieron porque el período «después» es casi todo trabajo en este repositorio, donde RQ-046 dejó que el hook los siga preguntando.
+- Los `git push` preguntados siguen apareciendo encadenados (`cd … && git push`, `git add -A && git commit … && git push`, scripts con `S=…`). Un push literal solo nunca se preguntó, como se diseñó.
+- Las sesiones que ya estaban abiertas al instalar tuvieron la peor tasa, lo que confirma que la regla solo actúa en sesiones nuevas.
+- El contexto medio bajó 8 k (5 %) y los turnos sobre 150 k, de 59 % a 52 %: una mejora pequeña y dentro del ruido. No hay evidencia de que el aviso de sesión larga se cumpla.
+- Las preguntas bajaron 3 puntos (25 % a 22 %), también dentro del ruido.
+
+### Límites
+- Una ventana corta y desigual: «después» tiene sesiones nuevas de solo unas horas, con otra mezcla de proyectos (más trabajo en `pauta-dev`, con más `gh`).
+- Sin la línea base original no se puede decir cuánto de la diferencia con los 99 se debe al método de conteo.
+- «Termina en `?`» sobrecuenta las preguntas de trámite.
+- El agente que midió es el mismo que escribió RQ-046.
+
+### Decisión
+Diego (2026-12-21): no esperar otro día de medición y **ampliar el hook**. Con estos datos la regla sola no basta: las confirmaciones del hook no bajaron y el aviso de contexto no muestra efecto. Se abre el requerimiento RQ-052 para evaluar ampliar `WORK_PUSH` a los pushes y commits encadenados de una rama de trabajo, sin debilitar el rechazo del push forzado ni de lo que sale del repositorio; hoy `agent-permissions` exige pedir confirmación al push encadenado, así que la spec cambia con él. Los `gh` que escriben siguen fuera de alcance, como dice RQ-046.
