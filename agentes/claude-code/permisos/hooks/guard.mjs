@@ -271,10 +271,18 @@ function judge(words) {
 }
 
 // The only push that does not ask: the whole line, written literally, sending work branches to origin under
-// their own name. It is matched against the text and not the parsed commands, so nothing can be added to it,
-// expanded in it or chained before it.
-const WORK_PUSH =
-  /^git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+push(?:[ \t]+(?:-u|--set-upstream|-q|--quiet|-v|--verbose))*[ \t]+origin(?:[ \t]+(?:feat|fix)\/[\w.-][\w./-]*)+(?:[ \t]+2>&1)?$/;
+// their own name, optionally after up to three literal steps joined with `&&`: `cd <path>`, `git add <paths>` and
+// `git commit -m <simple message>` (RQ-052). It is matched against the text and not the parsed commands, so nothing
+// can be added to it, expanded in it or chained around it: the push is always the last step.
+const WORK_BRANCH_PUSH =
+  String.raw`git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+push(?:[ \t]+(?:-u|--set-upstream|-q|--quiet|-v|--verbose))*[ \t]+origin(?:[ \t]+(?:feat|fix)\/[\w.-][\w./-]*)+(?:[ \t]+2>&1)?`;
+const CHANGE_STEP = [
+  String.raw`cd[ \t]+[\w./~-]+`,
+  String.raw`git[ \t]+add(?:[ \t]+(?:-A|-u|--all|(?!-)[\w./-]+))+`,
+  // The message has no `$`, backtick, backslash or line break, so nothing in it is expanded.
+  String.raw`git[ \t]+commit[ \t]+(?:-q[ \t]+-m|-qm|-m)[ \t]+(?:"[^"$\x60\\\r\n]*"|'[^'\r\n]*')`,
+].join("|");
+const WORK_PUSH = new RegExp(`^(?:(?:${CHANGE_STEP})[ \\t]+&&[ \\t]+){0,3}${WORK_BRANCH_PUSH}$`);
 
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {

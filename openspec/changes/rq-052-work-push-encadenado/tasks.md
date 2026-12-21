@@ -2,8 +2,10 @@
 
 ## 1. Hook
 
-- [ ] 1.1 Tests en rojo en `src/claude-permissions.test.ts`: las secuencias aprobadas del spec no preguntan; cada variante con `;`, `||`, tubería, `>`, `$`, comilla invertida, salto de línea, heredoc, push no último, push a otra rama o remoto, `--force` y `+refspec` sigue preguntando o negándose
-- [ ] 1.2 Ampliar `WORK_PUSH` en `agentes/claude-code/permisos/hooks/guard.mjs` según la decisión 1 del design; los tests de 1.1 en verde y los existentes ajustados solo en lo que el spec cambia (`git commit -m x && git push origin feat/x` ya no pregunta)
+- [x] 1.1 Tests en rojo en `src/claude-permissions.test.ts`: las secuencias aprobadas del spec no preguntan; cada variante con `;`, `||`, tubería, `>`, `$`, comilla invertida, salto de línea, heredoc, push no último, push a otra rama o remoto, `--force` y `+refspec` sigue preguntando o negándose
+  - Evidencia: los casos nuevos fallaron antes del cambio (`git commit -m "x" && git push …` daba «ask» y se esperaba «none»); 25 casos «ask», 3 «deny» y 9 «none» nuevos
+- [x] 1.2 Ampliar `WORK_PUSH` en `agentes/claude-code/permisos/hooks/guard.mjs` según la decisión 1 del design; los tests de 1.1 en verde y los existentes ajustados solo en lo que el spec cambia (`git commit -m x && git push origin feat/x` ya no pregunta)
+  - Evidencia: `WORK_PUSH` ampliado en `guard.mjs`; `node --test src/claude-permissions.test.ts` en verde (5 de 5); el caso `git commit -m x && git push …` pasó de «ask» a «none» solo con el mensaje entre comillas
 
 ## 2. Reglas
 
