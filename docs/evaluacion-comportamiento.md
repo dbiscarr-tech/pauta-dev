@@ -180,7 +180,4 @@ Como una condición falla y otra no se pudo calificar, el lote **no se adopta**.
 - El agente que midió es el mismo que escribió RQ-046.
 
 ### Decisión
-**Pendiente de Diego.** Con estos datos la regla sola **no basta**: las confirmaciones del hook no bajaron y el aviso de contexto no muestra efecto. Propuesta, en orden:
-1. Repetir la medición el 2026-12-22, con un día completo de sesiones nuevas en ambas configuraciones, antes de abrir nada; es lo único que separa la regla del ruido.
-2. Si las confirmaciones por `git push` y `git add && git commit` encadenados siguen sobre unas 30 por día, abrir el requerimiento de ampliar `WORK_PUSH` (`agent-permissions` exige hoy pedir confirmación al push encadenado).
-3. Los `gh` que escriben no entran: seguir fuera de alcance, como dice RQ-046.
+Diego (2026-12-21): no esperar otro día de medición y **ampliar el hook**. Con estos datos la regla sola no basta: las confirmaciones del hook no bajaron y el aviso de contexto no muestra efecto. Se abre el requerimiento RQ-052 para evaluar ampliar `WORK_PUSH` a los pushes y commits encadenados de una rama de trabajo, sin debilitar el rechazo del push forzado ni de lo que sale del repositorio; hoy `agent-permissions` exige pedir confirmación al push encadenado, así que la spec cambia con él. Los `gh` que escriben siguen fuera de alcance, como dice RQ-046.
