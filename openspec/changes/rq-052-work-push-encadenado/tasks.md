@@ -9,7 +9,8 @@
 
 ## 2. Reglas
 
-- [ ] 2.1 Ajustar la frase del hook en `global/METODO.md` («One action per command») y la entrada de `standards/security.md`; `src/content.test.ts` en verde
+- [x] 2.1 Ajustar la frase del hook en `global/METODO.md` («One action per command») y la entrada de `standards/security.md`; `src/content.test.ts` en verde
+  - Evidencia: frase del hook en la viñeta «One action per command» de `global/METODO.md` y viñeta «Hook ampliado» en `standards/security.md` (reemplaza el «Descartado»); `node --test src/content.test.ts` en verde (54 de 54, incluido el límite de 32 KiB)
 
 ## 3. Cierre
 
