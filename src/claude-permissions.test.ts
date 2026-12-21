@@ -176,6 +176,8 @@ const CASES: Record<string, string[]> = {
     "git add -A && git commit -q -m 'fix: y' && git push -u origin fix/y 2>&1",
     "git add src docs/a.md && git commit -m \"docs: z\" && git push origin feat/x",
     "git add . && git push origin feat/x",
+    "git add --all && git commit -m \"x\" && git push origin feat/x",
+    "git add -u && git push origin feat/x",
     "git add -A && git commit -qm \"x\" && cd /tmp/y && git push origin feat/x",
     "cd a && cd b && cd c && git push origin feat/x",
     "git commit -m 'a $HOME `id`' && git push origin feat/x",
