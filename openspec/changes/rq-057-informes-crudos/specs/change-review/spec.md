@@ -16,8 +16,9 @@ La sesión DEBE (MUST) guardar lo que devuelve cada revisor, sin cambiarlo, en `
 - **ENTONCES** el test falla
 
 #### Scenario: Mismo defecto en las dos lentes
-- **CUANDO** la fila S dice «duplica C2» y toma la severidad del informe de C2
+- **CUANDO** la fila S dice «duplica C2», C2 es de la otra lente y la fila S sube a la severidad del informe de C2
 - **ENTONCES** el test lo acepta
+- **Y** si la fila baja, cita una fila de su propia lente o no cita ninguna, el test falla
 
 ### Requirement: Rango de la revisión fijado por la skill
 El encargo de cada lente DEBE (MUST) llevar el rango desde `git merge-base main HEAD` hasta la cabeza, calculado por la skill; la sesión NO DEBE (MUST NOT) elegirlo ni acotarlo. Solo el dueño lo cambia, con el argumento, en un mensaje propio. El informe DEBE (MUST) abrir con `Rango: <base>..<cabeza>`.

@@ -32,7 +32,7 @@ export function sectionsOf(reviewMd: string): Section[] {
     return {
       n: heading[1]!,
       lens: heading[2] === "código" ? "codigo" : "seguridad",
-      independent: !/\*\*Independiente:\*\*\s*no\b/.test(part),
+      independent: !/^- \*\*Independiente:\*\*\s*no\b/m.test(part),
       head: head ? head[1]! : null,
       rows: rowsOf(part),
     };
@@ -40,29 +40,46 @@ export function sectionsOf(reviewMd: string): Section[] {
 }
 
 const sameCommit = (a: string, b: string) => a.startsWith(b) || b.startsWith(a);
+const RANK: Record<string, number> = { Info: 0, Baja: 1, Media: 2, Alta: 3, Crítica: 4 };
+const looksLikeRow = (line: string) => /^\|\s*[CS]\d+\b/.test(line);
+const unparsed = (text: string) => text.split("\n").filter((l) => looksLikeRow(l) && !ROW.test(l));
 
 /** Problems found comparing review.md with its raw reports (empty when faithful). */
 export function compare(reviewMd: string, raws: Record<string, string | undefined>): string[] {
   const problems: string[] = [];
   const sections = sectionsOf(reviewMd);
+  if (sections.length === 0) problems.push("review.md no tiene ninguna sección «## N. Revisión de código|seguridad»");
+  const headings = reviewMd.split("\n").filter((l) => /^#{2,3} \d+\./.test(l)).length;
+  if (headings !== sections.length) problems.push(`review.md tiene ${headings} encabezados numerados y solo ${sections.length} se reconocen`);
+  for (const l of unparsed(reviewMd)) problems.push(`review.md: fila que no encaja en el formato (Hallazgo | Severidad | Clasificación): ${l.slice(0, 60)}`);
+  for (const key of Object.keys(raws)) {
+    const section = sections.find((x) => `${x.n}-${x.lens}` === key);
+    if (!section) problems.push(`${key}: el informe crudo no tiene su sección en review.md`);
+    else if (!section.independent) problems.push(`${key}: la sección dice «Independiente: no» y tiene informe crudo`);
+  }
+  const allRaw = sections.flatMap((s) => rowsOf(raws[`${s.n}-${s.lens}`] ?? "").map((r) => ({ ...r, lens: s.lens })));
   for (const section of sections) {
     if (!section.independent) continue;
     const key = `${section.n}-${section.lens}`;
     const raw = raws[key];
     if (raw === undefined) { problems.push(`${key}: falta review-raw/${key}.md`); continue; }
-    const range = /^Rango:\s*\S*?\.\.\.?([0-9a-f]{7,40})\s*$/m.exec(raw);
-    if (!range) problems.push(`${key}: el informe no abre con «Rango: <base>..<cabeza>»`);
-    else if (section.head && !sameCommit(range[1]!, section.head)) problems.push(`${key}: la cabeza del informe (${range[1]}) no es la de review.md (${section.head})`);
+    const range = /^Rango:\s*([0-9a-f]{7,40})\.\.\.?([0-9a-f]{7,40})\s*$/m.exec(raw.trimStart().split("\n")[0] ?? "");
+    if (!range) problems.push(`${key}: el informe no abre con «Rango: <base>..<cabeza>» (SHA de 7 a 40 caracteres)`);
+    else if (!section.head) problems.push(`${key}: review.md no dice «sobre \`<base>...<commit>\`»`);
+    else if (!sameCommit(range[2]!, section.head)) problems.push(`${key}: la cabeza del informe (${range[2]}) no es la de review.md (${section.head})`);
+    for (const l of unparsed(raw)) problems.push(`${key}: fila del informe que no encaja en el formato: ${l.slice(0, 60)}`);
     const rawRows = rowsOf(raw);
-    const sectionRaws = sections.filter((s) => s.n === section.n).flatMap((s) => rowsOf(raws[`${s.n}-${s.lens}`] ?? ""));
+    if (rawRows.length === 0 && !/sin hallazgos/i.test(raw)) problems.push(`${key}: el informe no trae filas reconocibles ni dice «sin hallazgos»`);
     for (const row of section.rows) {
       const mine = rawRows.find((r) => r.id === row.id);
       if (!mine) { problems.push(`${key}: ${row.id} no está en el informe crudo`); continue; }
       if (mine.classification !== row.classification) problems.push(`${key}: ${row.id} cambió la clasificación (${mine.classification} → ${row.classification})`);
       if (mine.severity === row.severity) continue;
+      // Same defect in both lenses: the row may rise to the higher severity of the other lens's row, never fall.
       const cited = /duplica ([CS]\d+)/.exec(row.text)?.[1];
-      const other = cited ? sectionRaws.find((r) => r.id === cited) : undefined;
-      if (!other || other.severity !== row.severity) problems.push(`${key}: ${row.id} cambió la severidad (${mine.severity} → ${row.severity})`);
+      const other = cited ? allRaw.find((r) => r.id === cited && r.lens !== section.lens) : undefined;
+      const rises = other !== undefined && other.severity === row.severity && RANK[row.severity]! > RANK[mine.severity]!;
+      if (!rises) problems.push(`${key}: ${row.id} cambió la severidad (${mine.severity} → ${row.severity})`);
     }
     for (const r of rawRows) {
       if (!section.rows.some((row) => row.id === r.id)) problems.push(`${key}: ${r.id} del informe crudo falta en review.md`);
@@ -103,15 +120,44 @@ test("a section reviewed by the same session has no separate report", () => {
   assert.deepEqual(compare(review([C1], " no").replace("sí no", "no"), {}), []);
 });
 
-test("a duplicate may take the higher severity of the finding it cites, and only that", () => {
-  const md = `${review([C1.replace("Alta", "Media")])}\n## 2. Revisión de seguridad\n\n- **Quién:** x, sobre \`main...abcdef1\`.\n- **Independiente:** sí\n\n${table("| S1 · a.ts:1 duplica C1. | Alta | espera al dueño | Pendiente |")}\n`;
-  const raws = {
-    "1-codigo": rawOf([C1.replace("Alta", "Media")]),
-    "2-seguridad": rawOf(["| S1 · a.ts:1 mismo defecto. | Media | espera al dueño | Pendiente |"]),
-  };
-  assert.match(compare(md, raws).join("\n"), /S1 cambió la severidad/);
-  const sameSection = md.replace("## 2. Revisión de seguridad", "## 1. Revisión de seguridad");
-  assert.deepEqual(compare(sameSection, { ...raws, "1-seguridad": raws["2-seguridad"], "1-codigo": rawOf([C1]) }).filter((p) => p.startsWith("1-seguridad")), []);
+const secSection = (n: string, rows: string[], extra = "") => `\n## ${n}. Revisión de seguridad\n\n- **Quién:** x, sobre \`main...abcdef1\`.\n- **Independiente:** sí${extra}\n\n${table(...rows)}\n`;
+const S1 = (sev: string, text = "a.ts:1 mismo defecto.") => `| S1 · ${text} | ${sev} | espera al dueño | Pendiente |`;
+
+test("a duplicate may rise to the higher severity of the other lens, across sections, and only that", () => {
+  const code = rawOf([C1]); // Alta
+  const sec = rawOf([S1("Media")]);
+  const raws = { "1-codigo": code, "2-seguridad": sec };
+  assert.deepEqual(compare(review([C1]) + secSection("2", [S1("Alta", "a.ts:1 duplica C1.")]), raws), []);
+  // lowering, citing the same lens, citing nothing or citing a row with another severity are reported
+  const high = rawOf([S1("Alta"), "| S2 · b.ts:2 otra. | Baja | espera al dueño | Pendiente |"]);
+  const lower = review([C1]) + secSection("2", [S1("Baja", "a.ts:1 duplica S2."), "| S2 · b.ts:2 otra. | Baja | espera al dueño | Pendiente |"]);
+  assert.match(compare(lower, { "1-codigo": code, "2-seguridad": high }).join("\n"), /S1 cambió la severidad \(Alta → Baja\)/);
+  assert.match(compare(review([C1]) + secSection("2", [S1("Alta", "a.ts:1 sin cita.")]), raws).join("\n"), /S1 cambió la severidad \(Media → Alta\)/);
+  assert.match(compare(review([C1]) + secSection("2", [S1("Crítica", "a.ts:1 duplica C1.")]), raws).join("\n"), /S1 cambió la severidad/);
+});
+
+test("rows that do not fit the format, empty reports and unrecognized headings are reported", () => {
+  const odd = "| C1: a.ts:1 falla. | Alta | espera al dueño | Pendiente |";
+  assert.match(compare(review([odd]), { "1-codigo": rawOf([odd]) }).join("\n"), /fila que no encaja/);
+  assert.match(compare(review([]), { "1-codigo": rawOf([]) }).join("\n"), /ni dice «sin hallazgos»/);
+  assert.deepEqual(compare(review([]), { "1-codigo": rawOf([]) + "\nSin hallazgos.\n" }), []);
+  assert.match(compare("# Revisiones\n\n## 1. Revision de codigo\n", {}).join("\n"), /ninguna sección/);
+  assert.match(compare(review([C1]) + "\n## 2. Revisión (seguridad)\n", { "1-codigo": rawOf([C1]) }).join("\n"), /encabezados numerados/);
+});
+
+test("a raw report without its section, or in a section that says «Independiente: no», is reported", () => {
+  assert.match(compare(review([C1]), { "1-codigo": rawOf([C1]), "2-seguridad": rawOf([S1("Alta")]) }).join("\n"), /2-seguridad: el informe crudo no tiene su sección/);
+  const same = review([C1], " no").replace("sí no", "no");
+  assert.match(compare(same, { "1-codigo": rawOf([C1]) }).join("\n"), /dice «Independiente: no» y tiene informe crudo/);
+  // a note that merely contains the words does not exempt the section
+  const note = review([C1.replace("Alta", "Media")], "\n- **Nota:** no cambia que **Independiente:** no aplicaba antes");
+  assert.match(compare(note, { "1-codigo": rawOf([C1]) }).join("\n"), /cambió la severidad/);
+});
+
+test("the section must say which commit it reviewed, and the range needs both ends", () => {
+  const noHead = review([C1]).replace(/, sobre `[^`]*`/, "");
+  assert.match(compare(noHead, { "1-codigo": rawOf([C1]) }).join("\n"), /no dice «sobre/);
+  assert.match(compare(review([C1]), { "1-codigo": rawOf([C1]).replace("1234567..", "..") }).join("\n"), /no abre con «Rango/);
 });
 
 test("every review.md that needs raw reports matches them", () => {

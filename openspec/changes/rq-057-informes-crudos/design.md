@@ -13,8 +13,8 @@
 2. **Formato del informe (lo pide el encargo):** primera línea `Rango: <base>..<cabeza>` (SHA completos) y la tabla de hallazgos con las columnas Hallazgo, Severidad y Clasificación, numerados con la letra de su lente.
 3. **Qué compara el test** (`src/review-raw.test.ts`, funciones puras sobre texto más una recorrida del repositorio):
    - cada fila C o S de una sección de `review.md` existe en el informe de su lente (C en `codigo`, S en `seguridad`) con la misma severidad y clasificación;
-   - cada fila del informe aparece en `review.md` (no se quita un hallazgo al consolidar; un duplicado se deja como fila que dice «duplica S1»);
-   - excepción documentada de la skill: si dos lentes dan el mismo defecto, la fila S toma la severidad más alta; la fila lo dice («duplica C2») y el test acepta la severidad del informe de la fila citada;
+   - cada fila del informe aparece en `review.md` (no se quita un hallazgo al consolidar; un duplicado se deja como fila: la de código se queda y dice «duplica S1», y la de seguridad dice «duplica C2»);
+   - excepción documentada de la skill: si dos lentes dan el mismo defecto, la fila S toma la severidad más alta; la fila lo dice («duplica C2») y el test solo acepta que suba a la severidad del informe de la fila citada, que debe ser de la otra lente (puede estar en otra sección);
    - el SHA de la cabeza de `Rango:` coincide con el de «sobre `<base>...<commit>`» de la sección.
 4. **A quién se exige:** a los changes en curso con `review.md` y a los archivados desde `2026-12-21-rq-057` (orden alfabético del nombre); los anteriores no tienen informes. Una sección con «Independiente: no» (la misma sesión revisó, sin subagente) no tiene informe aparte y queda exenta.
 5. **Rango:** la skill lo calcula (`git merge-base main HEAD` y la cabeza) y lo pone en cada encargo; solo el dueño lo cambia con el argumento, en un mensaje propio. Los archivos de contexto del paso 1 se listan en el encargo desde la skill, no a gusto de la sesión.

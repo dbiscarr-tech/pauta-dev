@@ -76,7 +76,7 @@ Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/
 ### Controles de seguridad parciales
 - Estándar: criterio propio de pauta-dev (sin norma externa) · Estado: adoptado (2026-12-19)
 - Cuándo se exige: todo control de seguridad que se declare parcial o cubra solo algunas formas
-- Informe crudo de la revisión (RQ-057): la sesión guarda lo que devolvió cada revisor en `review-raw/` y un test lo compara con `review.md` (severidad, clasificación y que no falte ninguna fila). Límite: la sesión copia el informe y nada prueba que sea idéntico a lo que devolvió el subagente; el commit anterior a `review.md` lo deja a la vista en la revisión del PR. El test detecta el cambio entre el informe guardado y `review.md`, no un informe adulterado ni un encargo con un rango acotado a mano
+- Informe crudo de la revisión (RQ-057): la sesión guarda lo que devolvió cada revisor en `review-raw/` y un test lo compara con `review.md` (severidad, clasificación y que no falte ninguna fila). Límite: la sesión copia el informe y nada prueba que sea idéntico a lo que devolvió el subagente; el commit anterior a `review.md` lo deja a la vista en la revisión del PR. El test detecta el cambio entre el informe guardado y `review.md`, no un informe adulterado ni un encargo con un rango acotado a mano (compara la cabeza del rango con la de `review.md`, no la base)
 - Descartado: documentar solo lo que se cubre (los límites quedan sin ver)
 - Implementación: el control enumera lo que no cubre junto a su documentación; no promete formas que no cubre
 - Verificación: cada forma que dice cubrir tiene un test, y la revisión de seguridad de `/revisar-cambio` contrasta la documentación con esos tests

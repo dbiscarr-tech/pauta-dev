@@ -16,8 +16,10 @@
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests de la lógica central y del comportamiento clave
-- [ ] 3.2 `npm run check` en verde
+- [x] 3.1 Tests de la lógica central y del comportamiento clave
+  - Evidencia: los 12 casos de `src/review-raw.test.ts` cubren cada escenario de la spec (consolidación fiel, severidad cambiada, fila quitada, duplicado válido e inválido) más los huecos de la revisión
+- [x] 3.2 `npm run check` en verde
+  - Evidencia: `npm run check` en verde (346 de 346)
 - [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio, con sus informes crudos en `review-raw/`
 - [ ] 3.4 `openspec validate --strict` y archivar el change
 - [ ] 3.5 RQ-057 en ✅ en `docs/REQUIREMENTS.md`
