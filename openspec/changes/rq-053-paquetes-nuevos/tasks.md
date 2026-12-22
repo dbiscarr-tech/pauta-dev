@@ -9,14 +9,19 @@
 
 ## 2. Contenido
 
-- [ ] 2.1 `.npmrc` con `ignore-scripts=true` en este repositorio; `npm ci` y `npm run check` siguen en verde
-- [ ] 2.2 `skills/nuevo-proyecto/plantillas/npmrc`, su paso en `skills/nuevo-proyecto/SKILL.md` y la línea sobre paquetes con scripts en `plantillas/AGENTS.md`; test de anclas en `src/content.test.ts`
-- [ ] 2.3 Regla de comprobación del paquete en «Dependencias» de `standards/delivery.md` y el límite de la decisión 6 en `standards/security.md` y en la cabecera del hook; test de anclas; el tamaño de las reglas cargadas no crece (`METODO.md` no se toca)
+- [x] 2.1 `.npmrc` con `ignore-scripts=true` en este repositorio; `npm ci` y `npm run check` siguen en verde
+  - Evidencia: `.npmrc` con `ignore-scripts=true` en la raíz; `npm ci` (0 vulnerabilidades) y `npm run check` en verde
+- [x] 2.2 `skills/nuevo-proyecto/plantillas/npmrc`, su paso en `skills/nuevo-proyecto/SKILL.md` y la lista de paquetes con scripts en el comentario del `.npmrc`; test de anclas en `src/content.test.ts`
+  - Evidencia: `plantillas/npmrc`, paso en `skills/nuevo-proyecto/SKILL.md` y la lista de paquetes con scripts en el comentario del `.npmrc` (no en `AGENTS.md`: el margen de 32 KiB era de unos 20 bytes); test «projects install packages without running their install scripts» en verde
+- [x] 2.3 Regla de comprobación del paquete en «Dependencias» de `standards/delivery.md` y el límite de la decisión 6 en `standards/security.md` y en la cabecera del hook; test de anclas; el tamaño de las reglas cargadas no crece (`METODO.md` no se toca)
+  - Evidencia: viñeta de comprobación en «Dependencias» de `standards/delivery.md`, entrada «Paquetes nuevos» en `standards/security.md` y el límite en la cabecera del hook; test «a new package is checked before it is added» en verde; `METODO.md` sin tocar
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests de la lógica central y del comportamiento clave
-- [ ] 3.2 `npm run check` en verde
+- [x] 3.1 Tests de la lógica central y del comportamiento clave
+  - Evidencia: cada escenario de los dos deltas tiene su caso o ancla: `claude-permissions.test.ts` (34 «ask», 13 «none» y el test con `cwd`) y `content.test.ts`
+- [x] 3.2 `npm run check` en verde
+  - Evidencia: `npm run check` en verde: lint, typecheck, test (289 de 289) y build
 - [ ] 3.3 `/revisar-cambio` (código y seguridad, porque cambia permisos de agentes y dependencias) en contexto limpio
 - [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable con `env -i`, y el hook instalado se prueba con una línea que debe preguntar y una que no
 - [ ] 3.5 `openspec validate --strict` y archivar el change

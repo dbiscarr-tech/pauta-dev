@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Plantilla sin scripts de instalación
-La plantilla de un proyecto nuevo DEBE (MUST) traer un `.npmrc` con `ignore-scripts=true`, y su `AGENTS.md` DEBE (MUST) pedir listar los paquetes que sí necesitan scripts de instalación y construirlos con `npm rebuild <paquete>`.
+La plantilla de un proyecto nuevo DEBE (MUST) traer un `.npmrc` con `ignore-scripts=true`, y ese archivo DEBE (MUST) dejar escrito dónde se listan los paquetes que sí necesitan scripts de instalación y que se construyen con `npm rebuild <paquete>`.
 
 #### Scenario: Proyecto nuevo
 - **CUANDO** `nuevo-proyecto` crea un proyecto
@@ -9,4 +9,4 @@ La plantilla de un proyecto nuevo DEBE (MUST) traer un `.npmrc` con `ignore-scri
 
 #### Scenario: Paquete que necesita scripts
 - **CUANDO** un paquete de un proyecto necesita su script de instalación
-- **ENTONCES** el `AGENTS.md` lo lista y el paso `npm rebuild <paquete>` queda documentado
+- **ENTONCES** se lista en el `.npmrc` del proyecto y el paso `npm rebuild <paquete>` queda documentado ahí

@@ -8,7 +8,7 @@ RQ-053 (#84). La auditoría de IA del 2026-12-21 (`docs/auditoria-ia-2026-12-21.
 
 ## What Changes
 
-- Un `.npmrc` con `ignore-scripts=true` en este repositorio y en la plantilla de `nuevo-proyecto`; los paquetes que sí necesitan scripts se listan en el `AGENTS.md` del proyecto y se construyen con `npm rebuild <paquete>`.
+- Un `.npmrc` con `ignore-scripts=true` en este repositorio y en la plantilla de `nuevo-proyecto`; los paquetes que sí necesitan scripts se listan en un comentario del mismo `.npmrc` y se construyen con `npm rebuild <paquete>`.
 - Una regla en «Dependencias» de `standards/delivery.md`, para todo el flujo: antes de agregar un paquete se comprueba que existe, su publicador, su antigüedad y sus descargas, y el resultado se anota en el `design.md`.
 - El hook `guard.mjs` pregunta ante `npm`, `pnpm` o `yarn` con `add` o `install <nombre>`, y ante `npx`, `pnpm dlx`, `yarn dlx` y `npm exec` de un paquete que no está en `node_modules/.bin`. `npm ci` e `install` sin nombre no preguntan.
 - Tests de cada forma que pregunta y de las que siguen sin preguntar.

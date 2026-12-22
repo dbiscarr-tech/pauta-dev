@@ -243,6 +243,7 @@ function judgeGh([group, action]) {
 
 // Package managers (RQ-053): installing or running a package by name fetches code from the registry, and a
 // misspelled or invented name may be a squatted one. It asks; the lockfile install and what is already installed do not.
+// It does not see `npm update`, a package.json edited by hand before `npm install`, or a script that installs inside.
 const NPM_OPTIONS_WITH_VALUE = new Set(["--prefix", "-C", "--workspace", "-w", "--registry", "--cache", "--userconfig", "--loglevel", "--dir", "--filter", "-F", "--cwd"]);
 const INSTALL_COMMANDS = new Set(["add", "install", "i", "in", "ins", "inst", "isntall", "it", "install-test", "cit", "install-ci-test"]);
 const FETCH_OPTIONS = new Set(["-p", "--package", "-c", "--call"]);
