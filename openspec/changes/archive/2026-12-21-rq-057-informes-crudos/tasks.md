@@ -26,4 +26,5 @@
   - Evidencia: `openspec validate --all --strict` válido; archivado como `2026-12-21-rq-057-informes-crudos`
 - [x] 3.5 RQ-057 en ✅ en `docs/REQUIREMENTS.md`
   - Evidencia: fila RQ-057 en ✅
-- [ ] 3.6 PR con `Closes #88` y CI en verde
+- [x] 3.6 PR con `Closes #88` y CI en verde
+  - Evidencia: PR #95 con `Closes #88`; `check` en verde tras reescribir la rama (la primera versión llevaba una lista de nombres que el escáner de secretos tomó por clave)
