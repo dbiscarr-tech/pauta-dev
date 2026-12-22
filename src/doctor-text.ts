@@ -33,6 +33,8 @@ export function formatDiagnosis(diagnosis: Diagnosis, home: string, adapters: Ag
       lines.push(`  the clone is ${owner.ahead} ${owner.ahead === 1 ? "commit" : "commits"} ahead of the installed one (${owner.origin.commit})`);
     } else if (owner.ahead === "unknown" && owner.origin) {
       lines.push(`  cannot compare with the clone: it does not have the installed commit (${owner.origin.commit})`);
+    } else if (owner.origin) {
+      lines.push(`  installed from commit ${owner.origin.commit}`);
     }
     for (const file of problems) lines.push(`  ${LABELS[file.status].padEnd(WIDTH)}  ${displayPath(file.dest, home)}`);
     for (const dest of owner.added) lines.push(`  ${NEW_LABEL.padEnd(WIDTH)}  ${displayPath(dest, home)}`);

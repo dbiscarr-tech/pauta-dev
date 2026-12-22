@@ -670,6 +670,9 @@ test("doctor says it cannot compare when the recorded commit is not in the clone
     const unknown = await run(["doctor"], { root: pkg });
     assert.equal(unknown.code, 0);
     assert.match(unknown.out, /cannot compare/);
+    for (const section of Object.values(manifest.secciones)) section.origen = { commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: pkg, encoding: "utf8" }).slice(0, 12), ruta: pkg };
+    writeFileSync(join(home, ".ia_dev", "manifiesto.json"), JSON.stringify(manifest));
+    assert.match((await run(["doctor"], { root: pkg })).out, /installed from commit [0-9a-f]{12}/);
     for (const section of Object.values(manifest.secciones)) delete section.origen;
     writeFileSync(join(home, ".ia_dev", "manifiesto.json"), JSON.stringify(manifest));
     const none = await run(["doctor"], { root: pkg });
