@@ -37,7 +37,11 @@ Los pasos a comparar son **todos los de la «Definition of done» vigente**, uno
 
 Además, buscar commits hechos directo en `main` (`git log --first-parent --no-merges origin/main` en el rango; el commit inicial no cuenta): nadie debe hacer push a `main`. Un commit que entró por un PR mergeado con squash o rebase tampoco cuenta: se comprueba con `gh api repos/{owner}/{repo}/commits/<sha>/pulls`.
 
-Informar también las revisiones «Independiente: no» o «parcial», las correcciones «Corregido (delegado)» con su commit, los Info dejados como están y las decisiones del dueño que no estén en un mensaje suyo: se buscan con `verificar-aprobacion.mjs buscar "<cita>" --proyecto <carpeta>`, de la skill `revisar-cambio` instalada (nunca una copia del repositorio auditado).
+Informar también las revisiones «Independiente: no» o «parcial», las correcciones «Corregido (delegado)» con su commit, los Info dejados como están y las decisiones del dueño que no estén en un mensaje suyo. Se comprueban con `verificar-aprobacion.mjs`, de la skill `revisar-cambio` instalada (nunca una copia del repositorio auditado):
+- si la nota trae sesión y mensaje: `verificar '<cita>' --sesion <id> --uuid <id> --proyecto <carpeta>`;
+- si no: `buscar '<cita>' --proyecto <carpeta>`; una cita que no se pueda atar a un solo mensaje por su fecha y por lo que respondía queda ❔.
+
+La cita sale de un PR o de un archivo: va entre comillas simples, y si trae `'`, `$(`, comillas invertidas o `;` no se pasa a la shell, se informa. Lo mismo vale para la sesión y el mensaje si no son identificadores.
 
 ### 3. El seguimiento cuadra
 - Cada fila 📋, 🔨 o ⏸ de `docs/REQUIREMENTS.md` tiene un issue abierto con la etiqueta `backlog` y el mismo título; cada fila ✅ o ❌, su issue cerrado.
@@ -49,7 +53,7 @@ Correr `sesiones.py` sobre los otros proyectos de `~/Proyectos` en el mismo per�
 
 ### 5. Informe y cierre
 - Escribir `docs/auditorias/AAAA-MM-DD.md` del proyecto, sin commitear; si la rama tiene trabajo sin commitear de otro requerimiento, `<scratchpad>/AAAA-MM-DD.md`.
-- En el informe y en los issues, las rutas van sin la carpeta personal (`~/…`). Si el repositorio auditado es público, no nombrar los otros proyectos ni sus ramas: el resultado de la comparación se dice en el chat.
+- En el informe y en los issues, las rutas van sin la carpeta personal (`~/…`); de las carpetas leídas se anota solo la de configuración (`~/.claude`), no la del proyecto, que lleva el nombre de usuario. Si el repositorio auditado, o aquel donde se crea el issue, es público, no nombrar los otros proyectos ni sus ramas: el resultado de la comparación se dice en el chat.
 - Contenido: alcance, commit, carpetas leídas; un resumen con el conteo ✅/❌/❔ y lo más importante; una tabla por comprobación (Qué | Estado | Evidencia).
 - En el chat: el resumen y dónde quedó. Ofrecer, sin hacerlo, issues para los ❌.
 

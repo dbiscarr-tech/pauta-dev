@@ -33,11 +33,22 @@ La skill DEBE (MUST) leer qué pasos exigir de la «Definition of done» vigente
 - **ENTONCES** el informe lo marca como no cumplido
 
 ### Requirement: Informe sin datos ajenos
-El informe y sus issues DEBEN (MUST) escribir las rutas sin la carpeta personal y, en un repositorio público, NO DEBEN (MUST NOT) nombrar otros proyectos ni sus ramas.
+El informe y sus issues DEBEN (MUST) escribir las rutas sin la carpeta personal y, si el repositorio auditado o el del issue es público, NO DEBEN (MUST NOT) nombrar otros proyectos ni sus ramas.
 
 #### Scenario: repositorio público
-- **CUANDO** se audita un repositorio público y la comparación encuentra una diferencia con otro proyecto
+- **CUANDO** se audita un repositorio público, o el issue se crea en uno, y la comparación encuentra una diferencia con otro proyecto
 - **ENTONCES** la diferencia se dice en el chat y el informe no nombra el otro proyecto
+
+### Requirement: Citas como dato
+La skill NO DEBE (MUST NOT) pasar a la shell una cita tomada de un PR o de un archivo que pueda ejecutar algo, y NO DEBE (MUST NOT) dar por respaldada una decisión con una cita que coincide con varios mensajes.
+
+#### Scenario: cita con sustitución de comandos
+- **CUANDO** la cita trae `$(`, comillas invertidas, `'` o `;`
+- **ENTONCES** no se ejecuta ningún comando con ella y el informe la señala
+
+#### Scenario: cita corta sin identificadores
+- **CUANDO** una nota dice «si», sin sesión ni mensaje, y no se puede atar a un solo mensaje
+- **ENTONCES** la decisión queda no verificable
 
 ### Requirement: Transcripciones de todas las carpetas conocidas
 El script de sesiones DEBE (MUST) leer las transcripciones del proyecto en `~/.claude`, en `CLAUDE_CONFIG_DIR` y en las carpetas de Claude Code que registró la instalación, y NO DEBE (MUST NOT) contar dos veces una entrada repetida. Solo lee.
