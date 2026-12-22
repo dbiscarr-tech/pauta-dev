@@ -47,7 +47,7 @@ Cada entrada sigue el formato de `standards/README.md`: estándar, estado (adopt
 | `/analizar-ux` | Analiza la experiencia de uso y la carga cognitiva de un change con pantallas y entrega el borrador de la sección «Experiencia de uso». No modifica nada. |
 | `/disenar-interfaz` | Diseña la interfaz de una app nueva o recorre una que existe con un agente sin contexto y la mide. Propone; no corrige la app. |
 | `/revisar-cambio` | Revisa el diff de un change (código y, si corresponde, seguridad) y escribe `review.md`. |
-| `/auditar-normas` | Audita con evidencia de git y GitHub si un proyecto siguió las normas (usa `sesiones.py`). |
+| `/auditar-normas` | Comprueba que lo declarado se hizo, que issues y tablero cuadran y que el agente es coherente entre proyectos (usa `sesiones.py`). |
 | `/documentar-entrega` | Escribe en `docs/entrega/` la documentación de traspaso de un proyecto. |
 | `/document-feature` (comando) | Genera documentación técnica y guía de usuario con capturas reales. |
 

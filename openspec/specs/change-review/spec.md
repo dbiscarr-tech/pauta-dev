@@ -177,7 +177,7 @@ Cada encargo a un subagente DEBE (MUST) indicar sus herramientas según el rol, 
 - **ENTONCES** el encargo pide solo lectura e indica el término esperado y el plazo
 
 ### Requirement: Roles de los subagentes
-Quien investiga o analiza DEBE (MUST) limitarse a leer, con un tipo de solo lectura donde exista, salvo el informe que su skill escribe en la ruta que las reglas nombran y el árbol temporal de `/auditar-normas`; documentar es implementar. Quien revisa NO DEBE (MUST NOT) escribir fuera de `review.md`; sin OpenSpec la sesión pone su texto en el PR. Quien implementa NO DEBE (MUST NOT) commitear, publicar ni usar credenciales de producción.
+Quien investiga o analiza DEBE (MUST) limitarse a leer, con un tipo de solo lectura donde exista, salvo el informe que su skill escribe en la ruta que las reglas nombran; documentar es implementar. Quien revisa NO DEBE (MUST NOT) escribir fuera de `review.md`; sin OpenSpec la sesión pone su texto en el PR. Quien implementa NO DEBE (MUST NOT) commitear, publicar ni usar credenciales de producción.
 
 #### Scenario: Revisión sin OpenSpec
 - **CUANDO** un subagente revisa un diff de un proyecto sin OpenSpec
