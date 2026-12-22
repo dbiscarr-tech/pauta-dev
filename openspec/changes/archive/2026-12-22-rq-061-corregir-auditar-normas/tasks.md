@@ -17,9 +17,12 @@
   - Evidencia: tests de 1.1 y 1.2.
 - [x] 2.2 `npm run check` en verde.
   - Evidencia: 354 tests, lint, typecheck y build.
-- [ ] 2.3 `/revisar-cambio` con las lentes de código y de seguridad; `review.md` sin filas pendientes.
+- [x] 2.3 `/revisar-cambio` con las lentes de código y de seguridad; `review.md` sin filas pendientes.
+  - Evidencia: `review.md`, secciones 1 a 4, sin filas pendientes; S7 a S9 sin segunda revisión, por decisión de Diego.
 - [x] 2.4 Probar el script sobre las transcripciones reales de este repositorio (solo lectura) y `setup` y `doctor` en un `HOME` desechable.
   - Evidencia: script sobre este repositorio (lee `.claude` y `.claude-personal`); `setup` y `doctor` en un `HOME` desechable con `env -i`: skill y script instalados, todo al día.
-- [ ] 2.5 `openspec validate --strict` y change archivado en el mismo PR.
-- [ ] 2.6 RQ-061 en ✅ en `docs/REQUIREMENTS.md`.
+- [x] 2.5 `openspec validate --strict` y change archivado en el mismo PR.
+  - Evidencia: `openspec validate --all --strict` sin fallos; archivado.
+- [x] 2.6 RQ-061 en ✅ en `docs/REQUIREMENTS.md`.
+  - Evidencia: fila de `docs/REQUIREMENTS.md`.
 - [ ] 2.7 PR con `Closes #99` y CI en verde.
