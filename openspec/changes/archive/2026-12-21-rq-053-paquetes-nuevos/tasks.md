@@ -28,5 +28,6 @@
   - Evidencia: home desechable con `env -i`: `setup --agente claude-code --yes` escribe 43 archivos y `doctor` dice «Everything is up to date»; el `guard.mjs` instalado pregunta con `npm install zod`, `npm --tag latest install evil-pkg`, `pnpm dlx tsc`, `npm ci --ignore-scripts=false` y `npx cowsay hola`; no pregunta con `npm ci`, `npm install` ni `npx tsc` instalado; el push encadenado de RQ-052 sigue sin preguntar y `push --force` se niega
 - [x] 3.5 `openspec validate --strict` y archivar el change
   - Evidencia: `openspec validate --strict` válido; change archivado en `openspec/changes/archive/2026-12-21-rq-053-paquetes-nuevos`
-- [ ] 3.6 RQ-053 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.6 RQ-053 en ✅ en `docs/REQUIREMENTS.md`
+  - Evidencia: fila RQ-053 en ✅ en `docs/REQUIREMENTS.md`, tras fusionar #90 que la trajo a `main`
 - [ ] 3.7 PR con `Closes #84` y CI en verde
