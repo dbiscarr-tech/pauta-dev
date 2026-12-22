@@ -1,6 +1,6 @@
 # Inventario de reglas (RQ-058)
 
-Cada sección y viñeta de `global/METODO.md` en `main` (25 324 bytes) y dónde quedó (núcleo: 15 333 bytes). «Reducida» = misma regla, menos palabras.
+Cada sección y viñeta de `global/METODO.md` en `main` (25 324 bytes) y dónde quedó (núcleo: ver el test de tamaño, ≤ 15 360 bytes). «Reducida» = misma regla, menos palabras.
 
 | En `main` | Núcleo | Anexo |
 |---|---|---|
@@ -20,7 +20,7 @@ Cada sección y viñeta de `global/METODO.md` en `main` (25 324 bytes) y dónde 
 | One action per command | Límite en una frase | `method-session.md`, texto íntegro |
 | Proof of concept | Activación, rama `poc/`, no salta «Security», ilegible → no empezar | `method-proof-of-concept.md`, texto íntegro |
 | Model | `/clear` entre requerimientos y estado en `tasks.md` | `method-session.md`, texto íntegro |
-| Autocompact | Reducida (la comprobación completa) | `method-session.md`: ejemplo de `jq`, valor recomendado, otros agentes |
+| Autocompact | Reducida (la comprobación completa y «solo Claude Code») | `method-session.md`: ejemplo de `jq`, valor recomendado, otros agentes |
 | Estándar por funcionalidad; retomar sesión | Reducidas | — |
 | Recurring criterion; Usage observation | Condición de lectura y «no crear el issue sin aprobación» | `method-feedback.md`, texto íntegro |
 | Tracking in GitHub; Quality gate | Reducidas (una viñeta) | `method-session.md` «Tracking and CI» |
@@ -31,5 +31,9 @@ Cada sección y viñeta de `global/METODO.md` en `main` (25 324 bytes) y dónde 
 | Punto 4 | Reducida | — |
 | Change types | Reducida | `method-change-types.md`: nombres en español |
 | Security | Igual salvo una frase reducida | — |
-| Before X, read Y | Descripciones reducidas y 4 anexos nuevos | — |
+| Before X, read Y | Descripciones reducidas; salen las líneas que repetían la ruta y la condición de una viñeta | — |
 | Projects | — | `method-session.md` «Projects» |
+
+## Perdido al compactar y repuesto tras la revisión
+
+«`/revisar-cambio` records and classifies their result», «no unrelated refactors», «unless the task asks otherwise», «who uses it», la brevedad al cerrar una tarea, «solo Claude Code» del autocompact, anotar las decisiones del dueño y «with a repository» del seguimiento.
