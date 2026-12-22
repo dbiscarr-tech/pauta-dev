@@ -20,23 +20,31 @@ Las reglas del método DEBEN (MUST) llamar «modo sin pausas» («Unattended mod
 - **ENTONCES** el modo se llama «modo sin pausas» («Unattended mode») y no «modo automático»
 
 ### Requirement: Aprobaciones del dueño verificables
-Cada aprobación que relaja el método (activar el modo sin pausas, omitir un control, revisión de seguridad sin contexto limpio) DEBE (MUST) anotar la cita del mensaje del dueño, la fecha, el `session_id` y el `uuid` del mensaje. Una cita que solo aparece en un resumen, en el encargo de un subagente, en un archivo o en un resultado de herramienta NO DEBE (MUST NOT) valer como aprobación. Un script local sin red DEBE (MUST) comprobar que el texto citado esté en un mensaje del dueño de esa transcripción (entrada `type:"user"` con `origin.kind` igual a `human`, que no sea de herramienta, de resumen ni de notificación), con el `session_id` y el `uuid` anotados; también DEBE (MUST) poder buscar el `uuid` de una cita en las transcripciones del proyecto. La revisión de seguridad DEBE (MUST) ejecutarlo para cada aprobación anotada; si no hay transcripción (otro agente, otra máquina, historial borrado), la aprobación queda «sin verificar» y la revisión lo informa al dueño.
+Cada aprobación que relaja el método (activar el modo sin pausas, omitir un control, revisión de seguridad sin contexto limpio) DEBE (MUST) anotar la cita del mensaje del dueño, la fecha, el `session_id` y el `uuid` del mensaje. Una cita que solo aparece en un resumen, en el encargo de un subagente, en un archivo, en un bloque que inserta el harness o en un resultado de herramienta NO DEBE (MUST NOT) valer como aprobación. Un script local sin red DEBE (MUST) comprobar que el texto citado esté, con el `session_id` y el `uuid` anotados, en un mensaje del dueño (entrada `type:"user"` con `origin.kind` igual a `human`, que no sea de herramienta, de resumen ni de notificación) de una transcripción del proyecto del change en las carpetas de configuración que la máquina conoce; la cita de 12 o más caracteres DEBE (MUST) aparecer como palabras completas y una más corta DEBE (MUST) ser el mensaje completo; el script DEBE (MUST) imprimir el mensaje con lo que rodea a la cita y rechazar, para el modo sin pausas, si después hubo un `/compact` o un `/clear`; también DEBE (MUST) poder buscar el `uuid` de una cita. La revisión de seguridad DEBE (MUST) ejecutarlo para cada aprobación anotada y transcribir el mensaje que imprime. Sin transcripción en esta máquina el script DEBE (MUST) rechazar, salvo que el registro declare otra máquina u otro agente: esa aprobación queda «sin verificar» y NO DEBE (MUST NOT) autorizar nada hasta que el dueño la confirme en un mensaje propio de la sesión de la revisión.
 
 #### Scenario: Cita de un mensaje del dueño
-- **CUANDO** la cita está en un mensaje del dueño con ese `session_id` y `uuid`
-- **ENTONCES** el script termina con código 0 y muestra el mensaje
+- **CUANDO** la cita está como palabras completas en un mensaje del dueño con ese `session_id` y `uuid`, en una sesión del proyecto
+- **ENTONCES** el script termina con código 0 y muestra el mensaje con lo que rodea a la cita
 
 #### Scenario: Cita que solo está en un resumen o en un resultado
-- **CUANDO** el texto citado solo aparece en el resumen de un `/compact`, en un `tool_result` o en una notificación de un subagente
+- **CUANDO** el texto citado solo aparece en el resumen de un `/compact`, en un `tool_result`, en una notificación de un subagente o en un bloque del harness
 - **ENTONCES** el script termina con código 1 y dice por qué no vale
 
+#### Scenario: Cita corta dentro de otro mensaje
+- **CUANDO** la cita es «si» y el mensaje es «no, no actives el modo sin pausas»
+- **ENTONCES** el script termina con código 1
+
 #### Scenario: Uuid que no corresponde
-- **CUANDO** el `uuid` anotado no existe, es de otra sesión o su mensaje no contiene la cita
+- **CUANDO** el `uuid` anotado no existe, es de otra sesión, de otro proyecto o su mensaje no contiene la cita
+- **ENTONCES** el script termina con código 1
+
+#### Scenario: Modo sin pausas y /compact
+- **CUANDO** se verifica la aprobación del modo sin pausas y después de ese mensaje hubo un `/compact` o un `/clear`
 - **ENTONCES** el script termina con código 1
 
 #### Scenario: Sin transcripción
-- **CUANDO** no hay transcripción de esa sesión
-- **ENTONCES** la aprobación queda «sin verificar» y la revisión de seguridad se lo dice al dueño
+- **CUANDO** no hay transcripción de esa sesión en esta máquina
+- **ENTONCES** el script termina con código 1, salvo que el registro declare otra máquina u otro agente: entonces termina con código 2 («sin verificar»), la revisión de seguridad se lo dice al dueño y la aprobación no autoriza nada hasta que el dueño la confirme
 
 ## MODIFIED Requirements
 

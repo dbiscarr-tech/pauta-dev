@@ -16,10 +16,16 @@
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests de la lógica central y del comportamiento clave
-- [ ] 3.2 `npm run check` en verde
-- [ ] 3.3 `/revisar-cambio` (código y seguridad, porque cambia autorización de agentes) en contexto limpio; la revisión de seguridad ejecuta el script sobre las aprobaciones de este change
-- [ ] 3.4 `ia_dev setup` en un home desechable con `env -i`, y el script instalado se corre en modo `buscar` y `verificar` sobre una transcripción de prueba
-- [ ] 3.5 `openspec validate --strict` y archivar el change
-- [ ] 3.6 RQ-056 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.1 Tests de la lógica central y del comportamiento clave
+  - Evidencia: cada escenario de los deltas tiene su caso: `approval.test.ts` (22), anclas y test de nombres en `content.test.ts`
+- [x] 3.2 `npm run check` en verde
+  - Evidencia: `npm run check` en verde: lint, typecheck, test (336 de 336) y build
+- [x] 3.3 `/revisar-cambio` (código y seguridad, porque cambia autorización de agentes) en contexto limpio; la revisión de seguridad ejecuta el script sobre las aprobaciones de este change
+  - Evidencia: `review.md`: código (Sonnet) y seguridad (Opus) en contexto limpio e independientes; 8 hallazgos de código (C3 a C6 y C8 delegados, C1 con la opción A del dueño, C2 duplicado de S1, C7 se deja) y 7 de seguridad (S1 a S7 corregidos como propuestos), todos con decisión de Diego (2026-12-21); este change no anota aprobaciones, así que la revisión de seguridad no corrió el script sobre ninguna
+- [x] 3.4 `ia_dev setup` en un home desechable con `env -i`, y el script instalado se corre en modo `buscar` y `verificar` sobre una transcripción de prueba
+  - Evidencia: home desechable con `env -i`: `setup --agente claude-code --yes` y `doctor` («Everything is up to date») instalan `skills/revisar-cambio/verificar-aprobacion.mjs`; con una transcripción de prueba, el instalado hace `buscar` (código 0, sesión y `uuid`), `verificar --modo-sin-pausas` (0, imprime el mensaje) y rechaza una cita ajena (1); contra las transcripciones reales de esta máquina, `buscar "listo"` lista los mensajes del dueño con su sesión y `uuid`
+- [x] 3.5 `openspec validate --strict` y archivar el change
+  - Evidencia: `openspec validate --strict` válido; change archivado en `openspec/changes/archive/2026-12-21-rq-056-aprobaciones-verificables`; las specs vivas quedan con el nombre nuevo (el test de nombres las cubre)
+- [x] 3.6 RQ-056 en ✅ en `docs/REQUIREMENTS.md`
+  - Evidencia: fila RQ-056 en ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #87` y CI en verde
