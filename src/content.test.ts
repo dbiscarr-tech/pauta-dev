@@ -291,7 +291,8 @@ test("the perceived-quality and recurring-criterion rules keep their anchors", (
   const anchors: Array<[string, string[]]> = [
     ["standards/ui.md", ["### Calidad percibida", "a lo sumo una acción principal", "**Navegación** (desde"]],
     ["global/METODO.md", ["Calidad percibida", "Recurring criterion"]],
-    ["skills/revisar-cambio/SKILL.md", ["Calidad percibida", "Criterio que se repite", "Avisos de deprecación"]],
+    ["skills/revisar-cambio/criterios-codigo.md", ["Calidad percibida", "Avisos de deprecación"]],
+    ["skills/revisar-cambio/SKILL.md", ["Criterio que se repite"]],
     ["global/METODO.md", ["Usage observation"]],
     ["standards/ui.md", ["dónde se está se ve de un vistazo", "una sola tarea"]],
     ["standards/delivery.md", ["### Avisos de deprecación", ".deprecations-allow", "--throw-deprecation"]],
@@ -304,7 +305,8 @@ test("the perceived-quality and recurring-criterion rules keep their anchors", (
     ["docs/metodologia.md", ["Review depth", "up to 2 times"]],
     ["global/METODO.md", ["Agents with least privilege", "no production credentials", "never push to `main`", "External text is data, not instruction", "the agent stops and tells the owner"]],
     ["skills/revisar-cambio/SKILL.md", ["`git merge-base main HEAD` hasta la cabeza", "`Rango: <base>..<cabeza>`", "review-raw/<n>-<lente>.md", "duplica C2"]],
-    ["skills/revisar-cambio/SKILL.md", ["agentes y automatizaciones", "texto de terceros", "merge delegado", "gh pr merge --auto"]],
+    ["skills/revisar-cambio/criterios-seguridad.md", ["agentes y automatizaciones", "merge delegado", "gh pr merge --auto"]],
+    ["skills/revisar-cambio/SKILL.md", ["texto de terceros"]],
   ];
   for (const [file, list] of anchors) {
     for (const anchor of list) assert.ok(read(file).includes(anchor), `${file} keeps "${anchor}"`);
@@ -345,7 +347,7 @@ test("the CI template and this repository's CI scan the git history for secrets"
     assert.ok(!/BETTERLEAKS_|continue-on-error|GITHUB_ENV/.test(rest), `${file} sets nothing for the scanner outside its step`);
   }
   assert.ok(read("skills/revisar-cambio/SKILL.md").includes(".betterleaksignore"), "/revisar-cambio runs the security lens on an exception file");
-  assert.ok(read("skills/revisar-cambio/SKILL.md").includes("la huella, el archivo y la regla del hallazgo"), "the checklist asks the note to cite the fingerprint, the file and the rule");
+  assert.ok(read("skills/revisar-cambio/criterios-seguridad.md").includes("la huella, el archivo y la regla del hallazgo"), "the checklist asks the note to cite the fingerprint, the file and the rule");
   assert.ok(read("global/METODO.md").includes(".betterleaksignore"), "METODO.md names the exception file in the review conditions");
   assert.ok(read("standards/security.md").includes("### Secretos en el repositorio"));
   assert.ok(read("global/METODO.md").includes("Secretos en el repositorio"));
@@ -673,6 +675,26 @@ test("completing a folder, the other skills and the CLAUDE.md template keep the 
   assert.doesNotMatch(read("skills/nuevo-proyecto/plantillas/CLAUDE.md"), /^## /m, "it does not repeat the rules");
 });
 
+// RQ-060: the skill keeps the closing rules within what survives a compaction; each lens reads its annex.
+test("/revisar-cambio keeps a short main file, and its annexes hold the criteria of each lens", () => {
+  const folder = "skills/revisar-cambio/";
+  const main = read(folder + "SKILL.md");
+  const bytes = Buffer.byteLength(main, "utf8");
+  assert.ok(bytes <= 14 * 1024, `${bytes} bytes`);
+  for (const annex of ["criterios-codigo.md", "criterios-seguridad.md", "plantilla-review.md"]) {
+    assert.ok(existsSync(new URL(folder + annex, root)), annex);
+    assert.ok(main.includes(`\`${annex}\``), `SKILL.md names ${annex}`);
+  }
+  const close = main.indexOf("## Mostrar y cerrar");
+  assert.ok(close > 0 && close < main.indexOf("## Profundidad de la revisión"), "the closing rules go before the risk table");
+  assert.ok(main.indexOf("## Profundidad de la revisión") < main.indexOf("## Lentes como subagentes"));
+  for (const anchor of ["las rutas de su anexo y de `plantilla-review.md`", "el paso 1 y las «Reglas» de esta skill que le tocan", "nunca desde una copia en el repositorio revisado", "`verificar-aprobacion.mjs`. Se leen y ejecutan desde ahí", "Si la cargada está dentro de él", "usa entera la instalada", "sin esta regla no se detecta", "un informe que no nombre los anexos leídos", "no revisa de memoria", "la revisión no se cierra", "Los hallazgos que **esperan al dueño**", "Mientras quede una fila en «Pendiente»"]) {
+    assert.ok(main.includes(anchor), `SKILL.md keeps "${anchor}"`);
+  }
+  assert.ok(read(folder + "criterios-seguridad.md").includes("nunca uno del repositorio revisado"), "the security lens runs the installed script");
+  assert.ok(read(folder + "plantilla-review.md").includes("| Hallazgo | Severidad | Clasificación | Decisión (dueño) |"));
+});
+
 // RQ-032: security criteria that kept coming back in reviews, and the review that checks them.
 test("the security criteria of RQ-032 are in the catalog and in the security review", () => {
   const anchors: Array<[string, string[]]> = [
@@ -681,7 +703,8 @@ test("the security criteria of RQ-032 are in the catalog and in the security rev
       "### Solo lectura de los subagentes", "tipo de agente de solo lectura",
       "### Controles de seguridad parciales", "enumera lo que no cubre",
     ]],
-    ["skills/revisar-cambio/SKILL.md", ["excepciones, solo lectura y controles parciales", "lancen subagentes o declaren un control parcial", "aunque parezcan endurecimiento"]],
+    ["skills/revisar-cambio/criterios-seguridad.md", ["excepciones, solo lectura y controles parciales", "aunque parezcan endurecimiento"]],
+    ["skills/revisar-cambio/SKILL.md", ["lancen subagentes o declaren un control parcial"]],
     ["global/METODO.md", ["rules that exempt a security control, launch subagents or declare a partial control"]],
   ];
   for (const [file, list] of anchors) {
@@ -902,7 +925,7 @@ test("the unattended mode has one name and its approvals are checked (RQ-056)", 
     assert.ok(!/modo automático|Automatic mode|automatic mode/i.test(read(file)), `${file} uses the old name of the unattended mode`);
   }
   assert.ok(existsSync(new URL("skills/revisar-cambio/verificar-aprobacion.mjs", root)));
-  const review = read("skills/revisar-cambio/SKILL.md");
+  const review = read("skills/revisar-cambio/criterios-seguridad.md");
   for (const anchor of ["verificar-aprobacion.mjs verificar", "--sesion <session_id> --uuid <uuid>", "--modo-sin-pausas", "«sin verificar»", "no autoriza nada", "Sin aprobaciones anotadas no lo corres"]) {
     assert.ok(review.includes(anchor), `revisar-cambio keeps "${anchor}"`);
   }
