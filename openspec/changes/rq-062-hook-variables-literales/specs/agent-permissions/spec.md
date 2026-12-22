@@ -16,5 +16,5 @@ En Claude Code, cuando la línea empieza asignando a una variable una ruta absol
 - **ENTONCES** pide confirmación
 
 #### Scenario: Asignación que puede no valer
-- **CUANDO** la asignación va tras `cd x &&`, `||`, `if` o una tubería, o el nombre aparece en otra asignación, `read`, `for`, `unset`, `printf -v`, o la línea usa `source`, `.` o `IFS`
+- **CUANDO** la asignación va tras `cd x &&`, `||`, `if` o una tubería, le sigue `&&`, el nombre es uno que el shell cambia solo (`_`, `REPLY`, `PWD`), la ruta es la de un envoltorio (`env`, `sudo`, `xargs`), o el nombre aparece en otra asignación, `read`, `for`, `unset`, `printf -v`, o la línea usa `source`, `.` o `IFS`
 - **ENTONCES** pide confirmación

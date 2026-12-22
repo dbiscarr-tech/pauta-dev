@@ -437,3 +437,58 @@ test("the hook asks before running a package that is not installed, and not for 
     rmSync(dir, { recursive: true });
   }
 });
+
+// RQ-062: a program held in a variable that the line sets to a literal absolute path.
+const VARIABLE_CASES: Record<string, string[]> = {
+  none: [
+    "U=/tmp/x/ui; $U 8773 a; ${U} 8773 b",
+    "U=/tmp/x/ui\n\"$U\" a",
+    "cd /tmp/x\nU=/tmp/x/ui; $U a | cat; $U b >/dev/null",
+    "cd /tmp/x; U=/tmp/x/ui; $U '{\"do\":\"click\"}'",
+  ],
+  deny: ["U=/usr/bin/git; $U push --force", "U=/bin/rm; $U -rf build"],
+  ask: [
+    "U=/usr/bin/git; $U push origin main",
+    "U=/bin/sh; $U -c 'x'",
+    "U=/usr/bin/env; $U git push",
+    // Not a literal absolute path.
+    "G=git; $G push",
+    "U=$(which git); $U push",
+    "U=/a/$X; $U x",
+    "U=\"/a b\"; $U x",
+    "U=/a/*; $U x",
+    "U=/a/; $U x",
+    // The assignment may not hold.
+    "cd x && U=/tmp/ui; $U a",
+    "true || U=/tmp/ui; $U a",
+    "if true; then U=/tmp/ui; fi; $U a",
+    "U=/tmp/ui | cat; $U a",
+    "U=/tmp/ui && true & $U git push",
+    "U=/tmp/ui git status; $U a",
+    "echo; U=/tmp/ui; $U a",
+    // The name is used in some other way.
+    "U=/tmp/ui; U=git; $U push",
+    "U=/tmp/ui; read U; $U push",
+    "U=/tmp/ui; for U in git; do $U push; done",
+    "U=/tmp/ui; unset U; $U git push",
+    "U=/tmp/ui; printf -v U git; $U push",
+    "U=/tmp/ui; : ${U:=git}; $U push",
+    "U=/tmp/ui; f() { local U; $U git push; }; f",
+    "U=/tmp/ui; source ./x; $U a",
+    "U=/tmp/ui; . ./x; $U a",
+    "U=/tmp/ui; IFS=/; $U a",
+    "_=/bin/ls; echo git; $_ push",
+    "REPLY=/bin/ls; read <<< git; $REPLY push",
+    "PWD=/bin/ls; cd /tmp; $PWD push",
+    // Only the exact expansion is resolved.
+    "U=/tmp/ui; $U$X a",
+    "U=/tmp/ui; ${U:-git} push",
+    "U=/tmp/ui; $V push",
+  ],
+};
+
+for (const [expected, commands] of Object.entries(VARIABLE_CASES)) {
+  test(`a program in a variable with a literal path: ${expected} (RQ-062)`, () => {
+    for (const command of commands) assert.equal(decision(command), expected, JSON.stringify(command));
+  });
+}

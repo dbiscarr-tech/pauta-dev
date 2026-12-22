@@ -439,9 +439,32 @@ const CHANGE_STEP = [
 ].join("|");
 const WORK_PUSH = new RegExp(`^(?:(?:${CHANGE_STEP})[ \\t]+&&[ \\t]+){0,3}${WORK_BRANCH_PUSH}$`);
 
+// A program held in a variable (`U=/path/ui; $U x`) is judged as if the path were written there (RQ-062), only when the
+// line starts with the assignment (after at most one `cd`, on its own), the value is a literal absolute path and the name
+// appears again only as `$U` or `${U}`. `;` and a line break are the only separators: after `cd x &&` the assignment may
+// not run, and `U=/x && a &` would run it in a subshell.
+// Limits it does not cover: a name built at run time (`printf -v "$(echo U)"`), and what the program itself does.
+const LITERAL_PROGRAM = /^\s*(?:cd[ \t]+[\w./~-]+[ \t]*[;\n]\s*)?([A-Za-z_]\w*)=(\/[\w./-]*[\w-])[ \t]*[;\n]/;
+// The shell changes these on its own.
+const SHELL_VARIABLES = new Set(["_", "REPLY", "reply", "PWD", "OLDPWD", "OPTARG", "MATCH"]);
+
+/** The commands with `$NAME` replaced by its path, when the line leaves no doubt about it. */
+function resolveLiteral(line, commands) {
+  const found = LITERAL_PROGRAM.exec(line);
+  if (!found) return commands;
+  const [assignment, name, path] = found;
+  // A wrapper written as a path is not unwrapped by program(), so resolving one would lose the question.
+  if (WRAPPERS.has(path.slice(path.lastIndexOf("/") + 1))) return commands;
+  if (SHELL_VARIABLES.has(name) || /\bIFS\b/.test(line)) return commands;
+  if (commands.some((words) => ["source", "."].includes(program(words).name))) return commands;
+  const expansions = new RegExp(`\\$(?:${name}(?!\\w)|\\{${name}\\})`, "g");
+  if (new RegExp(`(?<!\\w)${name}(?!\\w)`).test(line.slice(assignment.length).replace(expansions, ""))) return commands;
+  return commands.map((words) => words.map((word) => (word === `$${name}` || word === `\${${name}}` ? path : word)));
+}
+
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {
-  return WORK_PUSH.test(line.trim()) ? null : strictest(commandsOf(line).map(judge));
+  return WORK_PUSH.test(line.trim()) ? null : strictest(resolveLiteral(line, commandsOf(line)).map(judge));
 }
 
 // A failure here (unreadable input included) ends with a non-zero code, and hooks.json blocks on failure.
