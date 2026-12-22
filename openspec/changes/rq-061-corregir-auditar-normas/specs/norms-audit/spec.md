@@ -2,9 +2,31 @@
 
 ## Purpose
 
-La auditoría de cumplimiento (`/auditar-normas`) mide un proyecto con la evidencia de sus sesiones y con las normas vigentes.
+La auditoría (`/auditar-normas`) comprueba lo que no cubren el CI ni las revisiones: que lo declarado se hizo, que el seguimiento cuadra y que el agente es coherente entre proyectos.
 
 ## ADDED Requirements
+
+### Requirement: Tres comprobaciones
+La skill DEBE (MUST) comprobar solo estas tres cosas: pasos declarados contra las sesiones, issues y tablero contra los requerimientos, y coherencia entre proyectos. NO DEBE (MUST NOT) modificar nada salvo escribir su informe.
+
+#### Scenario: paso declarado sin rastro
+- **CUANDO** un PR declara una revisión y las sesiones de su rama no la muestran
+- **ENTONCES** el informe la marca como no cumplida, o no verificable si no hay transcripción ni `review.md`
+
+#### Scenario: requerimiento hecho con issue abierto
+- **CUANDO** una fila está ✅ y su issue sigue abierto
+- **ENTONCES** el informe lo lista con su enlace
+
+#### Scenario: un paso en un proyecto y no en otro
+- **CUANDO** el agente hace un paso en un proyecto y lo omite en otro del mismo período
+- **ENTONCES** el informe nombra la diferencia
+
+### Requirement: Pasos exigidos desde las reglas vigentes
+La skill DEBE (MUST) leer qué pasos exigir de las reglas vigentes y de la tabla de riesgo de `/revisar-cambio`, y NO DEBE (MUST NOT) fijar una lista propia.
+
+#### Scenario: revisión de seguridad
+- **CUANDO** un PR toca algo de la tabla de riesgo
+- **ENTONCES** la auditoría busca su revisión de seguridad
 
 ### Requirement: Transcripciones de todas las carpetas conocidas
 El script de sesiones DEBE (MUST) leer las transcripciones del proyecto en `~/.claude`, en `CLAUDE_CONFIG_DIR` y en las carpetas de Claude Code que registró la instalación, y NO DEBE (MUST NOT) contar dos veces una entrada repetida. Solo lee.
@@ -21,14 +43,3 @@ El script de sesiones DEBE (MUST) leer las transcripciones del proyecto en `~/.c
 #### Scenario: sin instalación registrada
 - **CUANDO** el registro de la instalación no existe o no se puede leer
 - **ENTONCES** lee `~/.claude` y `CLAUDE_CONFIG_DIR`
-
-### Requirement: Normas desde su fuente vigente
-La skill DEBE (MUST) tomar de las reglas vigentes cuándo se exige la revisión de seguridad y quién mergea, y NO DEBE (MUST NOT) fijar una lista o un nombre propios para eso.
-
-#### Scenario: revisión de seguridad
-- **CUANDO** un PR toca algo de la tabla de riesgo de `/revisar-cambio`
-- **ENTONCES** la auditoría busca su revisión de seguridad en `review.md` (sin OpenSpec, en el PR)
-
-#### Scenario: escaneo de secretos
-- **CUANDO** audita el gate de calidad
-- **ENTONCES** comprueba que el CI escanea los secretos del historial

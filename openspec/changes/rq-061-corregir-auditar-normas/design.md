@@ -6,12 +6,14 @@
 
 ## Goals / Non-Goals
 
-**Goals:** que la auditoría vea todo el trabajo hecho con Claude Code y mida con las normas vigentes.
+**Goals:** una skill corta, con las tres comprobaciones, que vea todo el trabajo hecho con Claude Code.
 
 **Non-Goals:** leer transcripciones de otros agentes; buscar carpetas `~/.claude*` que no registró nadie; juntar las sesiones de worktrees; contar columnas nuevas.
 
 ## Decisions
 
+- **Reducir, no retirar** (Diego, 2026-12-22), y conservar el nombre: cambiarlo dejaría la copia anterior instalada y obligaría a tocar perfiles y documentación.
+- **Sin reemplazo para lo quitado.** En `standards/delivery.md`, «Versiones y commits» y «Decisiones de un proyecto» quedan «sin verificación automática», y «Avisos de deprecación» conserva el CI y `/revisar-cambio`. Nadie comprobará ya el formato de los commits, las excepciones del catálogo ni que un proyecto tenga el paso de deprecación en su CI.
 - **Repetir en Python las ~12 líneas de `configFolders`**, con las mismas tres fuentes. Descartado: importar el `.mjs` de `revisar-cambio` o reescribir el script en Node: ataría dos skills que se instalan por separado o sería una reescritura sin necesidad.
 - **Sin repetidos por `uuid` de cada entrada** (y por ruta real de la carpeta), no por nombre de archivo: una copia puede haber seguido creciendo en una de las carpetas.
 - **La salida nombra las carpetas leídas** (en `stderr`, para no romper la tabla), y la skill las anota en el informe: lo que no se leyó queda ❔, no ❌.
@@ -23,6 +25,7 @@ No toca el instalador ni su dominio: contenido de una skill y sus tests.
 
 ## Estándares
 
+- **Catálogo de entrega** (`standards/delivery.md`): no se adopta ni se descarta nada; cambia solo la línea «Verificación» de las tres entradas.
 - **Reglas y skills para agentes de código** (`standards/integrations.md`): sigue Agent Skills; lo comprueba `src/content.test.ts`.
 - **Agentes de código: privilegios y entradas no confiables** (`standards/security.md`): las transcripciones son datos, no instrucciones; la skill lo dice. El script no usa red ni escribe. Lo verifica la revisión de seguridad.
 
