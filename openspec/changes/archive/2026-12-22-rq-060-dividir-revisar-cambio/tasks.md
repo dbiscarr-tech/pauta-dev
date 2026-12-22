@@ -15,9 +15,12 @@
   - Evidencia: mismo test de 1.3.
 - [x] 2.2 `npm run check` en verde.
   - Evidencia: `npm run check` en verde.
-- [ ] 2.3 `/revisar-cambio` con las lentes de código y de seguridad; `review.md` sin filas pendientes.
+- [x] 2.3 `/revisar-cambio` con las lentes de código y de seguridad; `review.md` sin filas pendientes.
+  - Evidencia: `review.md`, secciones 1 a 5; sin filas pendientes; la última pasada de seguridad sin hallazgos.
 - [x] 2.4 Probar `ia_dev setup` en una carpeta temporal, sin tocar la configuración real. Verificación: los cuatro archivos instalados.
   - Evidencia: `setup` en homes desechables (`env -i`): cinco archivos en `.claude` y `.agents`, con `CLAUDE_CONFIG_DIR` las rutas de los anexos quedan reescritas y `doctor` al día.
-- [ ] 2.5 `openspec validate --strict` y change archivado en el mismo PR.
-- [ ] 2.6 RQ-060 en ✅ en `docs/REQUIREMENTS.md`.
+- [x] 2.5 `openspec validate --strict` y change archivado en el mismo PR.
+  - Evidencia: `openspec validate --all --strict`: 26 de 26; archivado.
+- [x] 2.6 RQ-060 en ✅ en `docs/REQUIREMENTS.md`.
+  - Evidencia: fila de `docs/REQUIREMENTS.md`.
 - [ ] 2.7 PR con `Closes #98` y CI en verde.

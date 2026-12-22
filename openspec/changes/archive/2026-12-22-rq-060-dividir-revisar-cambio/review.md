@@ -73,3 +73,14 @@ Verificación de C4: `npm run check` en verde.
 
 - **Aprobación del modo sin pausas:** sin verificar, no autoriza nada («ningún mensaje del dueño contiene esa cita en este proyecto»).
 - **Descartados:** «Suplantación» no se debilita; sin cambios en credenciales, push, merge, dependencias ni CI. Detalle en `review-raw/4-seguridad.md`.
+
+## 5. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-22, sobre `bcfa7d0...b0c6cdd`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** las correcciones de S4 y S5 (`00b695a..b0c6cdd`).
+- **Anexos leídos:** `criterios-seguridad.md` y `plantilla-review.md` del repositorio (la skill instalada aún no los tiene).
+- **Resultado:** sin hallazgos. S4 y S5 resueltos; el recorte de redacción no debilita ningún control.
+- **Aprobación del modo sin pausas:** sin verificar, no autoriza nada.
+- **Descartados:** detalle en `review-raw/5-seguridad.md`.
