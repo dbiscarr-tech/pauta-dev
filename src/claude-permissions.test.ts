@@ -494,3 +494,45 @@ for (const [expected, commands] of Object.entries(VARIABLE_CASES)) {
     for (const command of commands) assert.equal(decision(command), expected, JSON.stringify(command));
   });
 }
+
+// RQ-062, review findings S1 to S4: ways the shell runs something else while the name looks untouched.
+const REVIEW_CASES = [
+  // S1: the name glued to an option, split by quoting, or reached by a builtin that assigns.
+  "U=/tmp/ui; printf -vU git; $U push",
+  "U=/tmp/ui; print -vU git; $U push --force",
+  "U=/tmp/ui; read -raU <<< git; $U push",
+  "UI=/tmp/ui; read U\\I <<< git; $UI push",
+  "UI=/tmp/ui; export U\"I\"=git; $UI push --force",
+  "UI=/tmp/ui; export U\\\nI=git; $UI push",
+  "UI=/tmp/ui; U\\\nI=git; $UI push",
+  "UI=/tmp/ui; echo ${U\\\nI:=git}; $UI push",
+  "U=/tmp/ui; unset -m \"[T-V]\"; $U git push",
+  "U=/tmp/ui; f() { read V\\AR; }; f; $U push",
+  // S2: blanks that the shell reads as part of the word, so nothing is assigned.
+  "\u00a0U=/tmp/ui; $U git push",
+  "\rU=/tmp/ui; $U git push",
+  "\fU=/tmp/ui; $U git push",
+  "cd x;\u00a0U=/tmp/ui; $U git push",
+  // S3: variables the shell changes on its own.
+  "argv=/tmp/ui; set -- git; $argv push --force",
+  "BASH_REMATCH=/tmp/ui; [[ git =~ g.* ]]; $BASH_REMATCH push",
+  "MAPFILE=/bin/ls; mapfile <<<git; $MAPFILE push",
+  "match=/tmp/ui; $match push",
+  "URL=/tmp/ui; $URL a",
+  "u=/tmp/ui; $u a",
+  // S4: other programs that run a program.
+  "U=/usr/bin/caffeinate; $U git push",
+  "U=/usr/bin/arch; $U git push",
+  "U=/usr/bin/ENV; $U git push",
+  "U=/usr/bin/xcrun; $U git push",
+];
+
+test("a program in a variable is not resolved when the shell may run something else (RQ-062)", () => {
+  for (const command of REVIEW_CASES) assert.equal(decision(command), "ask", JSON.stringify(command));
+});
+
+test("a program in a variable is resolved next to commands that cannot change it (RQ-062)", () => {
+  const command = "cd /tmp; UI=/tmp/ui; echo a; $UI b | grep c | head -1; sleep 1; $UI d | python3 -I -c 'print(1)' | jq . | wc -l; cat f; ls; true; tail f";
+  assert.equal(decision(command), "none");
+});
+
