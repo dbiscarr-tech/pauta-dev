@@ -85,6 +85,42 @@ const CASES: Record<string, string[]> = {
     "npm exec cowsay",
     "npm x -- cowsay",
     "bunx cowsay",
+    "npm --tag latest install evil-pkg",
+    "npm --omit dev i evil-pkg",
+    "npm --foo bar install evil-pkg",
+    "yarn --mutex network add evil-pkg",
+    "pnpm --reporter silent add evil-pkg",
+    "pnpm --filter web add evil-pkg",
+    "yarn workspace web add evil-pkg",
+    "yarn workspaces foreach add evil-pkg",
+    "npx --tag tsc evil-pkg",
+    "npx --foo tsc evil-pkg",
+    "pnpm dlx tsc",
+    "yarn dlx eslint",
+    "npm init vite",
+    "npm create vite",
+    "npm innit vite",
+    "pnpm create vite",
+    "yarn create vite",
+    "bun create vite",
+    "bun a evil-pkg",
+    "npm instal evil-pkg",
+    "npm insta evil-pkg",
+    "npm isnt evil-pkg",
+    "npm isnta evil-pkg",
+    "npm isntal evil-pkg",
+    "npm link evil-pkg",
+    "cd /tmp && npx --prefix /tmp tsc",
+    "npx --prefix /tmp tsc",
+    "npm exec --prefix /tmp tsc",
+    "corepack pnpm add evil",
+    "corepack yarn add evil",
+    "npm ci --ignore-scripts=false",
+    "npm i --ignore-scripts=false",
+    "npm ci --no-ignore-scripts",
+    "npm_config_ignore_scripts=false npm ci",
+    "npm config set ignore-scripts false",
+    "pnpm install --ignore-scripts=false",
     "npx -p typescript tsc",
     "npx --package=typescript tsc",
     "npx -c \"cowsay hola\"",
@@ -209,6 +245,22 @@ const CASES: Record<string, string[]> = {
     "git push -v --verbose --quiet origin feat/x",
     "git -C ../otro push -q origin feat/x 2>&1",
     "git push origin feat/x\n",
+    "npm init",
+    "npm init -y",
+    "npm link",
+    "npm --omit dev ci",
+    "npm install --omit dev",
+    "npm install --omit=dev",
+    "npm install --include dev --tag next",
+    "pnpm install --reporter append-only",
+    "pnpm install --filter web",
+    "npm ci --ignore-scripts",
+    "npm ci --ignore-scripts=true",
+    "npm_config_ignore_scripts=true npm ci",
+    "corepack enable",
+    "corepack prepare pnpm@latest --activate",
+    "npm test -- --grep slow",
+    "npm run build -- --watch",
     "npm ci",
     "npm install",
     "npm install --no-audit",
@@ -289,10 +341,10 @@ test("the hook asks before running a package that is not installed, and not for 
   try {
     mkdirSync(join(dir, "node_modules", ".bin"), { recursive: true });
     writeFileSync(join(dir, "node_modules", ".bin", "tsc"), "");
-    for (const command of ["npx tsc", "npx tsc --noEmit", "npx --no-install tsc", "pnpm dlx tsc", "npm exec tsc", "npm exec -- tsc"]) {
+    for (const command of ["npx tsc", "npx tsc --noEmit", "npx --no-install tsc", "npm exec tsc", "npm exec -- tsc"]) {
       assert.equal(decision(command, dir), "none", command);
     }
-    for (const command of ["npx eslint .", "npx tsc2", "npx ../tsc", "npx @scope/tsc", "npx tsc@next", "npx"]) {
+    for (const command of ["pnpm dlx tsc", "yarn dlx tsc", "npx --prefix . tsc", "npx eslint .", "npx tsc2", "npx ../tsc", "npx @scope/tsc", "npx tsc@next", "npx"]) {
       assert.equal(decision(command, dir), command === "npx" ? "none" : "ask", command);
     }
     assert.equal(decision("npx tsc"), "ask", "without a cwd it cannot tell, so it asks");

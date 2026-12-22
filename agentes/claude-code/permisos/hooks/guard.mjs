@@ -160,7 +160,7 @@ function scan(source, start, closer, commands) {
 
 const ASSIGNMENT = /^[A-Za-z_]\w*\+?=/;
 const KEYWORDS = new Set(["{", "}", "!", "if", "then", "elif", "else", "while", "until", "do"]);
-const WRAPPERS = new Set(["command", "builtin", "nohup", "time", "nice", "timeout", "stdbuf", "noglob", "env", "sudo", "xargs", "exec"]);
+const WRAPPERS = new Set(["corepack", "command", "builtin", "nohup", "time", "nice", "timeout", "stdbuf", "noglob", "env", "sudo", "xargs", "exec"]);
 // The options of each wrapper whose value is the next word.
 const SHORT_WITH_VALUE = {
   sudo: "ugCDhprtTU",
@@ -243,41 +243,79 @@ function judgeGh([group, action]) {
 
 // Package managers (RQ-053): installing or running a package by name fetches code from the registry, and a
 // misspelled or invented name may be a squatted one. It asks; the lockfile install and what is already installed do not.
-// It does not see `npm update`, a package.json edited by hand before `npm install`, or a script that installs inside.
-const NPM_OPTIONS_WITH_VALUE = new Set(["--prefix", "-C", "--workspace", "-w", "--registry", "--cache", "--userconfig", "--loglevel", "--dir", "--filter", "-F", "--cwd"]);
-const INSTALL_COMMANDS = new Set(["add", "install", "i", "in", "ins", "inst", "isntall", "it", "install-test", "cit", "install-ci-test"]);
+// It does not see `npm update`, a package.json edited by hand before `npm install`, a script that installs inside,
+// a `cd` earlier in the line before `npx`, a `.npmrc` edited with a file tool, or the package managers (yarn berry,
+// bun) that do not read `.npmrc`.
+const NPM_OPTIONS_WITH_VALUE = new Set([
+  "--prefix", "-C", "--workspace", "-w", "--registry", "--cache", "--userconfig", "--loglevel", "--dir", "--filter", "-F", "--cwd",
+  "--omit", "--include", "--tag", "--install-strategy", "--save-prefix", "--before", "--reporter", "--mutex", "--network-concurrency",
+]);
+// What installs a package by name, creates a project from a package (`create`, `init`) or links one that may be fetched.
+const FETCH_COMMANDS = new Set([
+  "add", "install", "i", "in", "ins", "inst", "insta", "instal", "isntal", "isnta", "isnt", "isntall", "it", "install-test", "cit", "install-ci-test",
+  "create", "init", "innit", "link", "ln", "a",
+]);
+// Commands that never fetch a package: the scan for a displaced verb stops at them.
+const PLAIN_COMMANDS = new Set([
+  "run", "run-script", "rum", "urn", "test", "t", "tst", "start", "stop", "restart", "ci", "clean-install", "view", "v", "info", "show",
+  "ls", "list", "audit", "pack", "outdated", "explain", "why", "rebuild", "rb", "uninstall", "remove", "rm", "prune", "dedupe", "config", "cache",
+  "whoami", "ping", "help", "version", "pkg", "publish", "build", "lint", "check",
+]);
+// What `npx` can take before the name without changing what it runs.
+const RUNNER_FLAGS = new Set(["--", "-y", "--yes", "--no", "--no-install", "-q", "--quiet", "-s", "--silent", "--offline", "--prefer-offline"]);
 const FETCH_OPTIONS = new Set(["-p", "--package", "-c", "--call"]);
+const RUNNER_DIRECTORY_OPTIONS = new Set(["--prefix", "-C", "--dir", "--cwd", "--workspace", "-w"]);
 const asksToFetch = ask("Installing or running a package fetches code from the registry");
+const asksScripts = ask("Turning off ignore-scripts lets a package run its install scripts");
 
-/** The words that are not options, with the value of the options that take one left out. */
+/** The words that are not options, with their position and without the value of the options that take one. */
 function operands(args, manager = "npm") {
   const found = [];
   for (let i = 0; i < args.length; i += 1) {
     const arg = args[i];
-    if (arg === "--") return found.concat(args.slice(i + 1));
-    if (!arg.startsWith("-")) found.push(arg);
+    if (arg === "--") {
+      args.slice(i + 1).forEach((word, at) => found.push({ word, at: i + 1 + at }));
+      return found;
+    }
+    if (!arg.startsWith("-")) found.push({ word: arg, at: i });
     else if (NPM_OPTIONS_WITH_VALUE.has(arg) && !(arg === "-w" && manager !== "npm")) i += 1; // pnpm and yarn: -w takes no value
   }
   return found;
 }
 
-/** `npx`, `dlx` and `exec`: free only for a plain name that node_modules/.bin already has. */
+/** `npx`, `exec`: free only for a plain name that node_modules/.bin already has, with nothing before it that could change what runs. */
 function judgeRunner(args) {
-  if (args.some((arg) => FETCH_OPTIONS.has(arg) || /^--(package|call)=/.test(arg))) return asksToFetch;
-  const [name] = operands(args);
-  if (name === undefined) return null;
+  const end = args.indexOf("--");
+  const before = end < 0 ? args : args.slice(0, end);
+  const [first] = operands(args);
+  const options = first ? args.slice(0, first.at) : before;
+  const unknown = options.some((arg) => arg.startsWith("-") && !RUNNER_FLAGS.has(arg));
+  const wherever = args.some((arg) => FETCH_OPTIONS.has(arg) || RUNNER_DIRECTORY_OPTIONS.has(arg) || /^--(package|call|prefix|dir|cwd|workspace)=/.test(arg));
+  if (wherever || unknown) return asksToFetch;
+  if (first === undefined) return null;
+  const name = first.word;
   const installed = /^\w[\w.-]*$/.test(name) && workingDirectory !== "" && existsSync(join(workingDirectory, "node_modules", ".bin", name));
   return installed ? null : asksToFetch;
 }
 
+/** An option or a setting that turns off ignore-scripts, anywhere in the command. */
+function turnsScriptsOn(args) {
+  return args.some((arg) => /ignore[-_]scripts/i.test(arg) && !/^--ignore-scripts(=(true|1))?$/.test(arg));
+}
+
 function judgeNpm(name, args) {
+  if (turnsScriptsOn(args)) return asksScripts;
   if (name === "npx" || name === "bunx") return judgeRunner(args);
-  const [subcommand, ...rest] = operands(args, name);
-  if (subcommand === "dlx" || ((name === "npm" || name === "bun") && ["exec", "x"].includes(subcommand))) {
-    return judgeRunner(args.slice(args.indexOf(subcommand) + 1));
+  const found = operands(args, name);
+  for (let i = 0; i < found.length; i += 1) {
+    const verb = found[i].word;
+    if (PLAIN_COMMANDS.has(verb)) return null;
+    if (verb === "dlx") return asksToFetch; // dlx never reads node_modules/.bin: it downloads
+    if ((name === "npm" || name === "bun") && (verb === "exec" || verb === "x")) return judgeRunner(args.slice(found[i].at + 1));
+    if (FETCH_COMMANDS.has(verb) && i + 1 < found.length) return asksToFetch;
+    if (i >= 2) return null; // an option value can displace the verb by a word or two, not more
   }
-  if (name === "yarn" && subcommand === "global") return rest[0] === "add" && rest.length > 1 ? asksToFetch : null;
-  return INSTALL_COMMANDS.has(subcommand) && rest.length > 0 ? asksToFetch : null;
+  return null;
 }
 
 /** The agent turning this policy off asks first. */
@@ -311,7 +349,10 @@ function judge(words) {
   if (name === "find") return judgeFind(args);
   if (name === "claude") return judgeClaude(args);
   if (name === "gh") return judgeGh(args);
-  if (["npm", "pnpm", "yarn", "bun", "npx", "bunx"].includes(name)) return judgeNpm(name, args);
+  if (["npm", "pnpm", "yarn", "bun", "npx", "bunx"].includes(name)) {
+    const envOff = words.some((word) => /^npm_config_ignore_scripts=(?!true$|1$)/i.test(word));
+    return envOff ? asksScripts : judgeNpm(name, args);
+  }
   if (["kill", "pkill", "killall"].includes(name)) return ask("Stopping processes needs confirmation");
   return null;
 }

@@ -22,7 +22,8 @@
   - Evidencia: cada escenario de los dos deltas tiene su caso o ancla: `claude-permissions.test.ts` (34 «ask», 13 «none» y el test con `cwd`) y `content.test.ts`
 - [x] 3.2 `npm run check` en verde
   - Evidencia: `npm run check` en verde: lint, typecheck, test (289 de 289) y build
-- [ ] 3.3 `/revisar-cambio` (código y seguridad, porque cambia permisos de agentes y dependencias) en contexto limpio
+- [x] 3.3 `/revisar-cambio` (código y seguridad, porque cambia permisos de agentes y dependencias) en contexto limpio
+  - Evidencia: `review.md`: código (Sonnet) y seguridad (Opus) en contexto limpio e independientes; 7 hallazgos de código (C3 delegado, C2 con S2, C1 y C4 en S7 y S3, C5 a C7 Info) y 8 de seguridad, todos con decisión (Diego, 2026-12-21: S1 a S8 como propuestos, opción A en S2); `check` en verde (290 de 290) tras las correcciones
 - [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable con `env -i`, y el hook instalado se prueba con una línea que debe preguntar y una que no
 - [ ] 3.5 `openspec validate --strict` y archivar el change
 - [ ] 3.6 RQ-053 en ✅ en `docs/REQUIREMENTS.md`

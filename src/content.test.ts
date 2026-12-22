@@ -809,3 +809,12 @@ test("a new package is checked before it is added (RQ-053)", () => {
   assert.ok(security.includes("`npm update`") && security.includes("pregunta"), "security.md names what the hook does not cover");
   assert.ok(read("agentes/claude-code/permisos/hooks/guard.mjs").includes("npm update"), "the hook header names the limit");
 });
+
+test("the limits of the package controls are declared (RQ-053)", () => {
+  const security = read("standards/security.md");
+  for (const anchor of ["yarn berry", "`enableScripts`", "`cd` anterior", "`--ignore-scripts=false`", "`dlx`"]) {
+    assert.ok(security.includes(anchor), `security.md keeps ${anchor}`);
+  }
+  assert.ok(read("standards/delivery.md").includes("comentario del `.npmrc`"));
+  assert.ok(!read("standards/delivery.md").includes("se lista en el `AGENTS.md` y se construye con `npm rebuild`"));
+});
