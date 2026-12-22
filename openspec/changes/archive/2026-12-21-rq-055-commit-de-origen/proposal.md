@@ -28,4 +28,4 @@ Fuera de alcance: escribir el commit dentro de `CLAUDE.md` (ver `design.md`), ot
 - `src/domain/plan.ts` (`ManifestSection`), `src/setup.ts`, `src/infrastructure/package.ts` (leer el commit), `src/doctor.ts`, `src/domain/doctor.ts`, `src/doctor-text.ts` y sus tests.
 - `agentes/claude-code/permisos/hooks/hooks.json` y el nuevo `drift.mjs`; el manifiesto sigue siendo compatible hacia atrás (los campos nuevos son opcionales).
 - `standards/security.md` no cambia; el aviso lee solo `git` y el manifiesto, sin red ni credenciales. Toca un hook de agentes (se ejecuta al iniciar cada sesión): lleva revisión de seguridad.
-- Necesidades: entrega (versionado del instalador), observabilidad mínima de la deriva. Costo de velocidad: una línea al iniciar sesión solo cuando hay deriva; un `git rev-parse` y un `git rev-list` locales (milisegundos).
+- Necesidades: entrega (versionado del instalador), observabilidad mínima de la deriva. Costo de velocidad: una línea al iniciar sesión solo cuando hay deriva; un `git cat-file` y un `git rev-list` locales (milisegundos).

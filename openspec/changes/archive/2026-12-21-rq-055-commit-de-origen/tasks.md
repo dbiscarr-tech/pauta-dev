@@ -20,10 +20,16 @@
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests de la lógica central y del comportamiento clave
-- [ ] 3.2 `npm run check` en verde
-- [ ] 3.3 `/revisar-cambio` (código y seguridad, porque agrega un hook de agentes) en contexto limpio
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable con `env -i`, y el hook de inicio probado con un clon más adelante que lo instalado y con uno al día
-- [ ] 3.5 `openspec validate --strict` y archivar el change
-- [ ] 3.6 RQ-055 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.1 Tests de la lógica central y del comportamiento clave
+  - Evidencia: cada escenario de los deltas tiene su caso: `origin.test.ts` (8), `claude-drift.test.ts` (8) y 6 casos nuevos en `cli.test.ts`
+- [x] 3.2 `npm run check` en verde
+  - Evidencia: `npm run check` en verde: lint, typecheck, test (313 de 313) y build
+- [x] 3.3 `/revisar-cambio` (código y seguridad, porque agrega un hook de agentes) en contexto limpio
+  - Evidencia: `review.md`: código (Sonnet) y seguridad (Opus) en contexto limpio e independientes; 5 hallazgos de código (C1 a C3 delegados, C4 y C5 con decisión de Diego) y 2 de seguridad (S1 y S2 corregidos como propuestos), todos con decisión (2026-12-21)
+- [x] 3.4 `ia_dev setup` y `doctor` en un home desechable con `env -i`, y el hook de inicio probado con un clon más adelante que lo instalado y con uno al día
+  - Evidencia: home desechable con `env -i`: `setup --agente claude-code --yes` y `doctor` («installed from commit …», «Everything is up to date»); el `drift.mjs` instalado calla al día y, con el commit registrado 2 atrás, imprime `{"systemMessage":"pauta-dev: … del commit 49814df2af23 y el clon lleva 2 commits más. Corre `ia_dev setup` …"}` con código 0, y `doctor` dice «the clone is 2 commits ahead…» con la sugerencia de `--dry-run`. Pendiente solo de ver el aviso en una sesión real (`systemMessage` en `SessionStart` no está confirmado; ver C5)
+- [x] 3.5 `openspec validate --strict` y archivar el change
+  - Evidencia: `openspec validate --strict` válido; change archivado en `openspec/changes/archive/2026-12-21-rq-055-commit-de-origen`
+- [x] 3.6 RQ-055 en ✅ en `docs/REQUIREMENTS.md`
+  - Evidencia: fila RQ-055 en ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #86` y CI en verde

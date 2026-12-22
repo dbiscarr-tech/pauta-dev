@@ -1,7 +1,7 @@
 // RQ-055: the SessionStart hook that tells the owner when the clone has moved after the last `ia_dev setup`.
 import { strict as assert } from "node:assert";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
@@ -100,4 +100,23 @@ test("it is silent when git is not available", () => {
   commit("b");
   const result = spawnSync(process.execPath, [script], { input: "{}", encoding: "utf8", env: { HOME: home, PATH: join(sandbox, "empty") } });
   assert.deepEqual({ status: result.status, stdout: result.stdout }, { status: 0, stdout: "" });
+});
+
+test("a manifest with a 40-character commit and a partial clone that runs a command does not run it (S1)", () => {
+  const marker = join(sandbox, "ran");
+  git("config", "extensions.partialClone", "origin");
+  git("config", "remote.origin.promisor", "true");
+  git("config", "remote.origin.url", "ssh://example.invalid/x");
+  git("config", "core.sshCommand", `touch ${marker}; false`);
+  for (const commitId of ["deadbeef".repeat(5), "0123456789ab"]) {
+    writeManifest({ commit: commitId, ruta: clone });
+    assert.deepEqual(runHook(), { status: 0, stdout: "" });
+    assert.equal(spawnSync("test", ["-e", marker]).status, 1, `nothing ran for ${commitId}`);
+  }
+});
+
+test("it does not trust a clone of another owner: safe.directory is not switched off", () => {
+  const source = readFileSync(script, "utf8");
+  assert.ok(!source.includes("safe.directory"), "no safe.directory override");
+  assert.ok(source.includes("--no-lazy-fetch"), "no lazy fetch from a partial clone");
 });

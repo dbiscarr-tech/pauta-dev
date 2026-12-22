@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
@@ -65,4 +65,24 @@ test("commitsAhead ignores a commit that is not hexadecimal and never runs git w
   git(dir, "init", "-q");
   commit(dir, "a");
   assert.equal(commitsAhead({ commit: "--output=/x", ruta: dir }), null);
+});
+
+test("commitsAhead accepts only the 12 characters that setup writes (S1)", () => {
+  git(dir, "init", "-q");
+  commit(dir, "a");
+  const full = git(dir, "rev-parse", "HEAD");
+  assert.equal(commitsAhead({ commit: full, ruta: dir }), null);
+  assert.equal(commitsAhead({ commit: full.slice(0, 12), ruta: dir }), 0);
+});
+
+test("commitsAhead does not run the configuration of a partial clone (S1)", () => {
+  git(dir, "init", "-q");
+  commit(dir, "a");
+  const marker = join(dir, "..", `ran-${Date.now()}`);
+  git(dir, "config", "extensions.partialClone", "origin");
+  git(dir, "config", "remote.origin.promisor", "true");
+  git(dir, "config", "remote.origin.url", "ssh://example.invalid/x");
+  git(dir, "config", "core.sshCommand", `touch ${marker}; false`);
+  commitsAhead({ commit: "0123456789ab", ruta: dir });
+  assert.equal(existsSync(marker), false);
 });
