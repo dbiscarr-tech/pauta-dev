@@ -12,8 +12,12 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| C1 · skills/revisar-cambio/SKILL.md:45 el «Encargo» perdió «los pasos»: antes mandaba «los archivos de contexto del paso 1, los pasos y las «Reglas» de esta skill que le tocan» y ahora solo las rutas de los anexos y las «Reglas»; las instrucciones del paso 1 (líneas 62-63) no están en ningún anexo. Escenario: un change declarado «análisis» trae código de app y la sesión arma el encargo como dice la línea 45 → la lente de código no recibe «si el diff no cuadra con el tipo declarado, es un hallazgo», ni el gate y el «probado en…» del tipo, ni «quién llama al código cambiado y sus tests»; el defecto puede pasar sin fila. Es un cambio de sentido que `proposal.md` no declara | Media | delegable | Pendiente |
+| C1 · skills/revisar-cambio/SKILL.md:45 el «Encargo» perdió «los pasos»: antes mandaba «los archivos de contexto del paso 1, los pasos y las «Reglas» de esta skill que le tocan» y ahora solo las rutas de los anexos y las «Reglas»; las instrucciones del paso 1 (líneas 62-63) no están en ningún anexo. Escenario: un change declarado «análisis» trae código de app y la sesión arma el encargo como dice la línea 45 → la lente de código no recibe «si el diff no cuadra con el tipo declarado, es un hallazgo», ni el gate y el «probado en…» del tipo, ni «quién llama al código cambiado y sus tests»; el defecto puede pasar sin fila. Es un cambio de sentido que `proposal.md` no declara | Media | delegable | Corregido (delegado): el encargo vuelve a llevar el paso 1; ancla en `src/content.test.ts`. |
 | C2 · duplica S1 · skills/revisar-cambio/SKILL.md:41 solo impide cerrar cuando la lente dice que no pudo leer un anexo; ninguna línea le pide a la sesión comprobar los «anexos que leyó» (pedidos en la línea 45), aunque `design.md` («Risks») fija «el informe dice que la leyó; sin eso la revisión no se cierra». Escenario: la lente de seguridad no abre `criterios-seguridad.md` y devuelve «sin hallazgos» sin nombrar anexos → la sesión consolida y cierra la revisión sin incumplir ninguna línea de la skill | Baja | delegable | Pendiente |
+
+Verificación de C1: `npm run check` en verde (350 tests).
+
+C2 es el mismo defecto que S1 (se conserva la fila de seguridad), así que espera la decisión sobre S1.
 
 - **Descartados:** reglas movidas completas; la lista quitada del paso 3 está en la tabla de riesgo; referencias internas, severidades para las lentes, instalador y `review-raw.test.ts`. Detalle en `review-raw/1-codigo.md`.
 
