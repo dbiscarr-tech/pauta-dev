@@ -25,4 +25,5 @@
   - Evidencia: `openspec validate --all --strict` sin fallos; archivado.
 - [x] 2.6 RQ-061 en ✅ en `docs/REQUIREMENTS.md`.
   - Evidencia: fila de `docs/REQUIREMENTS.md`.
-- [ ] 2.7 PR con `Closes #99` y CI en verde.
+- [x] 2.7 PR con `Closes #99` y CI en verde.
+  - Evidencia: PR #102 con `Closes #99`, CI en verde.
