@@ -41,3 +41,37 @@ Verificación de C1, C2 y C4 a C7: `npm run check` en verde.
 | S3 · `openspec/changes/rq-061-corregir-auditar-normas/design.md`, «Aprobación». La aprobación se anotó como «si», con fecha pero sin `session_id` ni `uuid`, y el change quita comprobaciones de seguridad (permisos en el código, permisos cubiertos por tests, `.env` versionados). «Excepciones a un control de seguridad» de `standards/security.md` pide cita, fecha, `session_id` y `uuid`. Escenario: otra sesión intenta comprobar quién aceptó quitarlas y con «si» no puede, porque el script exige una cita más larga. El alcance sí tiene un mensaje verificable (abajo). Es Info porque aplicar esa norma a recortar una auditoría es interpretable. Propuesta: anotar en el design ese mensaje con sus ids. | Info | espera al dueño | Corregido: d0dcd36 (Diego aprobó las recomendaciones, «si», 2026-12-22). |
 
 - **Descartados:** texto de terceros, permisos de la skill (bajan), rutas del script, `uuid` repetido y `delivery.md`. Detalle en `review-raw/2-seguridad.md`.
+
+## 3. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-22, sobre `a74a81a...d298c36`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** las correcciones de C1 a C7 y S1 a S3.
+- **Anexos leídos:** `criterios-codigo.md`, `plantilla-review.md` y `method-change-types.md` instalados.
+- **Resultado:** 3 hallazgos (1 medio, 2 bajos).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C8 · `skills/auditar-normas/SKILL.md:37` (y `openspec/changes/rq-061-corregir-auditar-normas/specs/norms-audit/spec.md:31-33`) `git log --first-parent --no-merges origin/main` toma como commit directo a `main` cada PR mergeado con squash o rebase. Escenario: auditar `~/Proyectos/security-strategy-tracker-ia`, donde `main` tiene 149 commits sin merge en la primera línea y 148 terminan en `(#N)`: el informe marcaría PR mergeados como ❌ «push a main». La skill en 905df04 usaba el mismo comando, y la corrección de S1 lo restituyó sin descontar los commits que pertenecen a un PR. | Media | delegable | Pendiente |
+| C9 · `skills/auditar-normas/SKILL.md:32-35` La corrección de C3 borró «la revisión de código antes de `gh pr create`», que estaba en a74a81a y en 905df04, y ninguna otra línea de la skill pide comprobar el orden. Escenario: se abre y mergea un PR y la revisión corre después; `sesiones.py` la cuenta en la rama y el paso se da por cumplido. | Baja | delegable | Pendiente |
+| C10 · `skills/auditar-normas/SKILL.md:51` «Las rutas van sin la carpeta personal (`~/…`)» no quita el nombre de usuario de las carpetas que el informe debe anotar: `sesiones.py` imprime `<carpeta>/projects/<ruta del proyecto con guiones>`. Escenario: en este repositorio, público, queda `~/.claude/projects/-Users-<usuario>-Proyectos-pauta-dev`, y lo mismo pasaría en un issue. Es un resto de S2, por eso espera al dueño. | Baja | espera al dueño | Pendiente |
+
+- **Descartados:** límite de 1000, sintaxis de la búsqueda de aprobaciones y test de la línea de tiempo. Detalle en `review-raw/3-codigo.md`.
+
+## 4. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-22, sobre `a74a81a...d298c36`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** las correcciones de C1 a C7 y S1 a S3; las tres aprobaciones de `design.md`, verificadas.
+- **Anexos leídos:** `criterios-seguridad.md` y `plantilla-review.md` instalados.
+- **Resultado:** 3 hallazgos (2 bajos, 1 informativo). S1, S2, S3 y C3 resueltos.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S4 · `skills/auditar-normas/SKILL.md:39` La auditoría busca las decisiones del dueño solo con `verificar-aprobacion.mjs buscar "<cita>"`, que no distingue a cuál mensaje se refiere una cita corta. Escenario: un `review.md` anota «Corregido (Diego aprobó, «si»)» sin que Diego lo aprobara; `buscar "si"` en este proyecto devuelve hoy 97 mensajes suyos, y el auditor puede dar la decisión por respaldada. La skill no pide usar `verificar` con el `session_id` y el `uuid` anotados, que es lo que exige «Excepciones a un control de seguridad» de `standards/security.md`. Atenuante: la salida trae sesión y fecha, y la auditoría no autoriza nada. Propuesta: usar `verificar` cuando la nota trae ids; si no los trae, usar `buscar` y dejar ❔ una cita corta que no se pueda atar a un solo mensaje por su fecha y a qué respondía. | Baja | espera al dueño | Pendiente |
+| S5 · `skills/auditar-normas/SKILL.md:39` El comando nuevo pone entre comillas dobles de shell una cita que sale de un PR o de `review.md`, texto que la propia skill trata como dato de terceros. Escenario (plausible; no lo ejecuté): el cuerpo de un PR de un colaborador, editable después del merge, trae como cita del dueño un texto con `$(comando)` o comillas invertidas; si el agente lo copia tal cual en la plantilla, la shell ejecuta ese comando con los permisos del usuario. Atenuante: el agente puede escapar la cita o notar el intento, y los permisos del agente pueden frenar el comando. El mismo patrón ya existía en `/revisar-cambio`; lo nuevo es aplicarlo a todos los PR de un rango. Propuesta: decir que la cita va entre comillas simples y escapada, y que una cita con `$(`, comillas invertidas o `;` no se pasa a la shell: se informa. | Baja | espera al dueño | Pendiente |
+| S6 · `skills/auditar-normas/SKILL.md:51` La regla de no nombrar otros proyectos depende de que sea público el repositorio auditado, no el repositorio donde se crea el issue. Escenario (plausible): se audita un proyecto privado, el paso 4 encuentra la causa en las reglas globales y el issue ofrecido se crea en `pauta-dev`, que es público, con el nombre o las ramas del proyecto privado. Atenuante: los issues se ofrecen, no se crean solos. Propuesta: aplicar la regla también cuando el destino del issue es público. | Info | espera al dueño | Pendiente |
+
+- **Descartados:** otros tipos de merge, límite de 1000, script del repositorio auditado y rutas personales en `review-raw/`. Detalle en `review-raw/4-seguridad.md`.

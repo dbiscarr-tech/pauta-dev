@@ -29,7 +29,7 @@ La skill DEBE (MUST) leer qué pasos exigir de la «Definition of done» vigente
 - **ENTONCES** la auditoría busca su revisión de seguridad
 
 #### Scenario: commit directo a main
-- **CUANDO** el rango tiene un commit hecho directo en `main`
+- **CUANDO** el rango tiene un commit en `main` que no entró por un PR
 - **ENTONCES** el informe lo marca como no cumplido
 
 ### Requirement: Informe sin datos ajenos
