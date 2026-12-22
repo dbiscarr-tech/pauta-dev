@@ -375,7 +375,9 @@ function judge(words) {
   if (found?.decision === "deny") return found;
   if (hidden) return hides("A program that comes out of an expansion");
   if (name === "eval") return hides("eval");
-  if (SHELLS.has(name) && args.some((arg) => /^-[A-Za-z]*c[A-Za-z]*$/.test(arg))) return hides("A shell with -c");
+  // Only the options before the script count: in `sh script.sh -c x` the -c belongs to the script.
+  const shellOptions = args.slice(0, args.findIndex((arg) => !arg.startsWith("-")) < 0 ? args.length : args.findIndex((arg) => !arg.startsWith("-")));
+  if (SHELLS.has(name) && shellOptions.some((arg) => /^-[A-Za-z]*c[A-Za-z]*$/.test(arg))) return hides("A shell with -c");
   if (found) return found;
   return wrappers.includes("xargs") && RUNS_ANYTHING.has(name) ? hides("xargs with a program that takes its arguments from the input") : null;
 }

@@ -295,6 +295,8 @@ const CASES: Record<string, string[]> = {
     "ls | xargs echo",
     "echo a | xargs -n1 echo",
     "bash script.sh",
+    "sh script.sh -c foo",
+    "bash script.sh -lc x",
     "bash -n script.sh",
     "git reset HEAD file",
     "git reset --soft HEAD~1",
