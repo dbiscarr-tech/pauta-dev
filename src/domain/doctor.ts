@@ -1,5 +1,5 @@
 import { ownerOf } from "./installations.ts";
-import type { DestState, Manifest } from "./plan.ts";
+import type { DestState, Manifest, Origin } from "./plan.ts";
 
 export type FileStatus = "up-to-date" | "missing" | "edited" | "outdated";
 
@@ -19,6 +19,9 @@ export interface OwnerReport {
   profile: string;
   /** Set when the section has files but its folder no longer exists: holds the key as written in the manifest file. */
   gone?: string;
+  /** Where the installation came from, and how far the clone has moved since (a count, or "unknown" if the commit is gone). */
+  origin?: Origin;
+  ahead?: number | "unknown";
   files: FileReport[];
   /** Destinations the package would install for this section that the manifest does not list. */
   added: string[];
@@ -34,6 +37,8 @@ export interface DoctorInput {
   desired: ReadonlyMap<string, ReadonlyMap<string, string>>;
   /** Sections (by normalized key) whose folder no longer exists, with the key as written in the manifest file. */
   gone?: ReadonlyMap<string, string>;
+  /** Commits the clone has after the one each section recorded ("unknown" if that commit is gone), by key; absent if nothing to compare. */
+  ahead?: ReadonlyMap<string, number | "unknown">;
 }
 
 export interface Diagnosis {
@@ -66,12 +71,15 @@ export function diagnose(input: DoctorInput): Diagnosis {
     const wanted = input.desired.get(key);
     // A registered file the package no longer installs is reported once, as removed, whether or not it is still on disk.
     const removed = wanted ? Object.keys(section.archivos).filter((dest) => !wanted.has(dest)) : [];
+    const ahead = input.ahead?.get(key);
     return {
       key,
       owner: ownerOf(key),
       directorio: section.directorio,
       version: section.version,
       profile: section.perfil,
+      ...(section.origen ? { origin: section.origen } : {}),
+      ...(ahead !== undefined ? { ahead } : {}),
       files: Object.entries(section.archivos)
         .filter(([dest]) => !removed.includes(dest))
         .map(([dest, sha]) => ({ dest, status: classifyFile(sha, input.states.get(dest), wanted?.get(dest)) })),
@@ -81,7 +89,7 @@ export function diagnose(input: DoctorInput): Diagnosis {
     };
   });
   const needsAttention = owners.some(
-    (owner) => owner.gone !== undefined || owner.added.length > 0 || owner.removed.length > 0 || owner.files.some((file) => file.status !== "up-to-date"),
+    (owner) => owner.gone !== undefined || (typeof owner.ahead === "number" && owner.ahead > 0) || owner.added.length > 0 || owner.removed.length > 0 || owner.files.some((file) => file.status !== "up-to-date"),
   );
   return { installed: true, owners, needsAttention };
 }

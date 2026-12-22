@@ -3,9 +3,10 @@ import { existsSync } from "node:fs";
 import { resolveAgentDir } from "./domain/agent-dir.ts";
 import { buildDesiredFiles, SHARED_OWNER, type DesiredFile } from "./domain/desired.ts";
 import { normalizeManifest, sectionKey } from "./domain/installations.ts";
-import { planSetup, type DestState, type Installation, type Manifest, type Plan } from "./domain/plan.ts";
+import { planSetup, type DestState, type Installation, type Manifest, type Origin, type Plan } from "./domain/plan.ts";
 import type { AgentAdapter, ContentProfile, ResolvedAgent } from "./domain/types.ts";
 import { applyPlan, inspectAll, readManifest, type ApplyResult } from "./infrastructure/filesystem.ts";
+import { readOrigin } from "./infrastructure/origin.ts";
 import { loadAdapters, loadContent, loadProfiles, packageVersion, PACKAGE_ROOT } from "./infrastructure/package.ts";
 
 export const DEFAULT_PROFILE = "personal";
@@ -21,10 +22,12 @@ export interface Catalog {
   version: string;
   adapters: AgentAdapter[];
   profiles: ContentProfile[];
+  /** The git clone the package runs from, when it is one. */
+  origin?: Origin | null;
 }
 
 export function loadCatalog(root = PACKAGE_ROOT): Catalog {
-  return { version: packageVersion(root), adapters: loadAdapters(root), profiles: loadProfiles(root) };
+  return { version: packageVersion(root), adapters: loadAdapters(root), profiles: loadProfiles(root), origin: readOrigin(root) };
 }
 
 /** Every supported agent with its resolved directory and whether that directory already exists. */
@@ -108,6 +111,7 @@ export function prepareSetup(
     manualSteps: desired.manualSteps,
     states,
     previous,
+    origin: catalog.origin,
   });
   return { agents, profile, plan, desired: desired.files, states };
 }
