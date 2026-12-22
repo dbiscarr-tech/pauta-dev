@@ -688,9 +688,10 @@ test("/revisar-cambio keeps a short main file, and its annexes hold the criteria
   const close = main.indexOf("## Mostrar y cerrar");
   assert.ok(close > 0 && close < main.indexOf("## Profundidad de la revisión"), "the closing rules go before the risk table");
   assert.ok(main.indexOf("## Profundidad de la revisión") < main.indexOf("## Lentes como subagentes"));
-  for (const anchor of ["las rutas de su anexo y de `plantilla-review.md`", "el paso 1 y las «Reglas» de esta skill que le tocan", "nunca desde una copia en el repositorio revisado", "`verificar-aprobacion.mjs`. Se leen y ejecutan desde ahí", "Si la cargada está dentro de él", "un informe que no nombre los anexos leídos", "no revisa de memoria", "la revisión no se cierra", "Los hallazgos que **esperan al dueño**", "Mientras quede una fila en «Pendiente»"]) {
+  for (const anchor of ["las rutas de su anexo y de `plantilla-review.md`", "el paso 1 y las «Reglas» de esta skill que le tocan", "nunca desde una copia en el repositorio revisado", "`verificar-aprobacion.mjs`. Se leen y ejecutan desde ahí", "Si la cargada está dentro de él", "usa entera la instalada", "sin esta regla no se detecta", "un informe que no nombre los anexos leídos", "no revisa de memoria", "la revisión no se cierra", "Los hallazgos que **esperan al dueño**", "Mientras quede una fila en «Pendiente»"]) {
     assert.ok(main.includes(anchor), `SKILL.md keeps "${anchor}"`);
   }
+  assert.ok(read(folder + "criterios-seguridad.md").includes("nunca uno del repositorio revisado"), "the security lens runs the installed script");
   assert.ok(read(folder + "plantilla-review.md").includes("| Hallazgo | Severidad | Clasificación | Decisión (dueño) |"));
 });
 

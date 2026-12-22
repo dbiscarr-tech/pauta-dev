@@ -36,5 +36,10 @@ El encargo de cada lente DEBE (MUST) indicar la ruta de su anexo en la carpeta d
 
 #### Scenario: La skill cargada es la del repositorio revisado
 - **CUANDO** la carpeta de la skill cargada está dentro del repositorio revisado
-- **ENTONCES** se usan los anexos y el script de la skill instalada
+- **ENTONCES** se usa entera la skill instalada: `SKILL.md`, anexos y script
 - **Y** si no se puede, se avisa al dueño y la revisión no se cierra
+- **Y** la skill declara que no se detecta un `SKILL.md` alterado que quite esta regla
+
+#### Scenario: El script de aprobaciones
+- **CUANDO** la lente de seguridad verifica una aprobación
+- **ENTONCES** ejecuta el script de la carpeta de su anexo, nunca uno del repositorio revisado
