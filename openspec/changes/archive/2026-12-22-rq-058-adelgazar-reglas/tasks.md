@@ -18,8 +18,8 @@
 
 - [x] 3.1 Tests de la lógica central y del comportamiento clave (2.4 y las anclas) · evidencia: tests de tamaño, anexos y anclas
 - [x] 3.2 `npm run check` verde · evidencia: 348 tests y build
-- [ ] 3.3 `/revisar-cambio`: código y seguridad, con `inventario.md`; hallazgos con la decisión del dueño
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR` heredado; los anexos quedan instalados con sus rutas
-- [ ] 3.5 `openspec validate --all --strict` y change archivado
-- [ ] 3.6 RQ-058 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.3 `/revisar-cambio`: código y seguridad, con `inventario.md`; hallazgos con la decisión del dueño · evidencia: `review.md`: 15 hallazgos, todos resueltos
+- [x] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR` heredado; los anexos quedan instalados con sus rutas · evidencia: `setup` y `doctor` en un home nuevo: al día, con los siete anexos y sus rutas
+- [x] 3.5 `openspec validate --all --strict` y change archivado · evidencia: change archivado en este PR; `openspec validate --all --strict`
+- [x] 3.6 RQ-058 en ✅ en `docs/REQUIREMENTS.md` · evidencia: fila de RQ-058 en ✅
 - [ ] 3.7 PR con `Closes #89` y CI verde; el merge es de Diego
