@@ -1,5 +1,7 @@
 # Tasks
 
+RQ-062 descartado (2026-12-22): las tareas marcadas se hicieron y su código se retiró; las demás no se harán.
+
 ## 1. Hook
 
 - [x] 1.1 Tests en rojo en `src/claude-permissions.test.ts` con cada escenario del delta (los que preguntan, niegan y los que no); los casos actuales no cambian

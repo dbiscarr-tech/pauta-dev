@@ -943,10 +943,3 @@ test("the unattended mode has one name and its approvals are checked (RQ-056)", 
   }
   assert.ok(read("global/METODO.md").includes("`~/.claude/standards/method-unattended.md`"));
 });
-
-test("the variable exception of the hook is declared with its limits (RQ-062)", () => {
-  const security = read("standards/security.md");
-  for (const anchor of ["Excepción (RQ-062", "ruta absoluta literal", "una o dos mayúsculas", "sin `IFS`", "un envoltorio fuera de la lista"]) {
-    assert.ok(security.includes(anchor), `security.md keeps ${anchor}`);
-  }
-});

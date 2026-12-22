@@ -1,8 +1,7 @@
 // PreToolUse hook installed by `ia_dev setup` in Claude Code: applies the pauta-dev permissions policy to
 // each Bash command line. It reads the line much as a shell would, but it is not a shell and not a security
 // boundary: what a script, a shell alias, another interpreter (`python -c`, `node -e`, `ssh host cmd`, `source`), a git
-// alias from ~/.gitconfig or a `$'\x67it'` escape runs is not seen. The one variable it resolves is a program set to a
-// literal path at the start of the line (RQ-062, see resolveLiteral).
+// alias from ~/.gitconfig or a `$'\x67it'` escape runs is not seen.
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -440,42 +439,9 @@ const CHANGE_STEP = [
 ].join("|");
 const WORK_PUSH = new RegExp(`^(?:(?:${CHANGE_STEP})[ \\t]+&&[ \\t]+){0,3}${WORK_BRANCH_PUSH}$`);
 
-// A program held in a variable (`U=/path/ui; $U x`) is judged as if the path were written there (RQ-062). It is a closed
-// form; anything else keeps asking:
-// - the line starts with the assignment (after at most one `cd`, on its own), separated by `;` or a line break: after
-//   `cd x &&` the assignment may not run, and `U=/x && a &` would run it in a subshell;
-// - the name is one or two capital letters (the shells keep no variable of that shape) and appears again only as `$U` or `${U}`;
-// - the value is a literal absolute path that is not a program that runs another one;
-// - every other program of the line is `$U` or one of HARMLESS, none of which can set a variable of the shell.
-// Limits it does not cover: a function or an alias of the profile named like one of HARMLESS, a program that runs another
-// one and is not listed, and what the program itself does.
-const LITERAL_PROGRAM = /^[ \t\n]*(?:cd[ \t]+[\w./~-]+[ \t]*[;\n][ \t\n]*)?([A-Z]{1,2})=(\/[\w./-]*[\w-])[ \t]*[;\n]/;
-const HARMLESS = new Set(["cd", "echo", "cat", "head", "tail", "grep", "sleep", "python3", "jq", "wc", "ls", "true"]);
-// A wrapper written as a path is not unwrapped by program(), so resolving one would lose the question.
-const RUNNERS = new Set([...WRAPPERS, "arch", "caffeinate", "chroot", "doas", "flock", "ionice", "script", "setsid", "taskpolicy", "xcrun"]);
-
-/** The commands with `$NAME` replaced by its path, when the line leaves no doubt about it. */
-function resolveLiteral(line, commands) {
-  const text = line.replace(/\\\n/g, ""); // the shell joins continued lines before anything else
-  const found = LITERAL_PROGRAM.exec(text);
-  if (!found) return commands;
-  const [assignment, name, path] = found;
-  const references = [`$${name}`, `\${${name}}`];
-  // macOS does not tell ENV from env.
-  if (RUNNERS.has(path.slice(path.lastIndexOf("/") + 1).toLowerCase()) || /\bIFS\b/.test(text)) return commands;
-  const rest = text.slice(assignment.length).replace(new RegExp(`\\$(?:${name}(?!\\w)|\\{${name}\\})`, "g"), "");
-  if (new RegExp(`(?<!\\w)${name}(?!\\w)`).test(rest)) return commands;
-  const known = (words) => {
-    const { name: running } = program(words);
-    return running === "" || HARMLESS.has(running) || references.includes(running);
-  };
-  if (!commands.every(known)) return commands;
-  return commands.map((words) => words.map((word) => (references.includes(word) ? path : word)));
-}
-
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {
-  return WORK_PUSH.test(line.trim()) ? null : strictest(resolveLiteral(line, commandsOf(line)).map(judge));
+  return WORK_PUSH.test(line.trim()) ? null : strictest(commandsOf(line).map(judge));
 }
 
 // A failure here (unreadable input included) ends with a non-zero code, and hooks.json blocks on failure.

@@ -30,6 +30,10 @@
 - `/usr/bin/env git push` escrito con la ruta tampoco pregunta (anterior a este cambio; el hook compara el envoltorio por la palabra completa).
 - Más líneas siguen preguntando que con la regla amplia; en los comandos medidos quedan 2 de 678.
 
+## Aprobación
+
+Diego aprobó la propuesta el 2026-12-22: «si» (session_id `be4162dd-9f7f-4a8e-b70d-7db47b20edde`, uuid `a4d181cd-9428-40c9-8ab8-c99cbf2c6a6a`).
+
 Tras la revisión, Diego eligió la forma cerrada el 2026-12-22: «aplica a», a «¿Aplico la opción A para corregir S1 a S4 y la paso de nuevo por revisión de seguridad?» (session_id `be4162dd-9f7f-4a8e-b70d-7db47b20edde`, uuid `84140bee-e292-4853-862e-198fa12a3d94`).
 
 ## Arquitectura

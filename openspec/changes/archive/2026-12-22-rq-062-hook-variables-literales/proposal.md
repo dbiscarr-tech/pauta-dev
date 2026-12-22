@@ -1,5 +1,7 @@
 # Proposal
 
+**Descartado** (Diego, 2026-12-22): el código se retiró y las specs vivas no cambian. Ver `review.md`.
+
 Tipo: metodología o contenido
 
 ## Why
@@ -12,7 +14,7 @@ RQ-062 (#104). El hook pregunta «A program that comes out of an expansion» cad
 - Ante cualquier duda (otro tipo de valor, otra mención del nombre, asignación que no está al inicio, `source`, `.` o `IFS`) sigue preguntando como hoy.
 - `standards/security.md` declara la excepción y lo que no cubre.
 
-Decisión de Diego (2026-12-22): crear el requerimiento y preparar esta propuesta. El alcance de la regla espera su aprobación.
+Decisión de Diego (2026-12-22): crear el requerimiento y preparar esta propuesta. La aprobación está en `design.md`.
 
 Fuera de alcance: `"$@"` dentro de una función, rutas relativas o sin ruta (`G=git`), variables heredadas de otra llamada y expansiones como argumento (ya no preguntan).
 
