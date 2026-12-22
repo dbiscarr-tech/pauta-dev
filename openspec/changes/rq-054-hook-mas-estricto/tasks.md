@@ -1,0 +1,24 @@
+# Tasks
+
+## 0. Antes de empezar
+
+- [ ] 0.1 RQ-053 (#91) fusionado y `main` traído a esta rama; si no, no se aplican las tareas 1.x (ambos cambios editan `guard.mjs`)
+
+## 1. Hook
+
+- [ ] 1.1 Tests en rojo en `src/claude-permissions.test.ts`: cada forma de los dos requisitos nuevos pregunta (`$(echo git) push`, `G=git; $G push`, `eval`, `xargs git`, `bash -c`, `git -c alias.p=push`, `git reset --hard`, `git clean -fdx`, `git branch -D`, `npm publish`), y siguen sin preguntar `echo $HOME`, `echo "eval x"`, `ls | xargs echo`, `bash script.sh`, `git reset HEAD f`, `git clean -n`, `git branch -d` y `git branch`; los casos de «deny» y de WORK_PUSH no cambian
+- [ ] 1.2 `judge` y `judgeGit` de `guard.mjs` según las decisiones 2 a 6; los tests de 1.1 en verde y los existentes intactos (hay casos de «none» con `git -c user.name=x`)
+
+## 2. Reglas
+
+- [ ] 2.1 `standards/security.md` («Agentes de código»): modo de permisos admitido, el límite del hook y la corrección de la frase de la excepción de push; también la cabecera de `guard.mjs`; anclas en `src/content.test.ts`; el tamaño de las reglas cargadas no crece (`METODO.md` no se toca)
+
+## 3. Cierre
+
+- [ ] 3.1 Tests de la lógica central y del comportamiento clave
+- [ ] 3.2 `npm run check` en verde
+- [ ] 3.3 `/revisar-cambio` (código y seguridad, porque cambia permisos de agentes) en contexto limpio
+- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable con `env -i`, y el hook instalado se prueba con una línea que debe preguntar y una que no
+- [ ] 3.5 `openspec validate --strict` y archivar el change
+- [ ] 3.6 RQ-054 en ✅ en `docs/REQUIREMENTS.md`
+- [ ] 3.7 PR con `Closes #85` y CI en verde
