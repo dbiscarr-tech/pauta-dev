@@ -40,4 +40,4 @@ Aprobación: «activa el modo sin pausas», 2026-12-22 · **sin verificar**: el 
 ## Decisiones del agente
 
 - Tope del archivo principal en 14 KB; queda a la vista en la propuesta, que Diego aprobó («si», 2026-12-22).
-- El archivo quedó en 14 265 bytes: 71 bajo el tope.
+- El archivo quedó en 14 329 bytes tras las correcciones de la revisión: 7 bajo el tope.
