@@ -76,6 +76,7 @@ Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/
 ### Controles de seguridad parciales
 - Estándar: criterio propio de pauta-dev (sin norma externa) · Estado: adoptado (2026-12-19)
 - Cuándo se exige: todo control de seguridad que se declare parcial o cubra solo algunas formas
+- Informe crudo de la revisión (RQ-057): la sesión guarda lo que devolvió cada revisor en `review-raw/` y un test lo compara con `review.md` (severidad, clasificación, filas que faltan o sobran, cabeza del rango, secciones y formato de las filas). Cubre una sección bien formada con su informe. No cubre: un informe crudo reescrito junto con `review.md` ni que sea idéntico a lo que devolvió el subagente (la sesión lo copia); el orden de los commits (nada comprueba que el informe se commiteó antes); la base del rango, que solo se compara con `git merge-base main HEAD` en el change en curso y fuera de CI; que «Independiente: no» sea cierto (lo declara la sesión; el test solo exige que entonces no haya informe); y un change archivado cuyo nombre no lleve el número del requerimiento (`-rq-NNN-`) o lo falsee: el test exige informes desde RQ-057 y `review.md` a todo archivado que los necesite
 - Descartado: documentar solo lo que se cubre (los límites quedan sin ver)
 - Implementación: el control enumera lo que no cubre junto a su documentación; no promete formas que no cubre
 - Verificación: cada forma que dice cubrir tiene un test, y la revisión de seguridad de `/revisar-cambio` contrasta la documentación con esos tests
