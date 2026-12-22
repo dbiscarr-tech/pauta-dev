@@ -17,6 +17,10 @@ La skill DEBE (MUST) comprobar solo estas tres cosas: pasos declarados contra la
 - **CUANDO** una fila está ✅ y su issue sigue abierto
 - **ENTONCES** el informe lo lista con su enlace
 
+#### Scenario: CI sin un paso exigido
+- **CUANDO** el CI está en verde pero no corrió un paso que las reglas exigen
+- **ENTONCES** el informe lo marca como no cumplido
+
 #### Scenario: un paso en un proyecto y no en otro
 - **CUANDO** el agente hace un paso en un proyecto y lo omite en otro del mismo período
 - **ENTONCES** el informe nombra la diferencia
@@ -45,6 +49,10 @@ La skill NO DEBE (MUST NOT) pasar a la shell una cita tomada de un PR o de un ar
 #### Scenario: cita con sustitución de comandos
 - **CUANDO** la cita trae `$(`, comillas invertidas, `'` o `;`
 - **ENTONCES** no se ejecuta ningún comando con ella y el informe la señala
+
+#### Scenario: rama con sustitución de comandos
+- **CUANDO** el nombre de la rama de un PR trae algo que la shell ejecutaría
+- **ENTONCES** no se pasa a ningún comando y el informe la señala
 
 #### Scenario: cita corta sin identificadores
 - **CUANDO** una nota dice «si», sin sesión ni mensaje, y no se puede atar a un solo mensaje

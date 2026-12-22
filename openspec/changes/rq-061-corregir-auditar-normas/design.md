@@ -41,3 +41,4 @@ Mensajes de Diego del 2026-12-22, sesión `9b1078fe-287a-422b-aebd-33e6e9816901`
 - La propuesta reducida: «si», mensaje `df2ac02a-c4e4-4511-bcf0-2769531ff5b7`.
 - Las recomendaciones para C3, S1, S2 y S3: «si», mensaje `c8f5b006-e72a-41e5-a033-342cd33cd723`.
 - Las recomendaciones para S4, S5, S6 y C10: «si», mensaje `bef2a07a-8f7e-485f-b71f-da83fa456981`.
+- Las recomendaciones para S7, S8 y S9, sin otra ronda de revisión: «si», mensaje `ec5f3cd4-a249-4e4b-8701-8d64aa4cfb3d`.
