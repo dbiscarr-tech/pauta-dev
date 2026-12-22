@@ -1,0 +1,4 @@
+# Install scripts of third-party packages do not run (RQ-053).
+# A package that needs its script is listed here and built with `npm rebuild <package>`.
+# Packages allowed to run install scripts: none
+ignore-scripts=true

@@ -791,3 +791,30 @@ test("METODO.md and the catalog carry the routine-questions rule", () => {
     assert.ok(delivery.includes(anchor), `delivery.md keeps "${anchor}"`);
   }
 });
+
+test("projects install packages without running their install scripts (RQ-053)", () => {
+  assert.match(read(".npmrc"), /^ignore-scripts=true$/m);
+  assert.match(read("skills/nuevo-proyecto/plantillas/npmrc"), /^ignore-scripts=true$/m);
+  const skill = read("skills/nuevo-proyecto/SKILL.md");
+  assert.ok(skill.includes("`plantillas/npmrc` → `.npmrc`"));
+  assert.ok(read("skills/nuevo-proyecto/plantillas/npmrc").includes("npm rebuild"), "the template lists the packages that may run scripts");
+});
+
+test("a new package is checked before it is added (RQ-053)", () => {
+  const delivery = read("standards/delivery.md");
+  for (const anchor of ["existe en el registro", "publicador", "antigüedad", "descargas semanales", "ignore-scripts=true"]) {
+    assert.ok(delivery.includes(anchor), `delivery.md keeps "${anchor}"`);
+  }
+  const security = read("standards/security.md");
+  assert.ok(security.includes("`npm update`") && security.includes("pregunta"), "security.md names what the hook does not cover");
+  assert.ok(read("agentes/claude-code/permisos/hooks/guard.mjs").includes("npm update"), "the hook header names the limit");
+});
+
+test("the limits of the package controls are declared (RQ-053)", () => {
+  const security = read("standards/security.md");
+  for (const anchor of ["yarn berry", "`enableScripts`", "`cd` anterior", "`--ignore-scripts=false`", "`dlx`"]) {
+    assert.ok(security.includes(anchor), `security.md keeps ${anchor}`);
+  }
+  assert.ok(read("standards/delivery.md").includes("comentario del `.npmrc`"));
+  assert.ok(!read("standards/delivery.md").includes("se lista en el `AGENTS.md` y se construye con `npm rebuild`"));
+});

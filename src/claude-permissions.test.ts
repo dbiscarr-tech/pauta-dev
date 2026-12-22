@@ -1,7 +1,9 @@
 // RQ-029: runs the hook that `ia_dev setup` installs in Claude Code, as Claude Code does (JSON on stdin).
 import { strict as assert } from "node:assert";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -10,8 +12,8 @@ const guard = fileURLToPath(new URL("hooks/guard.mjs", plugin));
 
 const run = (input: string) => spawnSync(process.execPath, [guard], { input, encoding: "utf8" });
 
-function decision(command: string): string {
-  const result = run(JSON.stringify({ tool_name: "Bash", tool_input: { command } }));
+function decision(command: string, cwd?: string): string {
+  const result = run(JSON.stringify({ tool_name: "Bash", tool_input: { command }, ...(cwd ? { cwd } : {}) }));
   assert.equal(result.status, 0, result.stderr);
   if (result.stdout === "") return "none";
   const output = JSON.parse(result.stdout) as { hookSpecificOutput: { permissionDecision: string } };
@@ -52,6 +54,78 @@ const CASES: Record<string, string[]> = {
     "cd /tmp/x && rm x && git push origin feat/x",
     "cd /tmp/x && git push origin feat/x &",
     "git push origin feat/x && git add -A",
+    "npm install zod",
+    "npm i zod",
+    "npm add zod",
+    "npm install --save-dev zod",
+    "npm i -D zod typescript",
+    "npm install -g cowsay",
+    "npm install zod@latest",
+    "npm install ./otro-paquete",
+    "npm --prefix web install zod",
+    "npm install --workspace web zod",
+    "pnpm add zod",
+    "pnpm install zod",
+    "pnpm add -D zod",
+    "pnpm add -w zod",
+    "pnpm -w add zod",
+    "yarn add zod",
+    "yarn add -D zod",
+    "bun add zod",
+    "cd web && npm install zod",
+    "sudo npm install -g zod",
+    "env X=1 npm install zod",
+    "echo \"$(npm install zod)\"",
+    "npm install zod && npm test",
+    "npx cowsay hola",
+    "npx --yes cowsay hola",
+    "npx -y create-next-app",
+    "pnpm dlx cowsay hola",
+    "yarn dlx cowsay hola",
+    "npm exec cowsay",
+    "npm x -- cowsay",
+    "bunx cowsay",
+    "npm --tag latest install evil-pkg",
+    "npm --omit dev i evil-pkg",
+    "npm --foo bar install evil-pkg",
+    "yarn --mutex network add evil-pkg",
+    "pnpm --reporter silent add evil-pkg",
+    "pnpm --filter web add evil-pkg",
+    "yarn workspace web add evil-pkg",
+    "yarn workspaces foreach add evil-pkg",
+    "npx --tag tsc evil-pkg",
+    "npx --foo tsc evil-pkg",
+    "pnpm dlx tsc",
+    "yarn dlx eslint",
+    "npm init vite",
+    "npm create vite",
+    "npm innit vite",
+    "pnpm create vite",
+    "yarn create vite",
+    "bun create vite",
+    "bun a evil-pkg",
+    "npm instal evil-pkg",
+    "npm insta evil-pkg",
+    "npm isnt evil-pkg",
+    "npm isnta evil-pkg",
+    "npm isntal evil-pkg",
+    "npm link evil-pkg",
+    "cd /tmp && npx --prefix /tmp tsc",
+    "npx --prefix /tmp tsc",
+    "npm exec --prefix /tmp tsc",
+    "corepack pnpm add evil",
+    "corepack yarn add evil",
+    "npm ci --ignore-scripts=false",
+    "npm i --ignore-scripts=false",
+    "npm ci --no-ignore-scripts",
+    "npm_config_ignore_scripts=false npm ci",
+    "npm config set ignore-scripts false",
+    "pnpm install --ignore-scripts=false",
+    "npx -p typescript tsc",
+    "npx --package=typescript tsc",
+    "npx -c \"cowsay hola\"",
+    "yarn global add zod",
+    "npx ../x/.bin/tsc",
     "git push origin feat/x | tail -1",
     "git push origin feat/x\ngit status",
     "git push origin feat/x > log",
@@ -171,6 +245,35 @@ const CASES: Record<string, string[]> = {
     "git push -v --verbose --quiet origin feat/x",
     "git -C ../otro push -q origin feat/x 2>&1",
     "git push origin feat/x\n",
+    "npm init",
+    "npm init -y",
+    "npm link",
+    "npm --omit dev ci",
+    "npm install --omit dev",
+    "npm install --omit=dev",
+    "npm install --include dev --tag next",
+    "pnpm install --reporter append-only",
+    "pnpm install --filter web",
+    "npm ci --ignore-scripts",
+    "npm ci --ignore-scripts=true",
+    "npm_config_ignore_scripts=true npm ci",
+    "corepack enable",
+    "corepack prepare pnpm@latest --activate",
+    "npm test -- --grep slow",
+    "npm run build -- --watch",
+    "npm ci",
+    "npm install",
+    "npm install --no-audit",
+    "npm i",
+    "yarn install",
+    "yarn",
+    "pnpm install",
+    "npm run check",
+    "npm test",
+    "npm view zod name version",
+    "npm ls",
+    "npm audit --omit=dev",
+    "npm pack --dry-run",
     "git commit -m \"x\" && git push origin feat/x",
     "git add -A && git commit -qm \"feat(RQ-052): x\" && git push origin feat/RQ-052-x",
     "git add -A && git commit -q -m 'fix: y' && git push -u origin fix/y 2>&1",
@@ -231,4 +334,21 @@ test("the plugin runs that script on Bash and blocks when it fails", () => {
   assert.equal(entry?.hooks[0]?.command, "node");
   assert.deepEqual(entry?.hooks[0]?.args, ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.mjs"]);
   assert.equal(entry?.hooks[0]?.onFailure, "block");
+});
+
+test("the hook asks before running a package that is not installed, and not for what node_modules/.bin has", () => {
+  const dir = mkdtempSync(join(tmpdir(), "guard-npx-"));
+  try {
+    mkdirSync(join(dir, "node_modules", ".bin"), { recursive: true });
+    writeFileSync(join(dir, "node_modules", ".bin", "tsc"), "");
+    for (const command of ["npx tsc", "npx tsc --noEmit", "npx --no-install tsc", "npm exec tsc", "npm exec -- tsc"]) {
+      assert.equal(decision(command, dir), "none", command);
+    }
+    for (const command of ["pnpm dlx tsc", "yarn dlx tsc", "npx --prefix . tsc", "npx eslint .", "npx tsc2", "npx ../tsc", "npx @scope/tsc", "npx tsc@next", "npx"]) {
+      assert.equal(decision(command, dir), command === "npx" ? "none" : "ask", command);
+    }
+    assert.equal(decision("npx tsc"), "ask", "without a cwd it cannot tell, so it asks");
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
 });
