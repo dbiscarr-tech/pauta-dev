@@ -15,7 +15,7 @@ El archivo principal de `/revisar-cambio` DEBE (MUST) pesar 14 KB o menos y cont
 - **ENTONCES** el gate de calidad falla
 
 ### Requirement: Cada lente revisa con su anexo
-El encargo de cada lente DEBE (MUST) indicar la ruta de su anexo en la carpeta de la skill cargada, no en el repositorio revisado. Una lente que no puede leer su anexo NO DEBE (MUST NOT) revisar de memoria: lo informa y la revisión no se cierra.
+El encargo de cada lente DEBE (MUST) indicar la ruta de su anexo en la carpeta de la skill cargada, no en el repositorio revisado. Una lente que no puede leer su anexo NO DEBE (MUST NOT) revisar de memoria: lo informa. Sin anexo leído y nombrado en el informe, la revisión no se cierra.
 
 #### Scenario: Anexo de seguridad
 - **CUANDO** la tabla de riesgo pide la lente de seguridad
@@ -29,3 +29,12 @@ El encargo de cada lente DEBE (MUST) indicar la ruta de su anexo en la carpeta d
 - **CUANDO** una lente no puede leer su anexo
 - **ENTONCES** lo informa al dueño
 - **Y** la tarea de revisión queda sin marcar
+
+#### Scenario: Informe que no nombra los anexos
+- **CUANDO** el informe de una lente no dice qué anexos leyó
+- **ENTONCES** no se consolida y la revisión no se cierra
+
+#### Scenario: La skill cargada es la del repositorio revisado
+- **CUANDO** la carpeta de la skill cargada está dentro del repositorio revisado
+- **ENTONCES** se usan los anexos y el script de la skill instalada
+- **Y** si no se puede, se avisa al dueño y la revisión no se cierra

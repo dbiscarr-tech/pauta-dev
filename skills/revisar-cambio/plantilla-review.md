@@ -14,6 +14,7 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 - **Modo sin pausas:** activado por el dueño (solo si lo está).
 - **Implementó:** <agente> (modelo `<modelo>`), según los `Co-Authored-By` de los commits del rango; en modo orquestador, según el modelo que la sesión anotó en la evidencia de cada tarea de `tasks.md` (los commits llevan el de la sesión); «sin dato» si no lo dicen.
 - **Alcance:** qué archivos y qué preguntas se revisaron.
+- **Anexos leídos:** los que nombró la lente (lo declara ella; no es prueba).
 - **Resultado:** <n> hallazgos (<altos/medios/bajos/informativos>), o «sin hallazgos» con lo que se comprobó.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
