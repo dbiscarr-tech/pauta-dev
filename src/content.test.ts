@@ -818,3 +818,20 @@ test("the limits of the package controls are declared (RQ-053)", () => {
   assert.ok(read("standards/delivery.md").includes("comentario del `.npmrc`"));
   assert.ok(!read("standards/delivery.md").includes("se lista en el `AGENTS.md` y se construye con `npm rebuild`"));
 });
+
+test("the permission mode and the limits of the hook are declared (RQ-054)", () => {
+  const security = read("standards/security.md");
+  for (const anchor of ["nunca en `bypassPermissions`", "clasificador de Claude Code", "`git reset --hard`", "`npm publish`", "`setup` no modifica esa configuración", "token de `gh` de grano fino", "la decide el modo de permisos"]) {
+    assert.ok(security.includes(anchor), `security.md keeps ${anchor}`);
+  }
+  assert.ok(!security.includes("el hook aprueba una línea literal"), "the hook gives no opinion, it does not approve");
+});
+
+test("the new limits of the hook are declared (RQ-054)", () => {
+  const security = read("standards/security.md");
+  for (const anchor of ["`python3 -c`", "`~/.gitconfig`", "`GIT_CONFIG_*`", "un `deny` anterior sigue ganando", "`$'\\x67it'`"]) {
+    assert.ok(security.includes(anchor), `security.md keeps ${anchor}`);
+  }
+  const header = read("agentes/claude-code/permisos/hooks/guard.mjs").split("\n").slice(0, 6).join("\n");
+  assert.ok(header.includes("another interpreter") && header.includes("alias from ~/.gitconfig"), "the hook header names the limits");
+});
