@@ -5,7 +5,7 @@
 - [x] 1.1 Tests en rojo en `src/claude-permissions.test.ts` con cada escenario del delta (los que preguntan, niegan y los que no); los casos actuales no cambian
   - Evidencia: los casos nuevos fallaron antes del cambio (`none` y `deny` daban `ask`; 2 tests en rojo); los casos anteriores no cambiaron
 - [x] 1.2 Resolución en `guard.mjs` según las decisiones 1 y 2, con la cabecera del archivo al día; 1.1 en verde
-  - Evidencia: `resolveLiteral` en `guard.mjs`; `node --test src/claude-permissions.test.ts` en verde. Al repetir contra el hook los 667 comandos de glpi queda 1 pregunta por expansión
+  - Evidencia: `resolveLiteral` en `guard.mjs`; `node --test src/claude-permissions.test.ts` en verde. Con la forma cerrada (31c6cfc), al repetir contra el hook los 678 comandos de glpi quedan 2 preguntas por expansión
 
 ## 2. Reglas
 

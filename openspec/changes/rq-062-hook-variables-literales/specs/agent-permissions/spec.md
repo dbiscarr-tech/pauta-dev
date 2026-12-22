@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Programa en una variable con ruta literal en Claude Code
-En Claude Code, el hook DEBE (MUST) juzgar `$NOMBRE` como su ruta escrita solo si la línea empieza asignando a un nombre de una o dos mayúsculas una ruta absoluta literal que no ejecute otro programa, el nombre solo vuelve como expansión y todo otro programa es de una lista que no cambia variables. Si no, DEBE (MUST) seguir preguntando. Es la única excepción a preguntar por un programa que sale de una expansión.
+En Claude Code, el hook DEBE (MUST) juzgar `$NOMBRE` como su ruta escrita solo si la línea empieza (tras un `cd` a lo sumo) asignando a un nombre de una o dos mayúsculas una ruta absoluta literal que no ejecute otro programa, el nombre solo vuelve como expansión y todo otro programa es de una lista que no cambia variables. Si no, DEBE (MUST) seguir preguntando. Es la única excepción a preguntar por un programa que sale de una expansión.
 
 #### Scenario: Ruta literal
 - **CUANDO** el agente intenta ejecutar `U=/tmp/x/ui; $U 8773 a; ${U} 8773 b | grep x`
