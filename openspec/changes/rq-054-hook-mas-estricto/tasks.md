@@ -14,12 +14,15 @@
 
 ## 2. Reglas
 
-- [ ] 2.1 `standards/security.md` («Agentes de código»): modo de permisos admitido, el límite del hook y la corrección de la frase de la excepción de push; también la cabecera de `guard.mjs`; anclas en `src/content.test.ts`; el tamaño de las reglas cargadas no crece (`METODO.md` no se toca)
+- [x] 2.1 `standards/security.md` («Agentes de código»): modo de permisos admitido, el límite del hook y la corrección de la frase de la excepción de push; también la cabecera de `guard.mjs`; anclas en `src/content.test.ts`; el tamaño de las reglas cargadas no crece (`METODO.md` no se toca)
+  - Evidencia: viñeta «Modo de permisos» en «Agentes de código» de `standards/security.md` y la frase de RQ-052 corregida («no pregunta… la decide el modo de permisos»), también en la cabecera de `guard.mjs`; test «the permission mode and the limits of the hook are declared» en verde; `METODO.md` sin tocar (25 566 bytes)
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests de la lógica central y del comportamiento clave
-- [ ] 3.2 `npm run check` en verde
+- [x] 3.1 Tests de la lógica central y del comportamiento clave
+  - Evidencia: cada escenario del delta tiene su caso: 29 «ask» y 21 «none» nuevos en `claude-permissions.test.ts` y el ancla de `content.test.ts`
+- [x] 3.2 `npm run check` en verde
+  - Evidencia: `npm run check` en verde: lint, typecheck, test (291 de 291) y build
 - [ ] 3.3 `/revisar-cambio` (código y seguridad, porque cambia permisos de agentes) en contexto limpio
 - [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable con `env -i`, y el hook instalado se prueba con una línea que debe preguntar y una que no
 - [ ] 3.5 `openspec validate --strict` y archivar el change

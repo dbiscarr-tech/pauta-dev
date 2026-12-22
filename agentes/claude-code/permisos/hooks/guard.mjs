@@ -394,7 +394,7 @@ function judgeProgram(name, args, words) {
   return null;
 }
 
-// The only push that does not ask: the whole line, written literally, sending work branches to origin under
+// The only push the hook does not ask about (it gives no opinion, so the permission mode decides): the whole line, written literally, sending work branches to origin under
 // their own name, optionally after up to three literal steps joined with `&&`: `cd <path>`, `git add <paths>` and
 // `git commit -m <simple message>` (RQ-052). It is matched against the text and not the parsed commands, so nothing
 // can be added to it, expanded in it or chained around it: the push is always the last step.

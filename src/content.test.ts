@@ -818,3 +818,11 @@ test("the limits of the package controls are declared (RQ-053)", () => {
   assert.ok(read("standards/delivery.md").includes("comentario del `.npmrc`"));
   assert.ok(!read("standards/delivery.md").includes("se lista en el `AGENTS.md` y se construye con `npm rebuild`"));
 });
+
+test("the permission mode and the limits of the hook are declared (RQ-054)", () => {
+  const security = read("standards/security.md");
+  for (const anchor of ["nunca en `bypassPermissions`", "clasificador de Claude Code", "`git reset --hard`", "`npm publish`", "`setup` no modifica esa configuración", "token de `gh` de grano fino", "la decide el modo de permisos"]) {
+    assert.ok(security.includes(anchor), `security.md keeps ${anchor}`);
+  }
+  assert.ok(!security.includes("el hook aprueba una línea literal"), "the hook gives no opinion, it does not approve");
+});
