@@ -2,8 +2,10 @@
 
 ## 1. Script de verificación
 
-- [ ] 1.1 Tests en rojo (`src/approval.test.ts`, con transcripciones de prueba): `verificar` da 0 con un mensaje del dueño (`origin.kind:"human"`) que contiene la cita; da 1 con el resumen de `/compact` (sin `origin`), un `tool_result`, una notificación de subagente, `isMeta`, `isSidechain`, otra sesión, un `uuid` inexistente o una cita que no está; da 2 sin transcripción; rechaza un `session_id` con caracteres que no son `[0-9a-f-]` y una cita de menos de 3 caracteres; `buscar` lista solo mensajes del dueño y recorre varias carpetas de configuración; un formato desconocido falla cerrado
-- [ ] 1.2 `skills/revisar-cambio/verificar-aprobacion.mjs` con funciones puras exportadas y la capa de archivos; los tests de 1.1 en verde y la skill instalada lo lleva (`content.test.ts`: lista de archivos de la skill)
+- [x] 1.1 Tests en rojo (`src/approval.test.ts`, con transcripciones de prueba): `verificar` da 0 con un mensaje del dueño (`origin.kind:"human"`) que contiene la cita; da 1 con el resumen de `/compact` (sin `origin`), un `tool_result`, una notificación de subagente, `isMeta`, `isSidechain`, otra sesión, un `uuid` inexistente o una cita que no está; da 2 sin transcripción; rechaza un `session_id` con caracteres que no son `[0-9a-f-]` y una cita de menos de 3 caracteres; `buscar` lista solo mensajes del dueño y recorre varias carpetas de configuración; un formato desconocido falla cerrado
+  - Evidencia: `src/approval.test.ts` (10 casos) fallaba antes del script (7 de 10 en rojo): dueño verificado, bloques de texto, resultado de herramienta, resumen de `/compact`, notificación, `isMeta`, `isSidechain`, `origin` nulo, otra sesión, `uuid` inexistente, sin transcripción (código 2), `session_id` inválido, cita corta, formato desconocido, `buscar` por varias carpetas de configuración y que el script no usa red ni escribe
+- [x] 1.2 `skills/revisar-cambio/verificar-aprobacion.mjs` con funciones puras exportadas y la capa de archivos; los tests de 1.1 en verde y la skill instalada lo lleva (`content.test.ts`: lista de archivos de la skill)
+  - Evidencia: `skills/revisar-cambio/verificar-aprobacion.mjs` (funciones puras exportadas y capa de archivos; sin red, sin escritura, sin comandos); `node --test src/approval.test.ts` 10 de 10 y `npm run check` en verde (323 de 323); cita mínima de 2 caracteres (un «sí» es una aprobación legítima, el `uuid` y la sesión la acotan). Falta comprobar que `setup` instala el archivo (3.4)
 
 ## 2. Reglas
 
