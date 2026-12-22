@@ -1,12 +1,18 @@
 // RQ-057: the consolidated review.md must say what each reviewer said (review-raw/<n>-<lens>.md).
 import { strict as assert } from "node:assert";
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const FIRST_ARCHIVED_WITH_RAW = "2026-12-21-rq-057";
+// Changes archived up to RQ-056 have no raw reports; any other archived change (RQ-057 on, or without an RQ number) needs them.
+const LAST_RQ_WITHOUT_RAW = 56;
+const needsRaw = (archivedName: string) => {
+  const rq = /-rq-(\d+)-/.exec(archivedName);
+  return !rq || Number(rq[1]) > LAST_RQ_WITHOUT_RAW;
+};
 
 interface Row { id: string; severity: string; classification: string; text: string }
 interface Section { n: string; lens: "codigo" | "seguridad"; independent: boolean; head: string | null; rows: Row[] }
@@ -165,13 +171,33 @@ test("every review.md that needs raw reports matches them", () => {
   const dirs: string[] = [];
   for (const name of readdirSync(base)) if (name !== "archive") dirs.push(join(base, name));
   const archive = join(base, "archive");
-  if (existsSync(archive)) for (const name of readdirSync(archive)) if (name >= FIRST_ARCHIVED_WITH_RAW) dirs.push(join(archive, name));
+  if (existsSync(archive)) for (const name of readdirSync(archive)) if (needsRaw(name)) dirs.push(join(archive, name));
   for (const dir of dirs) {
     const file = join(dir, "review.md");
-    if (!existsSync(file)) continue;
+    if (!existsSync(file)) { assert.ok(!dir.includes(`${join("changes", "archive")}`), `${dir}: un change archivado necesita review.md`); continue; }
     const raws: Record<string, string> = {};
     const rawDir = join(dir, "review-raw");
     if (existsSync(rawDir)) for (const f of readdirSync(rawDir)) raws[f.replace(/\.md$/, "")] = readFileSync(join(rawDir, f), "utf8");
     assert.deepEqual(compare(readFileSync(file, "utf8"), raws), [], dir);
+  }
+});
+
+/** The merge base with main, or null where it cannot be known (no main, CI merge commit). */
+function mergeBase(): string | null {
+  if (process.env.CI) return null;
+  try { return execFileSync("git", ["merge-base", "main", "HEAD"], { cwd: root, encoding: "utf8" }).trim(); } catch { return null; }
+}
+
+test("the range of a change in progress starts at the merge base with main", () => {
+  const base = mergeBase();
+  if (!base) return;
+  const changes = join(root, "openspec", "changes");
+  for (const name of readdirSync(changes)) {
+    const rawDir = join(changes, name, "review-raw");
+    if (name === "archive" || !existsSync(rawDir)) continue;
+    for (const f of readdirSync(rawDir)) {
+      const range = /^Rango:\s*([0-9a-f]{7,40})\./m.exec(readFileSync(join(rawDir, f), "utf8"));
+      assert.ok(range && sameCommit(range[1]!, base), `${name}/${f}: la base del rango no es el merge-base con main (${base.slice(0, 7)})`);
+    }
   }
 });

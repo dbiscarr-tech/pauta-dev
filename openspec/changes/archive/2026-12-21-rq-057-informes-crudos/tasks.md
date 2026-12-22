@@ -20,7 +20,10 @@
   - Evidencia: los 12 casos de `src/review-raw.test.ts` cubren cada escenario de la spec (consolidación fiel, severidad cambiada, fila quitada, duplicado válido e inválido) más los huecos de la revisión
 - [x] 3.2 `npm run check` en verde
   - Evidencia: `npm run check` en verde (346 de 346)
-- [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio, con sus informes crudos en `review-raw/`
-- [ ] 3.4 `openspec validate --strict` y archivar el change
-- [ ] 3.5 RQ-057 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio, con sus informes crudos en `review-raw/`
+  - Evidencia: `review.md` y `review-raw/` (1-codigo y 2-seguridad): código (Sonnet) y seguridad (Opus) en contexto limpio e independientes; 6 hallazgos de código delegados y corregidos y 8 de seguridad corregidos con la decisión de Diego (2026-12-21, «de acuerdo»); este change no anota aprobaciones, así que no se corrió `verificar-aprobacion.mjs`
+- [x] 3.4 `openspec validate --strict` y archivar el change
+  - Evidencia: `openspec validate --all --strict` válido; archivado como `2026-12-21-rq-057-informes-crudos`
+- [x] 3.5 RQ-057 en ✅ en `docs/REQUIREMENTS.md`
+  - Evidencia: fila RQ-057 en ✅
 - [ ] 3.6 PR con `Closes #88` y CI en verde
