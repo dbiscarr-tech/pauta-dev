@@ -87,7 +87,7 @@ Qué tocar según lo que quieras cambiar:
 /opsx:apply                                        # implementa tarea por tarea
 /revisar-cambio                                    # revisión y review.md
 /recorrido-arquitectura "Completar una iniciativa" # analiza un caso de uso
-/auditar-normas                                    # audita el cumplimiento
+/auditar-normas                                    # comprueba lo declarado, el seguimiento y la coherencia
 /documentar-entrega                                # documentación de traspaso
 ```
 

@@ -33,3 +33,7 @@ No toca el instalador ni su dominio: contenido de una skill y sus tests.
 
 - [Una carpeta usada sin `setup` ni `CLAUDE_CONFIG_DIR` no se ve] → la salida dice qué leyó.
 - [Leer varias carpetas cruza el trabajo de distintas cuentas en un informe del proyecto] → solo las sesiones de la carpeta de ese proyecto, y el informe no se commitea solo.
+
+## Aprobación
+
+Diego aprobó la propuesta reducida el 2026-12-22 («si»).

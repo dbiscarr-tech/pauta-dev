@@ -14,7 +14,7 @@ Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad est�
 - Cuándo se exige: siempre
 - Descartado: —
 - Implementación: ya en las apps (semver en `package.json`, `npm run release`)
-- Verificación: `auditar-normas` revisa el formato de los commits
+- Verificación: sin verificación automática
 
 ### Cambios publicados
 - Estándar: notas de GitHub Release generadas desde los PR · Estado: adoptado (2026-09-29)
@@ -35,7 +35,7 @@ Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad est�
 - Cuándo se exige: cuando hay una desviación
 - Descartado: un registro de cada decisión (ADR por archivo); lo decidido que sigue el catálogo no se repite
 - Implementación: una entrada por desviación, con fecha, motivo y hasta cuándo
-- Verificación: `auditar-normas` cruza las excepciones del proyecto con este catálogo
+- Verificación: sin verificación automática
 
 ### Feature flags
 - Estándar: OpenFeature · Estado: descartado por ahora (2026-09-29)
@@ -70,4 +70,4 @@ Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad est�
 - Cuándo se exige: todo proyecto con `package.json` y CI
 - Descartado: fallar también por las dependencias transitivas (no se pueden cambiar sin esperar al paquete que las trae, y bloquearían todos los PR); ignorar los avisos del log de `npm ci`
 - Implementación: `scripts/check-deprecations.mjs` (plantilla de `nuevo-proyecto`, sin dependencias). En CI, `npm ci 2>&1 | tee npm-ci.log` y `node scripts/check-deprecations.mjs --log npm-ci.log`: una dependencia **directa** deprecada deja el job en rojo; las transitivas y otros avisos se reportan en el resumen del job con el paquete que las trae. En local, `node scripts/check-deprecations.mjs` consulta el registro por las dependencias directas (`npm install --dry-run` no imprime avisos). Una excepción va en `.deprecations-allow` (`paquete@versión  # motivo; hasta AAAA-MM-DD`) y en `docs/decisiones.md`; vencida, vuelve a fallar. Código: `@typescript-eslint/no-deprecated` como error en el lint y los tests con `node --throw-deprecation --test`
-- Verificación: CI en verde; `/revisar-cambio` comprueba que una dependencia agregada o actualizada en el diff no esté deprecada; `auditar-normas` verifica que el paso exista y corra en el CI del proyecto
+- Verificación: CI en verde; `/revisar-cambio` comprueba que una dependencia agregada o actualizada en el diff no esté deprecada
