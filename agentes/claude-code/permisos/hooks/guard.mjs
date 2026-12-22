@@ -2,6 +2,9 @@
 // each Bash command line. It reads the line much as a shell would, but it is not a shell and not a security
 // boundary: what a script, an alias or `sh -c` runs is not seen.
 
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 /** Splits a command line into its commands (lists of words), including those inside $( ) and backticks. */
 function commandsOf(source) {
   const commands = [];
@@ -198,6 +201,9 @@ function program(words) {
   return { name: name.slice(name.lastIndexOf("/") + 1), args };
 }
 
+// The directory Claude Code runs the command in, as the hook input says; empty when it does not say.
+let workingDirectory = "";
+
 const deny = (reason) => ({ decision: "deny", reason });
 const ask = (reason) => ({ decision: "ask", reason });
 
@@ -235,6 +241,44 @@ function judgeGh([group, action]) {
   return reads ? null : ask("GitHub actions are visible outside the machine");
 }
 
+// Package managers (RQ-053): installing or running a package by name fetches code from the registry, and a
+// misspelled or invented name may be a squatted one. It asks; the lockfile install and what is already installed do not.
+const NPM_OPTIONS_WITH_VALUE = new Set(["--prefix", "-C", "--workspace", "-w", "--registry", "--cache", "--userconfig", "--loglevel", "--dir", "--filter", "-F", "--cwd"]);
+const INSTALL_COMMANDS = new Set(["add", "install", "i", "in", "ins", "inst", "isntall", "it", "install-test", "cit", "install-ci-test"]);
+const FETCH_OPTIONS = new Set(["-p", "--package", "-c", "--call"]);
+const asksToFetch = ask("Installing or running a package fetches code from the registry");
+
+/** The words that are not options, with the value of the options that take one left out. */
+function operands(args) {
+  const found = [];
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
+    if (arg === "--") return found.concat(args.slice(i + 1));
+    if (!arg.startsWith("-")) found.push(arg);
+    else if (NPM_OPTIONS_WITH_VALUE.has(arg)) i += 1;
+  }
+  return found;
+}
+
+/** `npx`, `dlx` and `exec`: free only for a plain name that node_modules/.bin already has. */
+function judgeRunner(args) {
+  if (args.some((arg) => FETCH_OPTIONS.has(arg) || /^--(package|call)=/.test(arg))) return asksToFetch;
+  const [name] = operands(args);
+  if (name === undefined) return null;
+  const installed = /^\w[\w.-]*$/.test(name) && workingDirectory !== "" && existsSync(join(workingDirectory, "node_modules", ".bin", name));
+  return installed ? null : asksToFetch;
+}
+
+function judgeNpm(name, args) {
+  if (name === "npx" || name === "bunx") return judgeRunner(args);
+  const [subcommand, ...rest] = operands(args);
+  if (subcommand === "dlx" || ((name === "npm" || name === "bun") && ["exec", "x"].includes(subcommand))) {
+    return judgeRunner(args.slice(args.indexOf(subcommand) + 1));
+  }
+  if (name === "yarn" && subcommand === "global") return rest[0] === "add" && rest.length > 1 ? asksToFetch : null;
+  return INSTALL_COMMANDS.has(subcommand) && rest.length > 0 ? asksToFetch : null;
+}
+
 /** The agent turning this policy off asks first. */
 function judgeClaude(args) {
   const [group, action] = args.filter((arg) => !arg.startsWith("-"));
@@ -266,6 +310,7 @@ function judge(words) {
   if (name === "find") return judgeFind(args);
   if (name === "claude") return judgeClaude(args);
   if (name === "gh") return judgeGh(args);
+  if (["npm", "pnpm", "yarn", "bun", "npx", "bunx"].includes(name)) return judgeNpm(name, args);
   if (["kill", "pkill", "killall"].includes(name)) return ask("Stopping processes needs confirmation");
   return null;
 }
@@ -294,7 +339,9 @@ function decide(line) {
 // A failure here (unreadable input included) ends with a non-zero code, and hooks.json blocks on failure.
 let input = "";
 for await (const chunk of process.stdin) input += chunk;
-const command = JSON.parse(input).tool_input.command;
+const hookInput = JSON.parse(input);
+const command = hookInput.tool_input.command;
+workingDirectory = typeof hookInput.cwd === "string" ? hookInput.cwd : "";
 const result = decide(command);
 if (result) {
   process.stdout.write(
