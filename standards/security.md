@@ -52,6 +52,12 @@ Los encabezados de seguridad y las migraciones compatibles están en `~/.claude/
 - Implementación: viñeta «One action per command» de `METODO.md`: cada `git commit`, `git push` y `gh` que escribe va en su propio comando, el push como línea literal sola y el cuerpo largo en un archivo con `--body-file`, que el agente muestra al dueño (o un resumen) en la conversación antes del `gh` que lo publica, porque la confirmación del hook solo muestra la ruta del archivo. Es una norma de conducta: ningún control la impone, y no evita las confirmaciones que el hook sí debe pedir
 - Verificación: el test de anclas de `src/content.test.ts`; el efecto se mide aparte (RQ-047, #68): confirmaciones del hook por día y contexto medio por turno sobre un día de trabajo con la regla instalada, con el análisis de transcripciones del issue #67
 
+### Paquetes nuevos
+- Estándar: criterio propio (RQ-053), sobre el hallazgo A2 de la auditoría de IA del 2026-12-21: instalar un paquete ejecuta código de terceros, y un nombre alucinado o parecido a uno conocido puede estar registrado por un atacante · Estado: adoptado (2026-12-21)
+- Cuándo se exige: todo agente que agrega o ejecuta paquetes con `npm`, `pnpm`, `yarn` o `bun`
+- Implementación: `.npmrc` con `ignore-scripts=true` por proyecto (no en la carpeta personal); la comprobación del paquete de «Dependencias» de `delivery.md`; y el hook de Claude Code pregunta ante `add` o `install <nombre>` y ante `npx`, `dlx` o `exec` de un paquete que no está en `node_modules/.bin`. el hook también pregunta ante `create` o `init` con nombre, `link`, `dlx` (que siempre descarga), un `npx` con opciones desconocidas o de directorio, `corepack <gestor>` y todo intento de apagar `ignore-scripts` (`--ignore-scripts=false`, `npm_config_ignore_scripts`, `npm config set`). Límites que no cubre: `npm update`, un `package.json` editado a mano seguido de `npm install`, un script que instala por dentro, un `cd` anterior en la línea antes de `npx`, editar el `.npmrc` con una herramienta de archivos, y yarn berry (usa `enableScripts` de `.yarnrc.yml` y no lee `.npmrc`) y bun (lo lee en parte)
+- Verificación: los tests del hook en `src/claude-permissions.test.ts` y las anclas de `src/content.test.ts`
+
 ### Excepciones a un control de seguridad
 - Estándar: criterio propio de pauta-dev (sin norma externa) · Estado: adoptado (2026-12-19)
 - Cuándo se exige: toda regla que permita exceptuar u omitir un control de seguridad

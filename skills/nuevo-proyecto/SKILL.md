@@ -29,6 +29,7 @@ Crea (o completa) la estructura estándar de un proyecto de Diego. Las plantilla
    - `plantillas/REQUIREMENTS.md` → `docs/REQUIREMENTS.md`
    - `plantillas/00-descubrimiento.md` → `docs/00-descubrimiento.md`
    - `plantillas/gitignore` → `.gitignore`
+   - `plantillas/npmrc` → `.npmrc` (los scripts de instalación de los paquetes no corren; ver «Dependencias» de `~/.claude/standards/delivery.md`)
    - `plantillas/pull_request_template.md` → `.github/pull_request_template.md`
    - `plantillas/check-deprecations.mjs` → `scripts/check-deprecations.mjs` (lo usa el CI; ver «Avisos de deprecación» de `~/.claude/standards/delivery.md`), **con las mismas condiciones y en el mismo momento que el `ci.yml`**: sin el script el CI falla
    - `plantillas/ci.yml` → `.github/workflows/ci.yml`, **solo si ya existe `package.json` con un script `check`**; si no, el `AGENTS.md` del proyecto lo deja pendiente para el primer commit con código (sin `check`, el CI fallaría en cada PR).
