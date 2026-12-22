@@ -18,7 +18,8 @@
 - [x] 2.2 `npm run check` en verde.
   - Evidencia: 354 tests, lint, typecheck y build.
 - [ ] 2.3 `/revisar-cambio` con las lentes de código y de seguridad; `review.md` sin filas pendientes.
-- [ ] 2.4 Probar el script sobre las transcripciones reales de este repositorio (solo lectura) y `setup` y `doctor` en un `HOME` desechable.
+- [x] 2.4 Probar el script sobre las transcripciones reales de este repositorio (solo lectura) y `setup` y `doctor` en un `HOME` desechable.
+  - Evidencia: script sobre este repositorio (lee `.claude` y `.claude-personal`); `setup` y `doctor` en un `HOME` desechable con `env -i`: skill y script instalados, todo al día.
 - [ ] 2.5 `openspec validate --strict` y change archivado en el mismo PR.
 - [ ] 2.6 RQ-061 en ✅ en `docs/REQUIREMENTS.md`.
 - [ ] 2.7 PR con `Closes #99` y CI en verde.
