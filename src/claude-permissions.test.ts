@@ -451,6 +451,8 @@ const VARIABLE_CASES: Record<string, string[]> = {
     "U=/usr/bin/git; $U push origin main",
     "U=/bin/sh; $U -c 'x'",
     "U=/usr/bin/env; $U git push",
+    "U=/usr/bin/sudo; $U git push",
+    "U=/usr/bin/xargs; $U git push",
     // Not a literal absolute path.
     "G=git; $G push",
     "U=$(which git); $U push",
