@@ -1,6 +1,7 @@
 // PreToolUse hook installed by `ia_dev setup` in Claude Code: applies the pauta-dev permissions policy to
 // each Bash command line. It reads the line much as a shell would, but it is not a shell and not a security
-// boundary: what a script, an alias or `sh -c` runs is not seen.
+// boundary: what a script, a shell alias, another interpreter (`python -c`, `node -e`, `ssh host cmd`, `source`), a git
+// alias from ~/.gitconfig or a `$'\x67it'` escape runs is not seen.
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -201,8 +202,10 @@ function program(words) {
   }
   const [name = "", ...args] = words.slice(i);
   // The program comes out of an expansion ("$(echo git) push" splits into "" and "push"; "$G push" keeps "$G").
-  const hidden = /[$`]/.test(name) || (name === "" && args.length > 0);
-  return { name: name.slice(name.lastIndexOf("/") + 1), args, wrappers, hidden };
+  // A variable inside a path ("$HOME/bin/foo") is not hidden: only the base name decides what runs.
+  const base = name.slice(name.lastIndexOf("/") + 1);
+  const hidden = /[$`]/.test(base) || (name === "" && args.length > 0);
+  return { name: base, args, wrappers, hidden };
 }
 
 // The directory Claude Code runs the command in, as the hook input says; empty when it does not say.
@@ -214,23 +217,44 @@ const ask = (reason) => ({ decision: "ask", reason });
 /** A short-option cluster (-fdx) or a long option that has the given letter or name. */
 const shortHas = (arg, letter) => new RegExp(`^-[A-Za-z]*${letter}[A-Za-z]*$`).test(arg);
 
-function judgeGit(args) {
+const GIT_CONFIG_ENV = /^GIT_CONFIG_(COUNT|KEY_\d+|VALUE_\d+|PARAMETERS|GLOBAL|SYSTEM)=/;
+// A config that can define or load an alias hides what git runs.
+const hidesAlias = (value) => /^(alias|include|includeif)\./i.test(value ?? "");
+
+function judgeGit(args, words = []) {
+  let aliased = words.some((word) => GIT_CONFIG_ENV.test(word));
   let i = 0;
   while (args[i]?.startsWith("-")) {
-    // An alias defined on the command line can turn any word into a push.
-    if (["-c", "--config-env"].includes(args[i]) && /^alias\./i.test(args[i + 1] ?? "")) return ask("A git alias defined on the command line hides what runs");
+    if (["-c", "--config-env"].includes(args[i]) && hidesAlias(args[i + 1])) aliased = true;
+    if (/^--config-env=/.test(args[i]) && hidesAlias(args[i].slice("--config-env=".length))) aliased = true;
     i += GIT_OPTIONS_WITH_VALUE.has(args[i]) ? 2 : 1;
   }
   const [subcommand, ...rest] = args.slice(i);
+  const found = judgeGitCommand(subcommand, rest);
+  // A denial still wins over the question about the alias.
+  return aliased ? strictest([found, ask("A git alias or config loaded on the command line hides what runs")]) : found;
+}
+
+/** The long option `--name` or any prefix of it of at least `min` letters, as git accepts it. */
+const longOption = (arg, name, min) => arg.startsWith("--") && arg.length >= min + 2 && `--${name}`.startsWith(arg);
+
+function judgeGitCommand(subcommand, rest) {
   if (subcommand === "reset") return rest.some((arg) => /^--ha(r(d)?)?$/.test(arg)) ? ask("A hard reset discards local work") : null;
   if (subcommand === "clean") {
-    const dryRun = rest.some((arg) => /^--dry(-run)?$/.test(arg) || shortHas(arg, "n"));
+    let dryRun = false;
+    for (let at = 0; at < rest.length; at += 1) {
+      const arg = rest[at];
+      if (arg === "-e" || arg === "--exclude") at += 1; // its value is a pattern, even if it looks like -n
+      else if (/^--exclude=/.test(arg)) continue;
+      else if (/^--dry(-run)?$/.test(arg) || shortHas(arg, "n")) dryRun = true;
+    }
     return dryRun ? null : ask("git clean deletes untracked files");
   }
   if (subcommand === "branch") {
     const remove = rest.some((arg) => shortHas(arg, "D"));
-    const removeForced = rest.some((arg) => arg === "--delete" || shortHas(arg, "d")) && rest.some((arg) => arg === "--force" || shortHas(arg, "f"));
-    return remove || removeForced ? ask("Deleting a branch that may not be merged discards work") : null;
+    const deletes = rest.some((arg) => longOption(arg, "delete", 3) || shortHas(arg, "d"));
+    const forces = rest.some((arg) => longOption(arg, "force", 4) || shortHas(arg, "f"));
+    return remove || (deletes && forces) ? ask("Deleting a branch that may not be merged discards work") : null;
   }
   if (subcommand !== "push") return null;
   // "+ref" and --mirror overwrite the remote too; git accepts a long option cut short.
@@ -330,7 +354,7 @@ function judgeNpm(name, args) {
   const found = operands(args, name);
   for (let i = 0; i < found.length; i += 1) {
     const verb = found[i].word;
-    if (verb === "publish") return ask("Publishing a package is visible outside the machine");
+    if (/^pub(l(i(s(h)?)?)?)?$/.test(verb) || verb === "unpublish" || verb === "deprecate") return ask("Publishing or retracting a package is visible outside the machine");
     if (PLAIN_COMMANDS.has(verb)) return null;
     if (verb === "dlx") return asksToFetch; // dlx never reads node_modules/.bin: it downloads
     if ((name === "npm" || name === "bun") && (verb === "exec" || verb === "x")) return judgeRunner(args.slice(found[i].at + 1));
@@ -378,12 +402,15 @@ function judge(words) {
   // Only the options before the script count: in `sh script.sh -c x` the -c belongs to the script.
   const shellOptions = args.slice(0, args.findIndex((arg) => !arg.startsWith("-")) < 0 ? args.length : args.findIndex((arg) => !arg.startsWith("-")));
   if (SHELLS.has(name) && shellOptions.some((arg) => /^-[A-Za-z]*c[A-Za-z]*$/.test(arg))) return hides("A shell with -c");
+  // A shell with no script reads its commands from the input (a pipe, a here-document).
+  const readsInput = SHELLS.has(name) && shellOptions.length === args.length && !args.some((arg) => /^--(version|help)$/.test(arg));
+  if (readsInput) return hides("A shell that reads its commands from the input");
   if (found) return found;
   return wrappers.includes("xargs") && RUNS_ANYTHING.has(name) ? hides("xargs with a program that takes its arguments from the input") : null;
 }
 
 function judgeProgram(name, args, words) {
-  if (name === "git") return judgeGit(args);
+  if (name === "git") return judgeGit(args, words);
   if (name === "rm") return judgeRm(args);
   if (name === "find") return judgeFind(args);
   if (name === "claude") return judgeClaude(args);

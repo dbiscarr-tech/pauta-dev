@@ -23,8 +23,12 @@
   - Evidencia: cada escenario del delta tiene su caso: 29 «ask» y 21 «none» nuevos en `claude-permissions.test.ts` y el ancla de `content.test.ts`
 - [x] 3.2 `npm run check` en verde
   - Evidencia: `npm run check` en verde: lint, typecheck, test (291 de 291) y build
-- [ ] 3.3 `/revisar-cambio` (código y seguridad, porque cambia permisos de agentes) en contexto limpio
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable con `env -i`, y el hook instalado se prueba con una línea que debe preguntar y una que no
-- [ ] 3.5 `openspec validate --strict` y archivar el change
-- [ ] 3.6 RQ-054 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.3 `/revisar-cambio` (código y seguridad, porque cambia permisos de agentes) en contexto limpio
+  - Evidencia: `review.md`: código (Sonnet) y seguridad (Opus) en contexto limpio e independientes; 6 hallazgos de código (C1 con la opción A del dueño, C2, C5 y C6 delegados, C3 y C4 sin cambio) y 9 de seguridad (S1 a S9 como propuestos), todos con decisión de Diego (2026-12-21); `check` en verde (292 de 292) tras las correcciones
+- [x] 3.4 `ia_dev setup` y `doctor` en un home desechable con `env -i`, y el hook instalado se prueba con una línea que debe preguntar y una que no
+  - Evidencia: home desechable con `env -i`: `setup --agente claude-code --yes` y `doctor` («Everything is up to date»); el `guard.mjs` instalado niega `git -c alias.x=y push --force origin main` y pregunta con `git reset --hard`, `git clean -fdx`, `git branch -D main`, `npm publish`, `eval`, `xargs git push`, `bash -c`; no pregunta con `$HOME/bin/foo`, `git clean -n`, `git branch -d`, `bash script.sh`, el push encadenado de RQ-052 ni `npm ci`
+- [x] 3.5 `openspec validate --strict` y archivar el change
+  - Evidencia: `openspec validate --strict` válido; change archivado en `openspec/changes/archive/2026-12-21-rq-054-hook-mas-estricto`
+- [x] 3.6 RQ-054 en ✅ en `docs/REQUIREMENTS.md`
+  - Evidencia: fila RQ-054 en ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #85` y CI en verde
