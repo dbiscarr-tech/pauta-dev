@@ -27,7 +27,7 @@ Si una verificación sigue fallando tras unos 3 intentos reales sin avance, el a
 
 #### Scenario: Sigue fallando
 - **CUANDO** una verificación sigue fallando tras unos 3 intentos reales sin avance
-- **ENTONCES** el agente se detiene e informa, también en modo automático
+- **ENTONCES** el agente se detiene e informa, también en modo sin pausas
 
 #### Scenario: Avance claro
 - **CUANDO** cada intento resuelve una falla distinta y queda menos por corregir

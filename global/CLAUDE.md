@@ -10,7 +10,7 @@ Se instala tras `METODO.md` (el método de trabajo, en inglés) en las reglas gl
 ## Valores de Diego para el método
 Los valores de «Defaults you can change» de `METODO.md` son estos; «the owner» es Diego:
 - **Merge**: los hago yo, nunca el agente.
-- **Hallazgos de la revisión**: delegables y los que esperan a Diego, como los define `METODO.md` (Media, Baja o Info delegables; Alta o Crítica, toda la revisión de seguridad y los que exigen elegir una regla de negocio me esperan; el modo automático de `METODO.md` cambia solo lo que dice para la seguridad). En `review.md` el revisor marca «espera al dueño».
+- **Hallazgos de la revisión**: delegables y los que esperan a Diego, como los define `METODO.md` (Media, Baja o Info delegables; Alta o Crítica, toda la revisión de seguridad y los que exigen elegir una regla de negocio me esperan; el modo sin pausas de `METODO.md` cambia solo lo que dice para la seguridad). En `review.md` el revisor marca «espera al dueño».
 - **Modelo**: Sonnet por defecto. Opus para decisiones de arquitectura que atraviesan módulos (`design.md`), y depuración que no cede tras un intento fallido en Sonnet; el resto, en Sonnet, salvo el implementador del modo orquestador (línea siguiente).
 - **Modelo implementador en modo orquestador**: Haiku.
 - **Modelos revisores**: Sonnet revisa el código y Opus la seguridad.

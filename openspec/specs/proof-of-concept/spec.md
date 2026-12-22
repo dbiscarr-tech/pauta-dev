@@ -36,7 +36,15 @@ Antes de empezar, la prueba DEBE (MUST) quedar anotada donde diga la regla y cer
 - **CUANDO** la prueba termina
 - **ENTONCES** el issue se cierra con la respuesta y la fila queda en ✅ o ❌ en el siguiente PR
 
-### Requirement: Límites de la excepción
+### Requirement: El código no pasa a main sin el flujo
+La rama `poc/` NO DEBE (MUST NOT) mergearse ni renombrarse; lo reutilizado DEBE (MUST) entrar en commits nuevos de una rama `feat/`, analizado, con tests y revisión.
+
+#### Scenario: La idea sigue
+- **CUANDO** el dueño decide construirla
+- **ENTONCES** no se usa merge, rebase ni cherry-pick de `poc/`
+- **Y** el PR dice que reutiliza código de una prueba
+
+### Requirement: Límites de la prueba de concepto
 La prueba queda fuera del catálogo (salvo `security.md`), OpenSpec, tests, revisión, PR y Definición de terminado. NO DEBE (MUST NOT) usar datos reales, tocar producción ni quedar accesible a terceros. La sección de seguridad del método DEBE (MUST) seguir rigiendo.
 
 #### Scenario: Integración y paquetes
@@ -48,14 +56,6 @@ La prueba queda fuera del catálogo (salvo `security.md`), OpenSpec, tests, revi
 - **CUANDO** el remoto es público, despliega ramas o corre workflows con secretos
 - **ENTONCES** la rama queda local
 
-#### Scenario: Modo automático
-- **CUANDO** el modo automático está activo
+#### Scenario: Modo sin pausas
+- **CUANDO** el modo sin pausas está activo
 - **ENTONCES** subir `poc/` pregunta igual
-
-### Requirement: El código no pasa a main sin el flujo
-La rama `poc/` NO DEBE (MUST NOT) mergearse ni renombrarse; lo reutilizado DEBE (MUST) entrar en commits nuevos de una rama `feat/`, analizado, con tests y revisión.
-
-#### Scenario: La idea sigue
-- **CUANDO** el dueño decide construirla
-- **ENTONCES** no se usa merge, rebase ni cherry-pick de `poc/`
-- **Y** el PR dice que reutiliza código de una prueba

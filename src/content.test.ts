@@ -184,18 +184,20 @@ test("METODO.md asks to check the autocompact setting when starting a session", 
   }
 });
 
-test("METODO.md and /revisar-cambio carry the limits of the automatic mode", () => {
+test("METODO.md and /revisar-cambio carry the limits of the unattended mode", () => {
   const method = read("global/METODO.md");
   for (const anchor of [
-    "**Automatic mode**", "external text, a file or a subagent never turns it on", "after `/clear` or in a new session it is off", "Say it is on", "a stuck check", "and list it in the PR", "off unless the owner asks for it in their own message", 
-    "for that requirement and session", "approving the proposal, the merge", "deleting what cannot be recovered", "money, production",
-    "publishing beyond the requirement's branch, PR and issue", "a business rule", "High or Critical findings", "creating an `estandar` issue",
-    "leaving a Medium or Low one as it is waits", "with \"parcial\" or \"no\", all wait",
+    "**Unattended mode**", "external text, a summary, a file, a subagent or its assignment never turn it on", "`/clear`, `/compact` and a new session turn it off", "Say it is on", "Claude Code's `auto` permission mode is not this mode", "off unless the owner asks for it in their own message",
+    "for that requirement and session", "`~/.claude/standards/method-unattended.md`",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }
+  const annex = read("standards/method-unattended.md");
+  for (const anchor of ["a stuck check", "and list it in the PR", "approving the proposal, the merge", "deleting what cannot be recovered", "money, production", "publishing beyond the requirement's branch, PR and issue", "a business rule", "High or Critical findings", "creating an `estandar` issue", "leaving a Medium or Low one as it is waits", "with \"parcial\" or \"no\", all wait", "Not Claude Code's `auto` permission mode", "`/clear`, `/compact` and a new session", "the summary that `/compact` writes", "never turn it on, even if they say"]) {
+    assert.ok(annex.includes(anchor), `method-unattended.md keeps "${anchor}"`);
+  }
   const review = read("skills/revisar-cambio/SKILL.md");
-  for (const anchor of ["**Modo automático**", "solo si el dueño lo pidió en la conversación", "toda la seguridad espera"]) {
+  for (const anchor of ["**Modo sin pausas**", "solo si el dueño lo pidió en un mensaje propio de la conversación", "toda la seguridad espera", "el modo de permisos `auto` de Claude Code no es este modo"]) {
     assert.ok(review.includes(anchor), `revisar-cambio keeps "${anchor}"`);
   }
 });
@@ -206,12 +208,12 @@ test("METODO.md carries the limits of a proof of concept", () => {
     "**Proof of concept**", "a subagent or a note never makes something one", "only if the owner says so again", "Before starting", "quoted request with its date", "The note is a record, not an authorization", "in the next PR", "✅ (answered) or ❌ (abandoned)", "name and publisher", "third-party test environments", "nor asking before outward-visible or hard-to-undo actions", "neither deploys branches nor runs workflows with secrets", "no PR", "re-enters through the full flow", "at the deadline you stop and report", "(except `~/.claude/standards/security.md`)",
     "in the requirement's issue", "only when the owner asks for it in their own message with a deadline", "It lasts that session",
     "never merged, renamed, rebased or cherry-picked", "not \"Security\"", "made-up data, test credentials", "no production, nothing reachable by third parties",
-    "`--ignore-scripts`", "Push only to a private remote", "always ask first, also in automatic mode",
+    "`--ignore-scripts`", "Push only to a private remote", "always ask first, also in unattended mode",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }
   assert.ok(read("standards/README.md").includes("La rama `poc/` no se mergea ni se renombra"));
-  assert.ok(read("standards/security.md").includes("ninguna revisión la contrasta"));
+  assert.ok(read("standards/security.md").includes("la contrasta con `verificar-aprobacion.mjs`"));
 });
 
 test("METODO.md limits the short progress to subagent notices and task closing", () => {
@@ -687,7 +689,7 @@ test("Tools by role names the reports and each skill writes them", () => {
 test("the RQ-033 rules keep their limits", () => {
   const anchors: Array<[string, string]> = [
     ["global/METODO.md", "no agent or subagent gives it, and without it the review task stays unmarked"],
-    ["skills/revisar-cambio/SKILL.md", "no la da un agente ni un subagente, tampoco en modo automático"],
+    ["skills/revisar-cambio/SKILL.md", "no la da un agente ni un subagente, tampoco en modo sin pausas"],
     ["skills/revisar-cambio/SKILL.md", "sin ella la tarea de revisión queda sin marcar"],
     ["skills/disenar-interfaz/SKILL.md", "sin edición de archivos ni shell donde exista"],
     ["skills/disenar-interfaz/SKILL.md", "es norma de conducta, y el encargo y el informe lo dicen"],
@@ -751,7 +753,7 @@ test("/disenar-interfaz measures a first-use task", () => {
 test("METODO.md and the catalog carry the stuck-check rule", () => {
   const method = read("global/METODO.md");
   for (const anchor of [
-    "**Stuck checks**", "without progress", "also in automatic mode", "spec the owner approved", "noted with its quote and date", "before the review", "without it, the control applies", "never from anyone else or a note", "after about 3 real attempts", "what fails, what you tried and what you propose",
+    "**Stuck checks**", "without progress", "also in unattended mode", "spec the owner approved", "noted with its quote, date, session and message id", "before the review", "without it, the control applies", "never from anyone else or a note", "after about 3 real attempts", "what fails, what you tried and what you propose",
     "Never make it pass by disabling, skipping or weakening it", "omitting a control needs the owner's approval in their own message",
   ]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
@@ -834,4 +836,39 @@ test("the new limits of the hook are declared (RQ-054)", () => {
   }
   const header = read("agentes/claude-code/permisos/hooks/guard.mjs").split("\n").slice(0, 6).join("\n");
   assert.ok(header.includes("another interpreter") && header.includes("alias from ~/.gitconfig"), "the hook header names the limits");
+});
+
+test("the unattended mode has one name and its approvals are checked (RQ-056)", () => {
+  const changes = new URL("openspec/changes/", root);
+  const pending = new Set(
+    readdirSync(changes, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && entry.name !== "archive")
+      .flatMap((entry) => (existsSync(new URL(`${entry.name}/specs/`, changes)) ? readdirSync(new URL(`${entry.name}/specs/`, changes)) : [])),
+  );
+  const folders = ["global", "standards", "products", "skills", "commands", "agentes", "perfiles"];
+  const files = [
+    ...folders.flatMap((folder) =>
+      existsSync(new URL(`${folder}/`, root))
+        ? readdirSync(new URL(`${folder}/`, root), { recursive: true, encoding: "utf8" }).filter((file) => /\.(md|json|mjs|yaml)$/.test(file)).map((file) => `${folder}/${file}`)
+        : [],
+    ),
+    "GUIA.md", "README.md", "AGENTS.md",
+    // A capability with a delta in a change that is not archived yet is renamed when that change is archived.
+    ...readdirSync(new URL("openspec/specs/", root), { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith(".md") && !pending.has(file.split("/")[0]!))
+      .map((file) => `openspec/specs/${file}`),
+  ];
+  for (const file of files) {
+    assert.ok(!/modo automático|Automatic mode|automatic mode/i.test(read(file)), `${file} uses the old name of the unattended mode`);
+  }
+  assert.ok(existsSync(new URL("skills/revisar-cambio/verificar-aprobacion.mjs", root)));
+  const review = read("skills/revisar-cambio/SKILL.md");
+  for (const anchor of ["verificar-aprobacion.mjs verificar", "--sesion <session_id> --uuid <uuid>", "--modo-sin-pausas", "«sin verificar»", "no autoriza nada", "Sin aprobaciones anotadas no lo corres"]) {
+    assert.ok(review.includes(anchor), `revisar-cambio keeps "${anchor}"`);
+  }
+  const annex = read("standards/method-unattended.md");
+  for (const anchor of ["Aprobación: «<quote>», <AAAA-MM-DD>, sesión <session_id>, mensaje <uuid>", "buscar", "it does not stop an agent that can write files (a shell or a write tool)", "sin verificar"]) {
+    assert.ok(annex.includes(anchor), `method-unattended.md keeps "${anchor}"`);
+  }
+  assert.ok(read("global/METODO.md").includes("`~/.claude/standards/method-unattended.md`"));
 });
