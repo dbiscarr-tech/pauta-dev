@@ -25,7 +25,7 @@ La skill DEBE (MUST) comprobar solo estas tres cosas: pasos declarados contra la
 La skill DEBE (MUST) leer qué pasos exigir de las reglas vigentes y de la tabla de riesgo de `/revisar-cambio`, y NO DEBE (MUST NOT) fijar una lista propia.
 
 #### Scenario: revisión de seguridad
-- **CUANDO** un PR toca algo de la tabla de riesgo
+- **CUANDO** la tabla de riesgo pide la lente de seguridad para lo que toca un PR
 - **ENTONCES** la auditoría busca su revisión de seguridad
 
 ### Requirement: Transcripciones de todas las carpetas conocidas
