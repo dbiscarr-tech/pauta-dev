@@ -22,11 +22,22 @@ La skill DEBE (MUST) comprobar solo estas tres cosas: pasos declarados contra la
 - **ENTONCES** el informe nombra la diferencia
 
 ### Requirement: Pasos exigidos desde las reglas vigentes
-La skill DEBE (MUST) leer qué pasos exigir de las reglas vigentes y de la tabla de riesgo de `/revisar-cambio`, y NO DEBE (MUST NOT) fijar una lista propia.
+La skill DEBE (MUST) leer qué pasos exigir de la «Definition of done» vigente y de la tabla de riesgo de `/revisar-cambio`, y NO DEBE (MUST NOT) fijar una lista propia.
 
 #### Scenario: revisión de seguridad
 - **CUANDO** la tabla de riesgo pide la lente de seguridad para lo que toca un PR
 - **ENTONCES** la auditoría busca su revisión de seguridad
+
+#### Scenario: commit directo a main
+- **CUANDO** el rango tiene un commit hecho directo en `main`
+- **ENTONCES** el informe lo marca como no cumplido
+
+### Requirement: Informe sin datos ajenos
+El informe y sus issues DEBEN (MUST) escribir las rutas sin la carpeta personal y, en un repositorio público, NO DEBEN (MUST NOT) nombrar otros proyectos ni sus ramas.
+
+#### Scenario: repositorio público
+- **CUANDO** se audita un repositorio público y la comparación encuentra una diferencia con otro proyecto
+- **ENTONCES** la diferencia se dice en el chat y el informe no nombra el otro proyecto
 
 ### Requirement: Transcripciones de todas las carpetas conocidas
 El script de sesiones DEBE (MUST) leer las transcripciones del proyecto en `~/.claude`, en `CLAUDE_CONFIG_DIR` y en las carpetas de Claude Code que registró la instalación, y NO DEBE (MUST NOT) contar dos veces una entrada repetida. Solo lee.

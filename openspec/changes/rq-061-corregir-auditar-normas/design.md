@@ -36,4 +36,7 @@ No toca el instalador ni su dominio: contenido de una skill y sus tests.
 
 ## Aprobación
 
-Diego aprobó la propuesta reducida el 2026-12-22 («si»).
+Mensajes de Diego del 2026-12-22, sesión `9b1078fe-287a-422b-aebd-33e6e9816901`:
+- Reducir la skill y quitar lo demás: «reducela a las 3 comprobaciones», mensaje `ce949928-c777-40fa-a7f2-ce0ef9fe17f6`.
+- La propuesta reducida: «si», mensaje `df2ac02a-c4e4-4511-bcf0-2769531ff5b7`.
+- Las recomendaciones para C3, S1, S2 y S3: «si», mensaje `c8f5b006-e72a-41e5-a033-342cd33cd723`.

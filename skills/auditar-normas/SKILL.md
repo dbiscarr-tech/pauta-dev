@@ -27,15 +27,16 @@ Hace tres comprobaciones, y solo esas: **lo declarado se hizo**, **el seguimient
 Si Diego da el rango, ese; si no, desde la última auditoría en `docs/auditorias/`, o los últimos 20 PR mergeados. Anotar repositorio, commit y fecha, y correr `git fetch`.
 
 ### 2. Lo declarado se hizo
-Por cada PR del rango (`gh pr list --state merged --limit 1000 --json number,title,body,headRefName,files,mergedAt,mergedBy,closingIssuesReferences,statusCheckRollup`), comparar lo que declaran el PR, `review.md` y las evidencias de `tasks.md` con lo que muestran las sesiones de su rama:
-- la revisión de código antes de `gh pr create`;
-- la de seguridad, si la tabla de riesgo de `/revisar-cambio` pide esa lente para lo que toca el diff (`/security-review` solo la apoya). Corre en un subagente: se ve en `review.md` y como `Agent` en la línea de tiempo;
-- el gate del tipo del proyecto y del change, los tests y `openspec validate`;
-- la prueba donde lo dice su tipo (la app levantada, en una app web);
-- el resultado de cada revisión mostrado a Diego en el hilo principal («a Diego» en la línea de tiempo);
-- el CI en verde al mergear, `Closes #N` y el merge hecho por quien dicen las reglas.
+Por cada PR del rango (`gh pr list --state merged --limit 1000 --json number,title,body,headRefName,files,mergedAt,mergedBy,closingIssuesReferences,statusCheckRollup`), comparar lo que declaran el PR, `review.md` y las evidencias de `tasks.md` con lo que muestran el repositorio y las sesiones de su rama.
 
-Informar además las revisiones «Independiente: no» o «parcial», las correcciones «Corregido (delegado)» con su commit, los Info dejados como están y las decisiones del dueño que no estén en un mensaje suyo: se buscan con `verificar-aprobacion.mjs buscar "<cita>" --proyecto <carpeta>`, de la skill `revisar-cambio` instalada (nunca una copia del repositorio auditado).
+Los pasos a comparar son **todos los de la «Definition of done» vigente**, uno por uno y según el tipo del proyecto y del change, más el merge hecho por quien dicen las reglas. No usar una lista propia. Para verlos:
+- la revisión de seguridad corre en un subagente: se ve en `review.md` y como `Agent` en la línea de tiempo, solo cuando la tabla de riesgo de `/revisar-cambio` pide esa lente para lo que toca el diff (`/security-review` solo la apoya);
+- que el resultado de cada revisión se mostró a Diego se ve en el hilo principal («a Diego» en la línea de tiempo);
+- los tests, el change archivado y el requerimiento ✅ se ven en el diff del PR.
+
+Además, buscar commits hechos directo en `main` (`git log --first-parent --no-merges origin/main` en el rango; el commit inicial no cuenta): nadie debe hacer push a `main`.
+
+Informar también las revisiones «Independiente: no» o «parcial», las correcciones «Corregido (delegado)» con su commit, los Info dejados como están y las decisiones del dueño que no estén en un mensaje suyo: se buscan con `verificar-aprobacion.mjs buscar "<cita>" --proyecto <carpeta>`, de la skill `revisar-cambio` instalada (nunca una copia del repositorio auditado).
 
 ### 3. El seguimiento cuadra
 - Cada fila 📋, 🔨 o ⏸ de `docs/REQUIREMENTS.md` tiene un issue abierto con la etiqueta `backlog` y el mismo título; cada fila ✅ o ❌, su issue cerrado.
@@ -47,6 +48,7 @@ Correr `sesiones.py` sobre los otros proyectos de `~/Proyectos` en el mismo per�
 
 ### 5. Informe y cierre
 - Escribir `docs/auditorias/AAAA-MM-DD.md` del proyecto, sin commitear; si la rama tiene trabajo sin commitear de otro requerimiento, `<scratchpad>/AAAA-MM-DD.md`.
+- En el informe y en los issues, las rutas van sin la carpeta personal (`~/…`). Si el repositorio auditado es público, no nombrar los otros proyectos ni sus ramas: el resultado de la comparación se dice en el chat.
 - Contenido: alcance, commit, carpetas leídas; un resumen con el conteo ✅/❌/❔ y lo más importante; una tabla por comprobación (Qué | Estado | Evidencia).
 - En el chat: el resumen y dónde quedó. Ofrecer, sin hacerlo, issues para los ❌.
 
