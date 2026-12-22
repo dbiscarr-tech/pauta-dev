@@ -186,19 +186,23 @@ const GIT_OPTIONS_WITH_VALUE = new Set(["-C", "-c", "--git-dir", "--work-tree", 
 function program(words) {
   let i = 0;
   let wrapper = "";
+  const wrappers = [];
   while (i < words.length) {
     const word = words[i];
     if (KEYWORDS.has(word) || ASSIGNMENT.test(word)) i += 1;
-    else if (word === "command" && /^-[vV]$/.test(words[i + 1] ?? "")) return { name: "", args: [] };
+    else if (word === "command" && /^-[vV]$/.test(words[i + 1] ?? "")) return { name: "", args: [], wrappers, hidden: false };
     else if (WRAPPERS.has(word)) {
       wrapper = word;
+      wrappers.push(word);
       i += 1;
     } else if (wrapper && word.startsWith("-")) i += takesNext(wrapper, word) ? 2 : 1;
     else if (wrapper && /^\d+(\.\d+)?[smhd]?$/.test(word)) i += 1;
     else break;
   }
   const [name = "", ...args] = words.slice(i);
-  return { name: name.slice(name.lastIndexOf("/") + 1), args };
+  // The program comes out of an expansion ("$(echo git) push" splits into "" and "push"; "$G push" keeps "$G").
+  const hidden = /[$`]/.test(name) || (name === "" && args.length > 0);
+  return { name: name.slice(name.lastIndexOf("/") + 1), args, wrappers, hidden };
 }
 
 // The directory Claude Code runs the command in, as the hook input says; empty when it does not say.
@@ -207,10 +211,27 @@ let workingDirectory = "";
 const deny = (reason) => ({ decision: "deny", reason });
 const ask = (reason) => ({ decision: "ask", reason });
 
+/** A short-option cluster (-fdx) or a long option that has the given letter or name. */
+const shortHas = (arg, letter) => new RegExp(`^-[A-Za-z]*${letter}[A-Za-z]*$`).test(arg);
+
 function judgeGit(args) {
   let i = 0;
-  while (args[i]?.startsWith("-")) i += GIT_OPTIONS_WITH_VALUE.has(args[i]) ? 2 : 1;
+  while (args[i]?.startsWith("-")) {
+    // An alias defined on the command line can turn any word into a push.
+    if (["-c", "--config-env"].includes(args[i]) && /^alias\./i.test(args[i + 1] ?? "")) return ask("A git alias defined on the command line hides what runs");
+    i += GIT_OPTIONS_WITH_VALUE.has(args[i]) ? 2 : 1;
+  }
   const [subcommand, ...rest] = args.slice(i);
+  if (subcommand === "reset") return rest.some((arg) => /^--ha(r(d)?)?$/.test(arg)) ? ask("A hard reset discards local work") : null;
+  if (subcommand === "clean") {
+    const dryRun = rest.some((arg) => /^--dry(-run)?$/.test(arg) || shortHas(arg, "n"));
+    return dryRun ? null : ask("git clean deletes untracked files");
+  }
+  if (subcommand === "branch") {
+    const remove = rest.some((arg) => shortHas(arg, "D"));
+    const removeForced = rest.some((arg) => arg === "--delete" || shortHas(arg, "d")) && rest.some((arg) => arg === "--force" || shortHas(arg, "f"));
+    return remove || removeForced ? ask("Deleting a branch that may not be merged discards work") : null;
+  }
   if (subcommand !== "push") return null;
   // "+ref" and --mirror overwrite the remote too; git accepts a long option cut short.
   const forced = rest.some((arg) => /^(--force(-w[\w-]*)?(=|$)|--mir|-[A-Za-z]*f[A-Za-z]*$|\+)/.test(arg));
@@ -259,7 +280,7 @@ const FETCH_COMMANDS = new Set([
 const PLAIN_COMMANDS = new Set([
   "run", "run-script", "rum", "urn", "test", "t", "tst", "start", "stop", "restart", "ci", "clean-install", "view", "v", "info", "show",
   "ls", "list", "audit", "pack", "outdated", "explain", "why", "rebuild", "rb", "uninstall", "remove", "rm", "prune", "dedupe", "config", "cache",
-  "whoami", "ping", "help", "version", "pkg", "publish", "build", "lint", "check",
+  "whoami", "ping", "help", "version", "pkg", "build", "lint", "check",
 ]);
 // What `npx` can take before the name without changing what it runs.
 const RUNNER_FLAGS = new Set(["--", "-y", "--yes", "--no", "--no-install", "-q", "--quiet", "-s", "--silent", "--offline", "--prefer-offline"]);
@@ -309,6 +330,7 @@ function judgeNpm(name, args) {
   const found = operands(args, name);
   for (let i = 0; i < found.length; i += 1) {
     const verb = found[i].word;
+    if (verb === "publish") return ask("Publishing a package is visible outside the machine");
     if (PLAIN_COMMANDS.has(verb)) return null;
     if (verb === "dlx") return asksToFetch; // dlx never reads node_modules/.bin: it downloads
     if ((name === "npm" || name === "bun") && (verb === "exec" || verb === "x")) return judgeRunner(args.slice(found[i].at + 1));
@@ -342,8 +364,23 @@ function strictest(entries) {
   return found.find((entry) => entry.decision === "deny") ?? found[0] ?? null;
 }
 
+// What `xargs` or a shell `-c` may run with arguments the hook cannot see.
+const RUNS_ANYTHING = new Set(["git", "gh", "rm", "npm", "pnpm", "yarn", "bun", "npx", "bunx", "sh", "bash", "zsh", "dash", "eval", "kill", "find"]);
+const SHELLS = new Set(["sh", "bash", "zsh", "dash"]);
+const hides = (reason) => ask(`${reason}: the hook cannot see what it runs`);
+
 function judge(words) {
-  const { name, args } = program(words);
+  const { name, args, wrappers, hidden } = program(words);
+  const found = judgeProgram(name, args, words);
+  if (found?.decision === "deny") return found;
+  if (hidden) return hides("A program that comes out of an expansion");
+  if (name === "eval") return hides("eval");
+  if (SHELLS.has(name) && args.some((arg) => /^-[A-Za-z]*c[A-Za-z]*$/.test(arg))) return hides("A shell with -c");
+  if (found) return found;
+  return wrappers.includes("xargs") && RUNS_ANYTHING.has(name) ? hides("xargs with a program that takes its arguments from the input") : null;
+}
+
+function judgeProgram(name, args, words) {
   if (name === "git") return judgeGit(args);
   if (name === "rm") return judgeRm(args);
   if (name === "find") return judgeFind(args);
