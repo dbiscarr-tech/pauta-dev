@@ -8,7 +8,7 @@
 //
 // Limit: transcripts are files of the same user; this catches a mistaken or laundered approval (a summary, a relay),
 // not an agent with a shell that writes entries by hand.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -87,6 +87,7 @@ export function verify({ quote, session, uuid, home }) {
   const problem = quoteProblem(quote);
   if (problem) return { code: 1, message: problem };
   if (!SESSION_ID.test(session ?? "")) return { code: 1, message: "el id de sesión no es válido" };
+  session = session.toLowerCase();
   if (!uuid) return { code: 1, message: "falta el uuid del mensaje" };
   const files = sessionFiles(home, session);
   if (files.length === 0) return { code: 2, message: `sin verificar: no hay transcripción de la sesión ${session}` };
@@ -101,7 +102,15 @@ export function verify({ quote, session, uuid, home }) {
 }
 
 /** The folder name Claude Code gives a project: its path with every character that is not a letter or digit as "-". */
-export const projectFolder = (path) => resolve(path).replace(/[^A-Za-z0-9]/g, "-");
+export function projectFolder(path) {
+  let real = resolve(path);
+  try {
+    real = realpathSync(real);
+  } catch {
+    // A folder that does not exist keeps its written path.
+  }
+  return real.replace(/[^A-Za-z0-9]/g, "-");
+}
 
 export function search({ quote, project, home }) {
   const problem = quoteProblem(quote);
@@ -130,14 +139,25 @@ function option(args, name) {
 export function main(args) {
   const [command, quote] = args;
   const home = option(args, "--home") ?? homedir();
-  const result =
+  let result;
+  try {
+    result = run(command, quote, args, home);
+  } catch (error) {
+    // Anything that cannot be read is "unverified", never "rejected" and never "verified".
+    result = { code: 2, message: `sin verificar: no se pudo leer (${error instanceof Error ? error.message : String(error)})` };
+  }
+  (result.code === 0 ? process.stdout : process.stderr).write(`${result.message}\n`);
+  return result.code;
+}
+
+function run(command, quote, args, home) {
+  return (
     command === "verificar"
       ? verify({ quote, session: option(args, "--sesion"), uuid: option(args, "--uuid"), home })
       : command === "buscar"
         ? search({ quote, project: option(args, "--proyecto") ?? process.cwd(), home })
-        : { code: 1, message: 'uso: verificar-aprobacion.mjs buscar "<cita>" [--proyecto <carpeta>] | verificar "<cita>" --sesion <id> --uuid <id>' };
-  (result.code === 0 ? process.stdout : process.stderr).write(`${result.message}\n`);
-  return result.code;
+        : { code: 1, message: 'uso: verificar-aprobacion.mjs buscar "<cita>" [--proyecto <carpeta>] | verificar "<cita>" --sesion <id> --uuid <id>' }
+  );
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv.slice(2));
