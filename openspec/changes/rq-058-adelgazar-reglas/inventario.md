@@ -1,6 +1,6 @@
 # Inventario de reglas (RQ-058)
 
-Cada sección y viñeta de `global/METODO.md` en `main` (25 324 bytes) y dónde quedó (núcleo: ver el test de tamaño, ≤ 15 360 bytes). «Reducida» = misma regla, menos palabras.
+Cada sección y viñeta de `global/METODO.md` en `main` (25 324 bytes) y dónde quedó (núcleo: ver el test de tamaño, ≤ 16 384 bytes). «Reducida» = misma regla, menos palabras.
 
 | En `main` | Núcleo | Anexo |
 |---|---|---|

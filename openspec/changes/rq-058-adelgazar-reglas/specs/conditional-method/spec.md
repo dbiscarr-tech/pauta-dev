@@ -3,10 +3,10 @@
 ## ADDED Requirements
 
 ### Requirement: Tamaño del núcleo
-`global/METODO.md` NO DEBE (MUST NOT) superar 15 KiB.
+`global/METODO.md` NO DEBE (MUST NOT) superar 16 KiB.
 
 #### Scenario: El núcleo crece
-- **CUANDO** un cambio deja `global/METODO.md` sobre 15 360 bytes
+- **CUANDO** un cambio deja `global/METODO.md` sobre 16 384 bytes
 - **ENTONCES** `npm run check` falla
 
 ## MODIFIED Requirements

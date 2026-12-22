@@ -8,7 +8,7 @@ RQ-058 (#89). Las reglas que se cargan en cada sesión pesan 28 310 bytes (`glob
 
 ## What Changes
 
-- `global/METODO.md` baja a 15 KB o menos: Defaults, el flujo, la Definición de terminado, Security y el índice «Before X, read Y».
+- `global/METODO.md` baja a 16 KB o menos: Defaults, el flujo, la Definición de terminado, Security y el índice «Before X, read Y».
 - Cuatro anexos nuevos en `standards/`, cada uno con su condición de lectura en el núcleo:
   - `method-delegation.md`: definiciones de subagentes y cómo se escribe un encargo;
   - `method-proof-of-concept.md`: la prueba de concepto;

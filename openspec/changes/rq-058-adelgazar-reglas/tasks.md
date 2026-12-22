@@ -10,7 +10,7 @@
 - [x] 2.1 Crear `standards/method-delegation.md` y `method-proof-of-concept.md`, dejar sus límites y condiciones en el núcleo y mover sus anclas; `npm test` verde · evidencia: `npm run check` verde; anexos `method-delegation.md` y `method-proof-of-concept.md`
 - [x] 2.2 Crear `method-session.md` y `method-feedback.md` del mismo modo; `npm test` verde · evidencia: `npm run check` verde; anexos `method-session.md` y `method-feedback.md`
 - [x] 2.3 Reducir «Principles», «Before changing code» y las viñetas largas restantes; `npm test` verde · evidencia: `METODO.md` 25 324 → 15 333 bytes; 348 tests verdes
-- [x] 2.4 Agregar los tests de tamaño (núcleo ≤ 15 360; suma ≤ 28 672), de rutas del índice que existen y de anexos sin datos personales; `npm test` verde y fallan al inflar el archivo · evidencia: tests «METODO.md stays under 15 KiB…» y «…leave 4 KiB under the 32 KiB…»; el primero falló con 15 444 bytes durante el trabajo
+- [x] 2.4 Agregar los tests de tamaño (núcleo ≤ 16 384; suma ≤ 28 672), de rutas del índice que existen y de anexos sin datos personales; `npm test` verde y fallan al inflar el archivo · evidencia: tests «METODO.md stays under 15 KiB…» y «…leave 4 KiB under the 32 KiB…»; el primero falló con 15 444 bytes durante el trabajo
 - [x] 2.5 Actualizar `standards/README.md`, `README.md` y las referencias a secciones movidas en skills y estándares; se verifica con `grep` de los nombres de sección · evidencia: `grep` de nombres de sección; referencias en `security.md`, `delivery.md` y `standards/README.md`
 - [x] 2.6 Crear la fila e issue del requerimiento que medirá el efecto después de instalar; se verifica con el enlace en `docs/REQUIREMENTS.md` · evidencia: RQ-059, issue #96
 

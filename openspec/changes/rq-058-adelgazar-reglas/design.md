@@ -6,13 +6,14 @@ Ver `proposal.md`. Los anexos ya existen (`method-change-types`, `method-orchest
 
 ## Goals / Non-Goals
 
-**Goals:** `METODO.md` ≤ 15 360 bytes; ninguna regla perdida ni cambiada de sentido; cada anexo con una condición que el agente reconoce sin haberlo leído.
+**Goals:** `METODO.md` ≤ 16 384 bytes; ninguna regla perdida ni cambiada de sentido; cada anexo con una condición que el agente reconoce sin haberlo leído.
 
 **Non-Goals:** cambiar reglas, resolver otros hallazgos de la auditoría, tocar `global/CLAUDE.md`, el hook o las skills (salvo rutas que apunten a texto movido).
 
 ## Decisions
 
-- **El tope de 15 KB es para `METODO.md`**, no para su suma con `global/CLAUDE.md`: la recomendación M5 enumera solo secciones de `METODO.md`, y `CLAUDE.md` es personal y corto.
+- **Tope subido de 15 a 16 KB** tras la revisión: las correcciones S1 a S4 no cabían sin volver a comprimir reglas. Decisión del dueño, 2026-12-22: «si», en respuesta a «¿Apruebas corregir S1 a S4 y subir el tope del núcleo a 16 KB?».
+- **El tope es para `METODO.md`**, no para su suma con `global/CLAUDE.md`: la recomendación M5 enumera solo secciones de `METODO.md`, y `CLAUDE.md` es personal y corto.
 - **Límite en el núcleo, procedimiento en el anexo.** Quedan cargados: herramientas por rol, un solo nivel de subagentes, la definición del proyecto que suplanta a la instalada no se usa; quién activa una prueba de concepto y que su rama no se mergea; nunca imprimir secretos, leer producción se pregunta. La auditoría pedía mover «el detalle de la delegación»; la spec `conditional-method` exigía los encargos enteros en el núcleo, por eso se modifica.
 - **Cuatro anexos por momento de lectura** (antes de delegar, al pedirse una prueba, al trabajar la sesión, ante una observación o al cerrar una revisión). Uno solo se descartó: cualquier condición obligaría a leerlo entero.
 - **`method-session.md` es el anexo de menor garantía**: su condición («antes del primer commit o push de la sesión») se cumple casi siempre. El ahorro ahí es solo para sesiones de lectura. «Una acción por comando» queda en una línea en el núcleo porque el hook depende de ella.
@@ -25,7 +26,7 @@ Ver `proposal.md`. Los anexos ya existen (`method-change-types`, `method-orchest
 - [Un anexo no se lee] → condición concreta en el índice, límites en el núcleo y «si no se puede leer, no se hace».
 - [Se pierde una regla al resumir] → tabla `inventario.md` en el change: cada regla de `main` y dónde quedó; la revisión la comprueba.
 - [No se sabe si mejora la velocidad] → se anota la línea base ahora y la medición de después es un requerimiento aparte, como RQ-047 lo fue de RQ-046.
-- [15 KB no alcanzan sin perder sentido] → el agente se detiene y lo dice con las cifras; no sube el tope por su cuenta.
+- [El tope no alcanza sin perder sentido] → el agente se detiene y lo dice con las cifras; no sube el tope por su cuenta.
 
 ## Arquitectura
 

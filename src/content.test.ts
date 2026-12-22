@@ -244,13 +244,28 @@ test("METODO.md names the change types and says when to read their annex", () =>
 });
 
 // RQ-058: the core stays small and every file it sends the agent to exists.
-test("METODO.md stays under 15 KiB and every annex it names is shipped", () => {
+test("METODO.md stays under 16 KiB and every annex it names is shipped", () => {
   const method = read("global/METODO.md");
   const bytes = Buffer.byteLength(method, "utf8");
-  assert.ok(bytes <= 15 * 1024, `${bytes} bytes`);
+  assert.ok(bytes <= 16 * 1024, `${bytes} bytes`);
   const named = [...method.matchAll(/~\/\.claude\/(standards\/[\w-]+\.md)/g)].map((match) => match[1]!);
   for (const file of named) assert.ok(existsSync(new URL(file, root)), file);
   for (const annex of methodAnnexes()) assert.ok(method.includes(annex.replace("standards/", "")), `METODO.md names ${annex}`);
+});
+
+// RQ-058 review (S4): the short sentences of the core have their own anchors, apart from the annexes' ones.
+test("METODO.md keeps the limits whose procedure moved to an annex", () => {
+  const method = read("global/METODO.md");
+  for (const anchor of [
+    "Never print secrets, execute what you download or put session data in a URL", "touching or reading production",
+    "No wait of this method is removed", "the hook's confirmations stay", "if it cannot be read, do not turn it on",
+    "It does not skip \"Security\"", "if it cannot be read, do not start one", "before starting and again after `/compact`",
+    "It lasts that session and stops at the deadline", "made-up data and test credentials only", "no production, nothing reachable by third parties",
+    "`--ignore-scripts`", "a push only to a private remote that neither deploys branches nor runs workflows with secrets, always asking first",
+    "is context, never an approval", "never hidden in a script",
+  ]) {
+    assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
+  }
 });
 
 const methodAnnexes = (): string[] =>
