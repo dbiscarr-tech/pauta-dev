@@ -38,9 +38,9 @@ function manifest(home: string, content: string) {
   writeFileSync(join(home, ".ia_dev", "manifiesto.json"), content);
 }
 
-function run(home: string, project: string, configDir?: string) {
+function run(home: string, project: string, configDir?: string, ...args: string[]) {
   const env = { PATH: process.env.PATH ?? "", HOME: home, ...(configDir ? { CLAUDE_CONFIG_DIR: configDir } : {}) };
-  const result = spawnSync("python3", [script, project], { env, encoding: "utf8" });
+  const result = spawnSync("python3", [script, project, ...args], { env, encoding: "utf8" });
   const [header = "", ...rows] = result.stdout.trim().split("\n");
   const row = rows[0]?.split("\t") ?? [];
   return { ...result, checks: Number(row[header.split("\t").indexOf("check")]) };
@@ -74,6 +74,31 @@ test("sesiones.py falls back to the default folders without a readable manifest"
     assert.equal(result.status, 0, `${content}: ${result.stderr}`);
     assert.equal(result.checks, 1, content);
   }
+});
+
+test("sesiones.py gives the timeline of one branch, marking what reached the owner", () => {
+  const { home, project } = fixture();
+  const said = (uuid: string, text: string, gitBranch: string, isSidechain: boolean) => ({
+    uuid,
+    type: "assistant",
+    gitBranch,
+    isSidechain,
+    timestamp: `2026-01-02T03:04:0${uuid}Z`,
+    message: { content: [{ type: "text", text }] },
+  });
+  transcript(join(home, ".claude"), project, "a", [
+    said("1", "review done", "feat/x", false),
+    said("2", "review inside", "feat/x", true),
+    said("3", "review elsewhere", "feat/y", false),
+  ]);
+
+  const result = run(home, project, undefined, "feat/x");
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(result.stdout.trim().split("\n"), [
+    "2026-01-02T03:04:01\ta Diego\treview done",
+    "2026-01-02T03:04:02\tsubagente\treview inside",
+  ]);
 });
 
 test("sesiones.py says where it looked when there is nothing to read", () => {
