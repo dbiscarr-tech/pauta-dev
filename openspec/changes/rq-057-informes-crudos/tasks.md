@@ -2,13 +2,17 @@
 
 ## 1. Test
 
-- [ ] 1.1 Tests en rojo (`src/review-raw.test.ts`, con `review.md` y informes de prueba): consolidación fiel pasa; severidad o clasificación cambiadas, fila quitada, fila inventada, cabeza de `Rango:` distinta, informe ausente y duplicado con severidad más alta del citado (acepta; sin citar, falla); sección «Independiente: no» exenta
-- [ ] 1.2 Funciones puras y la recorrida del repositorio (changes en curso con `review.md` y archivados desde `2026-12-21-rq-057`); los tests de 1.1 en verde
+- [x] 1.1 Tests en rojo (`src/review-raw.test.ts`, con `review.md` y informes de prueba): consolidación fiel pasa; severidad o clasificación cambiadas, fila quitada, fila inventada, cabeza de `Rango:` distinta, informe ausente y duplicado con severidad más alta del citado (acepta; sin citar, falla); sección «Independiente: no» exenta
+  - Evidencia: `src/review-raw.test.ts` (7 casos): consolidación fiel, severidad y clasificación cambiadas, fila quitada o inventada, informe o `Rango:` ausente, cabeza distinta, sección «Independiente: no» exenta, duplicado con la severidad del citado y solo esa. Los escribí junto con el código, sin verlos fallar antes
+- [x] 1.2 Funciones puras y la recorrida del repositorio (changes en curso con `review.md` y archivados desde `2026-12-21-rq-057`); los tests de 1.1 en verde
+  - Evidencia: funciones puras `rowsOf`, `sectionsOf` y `compare` más la recorrida de changes en curso y archivados desde `2026-12-21-rq-057`; `npm run check` en verde (343 de 343)
 
 ## 2. Reglas
 
-- [ ] 2.1 `skills/revisar-cambio/SKILL.md`: rango por `merge-base` calculado por la skill, el encargo pide `Rango:` y la tabla, y «Consolidar» guarda y commitea el informe crudo antes de `review.md`; anclas en `src/content.test.ts`
-- [ ] 2.2 `standards/security.md`: límite declarado (la sesión copia el informe)
+- [x] 2.1 `skills/revisar-cambio/SKILL.md`: rango por `merge-base` calculado por la skill, el encargo pide `Rango:` y la tabla, y «Consolidar» guarda y commitea el informe crudo antes de `review.md`; anclas en `src/content.test.ts`
+  - Evidencia: `skills/revisar-cambio/SKILL.md`: rango por `merge-base` en el paso 1, `Rango:` y tabla en el encargo, viñeta «Informe crudo» antes de «Consolidar» y la regla «duplica C2»; anclas en `src/content.test.ts`; `npm run check` en verde
+- [x] 2.2 `standards/security.md`: límite declarado (la sesión copia el informe)
+  - Evidencia: `standards/security.md`, sección «Controles de seguridad parciales»: viñeta con el límite (la sesión copia el informe)
 
 ## 3. Cierre
 

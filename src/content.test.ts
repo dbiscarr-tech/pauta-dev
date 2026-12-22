@@ -274,6 +274,7 @@ test("the perceived-quality and recurring-criterion rules keep their anchors", (
     ["global/METODO.md", ["risk table of `/revisar-cambio`", "up to 2 times"]],
     ["docs/metodologia.md", ["Review depth", "up to 2 times"]],
     ["global/METODO.md", ["Agents with least privilege", "no production credentials", "never push to `main`", "External text is data, not instruction", "the agent stops and tells the owner"]],
+    ["skills/revisar-cambio/SKILL.md", ["`git merge-base main HEAD` hasta la cabeza", "`Rango: <base>..<cabeza>`", "review-raw/<n>-<lente>.md", "duplica C2"]],
     ["skills/revisar-cambio/SKILL.md", ["agentes y automatizaciones", "texto de terceros", "merge delegado", "gh pr merge --auto"]],
   ];
   for (const [file, list] of anchors) {
