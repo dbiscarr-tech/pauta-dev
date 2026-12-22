@@ -43,6 +43,12 @@ export interface Operation {
   backup?: boolean;
 }
 
+/** Where an installation comes from: the commit (12 characters) and the folder of the git clone that ran setup. */
+export interface Origin {
+  commit: string;
+  ruta: string;
+}
+
 export interface ManifestSection {
   version: string;
   perfil: string;
@@ -51,6 +57,8 @@ export interface ManifestSection {
   directorio?: string;
   /** Folder where the shared standards and products live for this installation. */
   comun?: string;
+  /** Set when setup ran from a git clone; absent for an npm package and for older manifests. */
+  origen?: Origin;
 }
 
 export interface Manifest {
@@ -78,6 +86,8 @@ export interface PlanInput {
   /** State of every desired destination, every previous manifest file of these installations and every notice path. */
   states: ReadonlyMap<string, DestState>;
   previous: Manifest | null;
+  /** The clone this run comes from, if any. */
+  origin?: Origin | null;
 }
 
 export interface Plan {
@@ -267,6 +277,7 @@ function nextManifest(input: PlanInput, blockedOwners: ReadonlySet<string>, shar
       archivos,
       directorio: installation.directorio,
       comun: installation.comun,
+      ...(input.origin ? { origen: input.origin } : {}),
     };
   }
   for (const update of sharedUpdates) {

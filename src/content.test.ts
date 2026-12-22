@@ -559,7 +559,7 @@ test("the real package installs the whole plugin in Claude Code", () => {
     sharedRoot: `${home}/.claude`,
   });
   const plugin = files.map((file) => file.dest).filter((dest) => dest.includes("pauta-dev-permisos"));
-  assert.deepEqual(plugin.sort(), [".claude-plugin/plugin.json", "hooks/guard.mjs", "hooks/hooks.json"].map((file) => `${home}/.claude/skills/pauta-dev-permisos/${file}`));
+  assert.deepEqual(plugin.sort(), [".claude-plugin/plugin.json", "hooks/drift.mjs", "hooks/guard.mjs", "hooks/hooks.json"].map((file) => `${home}/.claude/skills/pauta-dev-permisos/${file}`));
 });
 
 // RQ-030: the fields that pin each role, and the sentence that keeps read text from being obeyed.

@@ -29,6 +29,13 @@ export function formatDiagnosis(diagnosis: Diagnosis, home: string, adapters: Ag
       lines.push("");
       continue;
     }
+    if (typeof owner.ahead === "number" && owner.ahead > 0 && owner.origin) {
+      lines.push(`  the clone is ${owner.ahead} ${owner.ahead === 1 ? "commit" : "commits"} ahead of the installed one (${owner.origin.commit})`);
+    } else if (owner.ahead === "unknown" && owner.origin) {
+      lines.push(`  cannot compare with the clone: it does not have the installed commit (${owner.origin.commit})`);
+    } else if (owner.origin) {
+      lines.push(`  installed from commit ${owner.origin.commit}`);
+    }
     for (const file of problems) lines.push(`  ${LABELS[file.status].padEnd(WIDTH)}  ${displayPath(file.dest, home)}`);
     for (const dest of owner.added) lines.push(`  ${NEW_LABEL.padEnd(WIDTH)}  ${displayPath(dest, home)}`);
     for (const dest of owner.removed) lines.push(`  ${REMOVED_LABEL.padEnd(WIDTH)}  ${displayPath(dest, home)}`);
@@ -40,6 +47,9 @@ export function formatDiagnosis(diagnosis: Diagnosis, home: string, adapters: Ag
   else {
     if (statuses.has("edited")) lines.push("Edited files: run `ia_dev setup --dry-run` to see them in the plan (setup backs them up before replacing them).");
     if (statuses.has("missing") || statuses.has("outdated")) lines.push("Run `ia_dev setup` to restore missing files and update outdated ones.");
+    if (diagnosis.owners.some((owner) => typeof owner.ahead === "number" && owner.ahead > 0)) {
+      lines.push("The clone moved after the last setup: run `ia_dev setup --dry-run` to see what would change, then `ia_dev setup`.");
+    }
     if (diagnosis.owners.some((owner) => owner.added.length > 0 || owner.removed.length > 0)) {
       lines.push("New and removed files: the package installs a different set of files than the manifest lists. Run `ia_dev setup --dry-run` to see the plan, then `ia_dev setup` to add the new ones and remove the old.");
     }

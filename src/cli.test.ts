@@ -1,5 +1,6 @@
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -567,4 +568,117 @@ test("doctor writes nothing: the home is identical before and after", async () =
   const before = tree(home);
   await run(["doctor"]);
   assert.deepEqual(tree(home), before);
+});
+
+/** A copy of the package that is a git clone, so setup can record where it comes from. */
+function clonedPackage(): { pkg: string; commit: (name: string) => void } {
+  const pkg = mkdtempSync(join(tmpdir(), "ia_dev-pkg-"));
+  const source = join(import.meta.dirname, "..");
+  for (const entry of ["agentes", "perfiles", "global", "standards", "skills", "commands", "package.json"]) {
+    cpSync(join(source, entry), join(pkg, entry), { recursive: true });
+  }
+  const git = (...args: string[]) =>
+    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...args], { cwd: pkg, encoding: "utf8" }).trim();
+  git("init", "-q");
+  git("add", "-A");
+  git("commit", "-qm", "base");
+  return {
+    pkg,
+    commit: (name) => {
+      writeFileSync(join(pkg, name), name);
+      git("add", name);
+      git("commit", "-qm", name);
+    },
+  };
+}
+const manifestOf = () => JSON.parse(readFileSync(join(home, ".ia_dev", "manifiesto.json"), "utf8")) as Manifest;
+
+test("setup from a clone records its commit and folder in every section, and the files do not change", async () => {
+  const { pkg } = clonedPackage();
+  try {
+    assert.equal((await run(["setup", "--agente", "codex", "--yes"], { root: pkg })).code, 0);
+    const rulesWithOrigin = readFileSync(codexRules(), "utf8");
+    const sections = Object.values(manifestOf().secciones);
+    assert.ok(sections.length >= 2);
+    for (const section of sections) {
+      assert.match(section.origen?.commit ?? "", /^[0-9a-f]{12}$/);
+      assert.match(section.origen?.ruta ?? "", /ia_dev-pkg-/);
+    }
+    rmSync(home, { recursive: true, force: true });
+    mkdirSync(home);
+    await run(["setup", "--agente", "codex", "--yes"], { root: pkg });
+    assert.equal(readFileSync(codexRules(), "utf8"), rulesWithOrigin);
+  } finally {
+    rmSync(pkg, { recursive: true, force: true });
+  }
+});
+
+test("setup from a package that is not a clone records no origin and does not fail", async () => {
+  const pkg = mkdtempSync(join(tmpdir(), "ia_dev-pkg-"));
+  try {
+    const source = join(import.meta.dirname, "..");
+    for (const entry of ["agentes", "perfiles", "global", "standards", "skills", "commands", "package.json"]) {
+      cpSync(join(source, entry), join(pkg, entry), { recursive: true });
+    }
+    assert.equal((await run(["setup", "--agente", "codex", "--yes"], { root: pkg })).code, 0);
+    for (const section of Object.values(manifestOf().secciones)) assert.equal(section.origen, undefined);
+  } finally {
+    rmSync(pkg, { recursive: true, force: true });
+  }
+});
+
+test("a manifest without origin is read, and the next setup from a clone adds it", async () => {
+  const { pkg } = clonedPackage();
+  try {
+    await run(["setup", "--agente", "codex", "--yes"], { root: pkg });
+    const manifest = manifestOf();
+    for (const section of Object.values(manifest.secciones)) delete section.origen;
+    writeFileSync(join(home, ".ia_dev", "manifiesto.json"), JSON.stringify(manifest));
+    assert.equal((await run(["doctor"], { root: pkg })).code, 0);
+    const { code, out } = await run(["setup", "--agente", "codex", "--yes"], { root: pkg });
+    assert.equal(code, 0);
+    assert.match(out, /only the record of what is installed is updated/);
+    for (const section of Object.values(manifestOf().secciones)) assert.match(section.origen?.commit ?? "", /^[0-9a-f]{12}$/);
+  } finally {
+    rmSync(pkg, { recursive: true, force: true });
+  }
+});
+
+test("doctor says how many commits the clone is ahead, suggests a dry run and exits 1", async () => {
+  const { pkg, commit } = clonedPackage();
+  try {
+    await run(["setup", "--agente", "codex", "--yes"], { root: pkg });
+    assert.equal((await run(["doctor"], { root: pkg })).code, 0);
+    commit("one");
+    commit("two");
+    const { code, out } = await run(["doctor"], { root: pkg });
+    assert.equal(code, 1);
+    assert.match(out, /the clone is 2 commits ahead of the installed one \([0-9a-f]{12}\)/);
+    assert.match(out, /ia_dev setup --dry-run/);
+  } finally {
+    rmSync(pkg, { recursive: true, force: true });
+  }
+});
+
+test("doctor says it cannot compare when the recorded commit is not in the clone, and without origin says nothing", async () => {
+  const { pkg } = clonedPackage();
+  try {
+    await run(["setup", "--agente", "codex", "--yes"], { root: pkg });
+    const manifest = manifestOf();
+    for (const section of Object.values(manifest.secciones)) section.origen = { commit: "0123456789ab", ruta: pkg };
+    writeFileSync(join(home, ".ia_dev", "manifiesto.json"), JSON.stringify(manifest));
+    const unknown = await run(["doctor"], { root: pkg });
+    assert.equal(unknown.code, 0);
+    assert.match(unknown.out, /cannot compare/);
+    for (const section of Object.values(manifest.secciones)) section.origen = { commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: pkg, encoding: "utf8" }).slice(0, 12), ruta: pkg };
+    writeFileSync(join(home, ".ia_dev", "manifiesto.json"), JSON.stringify(manifest));
+    assert.match((await run(["doctor"], { root: pkg })).out, /installed from commit [0-9a-f]{12}/);
+    for (const section of Object.values(manifest.secciones)) delete section.origen;
+    writeFileSync(join(home, ".ia_dev", "manifiesto.json"), JSON.stringify(manifest));
+    const none = await run(["doctor"], { root: pkg });
+    assert.equal(none.code, 0);
+    assert.doesNotMatch(none.out, /clone|commit/);
+  } finally {
+    rmSync(pkg, { recursive: true, force: true });
+  }
 });

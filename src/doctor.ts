@@ -5,6 +5,7 @@ import { SHARED_OWNER } from "./domain/desired.ts";
 import { diagnose, type Diagnosis } from "./domain/doctor.ts";
 import { normalizeManifest, ownerOf } from "./domain/installations.ts";
 import type { ManifestSection } from "./domain/plan.ts";
+import { commitsAhead } from "./infrastructure/origin.ts";
 import { inspectAll, readManifest, UserError } from "./infrastructure/filesystem.ts";
 import { prepareSetup, type Catalog, type Environment } from "./setup.ts";
 
@@ -61,5 +62,10 @@ export function runDoctor(catalog: Catalog, environment: Environment): Diagnosis
   const registered = sections
     .filter(([key]) => !gone.has(key))
     .flatMap(([, section]) => Object.keys(section.archivos));
-  return diagnose({ manifest, states: inspectAll(registered, home), desired, gone });
+  const ahead = new Map<string, number | "unknown">();
+  for (const [key, section] of sections) {
+    const count = !gone.has(key) && section.origen ? commitsAhead(section.origen) : null;
+    if (count !== null) ahead.set(key, count);
+  }
+  return diagnose({ manifest, states: inspectAll(registered, home), desired, gone, ahead });
 }
