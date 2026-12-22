@@ -62,7 +62,7 @@ Formato y estados: `README.md`. El flujo de ramas y PR y el gate de calidad est�
 - Estándar: criterio propio de pauta-dev (RQ-048), basado en la medición del 2026-12-20: de 139 turnos que cerraron con una pregunta al dueño, unas 85 eran de trámite · Estado: adoptado (2026-12-20)
 - Cuándo se exige: todo agente que trabaja un requerimiento con el dueño
 - Descartado: preguntar «por si acaso» antes de abrir el PR, subir la rama de trabajo, lanzar la revisión, borrar una rama ya fusionada o preparar el siguiente paso (las esperas que fija el método no se quitan); ampliar a producción o a lo que se escribe en un sistema ajeno
-- Implementación: viñeta «Do not ask for the rest» de las reglas del método (`METODO.md`): lista de lo que el agente anuncia y hace, y cierre del turno con «sigo con X salvo que digas otra cosa». Es una norma de conducta: ningún control la impone, y el hook de permisos sigue pidiendo lo que ya pedía (solo existe en Claude Code: fuera de Claude Code no hay hook y todo queda como norma de conducta)
+- Implementación: viñeta «Do not ask for the rest» de las reglas del método (`METODO.md`), con el detalle en `method-session.md`: lista de lo que el agente anuncia y hace, y cierre del turno con «sigo con X salvo que digas otra cosa». Es una norma de conducta: ningún control la impone, y el hook de permisos sigue pidiendo lo que ya pedía (solo existe en Claude Code: fuera de Claude Code no hay hook y todo queda como norma de conducta)
 - Verificación: el test de anclas de `src/content.test.ts` y la medición del efecto sobre un día de trabajo en RQ-047 (preguntas de trámite por día frente a las unas 85 de la línea base)
 
 ### Avisos de deprecación
