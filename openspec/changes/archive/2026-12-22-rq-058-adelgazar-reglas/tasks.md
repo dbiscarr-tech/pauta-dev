@@ -22,4 +22,4 @@
 - [x] 3.4 `ia_dev setup` y `doctor` en un home desechable, sin `CLAUDE_CONFIG_DIR` heredado; los anexos quedan instalados con sus rutas · evidencia: `setup` y `doctor` en un home nuevo: al día, con los siete anexos y sus rutas
 - [x] 3.5 `openspec validate --all --strict` y change archivado · evidencia: change archivado en este PR; `openspec validate --all --strict`
 - [x] 3.6 RQ-058 en ✅ en `docs/REQUIREMENTS.md` · evidencia: fila de RQ-058 en ✅
-- [ ] 3.7 PR con `Closes #89` y CI verde; el merge es de Diego
+- [x] 3.7 PR con `Closes #89` y CI verde; el merge es de Diego · evidencia: PR #97 con el CI en verde
