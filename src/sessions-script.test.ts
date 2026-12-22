@@ -90,6 +90,8 @@ test("sesiones.py gives the timeline of one branch, marking what reached the own
     said("1", "review done", "feat/x", false),
     said("2", "review inside", "feat/x", true),
     said("3", "review elsewhere", "feat/y", false),
+    { uuid: "4", type: "user", gitBranch: "feat/x", timestamp: "2026-01-02T03:04:04Z", message: { content: "<command-name>/revisar-cambio</command-name>" } },
+    { ...check("5"), timestamp: "2026-01-02T03:04:05Z", message: { content: [{ type: "tool_use", name: "Bash", input: { command: "gh pr create --fill" } }] } },
   ]);
 
   const result = run(home, project, undefined, "feat/x");
@@ -98,6 +100,8 @@ test("sesiones.py gives the timeline of one branch, marking what reached the own
   assert.deepEqual(result.stdout.trim().split("\n"), [
     "2026-01-02T03:04:01\ta Diego\treview done",
     "2026-01-02T03:04:02\tsubagente\treview inside",
+    "2026-01-02T03:04:04\therramienta\t/revisar-cambio (Diego)",
+    "2026-01-02T03:04:05\therramienta\tgh pr create",
   ]);
 });
 

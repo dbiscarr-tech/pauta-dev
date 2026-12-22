@@ -111,12 +111,20 @@ if len(sys.argv) > 2:
     events = []
     for entry in entries:
         content = (entry.get("message") or {}).get("content")
-        if entry.get("gitBranch") != sys.argv[2] or entry.get("type") != "assistant" or not isinstance(content, list):
+        if entry.get("gitBranch") != sys.argv[2] or not content:
+            continue
+        if entry.get("type") == "user":
+            for name in re.findall(r"<command-name>/?([\w:-]+)</command-name>", text_of(content)):
+                if name in REVIEWS:
+                    events.append((entry["timestamp"][:19], "herramienta", f"/{name} (Diego)"))
+        if entry.get("type") != "assistant" or not isinstance(content, list):
             continue
         where = "subagente" if entry.get("isSidechain") else "a Diego"
         for c in content:
             if c.get("type") == "tool_use" and c.get("name") in ("Skill", "Agent", "ReportFindings"):
                 events.append((entry["timestamp"][:19], "herramienta", f"{c['name']} {(c.get('input') or {}).get('skill', '')}"))
+            elif c.get("type") == "tool_use" and c.get("name") == "Bash" and re.search(COMMANDS["pr"], (c.get("input") or {}).get("command", "")):
+                events.append((entry["timestamp"][:19], "herramienta", "gh pr create"))
             elif c.get("type") == "text" and re.search(r"revisi|review|hallazg|finding|seguridad|security|vulnerab", c["text"], re.I):
                 events.append((entry["timestamp"][:19], where, c["text"][:400].replace("\n", " | ")))
     for event in sorted(events):
