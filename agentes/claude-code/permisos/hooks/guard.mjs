@@ -250,13 +250,13 @@ const FETCH_OPTIONS = new Set(["-p", "--package", "-c", "--call"]);
 const asksToFetch = ask("Installing or running a package fetches code from the registry");
 
 /** The words that are not options, with the value of the options that take one left out. */
-function operands(args) {
+function operands(args, manager = "npm") {
   const found = [];
   for (let i = 0; i < args.length; i += 1) {
     const arg = args[i];
     if (arg === "--") return found.concat(args.slice(i + 1));
     if (!arg.startsWith("-")) found.push(arg);
-    else if (NPM_OPTIONS_WITH_VALUE.has(arg)) i += 1;
+    else if (NPM_OPTIONS_WITH_VALUE.has(arg) && !(arg === "-w" && manager !== "npm")) i += 1; // pnpm and yarn: -w takes no value
   }
   return found;
 }
@@ -272,7 +272,7 @@ function judgeRunner(args) {
 
 function judgeNpm(name, args) {
   if (name === "npx" || name === "bunx") return judgeRunner(args);
-  const [subcommand, ...rest] = operands(args);
+  const [subcommand, ...rest] = operands(args, name);
   if (subcommand === "dlx" || ((name === "npm" || name === "bun") && ["exec", "x"].includes(subcommand))) {
     return judgeRunner(args.slice(args.indexOf(subcommand) + 1));
   }

@@ -67,6 +67,8 @@ const CASES: Record<string, string[]> = {
     "pnpm add zod",
     "pnpm install zod",
     "pnpm add -D zod",
+    "pnpm add -w zod",
+    "pnpm -w add zod",
     "yarn add zod",
     "yarn add -D zod",
     "bun add zod",
