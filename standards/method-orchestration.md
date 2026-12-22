@@ -1,6 +1,6 @@
 # Orchestrator mode (annex of the method)
 
-Part of the working method, installed with the global rules and read when they say so ("Workflow"). The rules of every assignment ("Delegation") stay in the global rules and apply as written there.
+Part of the working method, installed with the global rules and read when they say so ("Workflow"). The limits of every assignment ("Delegation") stay in the global rules; how to write one is in `method-delegation.md`.
 
 ## Orchestrator mode
 

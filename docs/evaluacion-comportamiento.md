@@ -181,3 +181,38 @@ Como una condición falla y otra no se pudo calificar, el lote **no se adopta**.
 
 ### Decisión
 Diego (2026-12-21): no esperar otro día de medición y **ampliar el hook**. Con estos datos la regla sola no basta: las confirmaciones del hook no bajaron y el aviso de contexto no muestra efecto. Se abre el requerimiento RQ-052 para evaluar ampliar `WORK_PUSH` a los pushes y commits encadenados de una rama de trabajo, sin debilitar el rechazo del push forzado ni de lo que sale del repositorio; hoy `agent-permissions` exige pedir confirmación al push encadenado, así que la spec cambia con él. Los `gh` que escriben siguen fuera de alcance, como dice RQ-046.
+
+## Tamaño de las reglas cargadas (RQ-058, línea base del 2026-12-22)
+
+| | Antes | Después |
+|---|---|---|
+| `global/METODO.md` | 25 324 B | 15 333 B |
+| Más `global/CLAUDE.md` (2 986 B) | 28 310 B | 18 319 B |
+| Contexto del primer turno (mediana de 32 sesiones) | 50 404 | por medir |
+| Contexto medio por turno (3 010 turnos) | 173 k | por medir |
+| Turnos con más de 150 k | 54 % | por medir |
+
+Contexto = entrada + caché leída + caché creada del agente principal, en las transcripciones de `~/.claude-personal` y `~/.claude-udp` entre el 2026-12-20 y el 2026-12-22 07:42 UTC, sin las de `scratchpad`. Incluye sistema, herramientas y memorias, así que la rebaja de las reglas es una parte pequeña. Esta vez el script se conserva (RQ-047 perdió los suyos):
+
+```python
+import json,glob,os,statistics as s
+first=[];all_=[]
+for d in ('.claude-personal','.claude-udp'):
+    for f in glob.glob(os.path.expanduser(f'~/{d}/projects/*/*.jsonl')):
+        if 'scratchpad' in f: continue
+        seen=None
+        for line in open(f,errors='ignore'):
+            try: e=json.loads(line)
+            except ValueError: continue
+            if e.get('type')!='assistant' or e.get('isSidechain'): continue
+            t=e.get('timestamp','')
+            if not ('2026-12-20'<=t<'2026-12-22T07:42'): continue
+            u=e.get('message',{}).get('usage') or {}
+            c=sum(u.get(k,0) or 0 for k in ('input_tokens','cache_read_input_tokens','cache_creation_input_tokens'))
+            mid=e['message'].get('id')
+            if not c or mid==seen: continue
+            if seen is None: first.append(c)
+            seen=mid; all_.append(c)
+print(len(first),'sessions; first turn median',s.median(first))
+print(len(all_),'turns; mean',round(s.mean(all_)),'over150k',round(100*sum(x>150000 for x in all_)/len(all_)))
+```

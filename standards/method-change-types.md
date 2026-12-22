@@ -2,6 +2,8 @@
 
 Part of the working method, installed with the global rules and read when they say so ("Change types"). Points and sections named here are those of the global rules.
 
+A type is declared by its name in English or in Spanish (`app web`, `infraestructura y configuración`, `biblioteca compartida`, `metodología o contenido`, `análisis o decisión`, `trámite`).
+
 | Type | Gate (point 2) | Tested where (point 4) | OpenSpec (point 5) |
 |---|---|---|---|
 | Web app (default) | `npm run check` | running app: main flow, permissions, mobile view, isolated database | full |

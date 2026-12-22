@@ -75,7 +75,7 @@ De lo más general a lo más concreto; cada nivel respeta los de arriba:
 ## Prototipos
 A un prototipo no se le exige el catálogo. Antes de volverse producto se consolida: el agente analiza su código antes de reutilizarlo y no asume que su arquitectura es la definitiva. Desde ahí entra OpenSpec y rige el catálogo.
 
-Una **prueba de concepto** es un prototipo que responde «¿se puede?» y además queda fuera del flujo completo, con los límites de «Proof of concept» de las reglas del método. Si la idea sigue, el requerimiento va en una rama `feat/`: el código que se reutilice se analiza primero y entra en commits nuevos, con tests y revisión, nunca por merge, rebase ni cherry-pick. La rama `poc/` no se mergea ni se renombra.
+Una **prueba de concepto** es un prototipo que responde «¿se puede?» y además queda fuera del flujo completo, con los límites de «Proof of concept» de las reglas del método (`method-proof-of-concept.md`). Si la idea sigue, el requerimiento va en una rama `feat/`: el código que se reutilice se analiza primero y entra en commits nuevos, con tests y revisión, nunca por merge, rebase ni cherry-pick. La rama `poc/` no se mergea ni se renombra.
 
 ## Proyectos existentes
 No se cambian para ajustarse al catálogo: adoptan cada estándar cuando un requerimiento toca esa necesidad. Mientras tanto, sus excepciones quedan en su `docs/decisiones.md`.
