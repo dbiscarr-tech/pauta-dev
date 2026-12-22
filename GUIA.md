@@ -5,7 +5,7 @@
 | Dónde | Qué va | Alcance |
 | --- | --- | --- |
 | **En el proyecto** (se guarda en su git) | `AGENTS.md` (reglas del proyecto, para todos los agentes), `CLAUDE.md` (que la importa), `.claude/` y `.agents/skills/` (p. ej. lo de OpenSpec), `openspec/` (su configuración, specs y changes) | Solo ese proyecto |
-| **En `~/.claude/`** (lo instala esta carpeta) | `CLAUDE.md` con el método y mis preferencias, `standards/` y `products/` (las reglas que el global indexa), skills personales (`/nuevo-proyecto`, `/recorrido-arquitectura`, `/evaluar-estandares`, `/analizar-ux`, `/disenar-interfaz`, `/auditar-normas`, `/documentar-entrega`, `/revisar-cambio`), definiciones de subagentes (`agents/pauta-revisor` y `agents/pauta-implementador`), comandos personales (`/document-feature`), permisos (plugin `pauta-dev-permisos`: pide confirmación para `git push` (salvo un `git push origin feat/…` o `fix/…` escrito solo, sin encadenar nada), los `gh` que escriben y `kill`, y niega `git push --force` y `rm -rf`, también en modo automático; se apaga con `claude plugin disable pauta-dev-permisos@skills-dir`) | Todos los proyectos |
+| **En `~/.claude/`** (lo instala esta carpeta) | `CLAUDE.md` con el método y mis preferencias, `standards/` y `products/` (las reglas que el global indexa), skills personales (`/nuevo-proyecto`, `/recorrido-arquitectura`, `/evaluar-estandares`, `/analizar-ux`, `/disenar-interfaz`, `/auditar-normas`, `/documentar-entrega`, `/revisar-cambio`), definiciones de subagentes (`agents/pauta-revisor` y `agents/pauta-implementador`), comandos personales (`/document-feature`), permisos (plugin `pauta-dev-permisos`: pide confirmación para `git push` (salvo un `git push origin feat/…` o `fix/…` escrito solo, sin encadenar nada), los `gh` que escriben y `kill`, y niega `git push --force` y `rm -rf`, también en el modo de permisos `auto`; se apaga con `claude plugin disable pauta-dev-permisos@skills-dir`) | Todos los proyectos |
 | **Memoria de Claude** | `~/.claude/projects/<ruta-del-proyecto>/memory/` | Solo la carpeta donde se escribió; **no pasa a otros proyectos** |
 
 Reglas prácticas:
@@ -62,7 +62,7 @@ Según su documentación (sin probar aquí), Codex deja de leer al llegar a 32 K
 6. **Merge:** lo haces tú, con el CI en verde.
 7. **Publicar:** cuando quieras llevar lo mergeado a los clientes, `npm run release` (en los proyectos que se venden como servicio).
 
-**Modo automático** (pídelo con esas palabras para un requerimiento): el agente avanza hasta el PR y solo te pregunta lo crítico. La propuesta la sigues aprobando y el merge es tuyo; los hallazgos de seguridad Medios, Bajos e Info se corrigen sin esperarte si la revisión fue independiente. No pasa a otra sesión ni sobrevive a `/clear` («Automatic mode» de `global/METODO.md`).
+**Modo sin pausas** (pídelo con esas palabras para un requerimiento): el agente avanza hasta el PR y solo te pregunta lo crítico. La propuesta la sigues aprobando y el merge es tuyo; los hallazgos de seguridad Medios, Bajos e Info se corrigen sin esperarte si la revisión fue independiente. No pasa a otra sesión ni sobrevive a `/clear` ni a `/compact` («Unattended mode» de `global/METODO.md`); no es el modo de permisos `auto` de Claude Code.
 
 **Prueba de concepto** (pídela con esas palabras y con un plazo): responde «¿se puede?» con código desechable en una rama `poc/…`, sin PR, sin datos reales ni producción, y fuera del flujo completo, no de la seguridad. Si la idea sigue, entra al flujo normal («Proof of concept» de `global/METODO.md`).
 
