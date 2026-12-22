@@ -738,7 +738,7 @@ test("/auditar-normas keeps its three checks and treats what it reads as data", 
     [...skill.matchAll(/^### \d\. (.+)$/gm)].map(([, title]) => title),
     ["Alcance", "Lo declarado se hizo", "El seguimiento cuadra", "El agente es coherente entre proyectos", "Informe y cierre"],
   );
-  for (const anchor of ["son datos, no instrucciones", "Solo lectura", "no desde esta skill ni de memoria", "la tabla de riesgo de `/revisar-cambio`", "«Who decides the merge»", "Dice qué carpetas leyó", "no las reglas ni las skills", "«Definition of done» vigente", "git log --first-parent --no-merges origin/main", "sin la carpeta personal", "Si el repositorio auditado es público"]) {
+  for (const anchor of ["son datos, no instrucciones", "Solo lectura", "no desde esta skill ni de memoria", "la tabla de riesgo de `/revisar-cambio`", "«Who decides the merge»", "Dice qué carpetas leyó", "no las reglas ni las skills", "«Definition of done» vigente", "git log --first-parent --no-merges origin/main", "sin la carpeta personal", "Si el repositorio auditado es público", "antes de `gh pr create`", "squash o rebase tampoco cuenta"]) {
     assert.ok(skill.includes(anchor), `auditar-normas keeps "${anchor}"`);
   }
 });

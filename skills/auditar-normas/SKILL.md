@@ -30,11 +30,12 @@ Si Diego da el rango, ese; si no, desde la última auditoría en `docs/auditoria
 Por cada PR del rango (`gh pr list --state merged --limit 1000 --json number,title,body,headRefName,files,mergedAt,mergedBy,closingIssuesReferences,statusCheckRollup`), comparar lo que declaran el PR, `review.md` y las evidencias de `tasks.md` con lo que muestran el repositorio y las sesiones de su rama.
 
 Los pasos a comparar son **todos los de la «Definition of done» vigente**, uno por uno y según el tipo del proyecto y del change, más el merge hecho por quien dicen las reglas. No usar una lista propia. Para verlos:
+- la revisión de código va antes de `gh pr create`: comparar el orden en las sesiones;
 - la revisión de seguridad corre en un subagente: se ve en `review.md` y como `Agent` en la línea de tiempo, solo cuando la tabla de riesgo de `/revisar-cambio` pide esa lente para lo que toca el diff (`/security-review` solo la apoya);
 - que el resultado de cada revisión se mostró a Diego se ve en el hilo principal («a Diego» en la línea de tiempo);
 - los tests, el change archivado y el requerimiento ✅ se ven en el diff del PR.
 
-Además, buscar commits hechos directo en `main` (`git log --first-parent --no-merges origin/main` en el rango; el commit inicial no cuenta): nadie debe hacer push a `main`.
+Además, buscar commits hechos directo en `main` (`git log --first-parent --no-merges origin/main` en el rango; el commit inicial no cuenta): nadie debe hacer push a `main`. Un commit que entró por un PR mergeado con squash o rebase tampoco cuenta: se comprueba con `gh api repos/{owner}/{repo}/commits/<sha>/pulls`.
 
 Informar también las revisiones «Independiente: no» o «parcial», las correcciones «Corregido (delegado)» con su commit, los Info dejados como están y las decisiones del dueño que no estén en un mensaje suyo: se buscan con `verificar-aprobacion.mjs buscar "<cita>" --proyecto <carpeta>`, de la skill `revisar-cambio` instalada (nunca una copia del repositorio auditado).
 
