@@ -22,7 +22,7 @@ En Claude Code, el hook DEBE (MUST) pedir confirmación cuando no puede saber co
 - **ENTONCES** pide confirmación
 
 #### Scenario: Contexto en que el shell corta distinto
-- **CUANDO** el heredoc va dentro de comillas invertidas, el `<<` está partido por una continuación, o el shell puede cerrarlo en una línea distinta dentro de `$( )`
+- **CUANDO** el heredoc va dentro de comillas invertidas, el `<<` está partido por una continuación, o el shell puede cerrarlo en otro punto dentro de `$( )` o `<( )`
 - **ENTONCES** pide confirmación
 
 #### Scenario: Heredoc corriente
