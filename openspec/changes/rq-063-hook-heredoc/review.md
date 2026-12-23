@@ -74,3 +74,27 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo. Nin
 | S9 · `agentes/claude-code/permisos/hooks/guard.mjs:176-177` C3 se cerró solo para líneas que empiezan por el delimitador. bash 3.2 cierra `$( )` o `<( )` con cualquier `)` sin pareja del cuerpo, también con el delimitador entre comillas, y ejecuta el resto del cuerpo. Escenario (verificado): `MSG=$(cat <<'EOF'⏎1) uno⏎rm -rf zz⏎EOF⏎)` → hook `none`; bash 3.2 ejecuta, zsh no. Igual con `:)`, `a) b` y `cat <(cat <<'E'⏎foo )⏎…`. **Probabilidad de aparecer sin querer: alta donde el shell sea bash 3.2** (el `/bin/bash` de macOS), porque basta una lista numerada; nula en zsh. No ocurre dentro de comillas dobles: `git commit -m "$(cat <<'EOF' …)"` no ejecutó nada. Corrección: dudar si, dentro de `$( )` o `<( )` sin comillas dobles, una línea del cuerpo lleva un `)` sin su `(`. Antes de cerrar, repetir la medición de 1.3, porque la forma es común. | Media | espera al dueño | Corregido: b86ebdf, cerrado sumando preguntas (Diego, «so», leído como «sí», 2026-12-22) |
 | S10 · `agentes/claude-code/permisos/hooks/guard.mjs:137-142` Un `<<` dentro de una lista de bash, `x=( … )`, se lee como heredoc. Para bash es un error de sintaxis, tras el cual sigue con la línea siguiente. Escenario (verificado): `files=(a <<EOF⏎rm -rf zz⏎EOF⏎)` → hook `none`; bash 3.2 ejecuta, zsh no. **Probabilidad: muy baja**; la línea ya es errónea. Se puede declarar como límite, o dudar ante un `<<` tras `=(`. | Baja | espera al dueño | Se deja como está: límite nombrado en `standards/security.md` (Diego, «so», leído como «sí», 2026-12-22) |
 - **Verificación de lo corregido:** `npm run check` en verde (357 tests); 29 067 comandos reales, 0 menos estrictos y 2 preguntas nuevas.
+
+## 5. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-22, sobre `99dc48c0ab9ec0afebbf7fcab2940d4c5c75971d...b9b97a2b9c7e2d2a96ddd0d547fc28a4e9786358`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `Claude Sonnet 5.6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** tercera ronda, solo `cc880c0..b9b97a2`.
+- **Anexos leídos:** los que nombró la lente.
+- **Resultado:** sin hallazgos; C8 comprobado como corregido y 300 000 entradas aleatorias sin casos menos estrictos.
+
+## 6. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-22, sobre `99dc48c0ab9ec0afebbf7fcab2940d4c5c75971d...b9b97a2b9c7e2d2a96ddd0d547fc28a4e9786358`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `Claude Sonnet 5.6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** tercera ronda, solo `cc880c0..b9b97a2`.
+- **Anexos leídos:** los que nombró la lente.
+- **Resultado:** 3 hallazgos (1 medio, 2 bajos). Nada menos estricto que `main`.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S11 · `agentes/claude-code/permisos/hooks/guard.mjs:183` La exención de `$( )` puesto directamente entre comillas dobles (`directlyQuoted`) no es segura en bash 3.2: un `)` sin pareja en el cuerpo seguido de una `"` suelta corta la sustitución y bash ejecuta el resto del cuerpo. Escenario (verificado): `git commit -m "$(cat <<'EOF'⏎1) pantalla de 5" ok⏎rm -rf zz⏎EOF⏎)"` → hook sin opinión; bash 3.2 ejecuta la línea del medio, zsh no. Igual con `1) uno⏎2) pantalla de 5"`. No ocurre con `1) "uno" dos` ni con la `"` suelta antes del `)`. Contradice la excepción de `design.md` («salvo en el `$( )` puesto directamente entre comillas dobles») y lo que afirmó S9 («No ocurre dentro de comillas dobles»). **Probabilidad de aparecer sin querer: baja**, porque pide a la vez un `)` sin pareja y una `"` desparejada después, pero en la forma más usada para mensajes de commit; nula en zsh. Opciones: declararlo como límite y corregir la frase de `design.md`, o dudar en ese contexto cuando el cuerpo lleva un `)` sin pareja y alguna `"` (esto último no lo probé; habría que repetir la medición sobre comandos reales) | Media | espera al dueño | Pendiente |
+| S12 · `agentes/claude-code/permisos/hooks/guard.mjs:186` La cuenta de paréntesis mira las comillas abiertas línea por línea, pero bash las arrastra entre líneas: un `(` que bash ve entre comillas se cuenta y tapa el `)` que cierra. Escenario (verificado): `x=$(cat <<'E'⏎it's one step⏎(see the doc⏎that isn't done)⏎rm -rf zz⏎E⏎)` → hook sin opinión; bash 3.2 ejecuta, zsh no. **Probabilidad: baja**; pide dos apóstrofos en líneas distintas con un paréntesis que cruza líneas, sin comillas dobles alrededor. Opciones: declararlo como límite, o recordar la comilla abierta durante todo el cuerpo en vez de por línea. Probé esto último en una copia y pregunta en los dos casos en que lo probé, pero no medí las preguntas de más | Baja | espera al dueño | Pendiente |
+| S13 · `agentes/claude-code/permisos/hooks/guard.mjs:219` Un `<(` partido por una continuación no se reconoce como sustitución de proceso, porque solo se mira el carácter anterior al `(`. Escenario (verificado): `cat <\⏎(cat <<'E')⏎rm -rf zz⏎E` → hook sin opinión; bash 3.2 ejecuta, zsh no. **Probabilidad: casi nula**; nadie parte ahí la línea. Propuesta: tratarlo como límite, según la decisión del dueño sobre formas rebuscadas | Baja | espera al dueño | Pendiente |
