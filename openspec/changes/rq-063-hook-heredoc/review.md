@@ -44,3 +44,32 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo. Nin
 
 - **Fuera de alcance:** cuatro formas sin heredoc, en `review-raw/2-seguridad.md`.
 - **Verificación de lo corregido:** `npm run check` en verde (357 tests); sobre 29 016 comandos reales, 0 menos estrictos y 2 preguntas nuevas. Las cuatro formas sin heredoc van en un requerimiento aparte y el push espera a su arreglo (Diego, «si», 2026-12-22).
+
+## 3. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-22, sobre `99dc48c0ab9ec0afebbf7fcab2940d4c5c75971d...cc880c0ade3416cd1dd4befa3003c414bf0a65fb`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `Claude Sonnet 5.6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** segunda ronda, sobre lo corregido.
+- **Anexos leídos:** los que nombró la lente.
+- **Resultado:** 2 hallazgos (1 alto, 1 informativo).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C8 · `agentes/claude-code/permisos/hooks/guard.mjs:128-132` La rama nueva para un `<<` partido por una continuación cambia la lectura, además de marcar la duda: mete `<` como palabra de la orden. Si el `<<` partido va antes del programa, el programa pasa a ser `<` y se pierde la negación. Escenario (verificado): `<\⏎<E rm -rf /tmp/x⏎E`, `<\⏎< f rm -rf /tmp/x`, `<\⏎< f git push --force` y `git <\⏎< f push -f` daban `deny` en 99dc48c y en c97dc53, y en HEAD dan `ask`. bash 3.2 ejecuta la orden de esa forma (probado con `echo`); zsh da error de sintaxis. Rompe el requisito («nunca niega menos que antes»), el delta («NO DEBE quitar... una negación») y la decisión de `design.md` «Marcar la duda, sin cambiar la lectura». La regresión entró en a16bd89. El caso de prueba `cat <\⏎<'E'` no la detecta, y la medición de «0 menos estrictos» sobre comandos reales no contiene la forma | Alta | espera al dueño | Pendiente |
+| C9 · `guard.mjs:177` (y `:171-173`) Las reglas nuevas preguntan en heredocs que el shell lee bien. Escenario (verificado en el hook, antes sin opinión): `git commit -m "$(cat <<'EOF'⏎fix: x⏎⏎EOF handling (heredoc)⏎EOF⏎)"`; `x=$(python3 - <<'PY'⏎PYTHONPATH = os.environ.get('P')⏎PY⏎)`; `(cat <<'E'⏎E.g. (this)⏎E⏎)`; y `x=$(cat <<EOF⏎y⏎EOF)⏎cat <<EOF⏎z⏎EOF`. En bash 3.2, una línea con paréntesis equilibrados (`PYTHONPATH = get("P"); echo RAN`) no cerró el heredoc; `PYx); echo RAN` sí. La regla de `:177` es la declarada en `design.md` y exige que la línea empiece por el delimitador, así que es poco frecuente. Afinarla cambia el comportamiento descrito | Info | delegable (dejar como está, con motivo) | Se deja como está: es la regla declarada en `design.md`, solo agrega una pregunta en formas poco frecuentes. |
+
+## 4. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-22, sobre `99dc48c0ab9ec0afebbf7fcab2940d4c5c75971d...cc880c0ade3416cd1dd4befa3003c414bf0a65fb`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `Claude Sonnet 5.6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** segunda ronda, sobre lo corregido.
+- **Anexos leídos:** los que nombró la lente.
+- **Resultado:** 3 hallazgos (2 medios, 1 bajo). Las formas rebuscadas sin numerar, en `review-raw/4-seguridad.md`.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S8 · `agentes/claude-code/permisos/hooks/guard.mjs:201-205` (y `:78`) Un heredoc abierto en `<( )` o `>( )` que se cierra en la misma línea no deja duda: el hook toma las líneas siguientes como cuerpo, pero el shell las ejecuta como órdenes. La comprobación de `:78` solo cubre `$( )` y comillas invertidas, porque `<(` se lee como un `(` corriente. Escenario (verificado): `diff <(cat <<'EOF') b⏎rm -rf zz⏎EOF` → hook `none`; bash y zsh ejecutan la línea del medio. Igual con `done < <(cat <<'EOF')`, `tee >(cat <<'EOF')` y `f() { cat <(cat <<E); }`. **Probabilidad de aparecer sin querer: media**; es una forma natural de comparar un texto con un archivo, y se ejecuta el propio texto. Corrección: dudar si al cerrar el `)` de un `<(` o `>(` queda pendiente un heredoc abierto dentro. El subshell `(cat <<'EOF')⏎…` sí se lee bien y no debe preguntar. | Media | espera al dueño | Pendiente |
+| S9 · `agentes/claude-code/permisos/hooks/guard.mjs:176-177` C3 se cerró solo para líneas que empiezan por el delimitador. bash 3.2 cierra `$( )` o `<( )` con cualquier `)` sin pareja del cuerpo, también con el delimitador entre comillas, y ejecuta el resto del cuerpo. Escenario (verificado): `MSG=$(cat <<'EOF'⏎1) uno⏎rm -rf zz⏎EOF⏎)` → hook `none`; bash 3.2 ejecuta, zsh no. Igual con `:)`, `a) b` y `cat <(cat <<'E'⏎foo )⏎…`. **Probabilidad de aparecer sin querer: alta donde el shell sea bash 3.2** (el `/bin/bash` de macOS), porque basta una lista numerada; nula en zsh. No ocurre dentro de comillas dobles: `git commit -m "$(cat <<'EOF' …)"` no ejecutó nada. Corrección: dudar si, dentro de `$( )` o `<( )` sin comillas dobles, una línea del cuerpo lleva un `)` sin su `(`. Antes de cerrar, repetir la medición de 1.3, porque la forma es común. | Media | espera al dueño | Pendiente |
+| S10 · `agentes/claude-code/permisos/hooks/guard.mjs:137-142` Un `<<` dentro de una lista de bash, `x=( … )`, se lee como heredoc. Para bash es un error de sintaxis, tras el cual sigue con la línea siguiente. Escenario (verificado): `files=(a <<EOF⏎rm -rf zz⏎EOF⏎)` → hook `none`; bash 3.2 ejecuta, zsh no. **Probabilidad: muy baja**; la línea ya es errónea. Se puede declarar como límite, o dudar ante un `<<` tras `=(`. | Baja | espera al dueño | Pendiente |
