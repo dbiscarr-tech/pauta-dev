@@ -512,3 +512,45 @@ test("a doubtful heredoc does not soften a denial", () => {
   assert.equal(decision("git push --force\ncat <<!\nx\n!"), "deny");
   assert.equal(decision("cat <<!\nx\n!\nrm -rf x"), "deny");
 });
+
+// RQ-064: substitutions and groupings that the hook cannot be sure to read as the shell does.
+const DOUBTFUL_SUBSTITUTIONS = [
+  "((echo a); (echo b))",
+  "x=$((echo a); (echo b))",
+  "echo `echo \\`echo b\\``",
+  "echo \"`echo \\`echo b\\``\"",
+  "echo `grep \"\\`\" f`",
+  'echo "$(case x in x) echo b;; esac)"',
+  "echo $(true; case x in x) echo b;; esac)",
+  "cat <(if true; then case x in x) echo b;; esac; fi)",
+  'echo "$(true ${u#)}; echo b)"',
+  "cat <(echo ${u#)}; echo b)",
+  "echo `true # x`; echo b",
+  "echo \"`true # x`; echo b\"",
+];
+
+const PLAIN_SUBSTITUTIONS = [
+  "echo $((1+2))",
+  "echo $(( (a+b) * (c-1) ))",
+  "((x = (1+2)))",
+  "(( (a) + (b) ))",
+  "((i++)); echo $(date)",
+  "echo `date` \"`pwd`\"",
+  "echo $(echo $(date)) ${x:-$(date)}",
+  'echo "$(basename "${f%.*}")" ${a[@]}',
+  "case $x in a) echo b;; esac",
+  "echo $(echo case)",
+  "echo ${u#)}",
+  "echo $(date) # `x`",
+  "echo \\`x\\`",
+];
+
+test("the hook asks about a substitution it cannot read for sure, and not about a plain one", () => {
+  for (const command of DOUBTFUL_SUBSTITUTIONS) assert.equal(decision(command), "ask", JSON.stringify(command));
+  for (const command of PLAIN_SUBSTITUTIONS) assert.equal(decision(command), "none", JSON.stringify(command));
+});
+
+test("a doubtful substitution does not soften a denial", () => {
+  assert.equal(decision("((git push --force); (echo b))\ngit push --force"), "deny");
+  assert.equal(decision('echo "$(case x in x) git push --force;; esac)"; rm -rf x'), "deny");
+});

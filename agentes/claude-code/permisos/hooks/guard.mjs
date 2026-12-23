@@ -1,8 +1,8 @@
 // PreToolUse hook installed by `ia_dev setup` in Claude Code: applies the pauta-dev permissions policy to
 // each Bash command line. It reads the line much as a shell would, but it is not a shell and not a security
 // boundary: what a script, a shell alias, another interpreter (`python -c`, `node -e`, `ssh host cmd`, `source`), a git
-// alias from ~/.gitconfig or a `$'\x67it'` escape runs is not seen. A heredoc it cannot be sure to read as the
-// shell does makes it ask (RQ-063).
+// alias from ~/.gitconfig or a `$'\x67it'` escape runs is not seen. A heredoc, substitution or grouping it cannot
+// be sure to read as the shell does makes it ask (RQ-063, RQ-064).
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -12,7 +12,7 @@ const PLAIN_HEREDOC = /^<<-?[ \t]*(?:'[A-Za-z_][\w.-]*'|"[A-Za-z_][\w.-]*"|\\?[A
 
 /**
  * Splits a command line into its commands (lists of words), including those inside $( ) and backticks.
- * `doubtful` is set on the result when a heredoc may be read differently by the shell. It never changes
+ * `doubtful` is set on the result when the shell may read the line differently. It never changes
  * how the line is read, so it can only add a question.
  */
 function commandsOf(source) {
@@ -21,14 +21,20 @@ function commandsOf(source) {
   return commands;
 }
 
-/** Index after the "))" that closes the arithmetic opened at `open`, or -1 if those are two subshells. */
-function arithmeticEnd(source, open) {
+/** Index of the ")" that pairs with the "(" at `open`, or -1. */
+function closingParen(source, open) {
   let depth = 0;
   for (let i = open; i < source.length; i += 1) {
     if (source[i] === "(") depth += 1;
-    else if (source[i] === ")" && --depth === 0) return source[i - 1] === ")" ? i + 1 : -1;
+    else if (source[i] === ")" && --depth === 0) return i;
   }
   return -1;
+}
+
+/** Index after the "))" that closes the arithmetic opened at `open`, or -1 if those are two subshells. */
+function arithmeticEnd(source, open) {
+  const end = closingParen(source, open);
+  return end >= 0 && source[end - 1] === ")" ? end + 1 : -1;
 }
 
 /** Reads the substitutions of a text that is otherwise data. */
@@ -59,7 +65,11 @@ function scan(source, start, closer, commands) {
   const outerBackticks = commands.inBackticks === true;
   commands.inBackticks = outerBackticks || closer === "`";
   const add = (text) => (word = (word ?? "") + text);
+  // Where a ")" may be what ends a substitution.
+  const inSubstitution = () => closer === ")" || parens.some((entry) => entry !== null);
   const endWord = () => {
+    // The ")" of a "case" pattern may be taken for the end of the substitution.
+    if (word === "case" && inSubstitution() && words.every((entry) => KEYWORDS.has(entry))) doubt();
     if (word !== null) {
       // The target of a redirection is not an argument of the command.
       if (redirected) redirected = false;
@@ -77,6 +87,8 @@ function scan(source, start, closer, commands) {
   let i = start;
   while (i < source.length) {
     const char = source[i];
+    // A parenthesis inside "${…}" may not count for the shell when it looks for the end.
+    if ((char === "(" || char === ")") && braces > 0 && inSubstitution()) doubt();
     if (char === closer && (closer !== ")" || depth === 0)) {
       endCommand();
       if (heredocs.length > 0) doubt();
@@ -88,10 +100,14 @@ function scan(source, start, closer, commands) {
     const arithmetic = source.startsWith("$((", i) ? i + 1 : word === null && source.startsWith("((", i) ? i : -1;
     const closed = arithmetic < 0 ? -1 : arithmeticEnd(source, arithmetic);
     if (closed >= 0) {
+      // Unless the inner "(" closes right before the last ")", these are two subshells: "((a); (b))".
+      if (source[arithmetic + 1] === "(" && closingParen(source, arithmetic + 1) !== closed - 2) doubt();
       add("");
       substitutions(source.slice(arithmetic + 2, closed - 2), commands);
       i = closed;
     } else if (char === "\\") {
+      // Nested backticks: what is escaped here runs as a command.
+      if (commands.inBackticks && source[i + 1] === "`") doubt();
       if (source[i + 1] !== "\n") add(source[i + 1] ?? "");
       i += 2;
     } else if (source.startsWith("$'", i)) {
@@ -110,6 +126,7 @@ function scan(source, start, closer, commands) {
         if (source.startsWith("${", i)) nested += 1;
         else if (source[i] === "}" && nested > 0) nested -= 1;
         if (source[i] === "\\") {
+          if (commands.inBackticks && source[i + 1] === "`") doubt();
           add(source[i + 1] ?? "");
           i += 2;
         } else if (source.startsWith("$(", i)) {
@@ -132,6 +149,8 @@ function scan(source, start, closer, commands) {
       // In "${…}" or right after ")" the shell may not see a comment here, and so a heredoc.
       const comment = source.slice(i, end < 0 ? source.length : end);
       if (comment.includes("<<") && (braces > 0 || brackets > 0 || source[i - 1] === ")")) doubt();
+      // Inside backticks the closing one ends the comment, and what follows it runs.
+      if (commands.inBackticks && comment.includes("`")) doubt();
       i = end < 0 ? source.length : end;
     } else if (source.startsWith("<<<", i)) {
       endWord();
@@ -530,7 +549,7 @@ function decide(line) {
   const commands = commandsOf(line);
   // Last, so that any other reason keeps its place.
   const unsure = commands.doubtful || (commands.nestedQuotes && line.includes("<<"));
-  const doubt = unsure ? hides("A heredoc that may not be read as the shell reads it") : null;
+  const doubt = unsure ? hides("A heredoc or substitution that may not be read as the shell reads it") : null;
   return strictest([...commands.map(judge), doubt]);
 }
 

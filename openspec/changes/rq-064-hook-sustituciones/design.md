@@ -12,6 +12,8 @@
 
 ## Decisions
 
+Diego aprobó la propuesta («si», 2026-12-22): las preguntas de más por `case`, que lo rebuscado fuera de las cinco formas quede como límite y un solo PR para #105 y #106.
+
 Se reutiliza `doubt()`; no cambia qué se lee como comando. Se marca duda cuando:
 
 1. En un `((` o `$((` tomado como aritmética, el paréntesis interior no se cierra justo antes del `)` final: son subshells.

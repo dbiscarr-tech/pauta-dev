@@ -2,18 +2,18 @@
 
 ## 1. Hook
 
-- [ ] 1.1 Tests en `src/claude-permissions.test.ts`: las cinco formas y cada escenario del delta preguntan, las sustituciones corrientes no, y un `deny` se mantiene. Verificación: fallan antes de 1.2 y pasan después.
-- [ ] 1.2 Marcar la duda en `scan()` de `guard.mjs`, con su cabecera y el mensaje al día. Verificación: `npm run check`.
-- [ ] 1.3 Comparar el hook de `main` y el nuevo sobre los comandos de las sesiones reales: ninguno queda menos estricto y se anota cuántas preguntas nuevas hay respecto de la rama de RQ-063. Verificación: las dos cifras en la evidencia.
+- [x] 1.1 Tests en `src/claude-permissions.test.ts`: las cinco formas y cada escenario del delta preguntan, las sustituciones corrientes no, y un `deny` se mantiene. Verificación: fallan antes de 1.2 y pasan después. Evidencia: dos tests nuevos; antes del arreglo fallaba el de las formas dudosas, después pasan.
+- [x] 1.2 Marcar la duda en `scan()` de `guard.mjs`, con su cabecera y el mensaje al día. Verificación: `npm run check`. Evidencia: `npm run check` en verde.
+- [x] 1.3 Comparar el hook de `main` y el nuevo sobre los comandos de las sesiones reales: ninguno queda menos estricto y se anota cuántas preguntas nuevas hay respecto de la rama de RQ-063. Verificación: las dos cifras en la evidencia. Evidencia: 29 297 comandos distintos; 0 menos estrictos que `main` o que RQ-063 y 0 preguntas nuevas.
 
 ## 2. Estándar
 
-- [ ] 2.1 Agregar el límite en `standards/security.md`. Verificación: `npm run check`.
+- [x] 2.1 Agregar el límite en `standards/security.md`. Verificación: `npm run check`. Evidencia: viñeta «Sustituciones en el hook»; `npm run check` en verde.
 
 ## 3. Definición de terminado
 
-- [ ] 3.1 Tests automáticos de la lógica central y del comportamiento clave.
-- [ ] 3.2 `npm run check` en verde.
+- [x] 3.1 Tests automáticos de la lógica central y del comportamiento clave. Evidencia: tests de 1.1.
+- [x] 3.2 `npm run check` en verde. Evidencia: `npm run check` en verde.
 - [ ] 3.3 `/revisar-cambio`: código y seguridad, con `review.md` y la decisión de cada hallazgo.
 - [ ] 3.4 Probado: el hook contra bash y zsh con órdenes inofensivas, e instalado en un home desechable.
 - [ ] 3.5 `openspec validate --strict` y change archivado en el mismo PR.
