@@ -902,7 +902,7 @@ test("the permission mode and the limits of the hook are declared (RQ-054)", () 
 
 test("the new limits of the hook are declared (RQ-054)", () => {
   const security = read("standards/security.md");
-  for (const anchor of ["`python3 -c`", "`~/.gitconfig`", "`GIT_CONFIG_*`", "un `deny` anterior sigue ganando", "`$'\\x67it'`"]) {
+  for (const anchor of ["`python3 -c`", "`~/.gitconfig`", "`GIT_CONFIG_*`", "un `deny` anterior sigue ganando", "`$'\\x67it'`", "Heredoc en el hook (RQ-063"]) {
     assert.ok(security.includes(anchor), `security.md keeps ${anchor}`);
   }
   const header = read("agentes/claude-code/permisos/hooks/guard.mjs").split("\n").slice(0, 6).join("\n");

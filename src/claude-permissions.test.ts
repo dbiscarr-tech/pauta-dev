@@ -458,6 +458,7 @@ const DOUBTFUL_HEREDOCS = [
   ": ${u:-;<<E}\necho a\nE",
   "let a <<E\n'\nE\necho a\n: '",
   "x=$(cat <<EOF)\ny\nEOF",
+  "x=$(cat <<EOF\ny\n EOF)",
   "cat <<EOF $(true\n)\nx\nEOF",
 ];
 

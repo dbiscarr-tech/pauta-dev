@@ -16,7 +16,7 @@ Comprobado el 2026-12-22 contra el hook y bash 3.2 (un `echo` en lugar del coman
 
 - **Marcar la duda, sin cambiar la lectura.** `scan()` sigue produciendo los mismos comandos y además marca la línea como dudosa; `decide()` agrega `ask` al final de `strictest()`. Así el resultado nunca es menos estricto que el actual, por construcción. Se descartó corregir el analizador: cambia qué se lee como comando y puede relajar una decisión.
 - **Forma admitida, no lista de trampas.** Solo no hay duda si: el delimitador es una palabra simple (con comillas opcionales que la envuelven entera o una `\` delante) seguida de espacio, separador o fin; el cierre es una línea exacta (con tabuladores delante solo en `<<-`, o seguida de `)` dentro de `$( )`); no hay antes una línea que solo se le parezca; en un cuerpo sin comillas no hay línea terminada en `\`, `\\` ante una sustitución ni sustitución que pase de su línea; y no queda un heredoc sin cuerpo al cerrar `$( )` o al terminar la línea.
-- **`<<` dentro de `${…}` o `[…]`** se marca mirando si la orden en curso tiene una llave o un corchete sin cerrar (las palabras sueltas `{`, `[` y `[[` no cuentan).
+- **`<<` dentro de `${…}` o `[…]`** se marca mirando si la orden en curso tiene una llave o un corchete sin cerrar (cuentan `${` y `[` sin comillas; un `[` suelto sin su `]` también, y solo agrega una pregunta).
 
 ## Arquitectura
 
