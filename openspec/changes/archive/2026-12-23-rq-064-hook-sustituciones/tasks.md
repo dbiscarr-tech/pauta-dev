@@ -20,4 +20,4 @@
 - [x] 3.4 Probado: el hook contra bash y zsh con órdenes inofensivas, e instalado en un home desechable. Evidencia: las cinco formas, con `echo` en bash 3.2 y zsh 5.9: el hook pregunta en todas. `ia_dev setup --agente claude-code --yes` y `doctor` en un home desechable: todo al día y `guard.mjs` idéntico.
 - [x] 3.5 `openspec validate --strict` y change archivado en el mismo PR. Evidencia: `openspec validate --all --strict` y este archivado.
 - [x] 3.6 RQ-064 en ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila en ✅.
-- [ ] 3.7 PR con `Closes #106` y `Closes #105` y CI en verde; el merge es de Diego.
+- [x] 3.7 PR con `Closes #106` y `Closes #105` y CI en verde; el merge es de Diego. Evidencia: PR #107 con `Closes #105` y `#106`, CI en verde; el merge queda para Diego.
