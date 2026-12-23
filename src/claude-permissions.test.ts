@@ -437,3 +437,49 @@ test("the hook asks before running a package that is not installed, and not for 
     rmSync(dir, { recursive: true });
   }
 });
+
+// RQ-063: heredocs that the hook cannot be sure to read as the shell does.
+const DOUBTFUL_HEREDOCS = [
+  'cat <<E"F"\nx\nEF\necho a\nE',
+  "cat <<E\\F\nx\nEF",
+  "cat <<$'EOF'\nx\nEOF",
+  "cat <<!\n'\n!\necho a\n: '",
+  "cat <<EOF\nx",
+  "cat <<EOF\n EOF\n'\nEOF\necho a\n: '",
+  "cat <<EOF\nEOF \nEOF",
+  "cat <<-EOF\n  EOF\nEOF",
+  "cat <<EOF\n$(true) EOF\n'\nEOF\necho a\n: '",
+  "cat <<EOF\nx\\\nEOF\n'\nEOF\necho a\n: '",
+  "cat <<EOF\n\\\\$(true)\nEOF",
+  "cat <<EOF\n$(\nEOF\n)\nEOF",
+  "a[1<<2]=3\necho a\n2",
+  ": ${u:-<<E}\necho a\nE",
+  ": ${u:-'}'<<E}\necho a\nE",
+  ": ${u:-;<<E}\necho a\nE",
+  "let a <<E\n'\nE\necho a\n: '",
+  "x=$(cat <<EOF)\ny\nEOF",
+  "cat <<EOF $(true\n)\nx\nEOF",
+];
+
+const PLAIN_HEREDOCS = [
+  "cat <<EOF\nx\nEOF",
+  "cat <<'EOF' > notas.txt\nit's $(x) \\\nEOF",
+  'cat << "END-OF.1"\nx\nEND-OF.1\necho a',
+  "cat <<-EOF\n\tx\n\tEOF",
+  "cat <<\\EOF\n$(x)\nEOF",
+  "cat <<EOF\n$(date) and $((1+1)) and \\$(x)\nEOF",
+  "git commit -m \"$(cat <<'EOF'\nfix: it's (done)\nEOF\n)\"",
+  "x=$(cat <<EOF\ny\nEOF)",
+  "[ -f x ] && { cat <<EOF\n${HOME}\nEOF\n}",
+  "cat <<A <<B\nx\nA\ny\nB",
+];
+
+test("the hook asks about a heredoc it cannot read for sure, and not about a plain one", () => {
+  for (const command of DOUBTFUL_HEREDOCS) assert.equal(decision(command), "ask", JSON.stringify(command));
+  for (const command of PLAIN_HEREDOCS) assert.equal(decision(command), "none", JSON.stringify(command));
+});
+
+test("a doubtful heredoc does not soften a denial", () => {
+  assert.equal(decision("git push --force\ncat <<!\nx\n!"), "deny");
+  assert.equal(decision("cat <<!\nx\n!\nrm -rf x"), "deny");
+});

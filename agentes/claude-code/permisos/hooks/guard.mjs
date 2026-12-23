@@ -1,12 +1,20 @@
 // PreToolUse hook installed by `ia_dev setup` in Claude Code: applies the pauta-dev permissions policy to
 // each Bash command line. It reads the line much as a shell would, but it is not a shell and not a security
 // boundary: what a script, a shell alias, another interpreter (`python -c`, `node -e`, `ssh host cmd`, `source`), a git
-// alias from ~/.gitconfig or a `$'\x67it'` escape runs is not seen.
+// alias from ~/.gitconfig or a `$'\x67it'` escape runs is not seen. A heredoc it cannot be sure to read as the
+// shell does makes it ask (RQ-063).
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-/** Splits a command line into its commands (lists of words), including those inside $( ) and backticks. */
+// The only heredoc opening read for sure: a plain word, maybe wrapped whole in quotes or after one backslash.
+const PLAIN_HEREDOC = /^<<-?[ \t]*(?:'[A-Za-z_][\w.-]*'|"[A-Za-z_][\w.-]*"|\\?[A-Za-z_][\w.-]*)(?=$|[ \t\n;&|<>)])/;
+
+/**
+ * Splits a command line into its commands (lists of words), including those inside $( ) and backticks.
+ * `doubtful` is set on the result when a heredoc may be read differently by the shell. It never changes
+ * how the line is read, so it can only add a question.
+ */
 function commandsOf(source) {
   const commands = [];
   scan(source, 0, "", commands);
@@ -39,6 +47,10 @@ function scan(source, start, closer, commands) {
   let depth = 0;
   let heredocs = [];
   let redirected = false;
+  // Unquoted "${" and "[" still open: a "<<" in there is not a heredoc.
+  let braces = 0;
+  let brackets = 0;
+  const doubt = () => (commands.doubtful = true);
   const add = (text) => (word = (word ?? "") + text);
   const endWord = () => {
     if (word !== null) {
@@ -60,6 +72,7 @@ function scan(source, start, closer, commands) {
     const char = source[i];
     if (char === closer && (closer !== ")" || depth === 0)) {
       endCommand();
+      if (heredocs.length > 0) doubt();
       return i + 1;
     }
     const arithmetic = source.startsWith("$((", i) ? i + 1 : word === null && source.startsWith("((", i) ? i : -1;
@@ -107,34 +120,53 @@ function scan(source, start, closer, commands) {
     } else if (source.startsWith("<<", i) && words[0] !== "let") {
       endWord();
       const match = /^<<-?[ \t]*(["']?)(\\?)([\w.-]+)\1/.exec(source.slice(i));
-      if (match) heredocs.push({ delimiter: match[3], expands: !match[1] && !match[2] });
+      if (match) heredocs.push({ delimiter: match[3], expands: !match[1] && !match[2], dashed: source[i + 2] === "-", at: i });
+      if (!PLAIN_HEREDOC.test(source.slice(i)) || braces > 0 || brackets > 0) doubt();
       i += match ? match[0].length : 2;
     } else if (char === "\n") {
       endCommand();
       i += 1;
+      const body = i;
       // Heredoc bodies are data, except the substitutions of those whose delimiter is not quoted.
-      for (const { delimiter, expands } of heredocs) {
+      for (const { delimiter, expands, dashed, at } of heredocs) {
+        // A quote or a substitution that spans lines after "<<" moves where the body starts.
+        if (source.slice(at, body - 1).includes("\n")) doubt();
+        let closed = false;
         while (i < source.length) {
           const end = source.indexOf("\n", i);
           const line = source.slice(i, end < 0 ? source.length : end);
+          // The shell wants the closing line exactly, from the start of the line.
+          const bare = dashed ? line.replace(/^\t+/, "") : line;
+          const wholeLine = source[i - 1] === "\n";
           if (line.trim() === delimiter) {
+            if (bare !== delimiter || !wholeLine) doubt();
+            closed = true;
             i += line.length + 1;
             break;
           }
           // Inside $( ) bash also closes the heredoc on "EOF)": leave the ")" to be read.
           if (closer === ")" && line.trimStart().startsWith(`${delimiter})`)) {
+            if (!bare.startsWith(`${delimiter})`) || !wholeLine) doubt();
+            closed = true;
             i += line.indexOf(delimiter) + delimiter.length;
             break;
           }
+          // Without quotes, a final backslash joins lines and "\\$(" still runs.
+          if (expands && (line.endsWith("\\") || /\\\\(\$\(|`)/.test(line))) doubt();
           const substitution = expands ? /(?<!\\)(\$\(|`)/.exec(line) : null;
           if (substitution) {
             const from = i + substitution.index + substitution[0].length;
             i = scan(source, from, substitution[0] === "`" ? "`" : ")", commands);
+            // The shell finds the closing line first, even inside a substitution.
+            if (source.slice(from, i).includes("\n")) doubt();
           } else i += line.length + 1;
         }
+        if (!closed) doubt();
       }
       heredocs = [];
     } else if (char === "<" || char === ">" || source.startsWith("&>", i)) {
+      // Only "let" gets here with "<<": the shell still reads it as a heredoc.
+      if (source.startsWith("<<", i)) doubt();
       // A number right before the operator is its file descriptor, not an argument.
       if (word !== null && /^\d+$/.test(word)) word = null;
       endWord();
@@ -151,11 +183,16 @@ function scan(source, start, closer, commands) {
       endWord();
       i += 1;
     } else {
+      if (char === "{" && word?.endsWith("$")) braces += 1;
+      else if (char === "}" && braces > 0) braces -= 1;
+      else if (char === "[") brackets += 1;
+      else if (char === "]" && brackets > 0) brackets -= 1;
       add(char);
       i += 1;
     }
   }
   endCommand();
+  if (heredocs.length > 0) doubt();
   return i;
 }
 
@@ -441,7 +478,11 @@ const WORK_PUSH = new RegExp(`^(?:(?:${CHANGE_STEP})[ \\t]+&&[ \\t]+){0,3}${WORK
 
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {
-  return WORK_PUSH.test(line.trim()) ? null : strictest(commandsOf(line).map(judge));
+  if (WORK_PUSH.test(line.trim())) return null;
+  const commands = commandsOf(line);
+  // Last, so that any other reason keeps its place.
+  const doubt = commands.doubtful ? hides("A heredoc that may not be read as the shell reads it") : null;
+  return strictest([...commands.map(judge), doubt]);
 }
 
 // A failure here (unreadable input included) ends with a non-zero code, and hooks.json blocks on failure.
