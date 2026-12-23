@@ -51,6 +51,9 @@ function scan(source, start, closer, commands) {
   let braces = 0;
   let brackets = 0;
   const doubt = () => (commands.doubtful = true);
+  // Inside backticks, at any depth, the shell looks for the closing one before it reads a heredoc body.
+  const outerBackticks = commands.inBackticks === true;
+  commands.inBackticks = outerBackticks || closer === "`";
   const add = (text) => (word = (word ?? "") + text);
   const endWord = () => {
     if (word !== null) {
@@ -73,6 +76,7 @@ function scan(source, start, closer, commands) {
     if (char === closer && (closer !== ")" || depth === 0)) {
       endCommand();
       if (heredocs.length > 0) doubt();
+      commands.inBackticks = outerBackticks;
       return i + 1;
     }
     const arithmetic = source.startsWith("$((", i) ? i + 1 : word === null && source.startsWith("((", i) ? i : -1;
@@ -95,7 +99,10 @@ function scan(source, start, closer, commands) {
       i = end < 0 ? source.length : end + 1;
     } else if (char === '"') {
       add("");
+      let nested = 0;
       for (i += 1; i < source.length && source[i] !== '"'; ) {
+        if (source.startsWith("${", i)) nested += 1;
+        else if (source[i] === "}" && nested > 0) nested -= 1;
         if (source[i] === "\\") {
           add(source[i + 1] ?? "");
           i += 2;
@@ -103,6 +110,8 @@ function scan(source, start, closer, commands) {
         else if (source[i] === "`") i = scan(source, i + 1, "`", commands);
         else add(source[i++]);
       }
+      // A "${" left open means these quotes hold others, and a "<<" after them may be plain text.
+      if (nested > 0) commands.nestedQuotes = true;
       i += 1;
     } else if (source.startsWith("$(", i)) {
       add("");
@@ -112,7 +121,15 @@ function scan(source, start, closer, commands) {
       i = scan(source, i + 1, "`", commands);
     } else if (char === "#" && word === null) {
       const end = source.indexOf("\n", i);
+      // In "${…}" or right after ")" the shell may not see a comment here, and so a heredoc.
+      const comment = source.slice(i, end < 0 ? source.length : end);
+      if (comment.includes("<<") && (braces > 0 || brackets > 0 || source[i - 1] === ")")) doubt();
       i = end < 0 ? source.length : end;
+    } else if (char === "<" && /^<(\\\n)+</.test(source.slice(i))) {
+      // "<<" split by a line continuation.
+      doubt();
+      add(char);
+      i += 1;
     } else if (source.startsWith("<<<", i)) {
       endWord();
       redirected = true;
@@ -121,12 +138,14 @@ function scan(source, start, closer, commands) {
       endWord();
       const match = /^<<-?[ \t]*(["']?)(\\?)([\w.-]+)\1/.exec(source.slice(i));
       if (match) heredocs.push({ delimiter: match[3], expands: !match[1] && !match[2], dashed: source[i + 2] === "-", at: i });
-      if (!PLAIN_HEREDOC.test(source.slice(i)) || braces > 0 || brackets > 0) doubt();
+      if (!PLAIN_HEREDOC.test(source.slice(i)) || braces > 0 || brackets > 0 || commands.inBackticks) doubt();
       i += match ? match[0].length : 2;
     } else if (char === "\n") {
       endCommand();
       i += 1;
       const body = i;
+      // A line break inside "${…}" or "[…]" does not start the body.
+      if (heredocs.length > 0 && (braces > 0 || brackets > 0)) doubt();
       // Heredoc bodies are data, except the substitutions of those whose delimiter is not quoted.
       for (const { delimiter, expands, dashed, at } of heredocs) {
         // A quote or a substitution that spans lines after "<<" moves where the body starts.
@@ -149,8 +168,13 @@ function scan(source, start, closer, commands) {
             if (!bare.startsWith(`${delimiter})`) || !wholeLine) doubt();
             closed = true;
             i += line.indexOf(delimiter) + delimiter.length;
+            // zsh does not close there and goes on to an exact line, if there is one.
+            const later = source.slice(i).split("\n").slice(1);
+            if (later.some((next) => (dashed ? next.replace(/^\t+/, "") : next) === delimiter)) doubt();
             break;
           }
+          // bash 3.2 may also close it inside "( )" on a line that only starts with the delimiter.
+          if ((closer === ")" || depth > 0) && line.trimStart().startsWith(delimiter) && line.includes(")")) doubt();
           // Without quotes, a final backslash joins lines and "\\$(" still runs.
           if (expands && (line.endsWith("\\") || /\\\\(\$\(|`)/.test(line))) doubt();
           const substitution = expands ? /(?<!\\)(\$\(|`)/.exec(line) : null;
@@ -193,6 +217,7 @@ function scan(source, start, closer, commands) {
   }
   endCommand();
   if (heredocs.length > 0) doubt();
+  commands.inBackticks = outerBackticks;
   return i;
 }
 
@@ -481,7 +506,8 @@ function decide(line) {
   if (WORK_PUSH.test(line.trim())) return null;
   const commands = commandsOf(line);
   // Last, so that any other reason keeps its place.
-  const doubt = commands.doubtful ? hides("A heredoc that may not be read as the shell reads it") : null;
+  const unsure = commands.doubtful || (commands.nestedQuotes && line.includes("<<"));
+  const doubt = unsure ? hides("A heredoc that may not be read as the shell reads it") : null;
   return strictest([...commands.map(judge), doubt]);
 }
 

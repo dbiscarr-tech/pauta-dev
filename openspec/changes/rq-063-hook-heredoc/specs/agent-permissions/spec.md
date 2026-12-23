@@ -21,6 +21,10 @@ En Claude Code, el hook DEBE (MUST) pedir confirmación cuando no puede saber co
 - **CUANDO** `<<` aparece dentro de `${…}` o de `[…]` (`a[1<<2]=3`)
 - **ENTONCES** pide confirmación
 
+#### Scenario: Contexto en que el shell corta distinto
+- **CUANDO** el heredoc va dentro de comillas invertidas, el `<<` está partido por una continuación, o el shell puede cerrarlo en una línea distinta dentro de `$( )`
+- **ENTONCES** pide confirmación
+
 #### Scenario: Heredoc corriente
 - **CUANDO** el agente ejecuta `cat <<EOF > notas.txt` o `git commit -m "$(cat <<'EOF' …)"` con su cierre exacto
 - **ENTONCES** la regla no agrega ninguna pregunta

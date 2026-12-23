@@ -459,6 +459,16 @@ const DOUBTFUL_HEREDOCS = [
   "let a <<E\n'\nE\necho a\n: '",
   "x=$(cat <<EOF)\ny\nEOF",
   "x=$(cat <<EOF\ny\n EOF)",
+  "x=`cat <<'E'\na`\necho a\nE",
+  "x=`echo $(cat <<E\na\nE\n)`",
+  "x=$(cat <<'E'\nE)\n'\nE\n)\necho a\n# '",
+  "x=$(cat <<'EOF'\nEOF ); echo a\nEOF\n)",
+  "cat <(cat <<'EOF'\nEOFx); echo a\nEOF\n)",
+  ': "${u:-" <<E "}"\necho a\nE',
+  "cat <<'E' ${u:-\nE\n}\n'\nE\necho a\n# '",
+  "cat ${u:- #} <<'E'\n'\nE\necho a\n# '",
+  "cat <(true)# <<'E'\n'\nE\necho a\n# '",
+  "cat <\\\n<'E'\n'\nE\necho a\n# '",
   "cat <<EOF $(true\n)\nx\nEOF",
 ];
 
@@ -473,6 +483,8 @@ const PLAIN_HEREDOCS = [
   "x=$(cat <<EOF\ny\nEOF)",
   "[ -f x ] && { cat <<EOF\n${HOME}\nEOF\n}",
   "cat <<A <<B\nx\nA\ny\nB",
+  'echo "${u:-"x"}"',
+  "cat <<'EOF'\nuse `code` and ${x\nEOF",
 ];
 
 test("the hook asks about a heredoc it cannot read for sure, and not about a plain one", () => {
