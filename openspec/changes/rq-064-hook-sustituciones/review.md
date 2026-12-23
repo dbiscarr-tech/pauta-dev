@@ -38,3 +38,37 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo. Las
 | S6 · duplica C3 · `agentes/claude-code/permisos/hooks/guard.mjs:118-121` Un apóstrofo suelto dentro de comillas invertidas se traga para el hook la comilla invertida de cierre y todo lo que sigue. bash cierra igual la sustitución, da error solo en ella y continúa. Escenario (verificado): `` echo `echo don't`; git push --force `` → hook `none`; bash 3.2 ejecuta, zsh no. Igual con `` echo "`echo don't`"; … ``. Es el mismo fallo de la forma 5, con una comilla en vez de un comentario. **Probabilidad: baja**; pide un error de escritura dentro de comillas invertidas, pero es un error fácil. Nula en zsh. Propuesta: dudar si, con `inBackticks`, el texto entre comillas simples contiene una comilla invertida sin escapar o la comilla no se cierra | Baja | espera al dueño | Corregido: ba9b920, cerrado sumando preguntas (Diego, «si», 2026-12-22). |
 
 - **Descartados:** ver `review-raw/2-seguridad.md`.
+
+## 3. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-22, sobre `99dc48c0ab9ec0afebbf7fcab2940d4c5c75971d...9bc10efea9a6a3d7768cbb3fd9cca6d281b26bc3`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** las correcciones `4f8fe6c..9bc10ef`.
+- **Anexos leídos:** `criterios-codigo.md`, `plantilla-review.md` y «Reglas» de `SKILL.md`.
+- **Resultado:** 2 hallazgos informativos. C5 repite S9: se conserva la fila de seguridad.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C4 · `/Users/DiegoBiscar/Proyectos/pauta-dev/agentes/claude-code/permisos/hooks/guard.mjs:43` Pregunta de más: toda aritmética con una comilla o `\` dentro pregunta, aunque no pueda ser dos subshells. Escenario (verificado; `main` no opina y la cabeza pregunta): `echo $(( $(wc -l < "$f") + 1 ))`, `n=$(( "$a" + 1 ))`, `echo $(( $(date +%s) - $(stat -f "%m" "$f") ))`, `total=$((total + $(echo "$x" \| wc -c)))`. **Probabilidad de aparecer sin querer: media-baja** (citar una variable dentro de `$( )` en aritmética es corriente, pero la medición de la tarea 1.4 da 1 pregunta nueva en 29 358 comandos). Cumple el delta («o dentro hay comillas o `\`»), así que afinarlo (por ejemplo, dudar solo si lo citado o escapado es un paréntesis) cambia lo especificado. Dejarlo como está es razonable. | Info | espera al dueño | Pendiente |
+| C5 · duplica S9 · `/Users/DiegoBiscar/Proyectos/pauta-dev/agentes/claude-code/permisos/hooks/guard.mjs:89-91` (lista `BEFORE_CASE`, línea 291) Quedan dos prefijos de `case` sin detectar: `echo "$(coproc case x in x) CMD;; esac)"` y `echo "$(if [[ 1 ]] case x in x) CMD;; esac)"` (forma corta de zsh). Con `git push --force` como `CMD` el hook no opina; zsh ejecuta la orden y bash 3.2 no. El delta dice que cualquier `case` dentro de `$( )` pregunta. **Probabilidad de aparecer sin querer: casi nula.** Según la decisión del dueño sobre lo rebuscado, basta con declararlo como límite; la viñeta de `standards/security.md` ya dice que la lista no es exhaustiva. | Info | delegable | Pendiente |
+
+- **Descartados:** ver `review-raw/3-codigo.md`.
+
+## 4. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-22, sobre `99dc48c0ab9ec0afebbf7fcab2940d4c5c75971d...9bc10efea9a6a3d7768cbb3fd9cca6d281b26bc3`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** las correcciones `4f8fe6c..9bc10ef`.
+- **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md` y «Reglas» de `SKILL.md`.
+- **Resultado:** 4 hallazgos (0 altos, 1 medio, 2 bajos, 1 informativo). Ninguna relajación; S1 a S6 cerrados en sus escenarios.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S7 · `agentes/claude-code/permisos/hooks/guard.mjs:169-176` Dentro de `[[ … ]]`, un `#` justo después de `(`, `)`, un `\|` o un espacio se toma por comentario y el hook salta el resto de la línea; para el shell es parte del patrón. La línea 173 ya conoce los corchetes, pero solo duda si además hay `<<`. Escenario (verificado): `while read -r l; do [[ $l =~ ^[[:space:]]*(#\|$) ]] && continue; done < /dev/null; git push --force` → hook `none`; bash 3.2 y zsh ejecutan lo que sigue. Igual con `[[ $l =~ ^(#\|$) ]] && …`, `[[ $l =~ (^\|[[:space:]])# ]]; …` y `[[ $x =~ ^(//\|#) ]]; …`; con `[[ $l == (#*\|) ]]` y `case a in (#*) …` solo zsh. Con el patrón entre comillas o la orden en otra línea no hay hueco. **Probabilidad de aparecer sin querer: media**: es la forma habitual de saltar comentarios y líneas vacías, pariente directa de S1, así que no la llamaría rebuscada. Propuesta: en la línea 173, dudar con `brackets > 0` sin exigir `<<`. En una copia temporal cerró las tres formas con `[[` que probé y no preguntó en 5 líneas corrientes; no cierra `case a in (#*)` (probabilidad baja, solo zsh). Falta medir las preguntas de más sobre comandos reales | Media | espera al dueño | Pendiente |
+| S8 · `agentes/claude-code/permisos/hooks/guard.mjs:576` La corrección de S2 solo duda si la línea lleva `'`, `#` o `<<`, pero un `(` entre comillas anidadas, dentro de `$( )`, también desvía la lectura: el hook lo cuenta como paréntesis abierto, no ve el cierre de `$( )` y toma lo que sigue como texto entre comillas. Escenario (verificado): `x="$(basename "${f%%"("*}")"; git push --force` → hook `none`; bash y zsh ejecutan. Igual con `"$(echo "${s//"("/}")"` y con la orden en la línea siguiente. Fuera de `$( )`, con `$( )` sin comillas externas o con `(` y `)` equilibrados, sí niega. **Probabilidad: baja**: pide quitar un `(` con comillas anidadas dentro de otra sustitución entre comillas. Propuesta: agregar `(` a la condición solo si la medición da pocas preguntas de más (toda línea con `$( )` lleva un `(`), o nombrarlo como límite | Baja | espera al dueño | Pendiente |
+| S9 · duplica C5 · `agentes/claude-code/permisos/hooks/guard.mjs:89-90` y `:291`; delta «Un `)` que puede no cerrar la sustitución» El delta dice que todo `case` dentro de `$( )` pregunta, y no es cierto con otros prefijos de zsh. Escenario (verificado): `echo "$(coproc case x in x) git push --force;; esac)"` → hook `none`; zsh ejecuta, bash 3.2 no. Igual con `if [[ a == a ]] case …`, `until [[ … ]] case …`, `{ … } always { case … }` y `for ((…)) case …` (o `for ((…)) { case … }`). La forma corriente `for ((…)); do case …` sí pregunta. **Probabilidad: casi nula**: son formas cortas de zsh que casi nadie escribe dentro de `$( )`. Propuesta, según el criterio del dueño: declararlo como límite y ajustar el delta y la viñeta a «un `case` al comienzo de una orden o tras los prefijos nombrados» | Baja | espera al dueño | Pendiente |
+| S10 · `openspec/changes/rq-064-hook-sustituciones/specs/agent-permissions/spec.md:11-12` El delta dice que dentro de comillas invertidas «otra comilla invertida escapada» pregunta siempre. Escenario (verificado): `` echo `echo '\`git push --force\`'` `` → hook `none`. Es inocuo: el shell la trata como texto y no ejecuta nada. **Probabilidad: baja, y sin daño.** Propuesta: precisar «escapada fuera de comillas simples» en el delta, o dejarlo | Info | espera al dueño | Pendiente |
+
+- **Descartados:** ver `review-raw/4-seguridad.md`.
