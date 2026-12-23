@@ -51,6 +51,10 @@ function scan(source, start, closer, commands) {
   let braces = 0;
   let brackets = 0;
   const doubt = () => (commands.doubtful = true);
+  const directlyQuoted = commands.quoteNext === true;
+  commands.quoteNext = false;
+  // For each "(" still open: the heredocs already pending when it opened "<(", ">(" or "=(", else null.
+  const parens = [];
   // Inside backticks, at any depth, the shell looks for the closing one before it reads a heredoc body.
   const outerBackticks = commands.inBackticks === true;
   commands.inBackticks = outerBackticks || closer === "`";
@@ -79,6 +83,8 @@ function scan(source, start, closer, commands) {
       commands.inBackticks = outerBackticks;
       return i + 1;
     }
+    // "<<" split by a line continuation. Only marked: the line is read as before.
+    if (char === "<" && /^<(\\\n)+</.test(source.slice(i))) doubt();
     const arithmetic = source.startsWith("$((", i) ? i + 1 : word === null && source.startsWith("((", i) ? i : -1;
     const closed = arithmetic < 0 ? -1 : arithmeticEnd(source, arithmetic);
     if (closed >= 0) {
@@ -106,8 +112,10 @@ function scan(source, start, closer, commands) {
         if (source[i] === "\\") {
           add(source[i + 1] ?? "");
           i += 2;
-        } else if (source.startsWith("$(", i)) i = scan(source, i + 2, ")", commands);
-        else if (source[i] === "`") i = scan(source, i + 1, "`", commands);
+        } else if (source.startsWith("$(", i)) {
+          commands.quoteNext = true;
+          i = scan(source, i + 2, ")", commands);
+        } else if (source[i] === "`") i = scan(source, i + 1, "`", commands);
         else add(source[i++]);
       }
       // A "${" left open means these quotes hold others, and a "<<" after them may be plain text.
@@ -125,11 +133,6 @@ function scan(source, start, closer, commands) {
       const comment = source.slice(i, end < 0 ? source.length : end);
       if (comment.includes("<<") && (braces > 0 || brackets > 0 || source[i - 1] === ")")) doubt();
       i = end < 0 ? source.length : end;
-    } else if (char === "<" && /^<(\\\n)+</.test(source.slice(i))) {
-      // "<<" split by a line continuation.
-      doubt();
-      add(char);
-      i += 1;
     } else if (source.startsWith("<<<", i)) {
       endWord();
       redirected = true;
@@ -151,6 +154,7 @@ function scan(source, start, closer, commands) {
         // A quote or a substitution that spans lines after "<<" moves where the body starts.
         if (source.slice(at, body - 1).includes("\n")) doubt();
         let closed = false;
+        let unmatched = 0;
         while (i < source.length) {
           const end = source.indexOf("\n", i);
           const line = source.slice(i, end < 0 ? source.length : end);
@@ -175,6 +179,17 @@ function scan(source, start, closer, commands) {
           }
           // bash 3.2 may also close it inside "( )" on a line that only starts with the delimiter.
           if ((closer === ")" || depth > 0) && line.trimStart().startsWith(delimiter) && line.includes(")")) doubt();
+          // bash 3.2 also ends "$( )" or "<( )" at a ")" of the body that has no "(" before it.
+          if (wholeLine && ((closer === ")" && !directlyQuoted) || parens.some((entry) => entry !== null))) {
+            // Parentheses that are escaped, quoted or in a comment do not count for bash.
+            const code = line.replace(/\\.|'[^']*'|"(?:\\.|[^"\\])*"/g, "").replace(/(^|[ \t])#.*/, "");
+            const openQuote = /['"]/.test(code);
+            for (const sign of code) {
+              if (sign === "(" && !openQuote) unmatched += 1;
+              else if (sign === ")" && unmatched > 0) unmatched -= 1;
+              else if (sign === ")") doubt();
+            }
+          }
           // Without quotes, a final backslash joins lines and "\\$(" still runs.
           if (expands && (line.endsWith("\\") || /\\\\(\$\(|`)/.test(line))) doubt();
           const substitution = expands ? /(?<!\\)(\$\(|`)/.exec(line) : null;
@@ -199,8 +214,16 @@ function scan(source, start, closer, commands) {
       redirected = source[i + operator.length] !== "(";
       i += operator.length;
     } else if (";&|()".includes(char)) {
-      if (char === "(") depth += 1;
-      if (char === ")") depth -= 1;
+      if (char === "(") {
+        depth += 1;
+        parens.push("<>=".includes(source[i - 1] ?? " ") ? heredocs.length : null);
+      }
+      if (char === ")") {
+        depth -= 1;
+        // A heredoc opened inside and still without a body: the shell does not take the next lines as such.
+        const pending = parens.pop();
+        if (typeof pending === "number" && heredocs.length > pending) doubt();
+      }
       endCommand();
       i += 1;
     } else if (char === " " || char === "\t") {

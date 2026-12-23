@@ -469,6 +469,15 @@ const DOUBTFUL_HEREDOCS = [
   "cat ${u:- #} <<'E'\n'\nE\necho a\n# '",
   "cat <(true)# <<'E'\n'\nE\necho a\n# '",
   "cat <\\\n<'E'\n'\nE\necho a\n# '",
+  "diff <(cat <<'EOF') b\necho a\nEOF",
+  "done < <(cat <<'EOF')\necho a\nEOF",
+  "tee >(cat <<'EOF')\necho a\nEOF",
+  "cat =(cat <<'EOF')\necho a\nEOF",
+  "f() { cat <(cat <<E); }\necho a\nE",
+  "M=$(cat <<'EOF'\n1) uno\necho a\nEOF\n)",
+  "M=$(cat <<'EOF'\n\"(\"\n:)\necho a\nEOF\n)",
+  "x=\"$(echo $(cat <<'E'\n1) a\necho a\nE\n))\"",
+  "cat <(cat <<'E'\nfoo )\necho a\nE\n)",
   "cat <<EOF $(true\n)\nx\nEOF",
 ];
 
@@ -484,6 +493,9 @@ const PLAIN_HEREDOCS = [
   "[ -f x ] && { cat <<EOF\n${HOME}\nEOF\n}",
   "cat <<A <<B\nx\nA\ny\nB",
   'echo "${u:-"x"}"',
+  "git commit -m \"$(cat <<'EOF'\n1) uno\n:)\nEOF\n)\"",
+  "x=$(python3 - <<'PY'\nprint(\n  f(\")\")\n)\nPY\n)",
+  "(cat <<'E'\n1) a\nE\n)",
   "cat <<'EOF'\nuse `code` and ${x\nEOF",
 ];
 
@@ -493,6 +505,10 @@ test("the hook asks about a heredoc it cannot read for sure, and not about a pla
 });
 
 test("a doubtful heredoc does not soften a denial", () => {
+  // A split "<<" before the program is marked without changing how the line is read.
+  for (const command of ["<\\\n<E rm -rf x\nE", "<\\\n< f git push --force", "git <\\\n< f push -f"]) {
+    assert.equal(decision(command), "deny", JSON.stringify(command));
+  }
   assert.equal(decision("git push --force\ncat <<!\nx\n!"), "deny");
   assert.equal(decision("cat <<!\nx\n!\nrm -rf x"), "deny");
 });
