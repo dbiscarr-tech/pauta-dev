@@ -37,11 +37,26 @@ function arithmeticEnd(source, open) {
   return end >= 0 && source[end - 1] === ")" ? end + 1 : -1;
 }
 
+/** Whether the arithmetic from `open` to `end` may be two subshells for the shell, as in "((a); (b))". */
+function maybeSubshells(source, open, end) {
+  // A quoted or escaped parenthesis upsets the count, so any quote makes it unsure.
+  return closingParen(source, open + 1) !== end - 2 || /["'\\]/.test(source.slice(open, end));
+}
+
 /** Reads the substitutions of a text that is otherwise data. */
 function substitutions(text, commands) {
   for (let i = 0; i < text.length; i += 1) {
-    if (text[i] === "\\") i += 1;
-    else if (text.startsWith("$(", i) && text[i + 2] !== "(") i = scan(text, i + 2, ")", commands) - 1;
+    if (text[i] === "\\") {
+      // Nested backticks, as inside arithmetic.
+      if (commands.inBackticks && text[i + 1] === "`") commands.doubtful = true;
+      i += 1;
+      continue;
+    }
+    if (text.startsWith("$((", i)) {
+      const end = arithmeticEnd(text, i + 1);
+      if (end < 0 || maybeSubshells(text, i + 1, end)) commands.doubtful = true;
+    }
+    if (text.startsWith("$(", i) && text[i + 2] !== "(") i = scan(text, i + 2, ")", commands) - 1;
     else if (text[i] === "`") i = scan(text, i + 1, "`", commands) - 1;
   }
 }
@@ -64,12 +79,15 @@ function scan(source, start, closer, commands) {
   // Inside backticks, at any depth, the shell looks for the closing one before it reads a heredoc body.
   const outerBackticks = commands.inBackticks === true;
   commands.inBackticks = outerBackticks || closer === "`";
+  // The shell finds the closing backtick before it looks at the quotes inside.
+  const hidesBacktick = (quoted, closedQuote) => commands.inBackticks && (!closedQuote || /(?<!\\)`/.test(quoted));
   const add = (text) => (word = (word ?? "") + text);
   // Where a ")" may be what ends a substitution.
   const inSubstitution = () => closer === ")" || parens.some((entry) => entry !== null);
   const endWord = () => {
-    // The ")" of a "case" pattern may be taken for the end of the substitution.
-    if (word === "case" && inSubstitution() && words.every((entry) => KEYWORDS.has(entry))) doubt();
+    // The ")" of a "case" pattern may be taken for the end of the substitution. zsh also reads "{case".
+    const opensCase = word === "case" && (words.every((entry) => KEYWORDS.has(entry)) || words.some((entry) => BEFORE_CASE.has(entry)));
+    if ((opensCase || word === "{case") && inSubstitution()) doubt();
     if (word !== null) {
       // The target of a redirection is not an argument of the command.
       if (redirected) redirected = false;
@@ -100,8 +118,7 @@ function scan(source, start, closer, commands) {
     const arithmetic = source.startsWith("$((", i) ? i + 1 : word === null && source.startsWith("((", i) ? i : -1;
     const closed = arithmetic < 0 ? -1 : arithmeticEnd(source, arithmetic);
     if (closed >= 0) {
-      // Unless the inner "(" closes right before the last ")", these are two subshells: "((a); (b))".
-      if (source[arithmetic + 1] === "(" && closingParen(source, arithmetic + 1) !== closed - 2) doubt();
+      if (maybeSubshells(source, arithmetic, closed)) doubt();
       add("");
       substitutions(source.slice(arithmetic + 2, closed - 2), commands);
       i = closed;
@@ -111,13 +128,17 @@ function scan(source, start, closer, commands) {
       if (source[i + 1] !== "\n") add(source[i + 1] ?? "");
       i += 2;
     } else if (source.startsWith("$'", i)) {
+      const from = i + 2;
       // ANSI-C quoting: a backslash also escapes the closing quote.
       add("");
       for (i += 2; i < source.length && source[i] !== "'"; i += 1) add(source[i] === "\\" ? (source[++i] ?? "") : source[i]);
+      if (hidesBacktick(source.slice(from, i), i < source.length)) doubt();
       i += 1;
     } else if (char === "'") {
       const end = source.indexOf("'", i + 1);
-      add(source.slice(i + 1, end < 0 ? source.length : end));
+      const quoted = source.slice(i + 1, end < 0 ? source.length : end);
+      if (hidesBacktick(quoted, end >= 0)) doubt();
+      add(quoted);
       i = end < 0 ? source.length : end + 1;
     } else if (char === '"') {
       add("");
@@ -126,7 +147,8 @@ function scan(source, start, closer, commands) {
         if (source.startsWith("${", i)) nested += 1;
         else if (source[i] === "}" && nested > 0) nested -= 1;
         if (source[i] === "\\") {
-          if (commands.inBackticks && source[i + 1] === "`") doubt();
+          // Inside backticks the shell drops a backslash first, so "\\$(" runs too.
+          if (commands.inBackticks && (source[i + 1] === "`" || source.startsWith("\\$(", i))) doubt();
           add(source[i + 1] ?? "");
           i += 2;
         } else if (source.startsWith("$(", i)) {
@@ -146,9 +168,9 @@ function scan(source, start, closer, commands) {
       i = scan(source, i + 1, "`", commands);
     } else if (char === "#" && word === null) {
       const end = source.indexOf("\n", i);
-      // In "${…}" or right after ")" the shell may not see a comment here, and so a heredoc.
+      // In "${…}" the shell sees no comment here, and after "]" or ")" it may see none, and so a heredoc.
       const comment = source.slice(i, end < 0 ? source.length : end);
-      if (comment.includes("<<") && (braces > 0 || brackets > 0 || source[i - 1] === ")")) doubt();
+      if (braces > 0 || (comment.includes("<<") && (brackets > 0 || source[i - 1] === ")"))) doubt();
       // Inside backticks the closing one ends the comment, and what follows it runs.
       if (commands.inBackticks && comment.includes("`")) doubt();
       i = end < 0 ? source.length : end;
@@ -265,6 +287,8 @@ function scan(source, start, closer, commands) {
 
 const ASSIGNMENT = /^[A-Za-z_]\w*\+?=/;
 const KEYWORDS = new Set(["{", "}", "!", "if", "then", "elif", "else", "while", "until", "do"]);
+// Other words that may come before a "case". Not keywords here: that would change how a line is read.
+const BEFORE_CASE = new Set(["time", "function", "repeat", "nocorrect"]);
 const WRAPPERS = new Set(["corepack", "command", "builtin", "nohup", "time", "nice", "timeout", "stdbuf", "noglob", "env", "sudo", "xargs", "exec"]);
 // The options of each wrapper whose value is the next word.
 const SHORT_WITH_VALUE = {
@@ -548,7 +572,8 @@ function decide(line) {
   if (WORK_PUSH.test(line.trim())) return null;
   const commands = commandsOf(line);
   // Last, so that any other reason keeps its place.
-  const unsure = commands.doubtful || (commands.nestedQuotes && line.includes("<<"));
+  // Quotes inside quoted "${…}" mislead the hook when what it then takes as quoted, a comment or a heredoc hides text.
+  const unsure = commands.doubtful || (commands.nestedQuotes && /['#]|<</.test(line));
   const doubt = unsure ? hides("A heredoc or substitution that may not be read as the shell reads it") : null;
   return strictest([...commands.map(judge), doubt]);
 }

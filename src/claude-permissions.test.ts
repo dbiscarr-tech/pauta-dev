@@ -527,6 +527,22 @@ const DOUBTFUL_SUBSTITUTIONS = [
   "cat <(echo ${u#)}; echo b)",
   "echo `true # x`; echo b",
   "echo \"`true # x`; echo b\"",
+  "x=${line%% #*}; echo b",
+  "x=${x:-a #1}; echo b",
+  'x="${s//"\'"/}"; echo b',
+  'x="${u:-" #"}"; echo b',
+  "echo `echo $((\\`echo b\\`))`",
+  'x=`echo "\\$(echo b)"`',
+  'echo "$(function f { case x in x) echo b;; esac; }; f)"',
+  'echo "$(time case x in x) echo b;; esac)"',
+  'echo "$(repeat 1 case x in x) echo b;; esac)"',
+  'echo "$(true; {case x in x) echo b;; esac})"',
+  '((echo "("); echo b; (echo ")"))',
+  "((echo \\(); echo b; (echo \\)))",
+  "echo $(( $((echo a); (echo b)) ))",
+  "echo `echo don't`; echo b",
+  "echo `echo '`; echo b",
+  "echo `echo $'`; echo b",
 ];
 
 const PLAIN_SUBSTITUTIONS = [
@@ -543,6 +559,11 @@ const PLAIN_SUBSTITUTIONS = [
   "echo ${u#)}",
   "echo $(date) # `x`",
   "echo \\`x\\`",
+  "x=${line%%#*}; echo ${#a} # c",
+  "x=\"${line%% #*}\"",
+  'echo "${u:-"x"}"',
+  "echo `echo 'a b'`",
+  "echo $(( $((1+1)) * 2 ))",
 ];
 
 test("the hook asks about a substitution it cannot read for sure, and not about a plain one", () => {
