@@ -16,8 +16,8 @@
 
 - [x] 3.1 Tests automáticos de la lógica central y del comportamiento clave. Evidencia: tests de 1.1.
 - [x] 3.2 `npm run check` en verde. Evidencia: `npm run check` en verde.
-- [ ] 3.3 `/revisar-cambio`: código y seguridad, con `review.md` y la decisión de cada hallazgo.
+- [x] 3.3 `/revisar-cambio`: código y seguridad, con `review.md` y la decisión de cada hallazgo. Evidencia: tres rondas en `review.md`, todos los hallazgos con decisión.
 - [x] 3.4 Probado: el hook contra bash y zsh con órdenes inofensivas, e instalado en un home desechable. Evidencia: las cinco formas, con `echo` en bash 3.2 y zsh 5.9: el hook pregunta en todas. `ia_dev setup --agente claude-code --yes` y `doctor` en un home desechable: todo al día y `guard.mjs` idéntico.
-- [ ] 3.5 `openspec validate --strict` y change archivado en el mismo PR.
-- [ ] 3.6 RQ-064 en ✅ en `docs/REQUIREMENTS.md`.
+- [x] 3.5 `openspec validate --strict` y change archivado en el mismo PR. Evidencia: `openspec validate --all --strict` y este archivado.
+- [x] 3.6 RQ-064 en ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila en ✅.
 - [ ] 3.7 PR con `Closes #106` y `Closes #105` y CI en verde; el merge es de Diego.

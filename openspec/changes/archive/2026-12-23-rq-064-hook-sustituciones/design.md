@@ -26,6 +26,8 @@ Tras la primera ronda de revisión, Diego decidió cerrar S1 a S6 (y C1 a C3, qu
 
 Tras la segunda ronda (Diego, «de acuerdo», 2026-12-22): cerrar S7 y S8, dejar S9 y C5 como límite, precisar el delta (S10) y dejar C4 como está.
 
+Tras la ronda corta (Diego, «si», 2026-12-23): S11 queda como límite y el change se archiva con los dos informes cortos tal cual (su rango empieza en el arreglo anterior, acordado).
+
 Se descartó corregir el analizador: puede relajar una decisión (RQ-062 y RQ-063).
 
 El mensaje de la pregunta deja de nombrar solo el heredoc, para que sirva a los dos casos.
