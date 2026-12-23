@@ -6,7 +6,7 @@
 - [x] 1.2 Marcar la duda en `scan()` de `guard.mjs`, con su cabecera y el mensaje al día. Verificación: `npm run check`. Evidencia: `npm run check` en verde.
 - [x] 1.3 Comparar el hook de `main` y el nuevo sobre los comandos de las sesiones reales: ninguno queda menos estricto y se anota cuántas preguntas nuevas hay respecto de la rama de RQ-063. Verificación: las dos cifras en la evidencia. Evidencia: 29 297 comandos distintos; 0 menos estrictos que `main` o que RQ-063 y 0 preguntas nuevas.
 
-- [x] 1.4 Cerrar S1 a S6 de la revisión, con sus tests, y repetir la medición. Evidencia: los ejemplos nuevos fallaban antes y pasan después; 29 358 comandos, 0 menos estrictos que `main` o que RQ-063 y 1 pregunta nueva; `npm run check` en verde.
+- [x] 1.4 Cerrar S1 a S6 de la revisión, con sus tests, y repetir la medición. Evidencia: los ejemplos nuevos fallaban antes y pasan después; 29 358 comandos, 0 menos estrictos que `main` o que RQ-063 y 1 pregunta nueva; `npm run check` en verde. Tras cerrar S7 y S8 (06b32e4): 29 394 comandos, 0 menos estrictos y la misma pregunta nueva.
 
 ## 2. Estándar
 

@@ -72,3 +72,33 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo. Las
 | S10 · `openspec/changes/rq-064-hook-sustituciones/specs/agent-permissions/spec.md:11-12` El delta dice que dentro de comillas invertidas «otra comilla invertida escapada» pregunta siempre. Escenario (verificado): `` echo `echo '\`git push --force\`'` `` → hook `none`. Es inocuo: el shell la trata como texto y no ejecuta nada. **Probabilidad: baja, y sin daño.** Propuesta: precisar «escapada fuera de comillas simples» en el delta, o dejarlo | Info | espera al dueño | Corregido: 06b32e4, frase del delta precisada (Diego, «de acuerdo», 2026-12-22). |
 
 - **Descartados:** ver `review-raw/4-seguridad.md`.
+
+## 5. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-22, sobre `9bc10efea9a6a3d7768cbb3fd9cca6d281b26bc3...5ebd3c3de5587182be8e858c93ed6eeb58585546`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** solo el último arreglo (S7 y S8), rango acordado con Diego («de acuerdo», 2026-12-22).
+- **Anexos leídos:** `criterios-codigo.md`, `plantilla-review.md` y `SKILL.md`.
+- **Resultado:** 1 hallazgo informativo. Ninguna relajación.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C6 · `/Users/DiegoBiscar/Proyectos/pauta-dev/openspec/changes/rq-064-hook-sustituciones/tasks.md:9` No encontré anotada la medición sobre comandos reales después de 06b32e4, que amplía las preguntas (`#` dentro de `[…]` sin `<<`, y `(` con comillas anidadas). La cifra registrada (29 358 comandos, 1 pregunta nueva) es la de la tarea 1.4, anterior. Escenario: `proposal.md:19` dice que las preguntas nuevas se miden antes de cerrar, y S7 quedó con «Falta medir»; revisé `tasks.md`, `design.md`, `review.md` y los mensajes de commit del rango, y ninguno trae una cifra del hook de la cabeza. Corrección: repetir la medición y anotarla. | Info | delegable | Corregido (delegado): la medición sobre 29 394 comandos (0 menos estrictos, 1 pregunta nueva) quedó anotada en la tarea 1.4; `npm run check` en verde sobre ese código. |
+
+- **Descartados:** ver `review-raw/5-codigo.md`.
+
+## 6. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-22, sobre `9bc10efea9a6a3d7768cbb3fd9cca6d281b26bc3...5ebd3c3de5587182be8e858c93ed6eeb58585546`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** solo el último arreglo (S7 y S8), rango acordado con Diego («de acuerdo», 2026-12-22).
+- **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md` y «Reglas» de `SKILL.md`.
+- **Resultado:** 1 hallazgo bajo. Ninguna relajación; S7 y S8 cerrados en sus escenarios.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S11 · `agentes/claude-code/permisos/hooks/guard.mjs:173` (la cuenta de `brackets`, al final de `scan`); delta «`${…}` que el hook puede leer como texto» y viñeta RQ-064 de `standards/security.md` Un `]` literal sin escapar resta de la cuenta, pero su `\[` no suma. Con dos `]` de más, el hook cree que `[[` ya cerró y vuelve a leer el `#` como comentario. Escenario (verificado): `[[ $l =~ ^\[[^]]*](#\|$) ]]; git push --force` → hook `none`; bash 3.2 y zsh 5.9 ejecutan lo que sigue. Igual con `[[ $l =~ ^[[:space:]]*\[([^]]+)][[:space:]]*(#.*)?$ ]] && …` (cabecera de un `.ini` con comentario al final). Si el `]` va escapado (`\]`), o con `[a-z]+` en vez de `[^]]+`, sí pregunta. No es regresión: la base tampoco opinaba. **Probabilidad de aparecer sin querer: baja**; pide a la vez una clase `[^]…]`, un `]` literal sin escapar y un `#` al comienzo de un grupo, en la misma línea que la orden. Las dos frases dicen que un `#` leído como comentario dentro de `[…]` pregunta, y aquí no es así. Propuesta, según el criterio del dueño sobre lo rebuscado: nombrarlo como límite en la viñeta («ni con más `]` que `[` antes del `#`»). Alternativa: dudar ante un `#` leído como comentario si la orden actual empieza por `[[` y aún no llegó la palabra `]]`, midiendo antes las preguntas de más | Baja | espera al dueño | Pendiente |
+
+- **Descartados:** ver `review-raw/6-seguridad.md`.
