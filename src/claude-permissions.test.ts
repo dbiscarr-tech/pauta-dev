@@ -437,3 +437,146 @@ test("the hook asks before running a package that is not installed, and not for 
     rmSync(dir, { recursive: true });
   }
 });
+
+// RQ-063: heredocs that the hook cannot be sure to read as the shell does.
+const DOUBTFUL_HEREDOCS = [
+  'cat <<E"F"\nx\nEF\necho a\nE',
+  "cat <<E\\F\nx\nEF",
+  "cat <<$'EOF'\nx\nEOF",
+  "cat <<!\n'\n!\necho a\n: '",
+  "cat <<EOF\nx",
+  "cat <<EOF\n EOF\n'\nEOF\necho a\n: '",
+  "cat <<EOF\nEOF \nEOF",
+  "cat <<-EOF\n  EOF\nEOF",
+  "cat <<EOF\n$(true) EOF\n'\nEOF\necho a\n: '",
+  "cat <<EOF\nx\\\nEOF\n'\nEOF\necho a\n: '",
+  "cat <<EOF\n\\\\$(true)\nEOF",
+  "cat <<EOF\n$(\nEOF\n)\nEOF",
+  "a[1<<2]=3\necho a\n2",
+  ": ${u:-<<E}\necho a\nE",
+  ": ${u:-'}'<<E}\necho a\nE",
+  ": ${u:-;<<E}\necho a\nE",
+  "let a <<E\n'\nE\necho a\n: '",
+  "x=$(cat <<EOF)\ny\nEOF",
+  "x=$(cat <<EOF\ny\n EOF)",
+  "x=`cat <<'E'\na`\necho a\nE",
+  "x=`echo $(cat <<E\na\nE\n)`",
+  "x=$(cat <<'E'\nE)\n'\nE\n)\necho a\n# '",
+  "x=$(cat <<'EOF'\nEOF ); echo a\nEOF\n)",
+  "cat <(cat <<'EOF'\nEOFx); echo a\nEOF\n)",
+  ': "${u:-" <<E "}"\necho a\nE',
+  "cat <<'E' ${u:-\nE\n}\n'\nE\necho a\n# '",
+  "cat ${u:- #} <<'E'\n'\nE\necho a\n# '",
+  "cat <(true)# <<'E'\n'\nE\necho a\n# '",
+  "cat <\\\n<'E'\n'\nE\necho a\n# '",
+  "diff <(cat <<'EOF') b\necho a\nEOF",
+  "done < <(cat <<'EOF')\necho a\nEOF",
+  "tee >(cat <<'EOF')\necho a\nEOF",
+  "cat =(cat <<'EOF')\necho a\nEOF",
+  "f() { cat <(cat <<E); }\necho a\nE",
+  "M=$(cat <<'EOF'\n1) uno\necho a\nEOF\n)",
+  "M=$(cat <<'EOF'\n\"(\"\n:)\necho a\nEOF\n)",
+  "x=\"$(echo $(cat <<'E'\n1) a\necho a\nE\n))\"",
+  "cat <(cat <<'E'\nfoo )\necho a\nE\n)",
+  "cat <<EOF $(true\n)\nx\nEOF",
+];
+
+const PLAIN_HEREDOCS = [
+  "cat <<EOF\nx\nEOF",
+  "cat <<'EOF' > notas.txt\nit's $(x) \\\nEOF",
+  'cat << "END-OF.1"\nx\nEND-OF.1\necho a',
+  "cat <<-EOF\n\tx\n\tEOF",
+  "cat <<\\EOF\n$(x)\nEOF",
+  "cat <<EOF\n$(date) and $((1+1)) and \\$(x)\nEOF",
+  "git commit -m \"$(cat <<'EOF'\nfix: it's (done)\nEOF\n)\"",
+  "x=$(cat <<EOF\ny\nEOF)",
+  "[ -f x ] && { cat <<EOF\n${HOME}\nEOF\n}",
+  "cat <<A <<B\nx\nA\ny\nB",
+  'echo "${u:-"x"}"',
+  "git commit -m \"$(cat <<'EOF'\n1) uno\n:)\nEOF\n)\"",
+  "x=$(python3 - <<'PY'\nprint(\n  f(\")\")\n)\nPY\n)",
+  "(cat <<'E'\n1) a\nE\n)",
+  "cat <<'EOF'\nuse `code` and ${x\nEOF",
+];
+
+test("the hook asks about a heredoc it cannot read for sure, and not about a plain one", () => {
+  for (const command of DOUBTFUL_HEREDOCS) assert.equal(decision(command), "ask", JSON.stringify(command));
+  for (const command of PLAIN_HEREDOCS) assert.equal(decision(command), "none", JSON.stringify(command));
+});
+
+test("a doubtful heredoc does not soften a denial", () => {
+  // A split "<<" before the program is marked without changing how the line is read.
+  for (const command of ["<\\\n<E rm -rf x\nE", "<\\\n< f git push --force", "git <\\\n< f push -f"]) {
+    assert.equal(decision(command), "deny", JSON.stringify(command));
+  }
+  assert.equal(decision("git push --force\ncat <<!\nx\n!"), "deny");
+  assert.equal(decision("cat <<!\nx\n!\nrm -rf x"), "deny");
+});
+
+// RQ-064: substitutions and groupings that the hook cannot be sure to read as the shell does.
+const DOUBTFUL_SUBSTITUTIONS = [
+  "((echo a); (echo b))",
+  "x=$((echo a); (echo b))",
+  "echo `echo \\`echo b\\``",
+  "echo \"`echo \\`echo b\\``\"",
+  "echo `grep \"\\`\" f`",
+  'echo "$(case x in x) echo b;; esac)"',
+  "echo $(true; case x in x) echo b;; esac)",
+  "cat <(if true; then case x in x) echo b;; esac; fi)",
+  'echo "$(true ${u#)}; echo b)"',
+  "cat <(echo ${u#)}; echo b)",
+  "echo `true # x`; echo b",
+  "echo \"`true # x`; echo b\"",
+  "x=${line%% #*}; echo b",
+  "x=${x:-a #1}; echo b",
+  'x="${s//"\'"/}"; echo b',
+  'x="${u:-" #"}"; echo b',
+  "echo `echo $((\\`echo b\\`))`",
+  'x=`echo "\\$(echo b)"`',
+  'echo "$(function f { case x in x) echo b;; esac; }; f)"',
+  'echo "$(time case x in x) echo b;; esac)"',
+  'echo "$(repeat 1 case x in x) echo b;; esac)"',
+  'echo "$(true; {case x in x) echo b;; esac})"',
+  '((echo "("); echo b; (echo ")"))',
+  "((echo \\(); echo b; (echo \\)))",
+  "echo $(( $((echo a); (echo b)) ))",
+  "echo `echo don't`; echo b",
+  "echo `echo '`; echo b",
+  "echo `echo $'`; echo b",
+  "[[ $l =~ ^(#|$) ]] && true; echo b",
+  "[[ $l =~ (^|[[:space:]])# ]]; echo b",
+  'x="$(basename "${f%%"("*}")"; echo b',
+];
+
+const PLAIN_SUBSTITUTIONS = [
+  "echo $((1+2))",
+  "echo $(( (a+b) * (c-1) ))",
+  "((x = (1+2)))",
+  "(( (a) + (b) ))",
+  "((i++)); echo $(date)",
+  "echo `date` \"`pwd`\"",
+  "echo $(echo $(date)) ${x:-$(date)}",
+  'echo "$(basename "${f%.*}")" ${a[@]}',
+  "case $x in a) echo b;; esac",
+  "echo $(echo case)",
+  "echo ${u#)}",
+  "echo $(date) # `x`",
+  "echo \\`x\\`",
+  "x=${line%%#*}; echo ${#a} # c",
+  "x=\"${line%% #*}\"",
+  'echo "${u:-"x"}"',
+  "echo `echo 'a b'`",
+  "echo $(( $((1+1)) * 2 ))",
+  "[[ -n $x ]] && echo b # c",
+  'x="$(basename "$f")"; echo b',
+];
+
+test("the hook asks about a substitution it cannot read for sure, and not about a plain one", () => {
+  for (const command of DOUBTFUL_SUBSTITUTIONS) assert.equal(decision(command), "ask", JSON.stringify(command));
+  for (const command of PLAIN_SUBSTITUTIONS) assert.equal(decision(command), "none", JSON.stringify(command));
+});
+
+test("a doubtful substitution does not soften a denial", () => {
+  assert.equal(decision("((git push --force); (echo b))\ngit push --force"), "deny");
+  assert.equal(decision('echo "$(case x in x) git push --force;; esac)"; rm -rf x'), "deny");
+});
