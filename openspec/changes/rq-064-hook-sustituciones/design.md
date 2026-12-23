@@ -24,6 +24,8 @@ Se reutiliza `doubt()`; no cambia qué se lee como comando. Se marca duda cuando
 
 Tras la primera ronda de revisión, Diego decidió cerrar S1 a S6 (y C1 a C3, que las repiten) solo sumando preguntas («si», 2026-12-22): los casos del delta y de la viñeta de `standards/security.md`. En S2 no se pregunta ante toda comilla anidada, sino cuando la línea lleva `'`, `#` o `<<`, para que `"${u:-"x"}"` siga sin pregunta. Lo que aparezca después y sea rebuscado se declara como límite.
 
+Tras la segunda ronda (Diego, «de acuerdo», 2026-12-22): cerrar S7 y S8, dejar S9 y C5 como límite, precisar el delta (S10) y dejar C4 como está.
+
 Se descartó corregir el analizador: puede relajar una decisión (RQ-062 y RQ-063).
 
 El mensaje de la pregunta deja de nombrar solo el heredoc, para que sirva a los dos casos.

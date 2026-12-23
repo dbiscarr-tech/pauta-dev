@@ -543,6 +543,9 @@ const DOUBTFUL_SUBSTITUTIONS = [
   "echo `echo don't`; echo b",
   "echo `echo '`; echo b",
   "echo `echo $'`; echo b",
+  "[[ $l =~ ^(#|$) ]] && true; echo b",
+  "[[ $l =~ (^|[[:space:]])# ]]; echo b",
+  'x="$(basename "${f%%"("*}")"; echo b',
 ];
 
 const PLAIN_SUBSTITUTIONS = [
@@ -564,6 +567,8 @@ const PLAIN_SUBSTITUTIONS = [
   'echo "${u:-"x"}"',
   "echo `echo 'a b'`",
   "echo $(( $((1+1)) * 2 ))",
+  "[[ -n $x ]] && echo b # c",
+  'x="$(basename "$f")"; echo b',
 ];
 
 test("the hook asks about a substitution it cannot read for sure, and not about a plain one", () => {

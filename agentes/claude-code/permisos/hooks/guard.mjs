@@ -168,9 +168,9 @@ function scan(source, start, closer, commands) {
       i = scan(source, i + 1, "`", commands);
     } else if (char === "#" && word === null) {
       const end = source.indexOf("\n", i);
-      // In "${…}" the shell sees no comment here, and after "]" or ")" it may see none, and so a heredoc.
+      // In "${…}" or "[[ … ]]" the shell may see no comment here; after ")" it may see none, and so a heredoc.
       const comment = source.slice(i, end < 0 ? source.length : end);
-      if (braces > 0 || (comment.includes("<<") && (brackets > 0 || source[i - 1] === ")"))) doubt();
+      if (braces > 0 || brackets > 0 || (comment.includes("<<") && source[i - 1] === ")")) doubt();
       // Inside backticks the closing one ends the comment, and what follows it runs.
       if (commands.inBackticks && comment.includes("`")) doubt();
       i = end < 0 ? source.length : end;
@@ -573,7 +573,7 @@ function decide(line) {
   const commands = commandsOf(line);
   // Last, so that any other reason keeps its place.
   // Quotes inside quoted "${…}" mislead the hook when what it then takes as quoted, a comment or a heredoc hides text.
-  const unsure = commands.doubtful || (commands.nestedQuotes && /['#]|<</.test(line));
+  const unsure = commands.doubtful || (commands.nestedQuotes && /['#(]|<</.test(line));
   const doubt = unsure ? hides("A heredoc or substitution that may not be read as the shell reads it") : null;
   return strictest([...commands.map(judge), doubt]);
 }
