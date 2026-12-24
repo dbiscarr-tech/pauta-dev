@@ -957,3 +957,25 @@ test("the package declares what it is found by", () => {
   for (const text of [pkg.description, intro]) assert.match(text, /AI coding agents/);
   assert.match(intro, /AGENTS\.md/);
 });
+
+// RQ-065: the rules require only the annex readings that change behavior.
+test("the delegation annex is not required for the assignments a skill fixes", () => {
+  assert.ok(read("global/METODO.md").includes("except for the review lenses of `/revisar-cambio`, whose assignment that skill fixes"), "global/METODO.md");
+  assert.ok(read("global/METODO.md").includes("before writing one, read `~/.claude/standards/method-delegation.md`"), "global/METODO.md");
+  const review = read("skills/revisar-cambio/SKILL.md");
+  for (const anchor of ["qué devolver", "plazo (10 minutos", "termina al devolver todo eso", "inicio, un bloqueo y el fin", "unas 100 palabras, con el detalle en archivos", "no acorta informes, revisiones ni las decisiones que esperan al dueño"]) {
+    assert.ok(review.includes(anchor), `revisar-cambio keeps "${anchor}"`);
+  }
+});
+
+test("publishing a long body does not depend on reading the session annex", () => {
+  const method = read("global/METODO.md");
+  for (const anchor of [
+    "a long body goes in a file with `--body-file`, and the agent shows the owner that body, or a summary of it, before the `gh` that publishes it",
+    "never hidden in a script or in a heredoc that holds them (a commit message may use a heredoc)",
+    "**Closing a task, asking or waiting for the owner, or creating a project**: `~/.claude/standards/method-session.md`",
+  ]) {
+    assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
+  }
+  assert.ok(!method.includes("First commit, push or `gh` write"), "METODO.md");
+});
