@@ -9,4 +9,4 @@
 
 - [x] 2.1 `openspec validate --all --strict` en verde y change archivado en el mismo PR. Evidencia: change archivado, `openspec validate --all --strict` sin fallas (27 de 27) y `npm run check` en verde con `review.md` (revisión de código en él)
 - [x] 2.2 RQ-059 en ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila de RQ-059 en ✅
-- [ ] 2.3 PR con `Closes #96` y el CI en verde; el merge lo hace Diego
+- [x] 2.3 PR con `Closes #96` y el CI en verde; el merge lo hace Diego. Evidencia: PR #110 con `Closes #96` y CI en verde sobre c228936; el merge queda para Diego
