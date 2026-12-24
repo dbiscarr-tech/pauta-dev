@@ -216,3 +216,80 @@ for d in ('.claude-personal','.claude-udp'):
 print(len(first),'sessions; first turn median',s.median(first))
 print(len(all_),'turns; mean',round(s.mean(all_)),'over150k',round(100*sum(x>150000 for x in all_)/len(all_)))
 ```
+
+## Efecto de adelgazar las reglas (RQ-059, 2026-12-24)
+
+### Pregunta
+¿RQ-058 redujo el contexto de las sesiones, y los anexos `method-*.md` se leen cuando corresponde?
+
+### Contexto
+«Antes»: la línea base de la sección anterior. «Después»: sesiones iniciadas desde la instalación (2026-12-22T15:49Z) hasta el 2026-12-24T11:14:04Z.
+
+| | Antes (32 sesiones, 3.010 turnos) | Después (23 sesiones, 1.811 turnos) |
+|---|---|---|
+| Contexto del primer turno (mediana) | 50.404 | 48.253 |
+| Contexto medio por turno | 173 k | 175 k |
+| Turnos con más de 150 k | 54 % | 58 % |
+
+El primer turno bajó unos 2.150 tokens (4 %). El contexto del resto de la sesión no mejoró.
+
+### Lectura de los anexos
+Sesiones de «después» en las que se hizo la acción que exige el anexo, y si se leyó antes de la primera:
+
+| Anexo | Acción | Leído antes | Leído después | No leído |
+|---|---|---|---|---|
+| `method-delegation.md` | lanzar un subagente | 3 | 1 | 14 de 18 |
+| `method-session.md` | commit, push o escritura con `gh` | 11 | 1 | 7 de 19 |
+
+De las 14 omisiones de delegación, 13 lanzaron un revisor (`pauta-revisor`) y la otra solo `web-fetch`. Hipótesis sin comprobar: el agente sigue el encargo de `/revisar-cambio` y no lee además el anexo. Queda en RQ-065.
+
+### Límites
+- Las dos ventanas tienen trabajos y proyectos distintos: no permite atribuir a las reglas los cambios del contexto medio.
+- El contexto es un indicador indirecto; no se midió la velocidad.
+- La lectura se detecta por el nombre del anexo en una llamada `Read` o `Bash` del agente principal (no en las de sus subagentes), igual que la acción; la escritura con git o `gh`, por el texto del comando.
+- Sesiones abiertas antes de la instalación quedan fuera aunque siguieran después.
+
+### Script
+```python
+import json,glob,os,re,collections,statistics as s
+CUT,END='2026-12-22T15:49','2026-12-24T11:14:04'
+def load(f):
+    out=[]
+    for line in open(f,errors='ignore'):
+        try: e=json.loads(line)
+        except ValueError: continue
+        if e.get('timestamp','')<END: out.append(e)
+    return out
+def calls(events):
+    for e in events:
+        if e.get('type')!='assistant': continue
+        for b in (e.get('message') or {}).get('content') or []:
+            if isinstance(b,dict) and b.get('type')=='tool_use': yield b['name'],b.get('input',{})
+WRITE=re.compile(r'(?:^|&&|;|\n)\s*(git (?:-C \S+ )?(?:commit|push)\b|gh (?:pr|issue) (?:create|edit|comment|close))')
+first=[];turns=[];annex=collections.Counter()
+for d in ('.claude-personal','.claude-udp'):
+    for f in glob.glob(os.path.expanduser(f'~/{d}/projects/*/*.jsonl')):
+        if 'scratchpad' in f: continue
+        ev=load(f);ts=[e['timestamp'] for e in ev if e.get('timestamp')]
+        if not ts or min(ts)<CUT: continue
+        seen=None
+        for e in ev:
+            if e.get('type')!='assistant' or e.get('isSidechain'): continue
+            u=e.get('message',{}).get('usage') or {}
+            c=sum(u.get(k,0) or 0 for k in ('input_tokens','cache_read_input_tokens','cache_creation_input_tokens'))
+            mid=e['message'].get('id')
+            if not c or mid==seen: continue
+            if seen is None: first.append(c)
+            seen=mid;turns.append(c)
+        read={};need={}
+        for n,(name,i) in enumerate(calls(ev)):
+            if name in ('Read','Bash'):
+                for a in re.findall(r'method-[a-z-]+\.md',json.dumps(i)): read.setdefault(a,n)
+            if name in ('Agent','Task'): need.setdefault('method-delegation.md',n)
+            if name=='Bash' and WRITE.search(i.get('command','')): need.setdefault('method-session.md',n)
+        for a,n in need.items():
+            annex[a,'no leído' if a not in read else 'antes' if read[a]<=n else 'después']+=1
+print(len(first),'sessions; first turn median',s.median(first))
+print(len(turns),'turns; mean',round(s.mean(turns)),'over150k',round(100*sum(x>150000 for x in turns)/len(turns)))
+for k,v in sorted(annex.items()): print(k,v)
+```
