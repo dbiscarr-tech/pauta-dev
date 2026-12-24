@@ -9,8 +9,8 @@
 
 - [x] 2.1 Tests de la conducta clave (1.1) · evidencia: `src/content.test.ts`, «RQ-065»
 - [x] 2.2 `npm run check` en verde · evidencia: 362 pasan, 0 fallan
-- [ ] 2.3 `/revisar-cambio`: código y seguridad
-- [ ] 2.4 Probar con `npm run build` y `setup` en una carpeta temporal (con `CLAUDE_CONFIG_DIR`) que se instalan los textos nuevos
-- [ ] 2.5 `openspec validate --strict` y archivar el change
-- [ ] 2.6 RQ-065 ✅ en `docs/REQUIREMENTS.md`
+- [x] 2.3 `/revisar-cambio`: código y seguridad · evidencia: `review.md`: código y seguridad, sin filas pendientes
+- [x] 2.4 Probar con `npm run build` y `setup` en una carpeta temporal (con `CLAUDE_CONFIG_DIR`) que se instalan los textos nuevos · evidencia: `setup --agente claude-code` en un `HOME` desechable sin `CLAUDE_CONFIG_DIR`; `doctor` al día y los tres textos presentes
+- [x] 2.5 `openspec validate --strict` y archivar el change · evidencia: `openspec validate --all --strict`: 28 pasan; archivado en este commit
+- [x] 2.6 RQ-065 ✅ en `docs/REQUIREMENTS.md` · evidencia: fila en ✅
 - [ ] 2.7 PR con `Closes #109` y CI en verde; el merge es de Diego

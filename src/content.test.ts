@@ -960,7 +960,7 @@ test("the package declares what it is found by", () => {
 
 // RQ-065: the rules require only the annex readings that change behavior.
 test("the delegation annex is not required for the assignments a skill fixes", () => {
-  assert.ok(read("global/METODO.md").includes("unless a loaded skill already fixes that assignment, as `/revisar-cambio` does for its lenses"), "global/METODO.md");
+  assert.ok(read("global/METODO.md").includes("except for the review lenses of `/revisar-cambio`, whose assignment that skill fixes"), "global/METODO.md");
   assert.ok(read("global/METODO.md").includes("before writing one, read `~/.claude/standards/method-delegation.md`"), "global/METODO.md");
   const review = read("skills/revisar-cambio/SKILL.md");
   for (const anchor of ["qué devolver", "plazo (10 minutos", "termina al devolver todo eso", "inicio, un bloqueo y el fin", "unas 100 palabras, con el detalle en archivos", "no acorta informes, revisiones ni las decisiones que esperan al dueño"]) {

@@ -1,11 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: El anexo de delegación no repite lo que fija una skill
-`global/METODO.md` DEBE (MUST) pedir leer `method-delegation.md` antes de escribir un encargo, salvo el que ya fija una skill cargada, como las lentes de `/revisar-cambio`. Esa skill DEBE (MUST) fijar qué devolver, el plazo, cuándo termina y los avisos.
+`global/METODO.md` DEBE (MUST) pedir leer `method-delegation.md` antes de escribir un encargo, salvo el de las lentes de `/revisar-cambio`, que fija esa skill; ninguna otra skill queda exceptuada. La skill DEBE (MUST) fijar qué devolver, el plazo, cuándo termina y los avisos.
 
 #### Scenario: Lentes de revisión
 - **CUANDO** la sesión lanza las lentes según `/revisar-cambio`
 - **ENTONCES** no necesita leer el anexo
+
+#### Scenario: Otra skill que detalla un encargo
+- **CUANDO** la sesión lanza subagentes según otra skill, como `/disenar-interfaz`
+- **ENTONCES** lee antes el anexo
 
 #### Scenario: Encargo escrito por la sesión
 - **CUANDO** la sesión encarga investigar o implementar

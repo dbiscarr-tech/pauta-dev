@@ -3,11 +3,11 @@
 RQ-065 (#109). La medición de RQ-059 (`docs/evaluacion-comportamiento.md`) halló `method-delegation.md` sin leer en 14 de 18 sesiones que lanzaron un subagente, y `method-session.md` sin leer en 7 de 19 con commit, push o escritura con `gh`.
 
 - Delegación: 13 de las 14 omisiones lanzaron un revisor. `/revisar-cambio` ya fija su encargo (qué devolver, plazo, cuándo termina, avisos), así que el anexo se pide donde no agrega casi nada.
-- Sesión: al revisar las 7 sesiones, solo 1 intentó encadenar escrituras en un comando. La regla principal ya está en `METODO.md` y la impone el hook; lo que falta en la carga permanente es cómo publicar un cuerpo largo.
+- Sesión: al revisar las 7 sesiones, solo 1 intentó encadenar escrituras en un comando. La regla principal ya está en `METODO.md`, con un respaldo parcial del hook; lo que falta en la carga permanente es cómo publicar un cuerpo largo.
 
 ## What Changes
 
-- «Assignments» de `METODO.md`: el anexo se lee antes de escribir un encargo, salvo el que ya fija una skill cargada (hoy, las lentes de `/revisar-cambio`).
+- «Assignments» de `METODO.md`: el anexo se lee antes de escribir un encargo, salvo el de las lentes de `/revisar-cambio`, que fija esa skill.
 - `/revisar-cambio` incorpora lo único que solo decía el anexo: los avisos de un subagente son de unas 100 palabras, con el detalle en archivos, sin acortar informes, revisiones ni decisiones que esperan al dueño.
 - `METODO.md` incorpora la regla de los cuerpos largos (`--body-file`, y mostrar el texto antes del `gh` que lo publica).
 - «Before X, read Y»: `method-session.md` se lee al cerrar una tarea, preguntar o esperar al dueño, o crear un proyecto; ya no por el primer commit, push o escritura con `gh`.
@@ -17,9 +17,9 @@ Controles que se recortan y su reemplazo (criterio de #103):
 | Deja de exigirse | Reemplazo |
 |---|---|
 | Leer el anexo de delegación antes de lanzar las lentes de revisión | El encargo de `/revisar-cambio`, con la regla de los avisos |
-| Leer antes del primer commit o push las cadenas aceptadas | La regla de `METODO.md` y la confirmación del hook; sin el anexo, una cadena no aceptada pide confirmación |
+| Leer antes del primer commit o push las cadenas aceptadas | La regla de `METODO.md`. El hook solo pregunta ante un `git push` o un `gh` que escribe visible; no cubre cadenas solo con commits, scripts ni agentes sin política de permisos |
 | Leer antes del primer `gh` que escribe lo de los cuerpos largos | La misma regla, ahora en `METODO.md` |
-| Fuera de Claude Code, leer lo anterior donde no hay hook | La regla de `METODO.md`; las cadenas aceptadas son del hook y ahí no aplican |
+| Fuera de Claude Code, leer lo anterior donde no hay hook | La regla de `METODO.md`, solo como norma de conducta |
 
 ## Capabilities
 

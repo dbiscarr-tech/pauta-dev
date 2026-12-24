@@ -11,13 +11,13 @@ Ver `proposal.md`. Los límites de la delegación y «Una acción por comando» 
 ## Decisions
 
 - **Recortar la condición en vez de forzar la lectura.** Descartado un aviso del hook en cada commit, push o `gh`: el hook no guarda estado, así que repetiría el aviso y gastaría contexto, y solo existe en Claude Code. Descartado repetir «lee el anexo» dentro de la skill: mantiene una lectura que no agrega casi nada.
-- **La excepción se define por quién fija el encargo** («a loaded skill fixes the assignment») y nombra `/revisar-cambio`, para que no se use con un encargo escrito por la sesión.
+- **La excepción nombra solo las lentes de `/revisar-cambio`** (decisión de Diego sobre S1, 2026-12-24). Descartado definirla por «una skill cargada que fija el encargo»: otra skill podría detallarlo sin plazo ni avisos.
 - **Límites que no se mueven:** herramientas por rol, definiciones, un nivel y «the owner said no es aprobación» siguen en `METODO.md`.
 
 ## Risks / Trade-offs
 
-- [El agente encadena escrituras sin conocer las cadenas aceptadas] → el hook pide confirmación; nada pasa sin preguntar.
-- [Otra skill que lance subagentes se acoge a la excepción] → solo vale si la skill fija el encargo, y la regla nombra la que lo hace.
+- [El agente encadena escrituras sin conocer las cadenas aceptadas] → control parcial: el hook pregunta ante un `git push` o un `gh` que escribe visible en una cadena no aceptada. No pregunta ante cadenas solo con commits ni ante escrituras dentro de un script, y Copilot, Cursor y Windsurf no tienen política de permisos; ahí la regla es solo de conducta (`standards/security.md`, «Un comando por acción»).
+- [Otra skill que lance subagentes se acoge a la excepción] → la regla solo exceptúa las lentes de `/revisar-cambio`.
 - [`METODO.md` pasa de 16 KiB] → lo comprueba `npm run check`.
 
 ## Arquitectura
