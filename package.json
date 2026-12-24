@@ -1,7 +1,26 @@
 {
   "name": "pauta-dev",
   "version": "0.7.0",
-  "description": "Installs the pauta working method for code agents (rules, standards and skills) into Claude Code, Codex, Gemini CLI, opencode, Cursor, Copilot and Windsurf",
+  "description": "Working method for AI coding agents (rules, standards and skills), installed into Claude Code, Codex, Gemini CLI, opencode, Cursor, Copilot and Windsurf",
+  "keywords": [
+    "ai-agents",
+    "coding-agents",
+    "ai-coding",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "opencode",
+    "cursor",
+    "github-copilot",
+    "windsurf",
+    "agents-md",
+    "agent-skills",
+    "openspec",
+    "spec-driven-development",
+    "context-engineering",
+    "code-review",
+    "developer-tools"
+  ],
   "type": "module",
   "bin": {
     "ia_dev": "dist/cli.js"

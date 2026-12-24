@@ -943,3 +943,17 @@ test("the unattended mode has one name and its approvals are checked (RQ-056)", 
   }
   assert.ok(read("global/METODO.md").includes("`~/.claude/standards/method-unattended.md`"));
 });
+
+test("the package declares what it is found by", () => {
+  const pkg = JSON.parse(read("package.json")) as { description: string; keywords: string[] };
+  const intro = read("README.md").split("\n").find((line) => /^[A-Z]/.test(line)) ?? "";
+  for (const agent of AGENTS) {
+    const keyword = agent === "copilot" ? "github-copilot" : agent;
+    assert.ok(pkg.keywords?.includes(keyword), `missing keyword ${keyword}`);
+  }
+  for (const topic of ["agents-md", "agent-skills", "openspec", "spec-driven-development", "code-review"]) {
+    assert.ok(pkg.keywords.includes(topic), `missing keyword ${topic}`);
+  }
+  for (const text of [pkg.description, intro]) assert.match(text, /AI coding agents/);
+  assert.match(intro, /AGENTS\.md/);
+});
