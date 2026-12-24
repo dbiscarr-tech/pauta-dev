@@ -9,8 +9,8 @@
 
 - [x] 2.1 Tests de la lógica central y del comportamiento clave — 1.1
 - [x] 2.2 `npm run check` en verde — 360 tests, 0 fallos, build sin errores
-- [ ] 2.3 `/revisar-cambio` con `review.md`
-- [ ] 2.4 `ia_dev setup` y `doctor` en un home desechable
+- [x] 2.3 `/revisar-cambio` con `review.md` — `review.md`: código, 1 hallazgo Info corregido; `check` en verde
+- [x] 2.4 `ia_dev setup` y `doctor` en un home desechable — en un home temporal, sin `CLAUDE_CONFIG_DIR`: `setup` escribió 53 archivos y `doctor` salió con 0 (commit ec8bca5)
 - [ ] 2.5 `openspec validate --strict` y change archivado en este PR
 - [ ] 2.6 RQ-066 en ✅ en `docs/REQUIREMENTS.md`
 - [ ] 2.7 PR con `Closes #111` y CI en verde
