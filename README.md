@@ -1,6 +1,8 @@
 # pauta-dev
 
-A working method for code agents, plus the installer that puts it in each agent: rules, a catalog of standards and skills, versioned in one place. This folder is the **source**: you edit it here, and `ia_dev setup` copies it into Claude Code, opencode, Codex, Gemini CLI, Cursor, GitHub Copilot and Windsurf.
+[![npm](https://img.shields.io/npm/v/pauta-dev)](https://www.npmjs.com/package/pauta-dev) [![CI](https://github.com/dbiscarr-tech/pauta-dev/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dbiscarr-tech/pauta-dev/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/npm/l/pauta-dev)](LICENSE)
+
+A working method for AI coding agents (Claude Code, Codex, Gemini CLI, opencode, Cursor, GitHub Copilot and Windsurf), plus the installer that puts it in each one: global rules in the style of `AGENTS.md`, a catalog of standards and Agent Skills, versioned in one place. This folder is the **source**: you edit it here, and `ia_dev setup` copies it into each agent.
 
 The method in one line: **the state lives in the repository, not in the session**. Every requirement is an [OpenSpec](https://github.com/Fission-AI/OpenSpec) change; each finished task is ticked in `tasks.md` with its evidence and committed on the spot, so any agent can pick the work up where another one left it. A human decides what matters (merges, publishing, business rules).
 
