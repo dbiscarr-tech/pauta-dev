@@ -13,4 +13,4 @@
 - [x] 2.4 `ia_dev setup` y `doctor` en un home desechable — en un home temporal, sin `CLAUDE_CONFIG_DIR`: `setup` escribió 53 archivos y `doctor` salió con 0 (commit ec8bca5)
 - [x] 2.5 `openspec validate --strict` y change archivado en este PR — `openspec validate --all --strict` válido; change archivado
 - [x] 2.6 RQ-066 en ✅ en `docs/REQUIREMENTS.md` — fila en ✅
-- [ ] 2.7 PR con `Closes #111` y CI en verde
+- [x] 2.7 PR con `Closes #111` y CI en verde — PR #112 con el CI en verde
