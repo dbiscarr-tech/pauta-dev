@@ -13,4 +13,4 @@
 - [x] 2.4 Probar con `npm run build` y `setup` en una carpeta temporal (con `CLAUDE_CONFIG_DIR`) que se instalan los textos nuevos · evidencia: `setup --agente claude-code` en un `HOME` desechable sin `CLAUDE_CONFIG_DIR`; `doctor` al día y los tres textos presentes
 - [x] 2.5 `openspec validate --strict` y archivar el change · evidencia: `openspec validate --all --strict`: 28 pasan; archivado en este commit
 - [x] 2.6 RQ-065 ✅ en `docs/REQUIREMENTS.md` · evidencia: fila en ✅
-- [ ] 2.7 PR con `Closes #109` y CI en verde; el merge es de Diego
+- [x] 2.7 PR con `Closes #109` y CI en verde; el merge es de Diego · evidencia: PR #114 con el CI en verde
