@@ -7,6 +7,6 @@
 
 ## 2. Cierre
 
-- [x] 2.1 `openspec validate --all --strict` en verde y change archivado en el mismo PR. Evidencia: 28 de 28 válidos, `npm run check` con 359 tests en verde y change archivado
+- [x] 2.1 `openspec validate --all --strict` en verde y change archivado en el mismo PR. Evidencia: change archivado, `openspec validate --all --strict` sin fallas (27 de 27) y `npm run check` en verde con `review.md` (revisión de código en él)
 - [x] 2.2 RQ-059 en ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila de RQ-059 en ✅
 - [ ] 2.3 PR con `Closes #96` y el CI en verde; el merge lo hace Diego

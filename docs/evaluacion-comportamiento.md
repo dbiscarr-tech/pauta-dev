@@ -248,6 +248,9 @@ De las 14 omisiones de delegación, 13 lanzaron un revisor (`pauta-revisor`) y l
 - El contexto es un indicador indirecto; no se midió la velocidad.
 - La lectura se detecta por el nombre del anexo en una llamada `Read` o `Bash` del agente principal (no en las de sus subagentes), igual que la acción; la escritura con git o `gh`, por el texto del comando.
 - Sesiones abiertas antes de la instalación quedan fuera aunque siguieran después.
+- El modelo también cambió. Las 32 sesiones de «antes» son 23 de `claude-sonnet-5-5`, 5 de `claude-sonnet-5-6` y 4 de `gpt-oss:20b`; las de «después», de `claude-sonnet-5-6`. La baja del primer turno tampoco se puede atribuir solo a las reglas: sin las de `gpt-oss`, la línea base da 50.641, así que la dirección se mantiene (cifra de la revisión).
+- El script cuenta como lectura cualquier mención del anexo, también un `grep`. Contando solo `Read` sobre `standards/` o `cat`, `sed` y `head`, `method-delegation.md` queda sin leer en 15 de 18 sesiones; `method-session.md` no cambia.
+- Como escritura con `gh` solo ve `gh pr` y `gh issue` con `create`, `edit`, `comment` o `close` (no `gh project`, `gh api` ni `gh pr merge`).
 
 ### Script
 ```python
