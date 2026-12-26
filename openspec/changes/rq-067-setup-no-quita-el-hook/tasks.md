@@ -15,7 +15,7 @@
 - [x] 3.1 Tests de la lógica central y del comportamiento clave (los de 1 y 2). Evidencia: 8 tests nuevos en `src/cli.test.ts`.
 - [x] 3.2 `npm run check` en verde. Evidencia: 370 pruebas, 0 fallos; lint, typecheck y build.
 - [ ] 3.3 `/revisar-cambio` (código y seguridad) sin hallazgos sin decisión.
-- [ ] 3.4 Probado con el `dist` en un `HOME` y `CLAUDE_CONFIG_DIR` de prueba: repetir el paso de `personal` a `base` y ver aviso, confirmación y `doctor`.
+- [x] 3.4 Probado con el `dist` en un `HOME` y `CLAUDE_CONFIG_DIR` de prueba: repetir el paso de `personal` a `base` y ver aviso, confirmación y `doctor`. Evidencia (2026-12-26, commit a3cdad4): `--dry-run` avisa; rechazar la segunda pregunta no escribe y deja el hook; aceptarla lo quita; `doctor` lo dice con salida 0.
 - [ ] 3.5 `openspec validate --all --strict` y change archivado en el mismo PR.
 - [ ] 3.6 RQ-067 ✅ en `docs/REQUIREMENTS.md`.
 - [ ] 3.7 PR con `Closes #117` y CI en verde.
