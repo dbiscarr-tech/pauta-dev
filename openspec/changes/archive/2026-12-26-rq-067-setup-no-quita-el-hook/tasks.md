@@ -16,6 +16,6 @@
 - [x] 3.2 `npm run check` en verde. Evidencia: 370 pruebas, 0 fallos; lint, typecheck y build.
 - [x] 3.3 `/revisar-cambio` (código y seguridad) sin hallazgos sin decisión. Evidencia: `review.md` (7 hallazgos, todos con decisión) e informes en `review-raw/`.
 - [x] 3.4 Probado con el `dist` en un `HOME` y `CLAUDE_CONFIG_DIR` de prueba: repetir el paso de `personal` a `base` y ver aviso, confirmación y `doctor`. Evidencia (2026-12-26, commit a3cdad4): `--dry-run` avisa; rechazar la segunda pregunta no escribe y deja el hook; aceptarla lo quita; `doctor` lo dice con salida 0.
-- [ ] 3.5 `openspec validate --all --strict` y change archivado en el mismo PR.
-- [ ] 3.6 RQ-067 ✅ en `docs/REQUIREMENTS.md`.
+- [x] 3.5 `openspec validate --all --strict` y change archivado en el mismo PR. Evidencia: `openspec validate --all --strict` en verde y change archivado con las specs sincronizadas.
+- [x] 3.6 RQ-067 ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila RQ-067 en ✅.
 - [ ] 3.7 PR con `Closes #117` y CI en verde.
