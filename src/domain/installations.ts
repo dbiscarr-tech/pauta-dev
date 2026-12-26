@@ -91,3 +91,13 @@ export function normalizeManifest(manifest: Manifest, adapters: AgentAdapter[], 
   }
   return { secciones };
 }
+
+/**
+ * The content profiles the manifest records for the chosen agent folders, without repeats. When none of
+ * them is installed yet, the shared folder's one, so adding an agent follows what is already there.
+ */
+export function recordedProfiles(manifest: Manifest | null, agentKeys: string[], sharedKey: string): string[] {
+  const profilesOf = (keys: string[]): string[] => [...new Set(keys.flatMap((key) => manifest?.secciones[key]?.perfil ?? []))].sort();
+  const agents = profilesOf(agentKeys);
+  return agents.length > 0 ? agents : profilesOf([sharedKey]);
+}

@@ -67,5 +67,13 @@ export function runDoctor(catalog: Catalog, environment: Environment): Diagnosis
     const count = !gone.has(key) && section.origen ? commitsAhead(section.origen) : null;
     if (count !== null) ahead.set(key, count);
   }
-  return diagnose({ manifest, states: inspectAll(registered, home), desired, gone, ahead });
+  const withoutPermissions = new Set(
+    agentSections
+      .filter(([key, section]) => {
+        const owner = ownerOf(key);
+        return catalog.adapters.some((adapter) => adapter.id === owner && adapter.permisos) && !profileOf(owner, section.perfil).permisos;
+      })
+      .map(([key]) => key),
+  );
+  return diagnose({ manifest, states: inspectAll(registered, home), desired, gone, ahead, withoutPermissions });
 }

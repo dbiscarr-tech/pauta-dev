@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { resolveAgentDir } from "./domain/agent-dir.ts";
 import { buildDesiredFiles, SHARED_OWNER, type DesiredFile } from "./domain/desired.ts";
-import { normalizeManifest, sectionKey } from "./domain/installations.ts";
+import { normalizeManifest, recordedProfiles, sectionKey } from "./domain/installations.ts";
 import { planSetup, type DestState, type Installation, type Manifest, type Origin, type Plan } from "./domain/plan.ts";
 import type { AgentAdapter, ContentProfile, ResolvedAgent } from "./domain/types.ts";
 import { applyPlan, inspectAll, readManifest, type ApplyResult } from "./infrastructure/filesystem.ts";
@@ -45,6 +45,22 @@ export interface PreparedSetup {
   /** What the package would install, whatever the plan ends up applying. */
   desired: DesiredFile[];
   states: ReadonlyMap<string, DestState>;
+}
+
+/** The content profiles already installed where this run would install: what `setup` proposes without --perfil. */
+export function installedProfiles(catalog: Catalog, agentIds: string[], { env, home }: Environment): string[] {
+  const raw = readManifest(home);
+  if (!raw) return [];
+  const keyOf = (owner: string, adapterId: string): string => {
+    const adapter = catalog.adapters.find((candidate) => candidate.id === adapterId);
+    if (!adapter) throw new Error(`unknown agent ${adapterId}`);
+    return sectionKey(owner, resolveAgentDir(adapter, env, home).dir, catalog.adapters, home);
+  };
+  return recordedProfiles(
+    normalizeManifest(raw, catalog.adapters, home),
+    agentIds.map((id) => keyOf(id, id)),
+    keyOf(SHARED_OWNER, SHARED_ROOT_AGENT),
+  );
 }
 
 /** Folders already recorded for an installation: each agent's configuration folder and the shared root. */

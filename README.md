@@ -15,7 +15,7 @@ The method in one line: **the state lives in the repository, not in the session*
 | `base` | The method (`global/METODO.md`), the standards catalog and the generic skills. No personal preferences and no sales model. |
 | `personal` | Everything: the method plus the maintainer's preferences (`global/CLAUDE.md`), the sales model (`products/saas.md`), every skill and command, and agent permissions. |
 
-Choose `base` with `--perfil base` or at the profile question: the default is `personal`, which installs the maintainer's preferences and permissions. `setup` shows its plan first, and if you already have a global rules file it backs it up before replacing it. The installed rules begin with a section, **Defaults you can change**, with the values that depend on a person: who decides the merge (the repository owner by default), which review findings the agent may fix without waiting, the language, and the default model. Edit that section in the installed copy to make the method yours.
+Choose `base` with `--perfil base` or at the profile question: for a first install the default is `personal`, which installs the maintainer's preferences and permissions; after that it is the profile already installed. Going from `personal` to `base` removes the permission hook, so `setup` warns you and asks again. `setup` shows its plan first, and if you already have a global rules file it backs it up before replacing it. The installed rules begin with a section, **Defaults you can change**, with the values that depend on a person: who decides the merge (the repository owner by default), which review findings the agent may fix without waiting, the language, and the default model. Edit that section in the installed copy to make the method yours.
 
 The method assumes a web app unless the project says otherwise: **Change types** in the rules adapts the gate, where a change is tested and how much OpenSpec it needs for infrastructure and configuration, shared libraries, method or content, analysis or decision, and paperwork.
 
@@ -71,7 +71,7 @@ You can also run it from a clone, with no registry: `npm ci && npm run build && 
 The sales model (`products/`) does not travel in the npm package. From the package, the `personal` profile installs everything else and warns that the products are missing; to get them, install from a clone.
 
 1. Choose the agents. Installed ones show as "(detected)", but none is chosen for you.
-2. Choose the profile: `personal` (default) or `base`.
+2. Choose the profile: `personal` or `base`. Enter keeps the installed one (`personal` on a first install).
 3. Review the plan: every file, whether it is created, replaced or backed up, and why.
 4. Approve and restart the agents.
 
@@ -85,7 +85,7 @@ What it does with what you already had:
 
 Options for scripts:
 - `--agente <id>`, repeatable: `claude-code`, `opencode`, `codex`, `gemini-cli`, `cursor`, `copilot` or `windsurf`;
-- `--perfil <name>`;
+- `--perfil <name>`: without it, the installed profile is kept, and folders with different profiles need it. Removing the permission hook with `--yes` requires it;
 - `--dry-run`: only shows the plan;
 - `--yes`: applies without asking, and requires `--agente`.
 
@@ -101,7 +101,7 @@ Options for scripts:
 npx pauta-dev doctor
 ```
 
-`doctor` is read-only. It checks every configuration folder recorded in the manifest, whatever the environment variables say. If a recorded folder no longer exists, it reports it and says how to forget it: delete that entry from `~/.ia_dev/manifiesto.json`. For every other file recorded in the manifest it says whether it is up to date, missing, edited by you, or outdated (the package would now install something else). It also lists files the package would now add (`new`) or no longer installs (`removed`). It exits with 0 when everything is up to date and 1 when something needs a look; run `setup` (use `--dry-run` first) to fix it.
+`doctor` is read-only. It checks every configuration folder recorded in the manifest, whatever the environment variables say. If a recorded folder no longer exists, it reports it and says how to forget it: delete that entry from `~/.ia_dev/manifiesto.json`. For every other file recorded in the manifest it says whether it is up to date, missing, edited by you, or outdated (the package would now install something else). It also lists files the package would now add (`new`) or no longer installs (`removed`). It also says which folder has no permission hook because of its profile; that alone is not a problem. It exits with 0 when everything is up to date and 1 when something needs a look; run `setup` (use `--dry-run` first) to fix it.
 
 ### After editing this folder
 
