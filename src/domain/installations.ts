@@ -93,11 +93,10 @@ export function normalizeManifest(manifest: Manifest, adapters: AgentAdapter[], 
 }
 
 /**
- * The content profiles the manifest records for the chosen agent folders, without repeats. When none of
- * them is installed yet, the shared folder's one, so adding an agent follows what is already there.
+ * The content profiles the chosen agent folders call for, without repeats: the recorded one, or `fallback`
+ * for an agent with nothing installed. Another folder's profile never decides for a new agent, which could
+ * leave it without permissions.
  */
-export function recordedProfiles(manifest: Manifest | null, agentKeys: string[], sharedKey: string): string[] {
-  const profilesOf = (keys: string[]): string[] => [...new Set(keys.flatMap((key) => manifest?.secciones[key]?.perfil ?? []))].sort();
-  const agents = profilesOf(agentKeys);
-  return agents.length > 0 ? agents : profilesOf([sharedKey]);
+export function proposedProfiles(manifest: Manifest | null, agentKeys: string[], fallback: string): string[] {
+  return [...new Set(agentKeys.map((key) => manifest?.secciones[key]?.perfil ?? fallback))].sort();
 }

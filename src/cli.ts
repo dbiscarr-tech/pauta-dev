@@ -10,7 +10,7 @@ import { formatDiagnosis } from "./doctor-text.ts";
 import { agentsLosingPermissions } from "./domain/permissions.ts";
 import { formatLostPermissions, formatPlan, formatResult, hasChanges, parseSelection } from "./plan-text.ts";
 import { UserError } from "./infrastructure/filesystem.ts";
-import { applySetup, DEFAULT_PROFILE, detectAgents, installedProfiles, loadCatalog, prepareSetup, type Catalog, type Environment, type PreparedSetup } from "./setup.ts";
+import { applySetup, DEFAULT_PROFILE, detectAgents, loadCatalog, profilesForFolders, prepareSetup, type Catalog, type Environment, type PreparedSetup } from "./setup.ts";
 
 const USAGE = `Usage: ia_dev setup [options]
      ia_dev doctor
@@ -114,24 +114,24 @@ export async function main(argv: string[], io: Io): Promise<number> {
 
   let profile = profileName;
   if (profile === undefined) {
-    let installed: string[];
+    let called: string[];
     try {
-      installed = installedProfiles(catalog, agentIds, io.environment);
+      called = profilesForFolders(catalog, agentIds, io.environment);
     } catch (error) {
       if (!(error instanceof UserError)) throw error;
       io.err(error.message);
       return 1;
     }
-    // One installed profile is kept; with several, or one this package no longer has, nothing is chosen for the user.
-    const proposed = installed.length === 0 ? DEFAULT_PROFILE : installed.length === 1 && catalog.profiles.some((candidate) => candidate.nombre === installed[0]) ? installed[0]! : null;
+    // A single profile is proposed; with several, or one this package no longer has, nothing is chosen for the user.
+    const proposed = called.length === 1 && catalog.profiles.some((candidate) => candidate.nombre === called[0]) ? called[0]! : null;
     if (!values.yes && io.interactive) {
-      const chosen = await chooseProfile(catalog, io, proposed, installed);
+      const chosen = await chooseProfile(catalog, io, proposed, called);
       if (chosen === null) return cancelled(io);
       profile = chosen;
     } else if (proposed !== null) {
       profile = proposed;
     } else {
-      io.err(`These folders have these profiles installed: ${installed.join(", ")}. Name one with --perfil.`);
+      io.err(`No profile can be proposed for these folders: ${called.join(", ")}. Name one with --perfil.`);
       return 1;
     }
   }
@@ -211,10 +211,10 @@ async function chooseAgents(catalog: Catalog, io: Io): Promise<string[] | null> 
 }
 
 /** Asks for the profile; `proposed` is what Enter takes, or null when the user has to choose. */
-async function chooseProfile(catalog: Catalog, io: Io, proposed: string | null, installed: string[]): Promise<string | null> {
+async function chooseProfile(catalog: Catalog, io: Io, proposed: string | null, called: string[]): Promise<string | null> {
   const profiles = catalog.profiles.toSorted((a, b) => (a.nombre === DEFAULT_PROFILE ? -1 : b.nombre === DEFAULT_PROFILE ? 1 : 0));
   const list = profiles.map((profile, index) => `  ${index + 1}. ${profile.nombre}: ${profile.descripcion}`);
-  const hint = proposed === null ? `(installed here: ${installed.join(", ")})` : `(Enter: ${proposed})`;
+  const hint = proposed === null ? `(no default for these folders: ${called.join(", ")})` : `(Enter: ${proposed})`;
   for (;;) {
     const answer = await io.ask(`Which profile? ${hint}\n${list.join("\n")}\n> `);
     if (answer === null) return null;

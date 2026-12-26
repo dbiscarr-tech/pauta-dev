@@ -698,10 +698,18 @@ test("Enter and --yes keep the installed profile", async () => {
   assert.ok(!existsSync(hook()));
 });
 
-test("a new agent follows the profile of the shared folder", async () => {
+test("an agent with nothing installed gets personal, whatever another folder has", async () => {
+  await run(["setup", "--perfil", "base", "--agente", "codex", "--yes"]);
+  assert.equal((await run(["setup", ...claude, "--yes"])).code, 0);
+  assert.equal(installedProfile(), "personal");
+  assert.ok(existsSync(hook()));
+});
+
+test("a base folder chosen along with a new one needs a profile to be chosen", async () => {
   await install("base");
-  const { out } = await run(["setup", "--agente", "codex", "--dry-run"]);
-  assert.match(out, /plan · profile base/);
+  const { code, err } = await run(["setup", ...claude, "--agente", "codex", "--yes"]);
+  assert.equal(code, 1);
+  assert.match(err, /base, personal\. Name one with --perfil/);
 });
 
 test("folders with different profiles need one to be chosen", async () => {
@@ -712,7 +720,7 @@ test("folders with different profiles need one to be chosen", async () => {
   assert.equal(silent.code, 1);
   assert.match(silent.err, /base, personal\. Name one with --perfil/);
   const asked = await run([...both, "--dry-run"], { interactive: true, answers: ["", "1"] });
-  assert.match(asked.questions[0] ?? "", /\(installed here: base, personal\)/);
+  assert.match(asked.questions[0] ?? "", /\(no default for these folders: base, personal\)/);
   assert.equal(asked.questions.length, 2);
   assert.match(asked.out, /plan · profile personal/);
 });
@@ -768,9 +776,9 @@ test("doctor says which folder has no permission hook, without failing", async (
   await install("base");
   const base = await run(["doctor"]);
   assert.equal(base.code, 0);
-  assert.match(base.out, /no permissions here: the base profile/);
+  assert.match(base.out, /the base profile installs no permissions here/);
   await install("personal");
-  assert.doesNotMatch((await run(["doctor"])).out, /no permissions here/);
+  assert.doesNotMatch((await run(["doctor"])).out, /installs no permissions/);
 });
 
 test("an installed profile the package no longer has is not replaced on its own", async () => {

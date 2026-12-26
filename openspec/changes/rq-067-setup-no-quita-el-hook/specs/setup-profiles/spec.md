@@ -29,7 +29,7 @@ Cada perfil de contenido DEBE (MUST) declararse en `perfiles/<nombre>.json` con 
 ## ADDED Requirements
 
 ### Requirement: Perfil ya instalado
-Cuando el usuario no nombra `--perfil`, `ia_dev setup` DEBE (MUST) proponer el perfil que el manifiesto registra para las carpetas elegidas. Si registran perfiles distintos, NO DEBE (MUST NOT) elegir uno por su cuenta.
+Cuando el usuario no nombra `--perfil`, `ia_dev setup` DEBE (MUST) proponer el perfil que el manifiesto registra para cada carpeta elegida; un agente sin instalación cuenta como `personal`. Si de eso salen perfiles distintos, NO DEBE (MUST NOT) elegir uno por su cuenta.
 
 #### Scenario: Enter conserva el perfil
 - **CUANDO** la carpeta elegida tiene `base` y el usuario presiona Enter en la pregunta del perfil
@@ -49,4 +49,12 @@ Cuando el usuario no nombra `--perfil`, `ia_dev setup` DEBE (MUST) proponer el p
 
 #### Scenario: Perfil instalado que el paquete ya no trae
 - **CUANDO** la carpeta registra un perfil que el paquete no tiene y se usa `--yes` sin `--perfil`
+- **ENTONCES** el comando termina con un error que pide `--perfil` y no escribe nada
+
+#### Scenario: Agente nuevo
+- **CUANDO** otra carpeta tiene `base` y se instala por primera vez en Claude Code con `--yes`
+- **ENTONCES** Claude Code queda con `personal` y con su hook
+
+#### Scenario: Agente nuevo junto a uno con base
+- **CUANDO** se eligen a la vez una carpeta con `base` y un agente sin instalación, con `--yes`
 - **ENTONCES** el comando termina con un error que pide `--perfil` y no escribe nada

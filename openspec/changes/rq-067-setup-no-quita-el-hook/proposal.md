@@ -8,7 +8,7 @@ La causa: en esa carpeta se instaló el perfil `base` sobre `personal`. Se repro
 
 ## What Changes
 
-- El perfil propuesto (Enter, y `--yes` sin `--perfil`) es el que ya está instalado en las carpetas elegidas; `personal` solo si no hay ninguno. Si las carpetas tienen perfiles distintos, hay que elegirlo.
+- El perfil propuesto (Enter, y `--yes` sin `--perfil`) es el que ya está instalado en las carpetas elegidas; un agente sin instalación cuenta como `personal` (decisión de Diego, 2026-12-26, S1). Si salen perfiles distintos, hay que elegirlo.
 - **BREAKING**: `ia_dev setup --yes` sin `--perfil` ya no cambia una instalación `base` a `personal`, y falla si las carpetas tienen perfiles distintos.
 - Si el plan quita todo el hook de permisos de un agente, lo avisa al final del plan y pide una segunda confirmación. Con `--yes` basta haber nombrado `--perfil`.
 - `ia_dev doctor` dice cuándo una carpeta de un agente con permisos instalables no los tiene por su perfil. No cambia el código de salida.

@@ -29,7 +29,7 @@ export function formatDiagnosis(diagnosis: Diagnosis, home: string, adapters: Ag
       lines.push("");
       continue;
     }
-    if (owner.withoutPermissions) lines.push(`  no permissions here: the ${owner.profile} profile does not install it`);
+    if (owner.withoutPermissions) lines.push(`  the ${owner.profile} profile installs no permissions here`);
     if (typeof owner.ahead === "number" && owner.ahead > 0 && owner.origin) {
       lines.push(`  the clone is ${owner.ahead} ${owner.ahead === 1 ? "commit" : "commits"} ahead of the installed one (${owner.origin.commit})`);
     } else if (owner.ahead === "unknown" && owner.origin) {

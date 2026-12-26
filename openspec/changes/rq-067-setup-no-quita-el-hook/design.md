@@ -12,7 +12,7 @@
 
 ## Decisions
 
-- **Perfil propuesto = el instalado**, en vez de fijar `personal`. Evita el cambio de perfil por accidente en los dos sentidos.
+- **Perfil propuesto = el instalado**, en vez de fijar `personal`. Evita el cambio de perfil por accidente en los dos sentidos. Un agente sin instalación cuenta como `personal`: tomar el de la carpeta común lo dejaba sin hook sin aviso (S1).
 - **Segunda confirmación solo si el hook desaparece entero**, detectado en el dominio: operaciones «quitar» bajo el destino de permisos del adaptador y ningún archivo deseado allí. Se descartó confirmar cualquier cambio de perfil (más preguntas sin más protección) y una bandera nueva `--quitar-permisos` (nombrar `--perfil` ya expresa la intención).
 - **`doctor` avisa sin fallar**: `base` sin permisos es una elección válida.
 

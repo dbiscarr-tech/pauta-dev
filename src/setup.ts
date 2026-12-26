@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { resolveAgentDir } from "./domain/agent-dir.ts";
 import { buildDesiredFiles, SHARED_OWNER, type DesiredFile } from "./domain/desired.ts";
-import { normalizeManifest, recordedProfiles, sectionKey } from "./domain/installations.ts";
+import { normalizeManifest, proposedProfiles, sectionKey } from "./domain/installations.ts";
 import { planSetup, type DestState, type Installation, type Manifest, type Origin, type Plan } from "./domain/plan.ts";
 import type { AgentAdapter, ContentProfile, ResolvedAgent } from "./domain/types.ts";
 import { applyPlan, inspectAll, readManifest, type ApplyResult } from "./infrastructure/filesystem.ts";
@@ -47,20 +47,15 @@ export interface PreparedSetup {
   states: ReadonlyMap<string, DestState>;
 }
 
-/** The content profiles already installed where this run would install: what `setup` proposes without --perfil. */
-export function installedProfiles(catalog: Catalog, agentIds: string[], { env, home }: Environment): string[] {
+/** The content profiles the chosen folders call for: what `setup` proposes without --perfil. */
+export function profilesForFolders(catalog: Catalog, agentIds: string[], { env, home }: Environment): string[] {
   const raw = readManifest(home);
-  if (!raw) return [];
-  const keyOf = (owner: string, adapterId: string): string => {
-    const adapter = catalog.adapters.find((candidate) => candidate.id === adapterId);
-    if (!adapter) throw new Error(`unknown agent ${adapterId}`);
-    return sectionKey(owner, resolveAgentDir(adapter, env, home).dir, catalog.adapters, home);
-  };
-  return recordedProfiles(
-    normalizeManifest(raw, catalog.adapters, home),
-    agentIds.map((id) => keyOf(id, id)),
-    keyOf(SHARED_OWNER, SHARED_ROOT_AGENT),
-  );
+  const keys = agentIds.map((id) => {
+    const adapter = catalog.adapters.find((candidate) => candidate.id === id);
+    if (!adapter) throw new Error(`unknown agent ${id}`);
+    return sectionKey(id, resolveAgentDir(adapter, env, home).dir, catalog.adapters, home);
+  });
+  return proposedProfiles(raw ? normalizeManifest(raw, catalog.adapters, home) : null, keys, DEFAULT_PROFILE);
 }
 
 /** Folders already recorded for an installation: each agent's configuration folder and the shared root. */
