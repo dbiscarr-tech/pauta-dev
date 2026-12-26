@@ -7,7 +7,7 @@
 
 #### Scenario: Carpeta con perfil base
 - **CUANDO** Claude Code tiene instalado `base` y todo está al día
-- **ENTONCES** `doctor` dice que esa carpeta no tiene el hook de permisos por su perfil y termina con código 0
+- **ENTONCES** `doctor` dice que esa carpeta no tiene permisos por su perfil y termina con código 0
 
 #### Scenario: Carpeta con permisos
 - **CUANDO** el perfil instalado incluye permisos

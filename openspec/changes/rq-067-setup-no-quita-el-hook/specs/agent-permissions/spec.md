@@ -7,7 +7,7 @@ Cuando un plan quita todos los archivos de permisos instalados de un agente, `ia
 
 #### Scenario: Aviso en el plan
 - **CUANDO** se instala `base` sobre `personal` en Claude Code, también con `--dry-run`
-- **ENTONCES** el plan termina avisando que la carpeta quedará sin el hook de permisos y que las sesiones abiertas deben reiniciarse
+- **ENTONCES** el plan termina avisando que la carpeta quedará sin los permisos de pauta-dev y que las sesiones abiertas deben reiniciarse
 
 #### Scenario: Se rechaza la segunda confirmación
 - **CUANDO** el usuario aprueba el plan y no confirma que quiere quitar los permisos

@@ -82,9 +82,9 @@ export function formatPlan(plan: Plan, agents: ResolvedAgent[], meta: { version:
 export function formatLostPermissions(agents: ResolvedAgent[], profile: string, home: string): string {
   return [
     "",
-    `WARNING: with the ${profile} profile these folders are left WITHOUT the permission hook:`,
+    `WARNING: with the ${profile} profile these folders are left WITHOUT pauta-dev's permissions:`,
     ...agents.map((agent) => `  ${agent.adapter.nombre} — ${displayPath(agent.dir, home)}`),
-    "Their commands will no longer be checked. Restart the sessions that are open: until then they may block every command.",
+    "Restart the sessions that are open. In Claude Code, until then they may block every command.",
   ].join("\n");
 }
 

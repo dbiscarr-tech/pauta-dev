@@ -46,3 +46,7 @@ Cuando el usuario no nombra `--perfil`, `ia_dev setup` DEBE (MUST) proponer el p
 #### Scenario: Perfiles distintos sin preguntas
 - **CUANDO** las carpetas elegidas registran perfiles distintos y se usa `--yes` sin `--perfil`
 - **ENTONCES** el comando termina con un error que pide `--perfil` y no escribe nada
+
+#### Scenario: Perfil instalado que el paquete ya no trae
+- **CUANDO** la carpeta registra un perfil que el paquete no tiene y se usa `--yes` sin `--perfil`
+- **ENTONCES** el comando termina con un error que pide `--perfil` y no escribe nada

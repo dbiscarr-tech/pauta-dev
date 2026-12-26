@@ -173,7 +173,7 @@ export async function main(argv: string[], io: Io): Promise<number> {
       return 0;
     }
     if (losing.length > 0) {
-      const confirmation = await io.ask("Remove the permission hook? [y/N] ");
+      const confirmation = await io.ask("Remove the permissions? [y/N] ");
       if (confirmation === null) return cancelled(io);
       if (!isYes(confirmation)) {
         io.out("Not applied: nothing was written.");
@@ -181,7 +181,7 @@ export async function main(argv: string[], io: Io): Promise<number> {
       }
     }
   } else if (losing.length > 0 && profileName === undefined) {
-    io.err("This removes the permission hook: name the profile with --perfil to confirm it. Nothing was written.");
+    io.err("This removes the permissions: name the profile with --perfil to confirm it. Nothing was written.");
     return 1;
   }
 

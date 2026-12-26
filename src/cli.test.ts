@@ -725,7 +725,7 @@ test("losing the permission hook is warned and confirmed on its own", async () =
 
   const refused = await run(toBase, { interactive: true, answers: ["y", "n"] });
   assert.equal(refused.code, 0);
-  assert.equal(refused.questions[1], "Remove the permission hook? [y/N] ");
+  assert.equal(refused.questions[1], "Remove the permissions? [y/N] ");
   assert.ok(existsSync(hook()));
   assert.equal(installedProfile(), "personal");
 
@@ -768,7 +768,16 @@ test("doctor says which folder has no permission hook, without failing", async (
   await install("base");
   const base = await run(["doctor"]);
   assert.equal(base.code, 0);
-  assert.match(base.out, /no permission hook here: the base profile/);
+  assert.match(base.out, /no permissions here: the base profile/);
   await install("personal");
-  assert.doesNotMatch((await run(["doctor"])).out, /no permission hook/);
+  assert.doesNotMatch((await run(["doctor"])).out, /no permissions here/);
+});
+
+test("an installed profile the package no longer has is not replaced on its own", async () => {
+  await install("personal");
+  const manifest = join(home, ".ia_dev", "manifiesto.json");
+  writeFileSync(manifest, readFileSync(manifest, "utf8").replaceAll('"personal"', '"equipo"'));
+  const { code, err } = await run(["setup", ...claude, "--yes"]);
+  assert.equal(code, 1);
+  assert.match(err, /equipo\. Name one with --perfil/);
 });
