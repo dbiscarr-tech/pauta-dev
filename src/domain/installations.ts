@@ -91,3 +91,12 @@ export function normalizeManifest(manifest: Manifest, adapters: AgentAdapter[], 
   }
   return { secciones };
 }
+
+/**
+ * The content profiles the chosen agent folders call for, without repeats: the recorded one, or `fallback`
+ * for an agent with nothing installed. Another folder's profile never decides for a new agent, which could
+ * leave it without permissions.
+ */
+export function proposedProfiles(manifest: Manifest | null, agentKeys: string[], fallback: string): string[] {
+  return [...new Set(agentKeys.map((key) => manifest?.secciones[key]?.perfil ?? fallback))].sort();
+}

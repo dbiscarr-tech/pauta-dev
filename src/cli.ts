@@ -7,9 +7,10 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { runDoctor } from "./doctor.ts";
 import { formatDiagnosis } from "./doctor-text.ts";
-import { formatPlan, formatResult, hasChanges, parseSelection } from "./plan-text.ts";
+import { agentsLosingPermissions } from "./domain/permissions.ts";
+import { formatLostPermissions, formatPlan, formatResult, hasChanges, parseSelection } from "./plan-text.ts";
 import { UserError } from "./infrastructure/filesystem.ts";
-import { applySetup, DEFAULT_PROFILE, detectAgents, loadCatalog, prepareSetup, type Catalog, type Environment, type PreparedSetup } from "./setup.ts";
+import { applySetup, DEFAULT_PROFILE, detectAgents, loadCatalog, profilesForFolders, prepareSetup, type Catalog, type Environment, type PreparedSetup } from "./setup.ts";
 
 const USAGE = `Usage: ia_dev setup [options]
      ia_dev doctor
@@ -22,7 +23,7 @@ doctor compares what is installed with the manifest and with the package, writin
 
 Options:
   --agente <id>    Agent to install in; repeat it for several (without it, you are asked)
-  --perfil <name>  What gets installed (default: ${DEFAULT_PROFILE})
+  --perfil <name>  What gets installed (default: the installed one, or ${DEFAULT_PROFILE} for a first install)
   --dry-run        Only shows the plan
   --yes            Applies without asking (requires --agente)
   --version        Shows the version
@@ -111,8 +112,29 @@ export async function main(argv: string[], io: Io): Promise<number> {
     return io.interactive ? 0 : 1;
   }
 
-  const profile = profileName ?? (values.yes ? DEFAULT_PROFILE : await chooseProfile(catalog, io));
-  if (profile === null) return cancelled(io);
+  let profile = profileName;
+  if (profile === undefined) {
+    let called: string[];
+    try {
+      called = profilesForFolders(catalog, agentIds, io.environment);
+    } catch (error) {
+      if (!(error instanceof UserError)) throw error;
+      io.err(error.message);
+      return 1;
+    }
+    // A single profile is proposed; with several, or one this package no longer has, nothing is chosen for the user.
+    const proposed = called.length === 1 && catalog.profiles.some((candidate) => candidate.nombre === called[0]) ? called[0]! : null;
+    if (!values.yes && io.interactive) {
+      const chosen = await chooseProfile(catalog, io, proposed, called);
+      if (chosen === null) return cancelled(io);
+      profile = chosen;
+    } else if (proposed !== null) {
+      profile = proposed;
+    } else {
+      io.err(`No profile can be proposed for these folders: ${called.join(", ")}. Name one with --perfil.`);
+      return 1;
+    }
+  }
   const chosenProfile = catalog.profiles.find((candidate) => candidate.nombre === profile);
   if (!chosenProfile) throw new Error(`the package has no ${profile} profile`);
 
@@ -134,6 +156,9 @@ export async function main(argv: string[], io: Io): Promise<number> {
     io.out(`Permissions: pauta-dev does not ship them for ${withoutPermissions.join(", ")}; set them up following "Permissions of the other agents" in the pauta-dev README.`);
   }
 
+  const losing = agentsLosingPermissions(prepared.agents, prepared.plan.operations, prepared.desired, home);
+  if (losing.length > 0) io.out(formatLostPermissions(losing, profile, home));
+
   if (values["dry-run"]) return 0;
   if (!hasChanges(prepared.plan)) return anyBlocked ? 1 : 0;
   if (!values.yes) {
@@ -143,16 +168,29 @@ export async function main(argv: string[], io: Io): Promise<number> {
     }
     const answer = await io.ask("Apply this plan? [y/N] ");
     if (answer === null) return cancelled(io);
-    if (!/^(y|yes|s|si|sí)$/i.test(answer.trim())) {
+    if (!isYes(answer)) {
       io.out("Not applied: nothing was written.");
       return 0;
     }
+    if (losing.length > 0) {
+      const confirmation = await io.ask("Remove the permissions? [y/N] ");
+      if (confirmation === null) return cancelled(io);
+      if (!isYes(confirmation)) {
+        io.out("Not applied: nothing was written.");
+        return 0;
+      }
+    }
+  } else if (losing.length > 0 && profileName === undefined) {
+    io.err("This removes the permissions: name the profile with --perfil to confirm it. Nothing was written.");
+    return 1;
   }
 
   const result = applySetup(prepared, io.environment, io.now);
   io.out(formatResult(result, prepared.agents, prepared.plan, home));
   return result.failure || result.conflicts.length > 0 || anyBlocked ? 1 : 0;
 }
+
+const isYes = (answer: string): boolean => /^(y|yes|s|si|sí)$/i.test(answer.trim());
 
 function cancelled(io: Io): number {
   io.out("\nCancelled: nothing was written.");
@@ -172,14 +210,15 @@ async function chooseAgents(catalog: Catalog, io: Io): Promise<string[] | null> 
   }
 }
 
-async function chooseProfile(catalog: Catalog, io: Io): Promise<string | null> {
-  if (!io.interactive) return DEFAULT_PROFILE;
+/** Asks for the profile; `proposed` is what Enter takes, or null when the user has to choose. */
+async function chooseProfile(catalog: Catalog, io: Io, proposed: string | null, called: string[]): Promise<string | null> {
   const profiles = catalog.profiles.toSorted((a, b) => (a.nombre === DEFAULT_PROFILE ? -1 : b.nombre === DEFAULT_PROFILE ? 1 : 0));
   const list = profiles.map((profile, index) => `  ${index + 1}. ${profile.nombre}: ${profile.descripcion}`);
+  const hint = proposed === null ? `(no default for these folders: ${called.join(", ")})` : `(Enter: ${proposed})`;
   for (;;) {
-    const answer = await io.ask(`Which profile? (Enter: ${DEFAULT_PROFILE})\n${list.join("\n")}\n> `);
+    const answer = await io.ask(`Which profile? ${hint}\n${list.join("\n")}\n> `);
     if (answer === null) return null;
-    if (answer.trim() === "") return DEFAULT_PROFILE;
+    if (answer.trim() === "" && proposed !== null) return proposed;
     const selection = parseSelection(answer, profiles.length);
     if (selection?.length === 1) return profiles[selection[0]!]!.nombre;
     io.err(`Type a number from 1 to ${profiles.length}.`);

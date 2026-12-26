@@ -682,3 +682,110 @@ test("doctor says it cannot compare when the recorded commit is not in the clone
     rmSync(pkg, { recursive: true, force: true });
   }
 });
+
+const claude = ["--agente", "claude-code"];
+const hook = () => join(home, ".claude", "skills", "pauta-dev-permisos", "hooks", "guard.mjs");
+const install = (profile: string, extra: string[] = []) => run(["setup", "--perfil", profile, "--yes", ...claude, ...extra]);
+const installedProfile = () => (JSON.parse(readFileSync(join(home, ".ia_dev", "manifiesto.json"), "utf8")) as Manifest).secciones["claude-code"]?.perfil;
+
+test("Enter and --yes keep the installed profile", async () => {
+  await install("base");
+  const asked = await run(["setup", ...claude, "--dry-run"], { interactive: true, answers: [""] });
+  assert.match(asked.questions[0] ?? "", /\(Enter: base\)/);
+  assert.match(asked.out, /plan · profile base/);
+  assert.equal((await run(["setup", ...claude, "--yes"])).code, 0);
+  assert.equal(installedProfile(), "base");
+  assert.ok(!existsSync(hook()));
+});
+
+test("an agent with nothing installed gets personal, whatever another folder has", async () => {
+  await run(["setup", "--perfil", "base", "--agente", "codex", "--yes"]);
+  assert.equal((await run(["setup", ...claude, "--yes"])).code, 0);
+  assert.equal(installedProfile(), "personal");
+  assert.ok(existsSync(hook()));
+});
+
+test("a base folder chosen along with a new one needs a profile to be chosen", async () => {
+  await install("base");
+  const { code, err } = await run(["setup", ...claude, "--agente", "codex", "--yes"]);
+  assert.equal(code, 1);
+  assert.match(err, /base, personal\. Name one with --perfil/);
+});
+
+test("folders with different profiles need one to be chosen", async () => {
+  await install("personal");
+  await run(["setup", "--perfil", "base", "--agente", "codex", "--yes"]);
+  const both = ["setup", ...claude, "--agente", "codex"];
+  const silent = await run([...both, "--yes"]);
+  assert.equal(silent.code, 1);
+  assert.match(silent.err, /base, personal\. Name one with --perfil/);
+  const asked = await run([...both, "--dry-run"], { interactive: true, answers: ["", "1"] });
+  assert.match(asked.questions[0] ?? "", /\(no default for these folders: base, personal\)/);
+  assert.equal(asked.questions.length, 2);
+  assert.match(asked.out, /plan · profile personal/);
+});
+
+test("losing the permission hook is warned and confirmed on its own", async () => {
+  await install("personal");
+  const toBase = ["setup", "--perfil", "base", ...claude];
+  const dry = await run([...toBase, "--dry-run"]);
+  assert.match(dry.out, /WARNING: with the base profile[^]*~\/\.claude/);
+
+  const refused = await run(toBase, { interactive: true, answers: ["y", "n"] });
+  assert.equal(refused.code, 0);
+  assert.equal(refused.questions[1], "Remove the permissions? [y/N] ");
+  assert.ok(existsSync(hook()));
+  assert.equal(installedProfile(), "personal");
+
+  const accepted = await run(toBase, { interactive: true, answers: ["y", "y"] });
+  assert.equal(accepted.code, 0);
+  assert.ok(!existsSync(hook()));
+});
+
+test("--yes with a named profile removes the hook and leaves the warning", async () => {
+  await install("personal");
+  const { code, out } = await install("base");
+  assert.equal(code, 0);
+  assert.match(out, /WARNING/);
+  assert.ok(!existsSync(hook()));
+});
+
+test("--yes without --perfil does not remove the hook when a new package drops it from the profile", async () => {
+  await install("personal");
+  const root = packageCopy();
+  const file = join(root, "perfiles", "personal.json");
+  writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), permisos: false }));
+  const { code, err } = await run(["setup", ...claude, "--yes"], { root });
+  rmSync(root, { recursive: true, force: true });
+  assert.equal(code, 1);
+  assert.match(err, /name the profile with --perfil/);
+  assert.ok(existsSync(hook()));
+});
+
+test("dropping one file of the hook is not warned", async () => {
+  await install("personal");
+  const root = packageCopy();
+  rmSync(join(root, "agentes", "claude-code", "permisos", "hooks", "drift.mjs"));
+  const { code, out } = await run(["setup", ...claude, "--yes"], { root });
+  rmSync(root, { recursive: true, force: true });
+  assert.equal(code, 0);
+  assert.doesNotMatch(out, /WARNING/);
+});
+
+test("doctor says which folder has no permission hook, without failing", async () => {
+  await install("base");
+  const base = await run(["doctor"]);
+  assert.equal(base.code, 0);
+  assert.match(base.out, /the base profile installs no permissions here/);
+  await install("personal");
+  assert.doesNotMatch((await run(["doctor"])).out, /installs no permissions/);
+});
+
+test("an installed profile the package no longer has is not replaced on its own", async () => {
+  await install("personal");
+  const manifest = join(home, ".ia_dev", "manifiesto.json");
+  writeFileSync(manifest, readFileSync(manifest, "utf8").replaceAll('"personal"', '"equipo"'));
+  const { code, err } = await run(["setup", ...claude, "--yes"]);
+  assert.equal(code, 1);
+  assert.match(err, /equipo\. Name one with --perfil/);
+});

@@ -17,6 +17,8 @@ export interface OwnerReport {
   directorio?: string;
   version: string;
   profile: string;
+  /** Set when the agent has installable permissions and this section's profile leaves them out. */
+  withoutPermissions?: true;
   /** Set when the section has files but its folder no longer exists: holds the key as written in the manifest file. */
   gone?: string;
   /** Where the installation came from, and how far the clone has moved since (a count, or "unknown" if the commit is gone). */
@@ -39,6 +41,8 @@ export interface DoctorInput {
   gone?: ReadonlyMap<string, string>;
   /** Commits the clone has after the one each section recorded ("unknown" if that commit is gone), by key; absent if nothing to compare. */
   ahead?: ReadonlyMap<string, number | "unknown">;
+  /** Keys of the sections that have no permissions because of their profile. Informative: not a problem. */
+  withoutPermissions?: ReadonlySet<string>;
 }
 
 export interface Diagnosis {
@@ -80,6 +84,7 @@ export function diagnose(input: DoctorInput): Diagnosis {
       profile: section.perfil,
       ...(section.origen ? { origin: section.origen } : {}),
       ...(ahead !== undefined ? { ahead } : {}),
+      ...(input.withoutPermissions?.has(key) ? { withoutPermissions: true as const } : {}),
       files: Object.entries(section.archivos)
         .filter(([dest]) => !removed.includes(dest))
         .map(([dest, sha]) => ({ dest, status: classifyFile(sha, input.states.get(dest), wanted?.get(dest)) })),

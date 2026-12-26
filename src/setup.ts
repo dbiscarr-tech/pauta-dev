@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { resolveAgentDir } from "./domain/agent-dir.ts";
 import { buildDesiredFiles, SHARED_OWNER, type DesiredFile } from "./domain/desired.ts";
-import { normalizeManifest, sectionKey } from "./domain/installations.ts";
+import { normalizeManifest, proposedProfiles, sectionKey } from "./domain/installations.ts";
 import { planSetup, type DestState, type Installation, type Manifest, type Origin, type Plan } from "./domain/plan.ts";
 import type { AgentAdapter, ContentProfile, ResolvedAgent } from "./domain/types.ts";
 import { applyPlan, inspectAll, readManifest, type ApplyResult } from "./infrastructure/filesystem.ts";
@@ -45,6 +45,17 @@ export interface PreparedSetup {
   /** What the package would install, whatever the plan ends up applying. */
   desired: DesiredFile[];
   states: ReadonlyMap<string, DestState>;
+}
+
+/** The content profiles the chosen folders call for: what `setup` proposes without --perfil. */
+export function profilesForFolders(catalog: Catalog, agentIds: string[], { env, home }: Environment): string[] {
+  const raw = readManifest(home);
+  const keys = agentIds.map((id) => {
+    const adapter = catalog.adapters.find((candidate) => candidate.id === id);
+    if (!adapter) throw new Error(`unknown agent ${id}`);
+    return sectionKey(id, resolveAgentDir(adapter, env, home).dir, catalog.adapters, home);
+  });
+  return proposedProfiles(raw ? normalizeManifest(raw, catalog.adapters, home) : null, keys, DEFAULT_PROFILE);
 }
 
 /** Folders already recorded for an installation: each agent's configuration folder and the shared root. */

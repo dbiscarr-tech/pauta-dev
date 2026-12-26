@@ -78,6 +78,16 @@ export function formatPlan(plan: Plan, agents: ResolvedAgent[], meta: { version:
   return lines.join("\n");
 }
 
+/** Closes a plan that takes an agent's permissions away, so it is not one more "remove" line among many. */
+export function formatLostPermissions(agents: ResolvedAgent[], profile: string, home: string): string {
+  return [
+    "",
+    `WARNING: with the ${profile} profile these folders are left WITHOUT pauta-dev's permissions:`,
+    ...agents.map((agent) => `  ${agent.adapter.nombre} — ${displayPath(agent.dir, home)}`),
+    "Restart the sessions that are open. In Claude Code, until then they may block every command.",
+  ].join("\n");
+}
+
 export function formatResult(result: ApplyResult, agents: ResolvedAgent[], plan: Plan, home: string): string {
   const lines: string[] = [];
   if (result.failure) {
