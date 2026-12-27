@@ -1,0 +1,22 @@
+# Tasks
+
+## 1. Hook
+
+- [ ] 1.1 Agregar `docs/` al push de rama de trabajo. Verificación: casos en `src/claude-permissions.test.ts` (pasa `docs/x`; siguen preguntando `docs/x:main` y `main`).
+- [ ] 1.2 Agregar la excepción del flujo rutinario de `gh` (decisiones 1 a 4). Verificación: tests de cada forma permitida y de cada evasión (`--repo`, `-R`, URL, otro dueño, `cd`, otra carpeta, sin `CLAUDE_PROJECT_DIR`, encadenado, sustitución, redirección, heredoc, opción corta o desconocida, `merge`, `delete`, `api`); las negaciones no cambian.
+
+## 2. Documentos
+
+- [ ] 2.1 Actualizar `README.md` («Agent permissions») con la excepción y sus límites. Verificación: `npm run check`.
+- [ ] 2.2 Actualizar `standards/method-session.md` (formas literales que no preguntan, sin `--repo`; el cuerpo se sigue mostrando antes). Verificación: `npm run check`.
+- [ ] 2.3 Anotar la excepción y el riesgo aceptado en la entrada «Agentes de código» de `standards/security.md`. Verificación: la revisión de seguridad comprueba lo que pide esa entrada.
+
+## 3. Cierre
+
+- [ ] 3.1 Tests de la lógica central y del comportamiento clave en verde.
+- [ ] 3.2 `npm run check` en verde.
+- [ ] 3.3 `/revisar-cambio`: código y seguridad, con `review.md`.
+- [ ] 3.4 Probar el hook instalado en una carpeta de configuración de prueba (con `HOME` y `CLAUDE_CONFIG_DIR` de prueba), pasándole los comandos sin ejecutarlos.
+- [ ] 3.5 `openspec validate --strict` y archivar el change en el mismo PR.
+- [ ] 3.6 RQ-072 ✅ en `docs/REQUIREMENTS.md`.
+- [ ] 3.7 PR con `Closes #125` y CI en verde.
