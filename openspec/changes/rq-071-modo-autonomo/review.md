@@ -83,3 +83,39 @@ C6 no se corrigió de forma delegada: toca la misma línea que S9. Lo decidió e
 | S11 · `guard.mjs:664` `reviewDecision` puede venir vacío (plausible). Escenario: cambios pedidos y el merge pasa | Baja | espera al dueño | Corregido: se miran también las revisiones |
 
 - **Descartados:** en `review-raw/2-seguridad.md`.
+
+## 3. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-27, sobre `b4d69004a66a65d0934636103618dc3adeaf55b5...a082c698b9f7f126d64825fcafc6d8de69dc0f8a`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`).
+- **Alcance:** las correcciones de la segunda ronda.
+- **Anexos leídos:** `criterios-codigo.md`, `plantilla-review.md`.
+- **Resultado:** 3 hallazgos (2 bajos, 1 informativo).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C10 · `guard.mjs:549` Una palabra que empieza por la asignación cuenta aunque sea texto. Escenario: `git commit -m 'PAUTA_AUTONOMO=1 …'` se niega en el modo | Baja | espera al dueño | Se deja como está: declarado como límite en `security.md` (regla para parar aprobada) |
+| C11 · `guard.mjs:683` Una revisión de comentario posterior puede tapar el pedido de cambios (plausible). Escenario: el merge pasa | Baja | espera al dueño | Se deja como está: declarado como límite en `security.md` (regla para parar aprobada) |
+| C12 · `specs/autonomous-mode/spec.md:21` El escenario dice «cuatro» y son cinco. Escenario: la spec viva queda mal | Info | delegable | Corregido (delegado): título del escenario; `npm run check` |
+
+- **Descartados:** en `review-raw/3-codigo.md`.
+
+## 3. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-27, sobre `b4d69004a66a65d0934636103618dc3adeaf55b5...a082c698b9f7f126d64825fcafc6d8de69dc0f8a`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`).
+- **Alcance:** las correcciones de la segunda ronda, probadas con JSON, `gh` simulado y un remoto local.
+- **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md`.
+- **Resultado:** 4 hallazgos (0 altos, 2 medios, 2 bajos).
+- **Aprobaciones:** la de la segunda revisión verificada (salida 0).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S12 · `guard.mjs:374` No se ve `git symbolic-ref`. Escenario: `feat/x` apunta a `main` y `git push origin feat/x` sube a `main` un commit sin revisar | Media | espera al dueño | Pendiente |
+| S13 · `guard.mjs:381` La lectura «una clave sola» acepta una expansión que el shell parte. Escenario: `git config remote.origin.push$(printf ' …:refs/heads/main')` escribe el refspec | Media | espera al dueño | Pendiente |
+| S14 · `guard.mjs:683` Solo se mira la última revisión de cada persona. Escenario: pedir cambios y comentar después deja mergear | Baja | espera al dueño | Se deja como está: declarado como límite en `security.md` (regla para parar aprobada) |
+| S15 · `guard.mjs:542` Asignaciones no vistas: `for`, `${…:=1}`, `((…))`. Escenario: se pone la variable sin preguntar | Baja | espera al dueño | Se deja como está: declarado como límite en `security.md` (regla para parar aprobada) |
+
+- **Descartados:** en `review-raw/3-seguridad.md`.

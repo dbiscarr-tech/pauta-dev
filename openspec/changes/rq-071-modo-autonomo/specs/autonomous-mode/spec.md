@@ -18,7 +18,7 @@ En modo autónomo el agente DEBE (MUST) esperar al dueño solo ante opciones raz
 - **CUANDO** la propuesta no trae regla de negocio nueva, migración que pierde datos, dependencia nueva, cambio de autenticación o permisos ni cambio al CI, a un control de seguridad, a hooks o a reglas de agentes, y la segunda opinión coincide
 - **ENTONCES** el agente la aplica y lo anota
 
-#### Scenario: Propuesta con una de esas cuatro
+#### Scenario: Propuesta con una de esas cinco
 - **CUANDO** la propuesta trae una dependencia nueva
 - **ENTONCES** se aparca
 
