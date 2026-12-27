@@ -20,7 +20,7 @@ Gasto total: 4,04 USD, con el juez.
 ## Resultado según los criterios
 
 - **No hay skill.** Los subagentes separados dieron menos opciones distintas y viables, alcanzaron menos veces lo adoptado y costaron 2,7 veces más.
-- **Las restricciones no suman opciones:** C no supera a A.
+- **Sobre las restricciones no hay conclusión en el número de opciones:** A ya sacó 3 de 3, así que C no podía superarla. C alcanzó lo adoptado 12 veces y A 10; con 2 repeticiones no es una diferencia firme.
 - **Regla corta o nada: el criterio quedó ambiguo.** «No se agrega nada» pedía que A alcanzara lo adoptado «en las tres decisiones». En RQ-065 lo alcanzó en una de sus dos ternas (2 de 4 juicios): se cumple si basta una terna por decisión, y no si se piden las dos.
 
 ## Límites
