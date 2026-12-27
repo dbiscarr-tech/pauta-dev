@@ -63,7 +63,7 @@ Aprobación: «si amplia la lista», 2026-12-27, sesión f7f4a67b-1f57-426a-9589
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| C4 · duplica S4 · src/approval-records.test.ts:22 `RECORD_LINE` admite viñeta, número y cita como prefijo, pero no una casilla de tarea, y una línea `Aprobación:` incompleta con casilla no se reporta. Escenario: `- [x] Aprobación: «si», 2026-12-27` → `incomplete` devuelve `[]` (sin la palabra «dueño», la regla de mención tampoco la ve), aunque la spec dice que una línea `Aprobación:` incompleta debe fallar y la entrada no declara esta forma como límite. Es poco probable en `design.md` o `review.md`. Mismo mecanismo que C3 y S1, que eran Bajos | Baja | delegable | Pendiente |
+| C4 · duplica S4 · src/approval-records.test.ts:22 `RECORD_LINE` admite viñeta, número y cita como prefijo, pero no una casilla de tarea, y una línea `Aprobación:` incompleta con casilla no se reporta. Escenario: `- [x] Aprobación: «si», 2026-12-27` → `incomplete` devuelve `[]` (sin la palabra «dueño», la regla de mención tampoco la ve), aunque la spec dice que una línea `Aprobación:` incompleta debe fallar y la entrada no declara esta forma como límite. Es poco probable en `design.md` o `review.md`. Mismo mecanismo que C3 y S1, que eran Bajos | Baja | delegable | Corregido (delegado): `73e9cca`, con los dos casos en el test |
 
 - **Hecho del que depende:** las tres anotaciones reales siguen fallando (líneas 32, 44 y 46) y `node --test` pasa (8 en verde).
 - **Previos:** ninguno.
@@ -85,8 +85,10 @@ Aprobación: «si amplia la lista», 2026-12-27, sesión f7f4a67b-1f57-426a-9589
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S4 · duplica C4 · resto de S1 · src/approval-records.test.ts:21 `RECORD_LINE` admite viñeta, lista numerada y cita, pero no un encabezado ni una casilla, aunque la nota de S1 dice «con prefijos de Markdown» y la spec pide que falle una línea `Aprobación:` incompleta. Escenario: `## Aprobación: «si», 2026-12-27` y `- [x] Aprobación: «si», 2026-12-27` dan `[]`, y `npm run check` no avisa de que faltan sesión y mensaje; con la palabra «dueño» en la línea sí se detectan. | Baja | delegable | Pendiente |
+| S4 · duplica C4 · resto de S1 · src/approval-records.test.ts:21 `RECORD_LINE` admite viñeta, lista numerada y cita, pero no un encabezado ni una casilla, aunque la nota de S1 dice «con prefijos de Markdown» y la spec pide que falle una línea `Aprobación:` incompleta. Escenario: `## Aprobación: «si», 2026-12-27` y `- [x] Aprobación: «si», 2026-12-27` dan `[]`, y `npm run check` no avisa de que faltan sesión y mensaje; con la palabra «dueño» en la línea sí se detectan. | Baja | delegable | Corregido (delegado): `73e9cca`, con los dos casos en el test |
 
 - **Hecho del que depende:** `incomplete()` sigue señalando las tres anotaciones reales (32, 44 y 46); `node --test` 8 en verde.
 - **Previos:** ninguno.
 - **Descartados:** la «Verificación» del estándar solo añade; NFD es artificial; un UUID en mayúsculas falla hacia el lado seguro; sin dependencias, workflows ni permisos en el diff.
+
+Verificación: `npm run check` tras C1 (`51b8d30`) y tras `73e9cca`, salida 0, 399 tests; las tres anotaciones reales siguen fallando (32, 44 y 46).
