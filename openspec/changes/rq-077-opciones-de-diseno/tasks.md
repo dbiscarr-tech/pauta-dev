@@ -1,8 +1,8 @@
 ## 1. Prueba
 
-- [ ] 1.1 Escribir los 3 problemas sin la solución, preparar las copias y los scripts
-- [ ] 1.2 Correr las 30 generaciones y las 6 del juez (tope 20 USD)
-- [ ] 1.3 Escribir `docs/evaluacion-opciones-diseno.md` con el resultado según los criterios
+- [x] 1.1 Escribir los 3 problemas sin la solución, preparar las copias y los scripts · evidencia: `lab-orquestacion/rq-077/casos.py` y `correr.py`; copias en `49814df^`, `261f0f4^` y `e4f51a9^`
+- [x] 1.2 Correr las 30 generaciones y las 6 del juez (tope 20 USD) · evidencia: 30 generaciones y 6 juicios, 4,04 USD
+- [x] 1.3 Escribir `docs/evaluacion-opciones-diseno.md` con el resultado según los criterios · evidencia: `docs/evaluacion-opciones-diseno.md`; sin skill; regla o nada, por decidir
 
 ## 2. Regla o skill (según el resultado; se detalla y aprueba antes)
 
