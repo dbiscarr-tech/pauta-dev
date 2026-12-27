@@ -33,7 +33,7 @@ export function incomplete(markdown: string): number[] {
       return;
     }
     const quotes = [...line.matchAll(/«([^»]+)»/g)].map((m) => m[1]);
-    const mention = quotes.length > 0 && /\d{4}-\d\d-\d\d/.test(line) && /aprob|decidi|activad/i.test(line) && /dueño/i.test(line);
+    const mention = quotes.length > 0 && /\d{4}-\d\d-\d\d/.test(line) && /aprob|aprueb|autoriz|ratific|decidi|activad/i.test(line) && /dueño/i.test(line);
     if (mention && !quotes.some((q) => recorded.has(q))) bad.push(i + 1);
   });
   return bad;
@@ -53,6 +53,12 @@ test("the notes that two reviews had to complete by hand are reported", () => {
   for (const [name, line] of Object.entries(PAST)) assert.deepEqual(incomplete(line), [1], name);
   // A record of another quote in the same file does not cover them.
   assert.deepEqual(incomplete(`${PAST.rq075proposal}\n\n${record("si. modo sin pausa")}`), [1]);
+});
+
+test("the usual words of approval are all seen", () => {
+  for (const verb of ["aprobó", "aprueba", "autorizó", "ratifica", "decidió", "dejó activado"]) {
+    assert.deepEqual(incomplete(`El dueño ${verb} el cambio («si», 2026-12-27).`), [1], verb);
+  }
 });
 
 test("a mention with the record of its quote in the same file passes", () => {

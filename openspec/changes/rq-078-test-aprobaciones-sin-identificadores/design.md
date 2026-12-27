@@ -44,3 +44,9 @@ Aprobación: «continua modo sin pausa», 2026-12-27, sesión f7f4a67b-1f57-426a
 Propuesta aprobada por el dueño («apruebp»): archivados hasta RQ-075 exentos, test solo en este repositorio, cambio en la «Verificación» de la entrada del catálogo y límites de la heurística.
 
 Aprobación: «apruebp», 2026-12-27, sesión f7f4a67b-1f57-426a-9589-b8b73ac298a4, mensaje 20d8dc75-e592-4db8-8a19-259a01cccda5
+
+## Decisión sobre C1
+
+El dueño decidió ampliar las palabras que delatan una mención con aprueb, autoriz y ratific (revisión de código, C1).
+
+Aprobación: «si amplia la lista», 2026-12-27, sesión f7f4a67b-1f57-426a-9589-b8b73ac298a4, mensaje 57a3494d-08ee-480c-b6a1-ce360e5925ae

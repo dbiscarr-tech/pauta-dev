@@ -14,7 +14,7 @@ RQ-078 (#140). Las aprobaciones del dueño se anotan con su sesión y su mensaje
 
 Qué cuenta como mención (heurística, probada contra los dos casos pasados):
 
-- una línea de prosa (no una fila de tabla, donde los hallazgos citan) con una cita «…», una fecha `AAAA-MM-DD`, una palabra de aprobación (aprob…, decidi…, activad…) y «dueño»; o una línea que empieza con `Aprobación:`;
+- una línea de prosa (no una fila de tabla, donde los hallazgos citan) con una cita «…», una fecha `AAAA-MM-DD`, una palabra de aprobación (aprob…, aprueb…, autoriz…, ratific…, decidi…, activad…; el dueño amplió la lista en la revisión, C1) y «dueño»; o una línea que empieza con `Aprobación:`;
 - se cumple si alguna de sus citas tiene en el mismo archivo un registro completo; una línea `Aprobación:` debe estar completa ella misma;
 - «sin verificar» en la línea la exime, como permite el anexo (no autoriza nada).
 

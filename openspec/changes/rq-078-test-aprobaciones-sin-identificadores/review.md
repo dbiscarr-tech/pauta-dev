@@ -14,7 +14,7 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| C1 · duplica S2 · src/approval-records.test.ts:33 la lista `aprob\|decidi\|activad` no ve «aprueba», «apruebo», «ratifica», «autorizó» ni «Decisión», y los límites declarados en standards/security.md:72 no dicen que dependa de esas palabras. Escenario: «El dueño aprueba la propuesta («si», 2026-12-27).» sin registro → `incomplete` devuelve `[]`, igual con «El dueño autorizó omitir el control («si», 2026-12-27).», aunque la spec exige que falle una mención en prosa de una aprobación con cita y fecha. El proposal aprobado enumera «aprob…, decidi…, activad…», así que ampliar la lista o declarar el límite es una elección | Media | espera al dueño | Pendiente |
+| C1 · duplica S2 · src/approval-records.test.ts:33 la lista `aprob\|decidi\|activad` no ve «aprueba», «apruebo», «ratifica», «autorizó» ni «Decisión», y los límites declarados en standards/security.md:72 no dicen que dependa de esas palabras. Escenario: «El dueño aprueba la propuesta («si», 2026-12-27).» sin registro → `incomplete` devuelve `[]`, igual con «El dueño autorizó omitir el control («si», 2026-12-27).», aunque la spec exige que falle una mención en prosa de una aprobación con cita y fecha. El proposal aprobado enumera «aprob…, decidi…, activad…», así que ampliar la lista o declarar el límite es una elección | Media | espera al dueño | Corregido: lista ampliada con aprueb, autoriz y ratific (dueño, ver abajo) |
 | C2 · src/approval-records.test.ts:18-19 `RECORD_LINE` admite la etiqueta en negrita, pero `RECORD` exige `Aprobación: «` contiguo, y un registro completo en negrita se reporta como incompleto. Escenario: `**Aprobación:** «si», 2026-12-27, sesión <uuid>, mensaje <uuid>` (con o sin viñeta) → `[1]`, y `npm run check` falla con un mensaje que pide anotar lo que ya está anotado. Ningún test cubre el registro completo en negrita | Baja | delegable | Corregido (delegado): `da2c83c`, la etiqueta admite formato y tiene test |
 | C3 · duplica S1 · src/approval-records.test.ts:19 una línea `Aprobación` incompleta no se reconoce si va como `**Aprobación**:` (los dos puntos fuera de la negrita), en lista numerada o en cita `>`. Escenario: `**Aprobación**: «si», 2026-12-27`, `1. Aprobación: «si», 2026-12-27` o `> Aprobación: «si», 2026-12-27` → `[]`. La spec dice que una línea `Aprobación:` incompleta debe fallar, y estas formas no están entre los límites declarados | Baja | delegable | Corregido (delegado): con S1, `da2c83c` |
 
@@ -45,4 +45,8 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 - **Previos:** ninguno.
 - **Descartados:** la «Verificación» del estándar solo añade; límites declarados en la propuesta aprobada; los UUID no dan acceso; el test solo lee; sin dependencias, workflows ni permisos en el diff.
 
-Verificación de las correcciones delegadas: `npm run check`, salida 0, 398 tests; los archivos de 46115e6, b467784 y 0e9a240 siguen fallando en las líneas 32, 44 y 46. C1 espera al dueño; la segunda ronda va después de su decisión.
+Verificación de las correcciones delegadas: `npm run check`, salida 0, 398 tests; los archivos de 46115e6, b467784 y 0e9a240 siguen fallando en las líneas 32, 44 y 46. 
+
+Decisión del dueño sobre C1:
+
+Aprobación: «si amplia la lista», 2026-12-27, sesión f7f4a67b-1f57-426a-9589-b8b73ac298a4, mensaje 57a3494d-08ee-480c-b6a1-ce360e5925ae
