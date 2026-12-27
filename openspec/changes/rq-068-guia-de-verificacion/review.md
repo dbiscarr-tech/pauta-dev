@@ -43,3 +43,38 @@ Verificación tras las correcciones delegadas: `npm run check` en verde y `opens
 - **Descartados:** la exención como vía para otros cambios, permisos, credenciales, red, evidencia, suplantación e instrucciones ajenas. Detalle en `review-raw/2-seguridad.md`.
 
 Decisión del dueño sobre S1 a S5 (y C1): «si,», respondiendo a las cinco recomendaciones. 2026-12-27, sesión 8693fa9e-b63f-4da3-8336-3ed87076225c, mensaje 9c54cf23-7521-40a7-9d35-93dc13b5b1ad.
+
+## 3. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-27, sobre `5efed8e...4c99b6f`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** el rango completo desde `main`, con las correcciones de la primera ronda; 80 tests de contenido e informes en verde.
+- **Anexos leídos:** `criterios-codigo.md`, `plantilla-review.md` y `SKILL.md` (declarados por la lente).
+- **Resultado:** 4 hallazgos (1 bajo, 3 informativos).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C6 · skills/revisar-cambio/criterios-codigo.md:16 El criterio nuevo marca como hallazgo que espera al dueño todo comando de la guía que "salga de la máquina local, lea o envíe credenciales o variables de entorno", sin excluir lo normal para levantar una app. El anexo prevé justamente que la guía nombre variables de entorno (`standards/method-app-check.md:24`). Escenario (plausible, depende de cuán literal lea el revisor; el texto está verificado): la primera guía de un proyecto trae `npm ci` (sale a la red) y `DATABASE_URL="$TEST_DATABASE_URL" npm run dev` (lee una variable), todos sus comandos son "nuevos", y la revisión queda detenida esperando al dueño por comandos inocuos. La corrección propuesta en S3 decía "red, credenciales, borrados, fuera de la máquina local"; una redacción posible es limitarlo a enviar fuera credenciales o variables, o a usar credenciales que no sean de prueba. | Baja | espera al dueño | Pendiente |
+| C7 · src/content.test.ts:682-693 La corrección de C3 quedaba incompleta: C3 nombraba "… is not run; tell the owner" y no se había anclado (solo "to production or to real data"). Además, el ancla de `criterios-codigo.md` comprobaba solo la ruta `docs/probar-la-app.md`. Escenario (sobre `13e0e75`): se borra "is not run; tell the owner" del anexo (línea 23), o "es un hallazgo que espera al dueño" del criterio, y el test sigue en verde. | Info | delegable | Corregido (delegado): anclas en `4c99b6f` |
+| C8 · openspec/changes/rq-068-guia-de-verificacion/specs/app-verification-guide/spec.md:33 El delta de spec no recoge tres reglas que el diff sí entrega. Son: actualizar la guía en el change que cambia cómo se prueba la app (`standards/method-app-check.md:19`, `proposal.md`); que un cambio a la guía no exige por sí solo la revisión de seguridad (línea 25 del anexo, decisión del dueño); y leer los comandos de la guía en la revisión de código (`criterios-codigo.md:16`). Escenario: al archivar, la spec viva no las tiene, y un change posterior puede quitarlas o ampliar la excepción sin contradecir ninguna spec. | Info | delegable | Corregido (delegado): tres escenarios en el delta de spec |
+| C9 · openspec/changes/rq-068-guia-de-verificacion/design.md:18 y proposal.md:26 quedaron desactualizados tras las correcciones. El design dice que el punto 4 crece "+18 bytes" y son 45 (16.294 a 16.339). El "Impact" del proposal no nombra `skills/revisar-cambio/criterios-codigo.md` ni `docs/metodologia.md`. Escenario: quien lea el change archivado no sabe que este requerimiento cambió los criterios de la revisión de código. | Info | delegable | Corregido (delegado): cifra del diseño e Impact de la propuesta |
+
+- **Descartados:** el punto 4 frente a `main`, la plantilla, la prueba sin navegador y el criterio que solo endurece. Detalle en `review-raw/3-codigo.md`.
+
+La primera entrega de esta ronda cubrió solo las correcciones, un rango que la skill no admite; los dos revisores la repitieron sobre el rango completo, y estas son las entregas que valen. Verificación tras las correcciones delegadas: `npm run check` en verde y `openspec validate --strict` válido.
+
+## 4. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-27, sobre `5efed8e...4c99b6f`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** el rango completo, las aprobaciones anotadas (verificadas con el script) y exposición nueva.
+- **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md` y `SKILL.md` (declarados por la lente).
+- **Resultado:** 1 hallazgo (informativo).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S6 · `skills/revisar-cambio/criterios-codigo.md:16` el criterio nuevo es el único de la revisión de código que busca un comando dañino en la guía, y su lista no nombra tres formas: escribir fuera de lo que la corrida crea (solo dice «borre»), dejar la app escuchando fuera de la máquina local (solo dice «salga») y detener procesos ajenos. Las dos últimas las prohíbe el propio anexo (`standards/method-app-check.md`, puntos 2 y 7). Además, `src/content.test.ts:691` y `:693` solo anclan «es un hallazgo que espera al dueño» y `docs/probar-la-app.md`: se pueden quitar las formas de la lista y el test sigue en verde. Escenario (plausible, depende del revisor; el texto y las anclas están verificados): un change edita solo la guía y agrega a «levantar» un comando que escribe en `~/.zshrc` o en los ajustes del agente, o cambia el arranque a `0.0.0.0`; la lente de código lee el comando, no lo encuentra en la lista y lo deja pasar, y la sesión siguiente lo ejecuta. Atenuante: el criterio ya obliga a leer cada comando, y el hook y el modo de permisos siguen detrás. Corrección propuesta: «escriba o borre fuera de lo que la corrida creó, escuche fuera de la máquina local, detenga lo que la corrida no inició», y anclar esas formas en el test. | Info | espera al dueño | Pendiente |
+
+- **Descartados:** punto 4, exención, permisos, credenciales, red, limpieza, plantilla y exposición. Detalle en `review-raw/4-seguridad.md`.

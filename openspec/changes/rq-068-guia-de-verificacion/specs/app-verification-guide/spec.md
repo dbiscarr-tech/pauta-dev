@@ -23,6 +23,21 @@ Una guía nueva o modificada NO DEBE (MUST NOT) darse por buena sin haber ejecut
 - **CUANDO** un paso de la guía no se pudo ejecutar
 - **ENTONCES** el agente lo dice en la evidencia y la tarea de prueba no queda marcada
 
+#### Scenario: Cambia cómo se prueba la app
+- **CUANDO** un change altera cómo se levanta o se recorre la app
+- **ENTONCES** actualiza la guía en el mismo change
+
+### Requirement: Revisión de un cambio a la guía
+Un cambio a la guía DEBE (MUST) pasar la revisión de código, que lee cada comando nuevo o cambiado, y por sí solo NO DEBE (MUST NOT) exigir la de seguridad.
+
+#### Scenario: Solo cambia la guía
+- **CUANDO** el diff cambia la guía y no cumple otra condición de la revisión de seguridad
+- **ENTONCES** basta la revisión de código
+
+#### Scenario: El diff cumple otra condición
+- **CUANDO** el mismo diff toca algo que exige la revisión de seguridad
+- **ENTONCES** la revisión de seguridad se hace
+
 ### Requirement: La guía no se debilita
 El agente NO DEBE (MUST NOT) quitar ni relajar un paso de la guía para que la prueba pase.
 

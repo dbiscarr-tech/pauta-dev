@@ -15,7 +15,7 @@
 - **Un archivo en `docs/`, no una sección de `AGENTS.md` ni una skill del proyecto.** `AGENTS.md` se carga en cada sesión y la guía solo sirve al probar. Una skill vive en la carpeta de un agente; un archivo lo leen todos. Las reglas del proyecto llevan una línea que lo nombra.
 - **Nombre `docs/probar-la-app.md`**, para no confundirlo con `docs/verificacion.md`, que guarda lo pendiente fuera de DEV.
 - **La escribe el agente al primer uso**, sin skill ni paso nuevo en `/nuevo-proyecto`: al crear el proyecto no hay app que levantar.
-- **Anexo propio `standards/method-app-check.md`.** `method-change-types.md` solo se lee en proyectos que no son app web. El núcleo cambia la última frase del punto 4 (+18 bytes) y sigue nombrando la base aislada y no usar `pkill`.
+- **Anexo propio `standards/method-app-check.md`.** `method-change-types.md` solo se lee en proyectos que no son app web. El núcleo cambia la última frase del punto 4 (+45 bytes) y sigue nombrando la base aislada, que no es la de desarrollo, y no usar `pkill`.
 
 ## Arquitectura
 

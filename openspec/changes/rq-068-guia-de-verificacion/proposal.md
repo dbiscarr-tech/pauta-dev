@@ -23,6 +23,6 @@ Fuera de alcance, para otro requerimiento si la guía demuestra servir: un archi
 
 ## Impact
 
-- `global/METODO.md` (punto 4), `standards/method-app-check.md` (nuevo), `skills/nuevo-proyecto/plantillas/AGENTS.md`, `src/content.test.ts`.
+- `global/METODO.md` (punto 4), `standards/method-app-check.md` (nuevo), `skills/nuevo-proyecto/plantillas/AGENTS.md`, `skills/revisar-cambio/criterios-codigo.md`, `docs/metodologia.md`, `src/content.test.ts`.
 - Necesidades: integraciones (reglas para agentes), seguridad (un archivo del proyecto con comandos que el agente ejecuta) y entrega (prueba antes del PR).
 - Revisión de seguridad: obligatoria, porque toca reglas y skills.
