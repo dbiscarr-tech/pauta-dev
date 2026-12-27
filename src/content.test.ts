@@ -671,10 +671,11 @@ test("the installed rules and an AGENTS.md leave 4 KiB under the 32 KiB that Cod
 });
 
 
-// An unquoted ": " turns a YAML list item into a map, and OpenSpec then drops every rule of that artifact.
+// An unquoted ": " turns a YAML list item into a map, and OpenSpec then drops every rule of that artifact;
+// an unquoted " #" starts a comment, and the rule reaches the agent cut short.
 test("every item of the OpenSpec configurations stays a string", () => {
   for (const path of ["openspec/config.yaml", "skills/nuevo-proyecto/plantillas/config.yaml"]) {
-    const broken = read(path).split("\n").filter((line) => /^\s+- [^"'].*: /.test(line));
+    const broken = read(path).split("\n").filter((line) => /^\s+- [^"'].*(: | #)/.test(line));
     assert.deepEqual(broken, [], path);
   }
 });

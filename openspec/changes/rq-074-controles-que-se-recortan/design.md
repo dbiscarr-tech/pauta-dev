@@ -13,10 +13,10 @@
 ## Decisions
 
 - **Regla de `proposal` en `config.yaml`, no en `global/METODO.md`** (decisión de Diego, 2026-12-27): se lee solo al proponer y no gasta contexto en cada sesión.
-- **El mismo texto en las dos configuraciones**, entre comillas (un «: » sin comillas convierte el elemento en un mapa y OpenSpec descarta todas las reglas del artefacto):
+- **El mismo texto en las dos configuraciones**, entre comillas (sin ellas, YAML lee como comentario lo que sigue a « #» y la regla llega cortada):
   "Si el change recorta, reescribe o mueve un control (regla, skill, permiso, paso del CI), listar en ## What Changes cada comprobación que desaparece o se debilita y qué la reemplaza, o decir que queda sin reemplazo."
 - **La lista va en `## What Changes`:** no se agregan encabezados a la plantilla.
-- **Test en `src/content.test.ts`:** comprueba que las dos configuraciones tienen el elemento completo dentro de `rules.proposal`. Los tests existentes de YAML cubren las comillas.
+- **Test en `src/content.test.ts`:** comprueba que las dos configuraciones tienen el elemento completo dentro de `rules.proposal`. El test de YAML rechaza en un elemento sin comillas «: » y « #».
 
 ## Arquitectura
 

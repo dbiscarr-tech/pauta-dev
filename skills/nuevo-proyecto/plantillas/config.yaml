@@ -22,16 +22,16 @@ context: |
 rules:
   proposal:
     - "Si el proyecto no tiene código ni otros changes, no proponer sin que la línea `Aprobado:` de docs/00-descubrimiento.md tenga fecha; se escribe solo tras la aprobación del dueño en un mensaje propio (norma de conducta)."
-    - Mantener los encabezados de la plantilla tal cual (## Why, ## What Changes, ## Capabilities, ## Impact); el contenido va en español.
+    - "Mantener los encabezados de la plantilla tal cual (## Why, ## What Changes, ## Capabilities, ## Impact); el contenido va en español."
     - "Si el tipo del change no es el del proyecto (`Tipo de proyecto` en las reglas del proyecto, AGENTS.md o CLAUDE.md; app web si no hay), declararlo en la primera línea: `Tipo: …` («Change types» de las reglas globales del agente)."
     - "Empezar Why citando el requerimiento (y su issue si existe): RQ-xxx (#N)."
     - Registrar las decisiones que tomó el usuario y las reglas de negocio que se completan; no inventar reglas de negocio.
     - Nombrar las capacidades en kebab-case en inglés según el módulo.
     - Si el change crea o cambia pantallas, nombrar en una línea de Why quién las usa y qué tarea intenta resolver.
-    - En ## Impact, nombrar las necesidades que toca el change (API, datos, identidad, seguridad, observabilidad, integraciones, interfaz, entrega), según «Proceso en cada funcionalidad» de standards/README.md.
+    - "En ## Impact, nombrar las necesidades que toca el change (API, datos, identidad, seguridad, observabilidad, integraciones, interfaz, entrega), según «Proceso en cada funcionalidad» de standards/README.md."
     - "Si el change recorta, reescribe o mueve un control (regla, skill, permiso, paso del CI), listar en ## What Changes cada comprobación que desaparece o se debilita y qué la reemplaza, o decir que queda sin reemplazo."
   specs:
-    - Mantener los marcadores que lee el validador (## ADDED/MODIFIED/REMOVED/RENAMED Requirements, ### Requirement:, #### Scenario:); nombres y texto en español.
+    - "Mantener los marcadores que lee el validador (## ADDED/MODIFIED/REMOVED/RENAMED Requirements, ### Requirement:, #### Scenario:); nombres y texto en español."
     - "El texto de cada requirement incluye «DEBE (MUST)» o «NO DEBE (MUST NOT)»; así pasa openspec validate --strict."
     - Los escenarios usan **CUANDO** / **ENTONCES** (y **Y** para condiciones adicionales).
     - Incluir escenarios de permisos (qué rol puede y cuál no) cuando el cambio tiene acciones.
@@ -59,4 +59,4 @@ operations:
   archive:
     guidance:
       - Archivar dentro del mismo PR del requerimiento, antes de pedir el merge.
-      - La descripción del PR es breve (qué cambia, pruebas y Closes #N) y enlaza al change archivado.
+      - "La descripción del PR es breve (qué cambia, pruebas y Closes #N) y enlaza al change archivado."
