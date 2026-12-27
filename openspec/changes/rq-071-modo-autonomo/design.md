@@ -22,6 +22,8 @@ El modo sin pausas espera la propuesta, el merge y varios hallazgos. `guard.mjs`
 
 **A comprobar primero (tarea 1.1):** si el clasificador del modo `auto` de Claude Code frena el merge aunque el hook lo deje pasar, y si hace falta que el hook responda «allow». Si no se puede sin desactivar protecciones, el change vuelve a Diego.
 
+**Hallazgo (2026-12-27, `claude auto-mode defaults`, 2.1.358):** la regla «Merge Without Review» del clasificador frena mergear un PR sin aprobación humana y se levanta cuando un mensaje del dueño lo nombra. El mensaje que activa el modo DEBE decir que el agente mergea a `integracion` sin revisión humana, y el anexo lo explica. El hook no responde «allow»: no se salta el clasificador. Falta probarlo en una sesión real (tarea 4.3).
+
 ## Arquitectura
 
 Contenido y hook instalado; no toca `src/domain/`.
@@ -44,3 +46,9 @@ Contenido y hook instalado; no toca `src/domain/`.
 ## Migration Plan
 
 `ia_dev setup` en cada carpeta de configuración; en cada proyecto, agregar `integracion` al `pull_request` del CI. Sin la variable nada cambia en el hook.
+
+## Aprobaciones
+
+Aprobación: «Apruebo, y revisa cuales de las propuestas deberian estar en la metodologia general», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje 4a7c8ee7-d170-4268-aa1b-f2f0c7fa41ad
+
+Aprueba la propuesta, con el merge a `integracion`.

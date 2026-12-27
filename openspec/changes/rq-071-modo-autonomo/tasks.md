@@ -1,6 +1,6 @@
 ## 1. Comprobación previa
 
-- [ ] 1.1 En un repositorio de prueba, comprobar si el modo `auto` de Claude Code permite `gh pr merge` hacia `integracion` con el hook sin opinar o con «allow»; si no, volver a Diego
+- [ ] 1.1 En un repositorio de prueba, comprobar si el modo `auto` de Claude Code permite `gh pr merge` hacia `integracion` con el hook sin opinar o con «allow»; si no, volver a Diego (parcial: las reglas por defecto lo permiten si el dueño lo nombra, ver design; falta la prueba real, que va con la 4.3)
 
 ## 2. Hook
 
