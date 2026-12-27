@@ -2,7 +2,7 @@
 """What Claude actually did, per git branch, in the Claude Code sessions of a project.
 
 Reads the local transcripts (<config folder>/projects/<project>/**/*.jsonl, subagents included) of every known
-Claude Code config folder (~/.claude, CLAUDE_CONFIG_DIR and those `ia_dev setup` recorded) and counts, per branch:
+Claude Code config folder (~/.claude, CLAUDE_CONFIG_DIR and those `pauta-dev setup` recorded) and counts, per branch:
 reviews run by Claude (Skill tool) or typed by Diego (slash command), findings reported, and the gate commands
 run through Bash. A repeated entry counts once. Names the folders it read on stderr. Read only.
 Usage: sesiones.py [project path] [branch]. Without a branch, the table per branch; with one, the timeline of its

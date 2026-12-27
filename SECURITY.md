@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for a security problem. Use GitHub's private vulnerability reporting: on the repository page, go to **Security → Report a vulnerability**. Include what you found, the steps to reproduce it and the version of `pauta-dev` (`ia_dev --version`).
+Please do not open a public issue for a security problem. Use GitHub's private vulnerability reporting: on the repository page, go to **Security → Report a vulnerability**. Include what you found, the steps to reproduce it and the version of `pauta-dev` (`pauta-dev --version`).
 
 ## What counts
 

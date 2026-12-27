@@ -5,7 +5,7 @@
 
 ## 2. Contenido y documentación
 
-- [ ] 2.1 Cambiar `ia_dev setup`/`ia_dev doctor` en `global/`, `standards/`, `agentes/` y `skills/` (comentarios), README (con la nota del alias), `docs/uso.md`, `SECURITY.md`, `AGENTS.md` y el `## Purpose` de `installation-doctor`; un test de contenido falla si lo instalable o esos documentos vuelven a nombrar `ia_dev setup` o `ia_dev doctor`
+- [x] 2.1 Cambiar `ia_dev setup`/`ia_dev doctor` en `global/`, `standards/`, `agentes/` y `skills/` (comentarios), README (con la nota del alias), `docs/uso.md`, `SECURITY.md`, `AGENTS.md` y el `## Purpose` de `installation-doctor`; un test de contenido falla si lo instalable o esos documentos vuelven a nombrar `ia_dev setup` o `ia_dev doctor` — test «shipped content and user documentation name the command pauta-dev»; `npm run check` 389/389. `METODO.md` superaba 16 KiB por 5 bytes: se acortó «each code agent» a «each agent» en su línea 3
 - [ ] 2.2 «Versiones y commits» y «Publicación de paquetes»: comprobar en el paquete de `npm pack`, instalado en una carpeta temporal con `HOME` y `CLAUDE_CONFIG_DIR` propios, que `pauta-dev --version` e `ia_dev --version` responden igual y que `release.yml` no cambia
 
 ## 3. Cierre

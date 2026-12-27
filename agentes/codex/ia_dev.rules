@@ -1,4 +1,4 @@
-# ia_dev: permissions policy. Copied to ~/.codex/rules/ia_dev.rules by `ia_dev setup`; Codex loads every
+# ia_dev: permissions policy. Copied to ~/.codex/rules/ia_dev.rules by `pauta-dev setup`; Codex loads every
 # .rules file of that folder and, when several rules match, applies the strictest decision
 # (forbidden > prompt > allow). The `match` and `not_match` examples are checked by Codex when it loads
 # the file. A pattern is an exact prefix of the command: the flags below must come right after `git push`.

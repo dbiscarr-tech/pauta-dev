@@ -1,6 +1,6 @@
 # Preferencias personales de Diego (todos los proyectos)
 
-Se instala tras `METODO.md` (el método de trabajo, en inglés) en las reglas globales de cada agente de código (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, …) con `ia_dev setup`, desde `~/Proyectos/pauta-dev` (ver su README). Las reglas de cada proyecto (`AGENTS.md` y `CLAUDE.md`) mandan sobre estas. Aquí va solo lo personal; el flujo, la Definición de terminado y la seguridad de los agentes están en `METODO.md`.
+Se instala tras `METODO.md` (el método de trabajo, en inglés) en las reglas globales de cada agente de código (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, …) con `pauta-dev setup`, desde `~/Proyectos/pauta-dev` (ver su README). Las reglas de cada proyecto (`AGENTS.md` y `CLAUDE.md`) mandan sobre estas. Aquí va solo lo personal; el flujo, la Definición de terminado y la seguridad de los agentes están en `METODO.md`.
 
 ## Idioma
 - Responder siempre en español.
@@ -20,7 +20,7 @@ Los valores de «Defaults you can change» de `METODO.md` son estos; «the owner
 - Sí se nombra un tercero cuando es una integración o un medio de uso real: pagos (PayPal u otro), inicio de sesión (Google, Microsoft), mensajería (WhatsApp, Teams), gestión de tareas (Jira).
 
 ## Antes de X, lee Y (lo personal)
-Además del índice de `METODO.md` (`~/.claude/products/` también se instala con `ia_dev setup`):
+Además del índice de `METODO.md` (`~/.claude/products/` también se instala con `pauta-dev setup`):
 - **Datos con RUT**: además de lo que cubre el índice de `METODO.md` para datos, el RUT está en `~/.claude/standards/data.md`.
 - **Una app que se vende como servicio** (base por compañía, alta, versiones, `health`, encabezados de seguridad, límites de Vercel, migraciones, Chile): `~/.claude/products/saas.md`.
 

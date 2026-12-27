@@ -1,7 +1,7 @@
 # installation-doctor Specification
 
 ## Purpose
-Diagnosticar, sin escribir nada, si lo que `ia_dev setup` instaló sigue al día, falta, fue editado o quedó desactualizado respecto del paquete.
+Diagnosticar, sin escribir nada, si lo que `pauta-dev setup` instaló sigue al día, falta, fue editado o quedó desactualizado respecto del paquete.
 
 ## Requirements
 

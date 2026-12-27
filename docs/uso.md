@@ -4,7 +4,7 @@
 
 Requisitos: Node.js ≥ 24 y los agentes que uses. No hay que configurar nada más: el paquete `pauta-dev` es público en npm.
 
-Instalar o actualizar (el comando instalado se llama `ia_dev`):
+Instalar o actualizar (el comando instalado es `pauta-dev`; `ia_dev`, su nombre anterior, sigue funcionando como alias):
 
 ```bash
 npx pauta-dev@latest setup
@@ -22,14 +22,14 @@ El instalador pregunta por los agentes (ninguno queda elegido solo) y el perfil,
 | `--yes` | Aplica sin preguntar; exige `--agente`. |
 | `--version`, `--help` | Versión y ayuda. |
 
-`ia_dev doctor` (sin opciones) es de solo lectura: compara lo instalado con el manifiesto y con el paquete, lista cada archivo que falta, que editaste o que quedó desactualizado, y también los archivos que el paquete agregaría («new») o ya no instala («removed»); sale con 1 si hay algo que ver.
+`pauta-dev doctor` (sin opciones) es de solo lectura: compara lo instalado con el manifiesto y con el paquete, lista cada archivo que falta, que editaste o que quedó desactualizado, y también los archivos que el paquete agregaría («new») o ya no instala («removed»); sale con 1 si hay algo que ver.
 
 Ejemplos:
 
 ```bash
-ia_dev setup --agente claude-code --agente codex --dry-run
-ia_dev setup --agente claude-code --perfil base --yes
-CODEX_HOME=~/.codex-cliente ia_dev setup --agente codex
+pauta-dev setup --agente claude-code --agente codex --dry-run
+pauta-dev setup --agente claude-code --perfil base --yes
+CODEX_HOME=~/.codex-cliente pauta-dev setup --agente codex
 ```
 
 ### Perfiles

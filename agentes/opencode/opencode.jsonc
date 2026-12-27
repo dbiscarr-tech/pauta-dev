@@ -1,5 +1,5 @@
 {
-  // Copied to ~/.config/opencode/opencode.jsonc by `ia_dev setup`. The global rules come from global/CLAUDE.md,
+  // Copied to ~/.config/opencode/opencode.jsonc by `pauta-dev setup`. The global rules come from global/CLAUDE.md,
   // copied as ~/.config/opencode/AGENTS.md; the skills go to ~/.config/opencode/skills.
   "$schema": "https://opencode.ai/config.json",
   "permission": {

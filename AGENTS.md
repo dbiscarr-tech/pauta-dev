@@ -30,7 +30,7 @@ Contenido en Markdown y JSON; instalador en Node.js 24 y TypeScript (RQ-001). In
 
 ## Arquitectura
 
-No es una app: es la fuente de configuración que se instala en cada agente de código (ver `README.md`). Las carpetas `global/`, `standards/`, `products/`, `skills/` y `commands/` son el contenido. `agentes/` y `perfiles/` dicen dónde y qué se instala, y `src/` es el instalador `ia_dev setup`, que copia el contenido en cada agente.
+No es una app: es la fuente de configuración que se instala en cada agente de código (ver `README.md`). Las carpetas `global/`, `standards/`, `products/`, `skills/` y `commands/` son el contenido. `agentes/` y `perfiles/` dicen dónde y qué se instala, y `src/` es el instalador `pauta-dev setup`, que copia el contenido en cada agente.
 
 - Se edita aquí, nunca en la carpeta de configuración de un agente (`~/.claude`, la de `CLAUDE_CONFIG_DIR` u otra): allá hay copias, que `setup` reemplaza (y respalda si las editaste).
 - El dominio del instalador (`src/domain/`) son reglas puras: no lee disco, no pregunta y no conoce la CLI (lo comprueba `src/architecture.test.ts`).
