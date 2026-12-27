@@ -38,3 +38,9 @@ Solo un test; no toca `src/domain/`.
 Modo sin pausas activado por el dueño. Decidido sin preguntar: tomar RQ-078 entre los pendientes.
 
 Aprobación: «continua modo sin pausa», 2026-12-27, sesión f7f4a67b-1f57-426a-9589-b8b73ac298a4, mensaje 542d1f6b-2f30-48fe-9f12-ccf85723cf1c
+
+## Aprobación de la propuesta
+
+Propuesta aprobada por el dueño («apruebp»): archivados hasta RQ-075 exentos, test solo en este repositorio, cambio en la «Verificación» de la entrada del catálogo y límites de la heurística.
+
+Aprobación: «apruebp», 2026-12-27, sesión f7f4a67b-1f57-426a-9589-b8b73ac298a4, mensaje 20d8dc75-e592-4db8-8a19-259a01cccda5
