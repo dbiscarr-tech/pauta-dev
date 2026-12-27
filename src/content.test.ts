@@ -307,6 +307,8 @@ test("the perceived-quality and recurring-criterion rules keep their anchors", (
     ["skills/revisar-cambio/SKILL.md", ["`git merge-base main HEAD` hasta la cabeza", "`Rango: <base>..<cabeza>`", "review-raw/<n>-<lente>.md", "duplica C2"]],
     ["skills/revisar-cambio/criterios-seguridad.md", ["agentes y automatizaciones", "merge delegado", "gh pr merge --auto"]],
     ["skills/revisar-cambio/SKILL.md", ["texto de terceros"]],
+    ["standards/method-feedback.md", ["a control that prevents it", "a design that does not allow the mistake; types; lint or a CI step; a test", "only when none works", "the past case it must fail with", "without the owner's approval"]],
+    ["skills/revisar-cambio/SKILL.md", ["solo si ningún control sirve", "standards/method-feedback.md", "No crees el issue sin su aprobación"]],
   ];
   for (const [file, list] of anchors) {
     for (const anchor of list) assert.ok(read(file).includes(anchor), `${file} keeps "${anchor}"`);

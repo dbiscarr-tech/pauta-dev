@@ -24,7 +24,7 @@ La revisión formal de la «Definición de terminado» (punto 3 de las reglas gl
 - En modo sin pausas, lo de seguridad que libera «Modo sin pausas» se corrige como delegable.
 - Los hallazgos que **esperan al dueño** los decide el dueño fila por fila; el agente anota su decisión («Corregido: …», «Se deja como está: …», «Fuera de alcance»).
 - El resumen del chat y del PR lista también lo corregido de forma delegada, con su corrección.
-- **Criterio que se repite.** Quien anota la decisión del dueño (el revisor o la sesión que la recibe) busca si corrige algo que ya corrigió en otro `review.md` (en `openspec/changes/archive/` y en el change en curso); si es así, se lo señala y le propone abrir un issue `estandar` con el borrador de la regla («Proceso en cada funcionalidad» de `~/.claude/standards/README.md`). No crees el issue sin su aprobación; si no hay repetición, no propongas nada.
+- **Criterio que se repite.** Quien anota la decisión del dueño (el revisor o la sesión que la recibe) busca si corrige algo que ya corrigió en otro `review.md` (en `openspec/changes/archive/` y en el change en curso); si es así, se lo señala y le propone un control (regla `estandar` solo si ningún control sirve), según `~/.claude/standards/method-feedback.md`. No crees el issue sin su aprobación; si no hay repetición, no propongas nada.
 - Mientras quede una fila en «Pendiente» (o con la decisión vacía), la revisión no está cerrada: la tarea de revisión de `tasks.md` no se marca, el change no se archiva y el requerimiento no pasa a ✅. Se commitea `review.md` tal como está, para que otra sesión u otro agente encuentre lo pendiente en el repositorio y no solo en la conversación.
 
 ## Profundidad de la revisión (tabla de riesgo)

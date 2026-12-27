@@ -2,9 +2,9 @@
 
 ## 1. Reglas
 
-- [ ] 1.1 Escribir en `standards/method-feedback.md` el orden de controles, la regla como último recurso, el caso con el que debe fallar y dónde va el issue
-- [ ] 1.2 Ajustar «Criterio que se repite» en `skills/revisar-cambio/SKILL.md` para que remita al anexo, y la línea de `docs/metodologia.md`
-- [ ] 1.3 Anclas en `src/content.test.ts`
+- [x] 1.1 Escribir en `standards/method-feedback.md` el orden de controles, la regla como último recurso, el caso con el que debe fallar y dónde va el issue · Evidencia: viñeta reescrita; anclas en el test
+- [x] 1.2 Ajustar «Criterio que se repite» en `skills/revisar-cambio/SKILL.md` para que remita al anexo, y la línea de `docs/metodologia.md` · Evidencia: skill en 14.318 bytes (tope 14.336) y docs
+- [x] 1.3 Anclas en `src/content.test.ts` · Evidencia: `npm run check`, 387 tests en verde
 
 ## 2. Comparación con casos
 
