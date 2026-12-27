@@ -10,7 +10,10 @@ import { fileURLToPath } from "node:url";
 const plugin = new URL("../agentes/claude-code/permisos/", import.meta.url);
 const guard = fileURLToPath(new URL("hooks/guard.mjs", plugin));
 
-const run = (input: string) => spawnSync(process.execPath, [guard], { input, encoding: "utf8" });
+// The variable of autonomous mode is dropped: these tests may run inside such a session.
+const environment = { ...process.env };
+delete environment.PAUTA_AUTONOMO;
+const run = (input: string) => spawnSync(process.execPath, [guard], { input, encoding: "utf8", env: environment });
 
 function decision(command: string, cwd?: string): string {
   const result = run(JSON.stringify({ tool_name: "Bash", tool_input: { command }, ...(cwd ? { cwd } : {}) }));
@@ -675,4 +678,170 @@ test("a docs/ branch is a work branch for the push", () => {
   assert.equal(decision("git push origin docs/RQ-068-backlog"), "none");
   assert.equal(decision("git push origin docs/x:main"), "ask");
   assert.equal(decision("git push --force origin docs/x"), "deny");
+});
+
+// RQ-071: autonomous mode, with a `gh` that answers what the test says.
+const PROTECTED = { required_pull_request_reviews: {}, enforce_admins: { enabled: true }, allow_force_pushes: { enabled: false } };
+
+function autonomously(command: string, pr: object | null = null, on = true, protection: object | null = PROTECTED): string {
+  const folder = mkdtempSync(join(tmpdir(), "autonomous-"));
+  try {
+    writeFileSync(join(folder, "pr.json"), JSON.stringify(pr));
+    if (protection) writeFileSync(join(folder, "api.json"), JSON.stringify(protection));
+    const answer = 'f=pr.json\n[ "$1" = api ] && f=api.json\ncat "$(dirname "$0")/$f"\n';
+    writeFileSync(join(folder, "gh"), pr ? `#!/bin/sh\n${answer}` : "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+    const result = spawnSync(process.execPath, [guard], {
+      input: JSON.stringify({ tool_name: "Bash", tool_input: { command }, cwd: folder }),
+      encoding: "utf8",
+      env: { ...environment, PATH: `${folder}:${process.env.PATH}`, CLAUDE_PROJECT_DIR: folder, ...(on ? { PAUTA_AUTONOMO: "1" } : {}) },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    if (result.stdout === "") return "none";
+    return (JSON.parse(result.stdout) as { hookSpecificOutput: { permissionDecision: string } }).hookSpecificOutput.permissionDecision;
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
+
+const COMMIT = "a".repeat(40);
+const MERGE_LINE = `gh pr merge 7 --merge --match-head-commit ${COMMIT}`;
+const PASSING = {
+  baseRefName: "integracion",
+  headRefName: "feat/RQ-1-x",
+  headRefOid: COMMIT,
+  isCrossRepository: false,
+  statusCheckRollup: [{ name: "check", status: "COMPLETED", conclusion: "SUCCESS" }, { context: "preview", state: "SUCCESS" }],
+};
+
+test("autonomous mode merges only a checked pull request to the integration branch", () => {
+  assert.equal(autonomously(MERGE_LINE, PASSING), "none");
+  const rejected: object[] = [
+    { baseRefName: "main" },
+    { headRefName: "docs/x" },
+    { isCrossRepository: true },
+    { headRefOid: "b".repeat(40) },
+    { statusCheckRollup: [] },
+    { statusCheckRollup: [{ context: "Vercel", state: "SUCCESS" }] },
+    { statusCheckRollup: [{ name: "lint", status: "COMPLETED", conclusion: "SUCCESS" }] },
+    { reviewDecision: "CHANGES_REQUESTED" },
+    { reviewDecision: "", latestReviews: [{ state: "CHANGES_REQUESTED" }] },
+    { statusCheckRollup: [{ status: "IN_PROGRESS", conclusion: "" }] },
+    { statusCheckRollup: [{ status: "COMPLETED", conclusion: "FAILURE" }] },
+    { statusCheckRollup: [{ state: "PENDING" }] },
+  ];
+  for (const change of rejected) assert.equal(autonomously(MERGE_LINE, { ...PASSING, ...change }), "deny", JSON.stringify(change));
+  assert.equal(autonomously(MERGE_LINE, null), "deny", "unreadable pull request");
+  for (const line of ["gh pr merge 7", `${MERGE_LINE} --admin`, `${MERGE_LINE} && echo x`, `cd /tmp && ${MERGE_LINE}`]) {
+    assert.equal(autonomously(line, PASSING), "deny", line);
+  }
+});
+
+test("autonomous mode denies what would ask and lets the integration branch be prepared", () => {
+  for (const line of ["gh release create v1", "git push origin main", "git push origin integracion", "npm install zod", "git config remote.origin.push refs/heads/feat/x:refs/heads/main", "git config --add url.x.insteadOf y", "git remote set-url origin x", "git send-pack origin HEAD:main", "git config remote.origin.push refs/heads/feat/x:refs/heads/main list", "git config --comment list remote.origin.push x", "git subtree push --prefix=src origin main", "git config core.sshCommand x", "git config alias.p$(printf ' push')", "git $(echo config) alias.p push", "git con$(echo fig) alias.p push", "c=config; git $c alias.p push", "git p origin HEAD:refs/heads/main", "git symbolic-ref refs/heads/feat/x refs/heads/main", "git config --get `id`"]) {
+    assert.equal(autonomously(line), "deny", line);
+  }
+  assert.equal(autonomously("git push --force origin refs/remotes/origin/main:refs/heads/integracion"), "deny");
+  for (const line of ["git config --get remote.origin.url", "git config remote.origin.url", "git config --global --list", "git config --show-origin push.default", "git -C ../otro config --get user.email", "git status", "git --version", "git log --oneline -3"]) {
+    assert.equal(autonomously(line), "none", line);
+  }
+  assert.equal(autonomously("gh pr create --base main --head integracion --title x --body y"), "none");
+  const full = "git push -u origin refs/heads/feat/x:refs/heads/feat/x";
+  for (const line of [full, `git add -A && git commit -m "x" && ${full}`, `${full} refs/heads/fix/y:refs/heads/fix/y 2>&1`]) {
+    assert.equal(autonomously(line), "none", line);
+  }
+  const short = ["git push origin feat/x", "git push origin refs/heads/feat/x:refs/heads/main", "git push origin refs/heads/feat/x:refs/heads/feat/xy"];
+  for (const line of [...short, `${full} main`, `${full} && git status`, "git push origin refs/heads/main:refs/heads/main"]) {
+    assert.equal(autonomously(line), "deny", line);
+  }
+  assert.equal(autonomously("git status"), "none");
+});
+
+test("without the variable nothing changes, and a command cannot set it", () => {
+  assert.equal(autonomously(MERGE_LINE, PASSING, false), "ask");
+  assert.equal(autonomously("git push origin refs/remotes/origin/main:refs/heads/integracion", null, false), "ask");
+  const settings = `claude --settings '{"env":{"PAUTA_AUTONOMO":"1"}}' -p x`;
+  const setting = ["PAUTA_AUTONOMO=1 claude -p x", "export PAUTA_AUTONOMO=1", "env PAUTA_AUTONOMO=1 claude", "PAUTA_AUTONOMO+=1 claude", "export PAUTA_AUTONOMO+=1", "launchctl setenv PAUTA_AUTONOMO 1", settings, "caffeinate -i env PAUTA_AUTONOMO=1 claude -p x", "tmux new -d -e PAUTA_AUTONOMO=1 claude", "printf -v PAUTA_AUTONOMO 1"];
+  for (const line of setting) {
+    assert.equal(autonomously(line, null, false), "ask", line);
+    assert.equal(autonomously(line), "deny", line);
+  }
+});
+
+test("setting the variable never softens a denial, and naming it is not setting it", () => {
+  for (const line of ["PAUTA_AUTONOMO=1 git push --force origin main", "env PAUTA_AUTONOMO=1 git push --mirror origin", "PAUTA_AUTONOMO=1 rm -rf /x"]) {
+    assert.equal(autonomously(line, null, false), "deny", line);
+  }
+  for (const line of ["grep -rn PAUTA_AUTONOMO= standards", "rg 'PAUTA_AUTONOMO=1' README.md"]) {
+    assert.equal(autonomously(line, null, false), "none", line);
+    assert.equal(autonomously(line), "none", line);
+  }
+});
+
+test("autonomous mode prepares the integration branch only from the real main", () => {
+  const folder = mkdtempSync(join(tmpdir(), "integration-"));
+  const git = (...args: string[]) => assert.equal(spawnSync("git", ["-C", folder, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args]).status, 0, args.join(" "));
+  const push = () => {
+    const result = spawnSync(process.execPath, [guard], {
+      input: JSON.stringify({ tool_input: { command: "git push origin refs/remotes/origin/main:refs/heads/integracion" }, cwd: folder }),
+      encoding: "utf8",
+      env: { ...environment, CLAUDE_PROJECT_DIR: folder, PAUTA_AUTONOMO: "1" },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout === "" ? "none" : "deny";
+  };
+  try {
+    assert.equal(spawnSync("git", ["init", "-q", "--bare", "-b", "main", join(folder, "remote.git")]).status, 0);
+    git("init", "-q", "-b", "main");
+    git("commit", "-q", "--allow-empty", "-m", "one");
+    git("remote", "add", "origin", join(folder, "remote.git"));
+    git("push", "-q", "origin", "main");
+    // A branch whose name ends like main sorts before it.
+    git("push", "-q", "origin", "main:refs/heads/feat/refs/heads/main");
+    git("fetch", "-q", "origin");
+    assert.equal(push(), "none");
+    git("commit", "-q", "--allow-empty", "-m", "unreviewed");
+    git("update-ref", "refs/remotes/origin/main", "HEAD");
+    assert.equal(push(), "deny");
+    git("push", "-q", "-f", "origin", "HEAD:refs/heads/feat/refs/heads/main");
+    assert.equal(push(), "deny");
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test("a full refspec goes to the branch it names, whatever git's settings and symbolic refs say", () => {
+  const folder = mkdtempSync(join(tmpdir(), "refspec-"));
+  const run_ = (...args: string[]) => spawnSync("git", ["-C", folder, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { encoding: "utf8" });
+  const git = (...args: string[]) => assert.equal(run_(...args).status, 0, args.join(" "));
+  try {
+    assert.equal(spawnSync("git", ["init", "-q", "--bare", "-b", "main", join(folder, "remote.git")]).status, 0);
+    git("init", "-q", "-b", "main");
+    git("commit", "-q", "--allow-empty", "-m", "one");
+    git("remote", "add", "origin", join(folder, "remote.git"));
+    git("push", "-q", "origin", "main");
+    const reviewed = run_("rev-parse", "HEAD").stdout;
+    git("commit", "-q", "--allow-empty", "-m", "unreviewed");
+    git("symbolic-ref", "refs/heads/feat/x", "refs/heads/main");
+    git("config", "remote.origin.push", "refs/heads/feat/x:refs/heads/main");
+    git("config", "push.default", "upstream");
+    git("push", "-q", "origin", "refs/heads/feat/x:refs/heads/feat/x");
+    assert.equal(run_("ls-remote", "origin", "refs/heads/main").stdout.split("\t")[0], reviewed.trim());
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test("autonomous mode merges nothing unless GitHub protects main", () => {
+  const unprotected = [null, {}, { ...PROTECTED, enforce_admins: { enabled: false } }, { ...PROTECTED, required_pull_request_reviews: null }];
+  for (const protection of [...unprotected, { ...PROTECTED, allow_force_pushes: { enabled: true } }]) {
+    assert.equal(autonomously(MERGE_LINE, PASSING, true, protection), "deny", JSON.stringify(protection));
+  }
+});
+
+test("env -S hides a command, so it asks, and autonomous mode denies it", () => {
+  for (const line of ["env -S 'git push origin HEAD:refs/heads/main'", "env -iS 'git status'", "/usr/bin/env --split-string='rm -rf x'", "env -S'git push'"]) {
+    assert.equal(autonomously(line, null, false), "ask", line);
+    assert.equal(autonomously(line), "deny", line);
+  }
+  assert.equal(autonomously("env X=1 git status", null, false), "none");
 });

@@ -183,21 +183,23 @@ test("every review.md that needs raw reports matches them", () => {
 });
 
 /** The merge base with main, or null where it cannot be known (no main, CI merge commit). */
-function mergeBase(): string | null {
+function mergeBase(from = "main"): string | null {
   if (process.env.CI) return null;
-  try { return execFileSync("git", ["merge-base", "main", "HEAD"], { cwd: root, encoding: "utf8" }).trim(); } catch { return null; }
+  try { return execFileSync("git", ["merge-base", from, "HEAD"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; }
 }
 
-test("the range of a change in progress starts at the merge base with main", () => {
+test("the range of a change in progress starts at the merge base with main or the integration branch", () => {
   const base = mergeBase();
   if (!base) return;
   const changes = join(root, "openspec", "changes");
+  // In autonomous mode (RQ-071) a requirement starts at the integration branch.
+  const bases = [base, mergeBase("origin/integracion")].filter((b) => b !== null);
   for (const name of readdirSync(changes)) {
     const rawDir = join(changes, name, "review-raw");
     if (name === "archive" || !existsSync(rawDir)) continue;
     for (const f of readdirSync(rawDir)) {
       const range = /^Rango:\s*([0-9a-f]{7,40})\./m.exec(readFileSync(join(rawDir, f), "utf8"));
-      assert.ok(range && sameCommit(range[1]!, base), `${name}/${f}: la base del rango no es el merge-base con main (${base.slice(0, 7)})`);
+      assert.ok(range && bases.some((b) => sameCommit(range[1]!, b)), `${name}/${f}: la base del rango no es el merge-base con main ni con origin/integracion (${base.slice(0, 7)})`);
     }
   }
 });

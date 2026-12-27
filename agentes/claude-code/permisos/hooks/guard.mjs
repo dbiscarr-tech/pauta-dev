@@ -4,6 +4,7 @@
 // alias from ~/.gitconfig or a `$'\x67it'` escape runs is not seen. A heredoc, substitution or grouping it cannot
 // be sure to read as the shell does makes it ask (RQ-063, RQ-064).
 
+import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -366,7 +367,34 @@ function judgeGit(args, words = []) {
 /** The long option `--name` or any prefix of it of at least `min` letters, as git accepts it. */
 const longOption = (arg, name, min) => arg.startsWith("--") && arg.length >= min + 2 && `--${name}`.startsWith(arg);
 
+// The line being judged, as written: the parsed words have lost their expansions.
+let writtenLine = "";
+
+// The only `git config` of autonomous mode (RQ-071): a whole literal line that reads, with nothing the shell expands.
+const CONFIG_READ_LINE = new RegExp(
+  String.raw`^git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+config(?:[ \t]+(?:--global|--local|--system|--worktree|--show-origin|--show-scope|--null|-z|--name-only))*` +
+    String.raw`[ \t]+(?:(?:--get|--get-all|--get-regexp|--get-urlmatch|--list|-l|get|list)(?:[ \t]+(?!-)[\w./:@~-]+)*|[A-Za-z][\w-]*\.[\w./-]+)(?:[ \t]+2>&1)?$`,
+);
+
+// Git's own commands that autonomous mode uses. Anything else may be an alias, or a name that comes out of an
+// expansion; an alias cannot take the place of one of these.
+const AUTONOMOUS_GIT = new Set(
+  ("add am apply bisect blame branch cat-file check-ignore check-ref-format checkout cherry-pick clean clone commit config describe diff " +
+    "fetch for-each-ref grep help init log ls-files ls-remote ls-tree merge merge-base mv notes pull push rebase reflog remote reset " +
+    "restore rev-list rev-parse revert rm shortlog show show-ref stash status switch tag version worktree").split(" "),
+);
+
+// What can send a later push somewhere else, or hide what git runs.
+function redirectsPush(subcommand, rest) {
+  if (subcommand === undefined) return false;
+  if (!AUTONOMOUS_GIT.has(subcommand)) return true;
+  if (subcommand === "config") return !CONFIG_READ_LINE.test(writtenLine.trim());
+  const first = rest.find((arg) => !arg.startsWith("-"));
+  return subcommand === "remote" && /^(add|set-url|rename|remove|rm|set-head|set-branches)$/.test(first ?? "");
+}
+
 function judgeGitCommand(subcommand, rest) {
+  if (autonomous() && redirectsPush(subcommand, rest)) return deny("In autonomous mode: only git's own common commands, `git config` as a literal read, and no change of remotes");
   if (subcommand === "reset") return rest.some((arg) => /^--ha(r(d)?)?$/.test(arg)) ? ask("A hard reset discards local work") : null;
   if (subcommand === "clean") {
     let dryRun = false;
@@ -521,7 +549,27 @@ const RUNS_ANYTHING = new Set(["git", "gh", "rm", "npm", "pnpm", "yarn", "bun", 
 const SHELLS = new Set(["sh", "bash", "zsh", "dash"]);
 const hides = (reason) => ask(`${reason}: the hook cannot see what it runs`);
 
+// Only the owner turns autonomous mode on, when opening the session (RQ-071). Any word that assigns the variable
+// counts, whatever program takes it, except in a search. Not seen: a name that comes out of an expansion, `read`, and
+// settings files.
+const SEARCHES = new Set(["grep", "egrep", "fgrep", "rg", "ag"]);
+function setsAutonomy(words) {
+  const { name, args } = program(words);
+  const assigns = (word) => new RegExp(`^${AUTONOMY}\\+?=`).test(word);
+  if (words.slice(0, words.length - args.length).some(assigns)) return true;
+  if (SEARCHES.has(name) || (name === "git" && args.includes("grep"))) return false;
+  if (args.some(assigns)) return true;
+  const named = args.some((arg) => arg.includes(AUTONOMY));
+  return named && (name === "claude" || name === "launchctl" || (name === "printf" && args.includes("-v")));
+}
+
+/** A denial of the command itself wins over the question about the variable. */
 function judge(words) {
+  const sets = setsAutonomy(words) ? ask("Turning autonomous mode on is the owner's") : null;
+  return strictest([judgeCommand(words), sets]);
+}
+
+function judgeCommand(words) {
   const { name, args, wrappers, hidden } = program(words);
   const found = judgeProgram(name, args, words);
   if (found?.decision === "deny") return found;
@@ -533,6 +581,9 @@ function judge(words) {
   // A shell with no script reads its commands from the input (a pipe, a here-document).
   const readsInput = SHELLS.has(name) && shellOptions.length === args.length && !args.some((arg) => /^--(version|help)$/.test(arg));
   if (readsInput) return hides("A shell that reads its commands from the input");
+  // `env -S` splits one word into a whole command that is never read.
+  const splits = (wrappers.includes("env") || name === "env") && words.some((word) => /^(-[A-Za-z0-9]*S|--split-string(=|$))/.test(word));
+  if (splits) return hides("env -S");
   if (found) return found;
   return wrappers.includes("xargs") && RUNS_ANYTHING.has(name) ? hides("xargs with a program that takes its arguments from the input") : null;
 }
@@ -567,6 +618,13 @@ const CHANGE_STEP = [
 ].join("|");
 const WORK_PUSH = new RegExp(`^(?:(?:${CHANGE_STEP})[ \\t]+&&[ \\t]+){0,3}${WORK_BRANCH_PUSH}$`);
 
+// The only work-branch push of autonomous mode (RQ-071): source and destination written in full, with the same name.
+const FULL_PUSH = new RegExp(
+  `^(?:(?:${CHANGE_STEP})[ \\t]+&&[ \\t]+){0,3}` +
+    String.raw`git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+push(?:[ \t]+(?:-u|--set-upstream|-q|--quiet|-v|--verbose))*[ \t]+origin` +
+    String.raw`(?:[ \t]+refs\/heads\/((?:feat|fix|docs)\/[\w.-][\w./-]*):refs\/heads\/\1(?![\w./-]))+(?:[ \t]+2>&1)?$`,
+);
+
 // The routine `gh` writes of the method (RQ-072), which the hook does not ask about either: create or edit an issue
 // or a PR, add or move a card on the board. Like the push, it is matched against the whole line, so nothing can be
 // chained, redirected or expanded in it, and it only holds in the project folder of the session: after a `cd`, or in a
@@ -596,8 +654,89 @@ const ROUTINE_GH = new RegExp(
 /** Whether the command runs where the session started. Unknown counts as no. */
 const inProjectFolder = () => workingDirectory !== "" && workingDirectory === process.env.CLAUDE_PROJECT_DIR;
 
+// Autonomous mode (RQ-071): the variable is read from the hook's own environment, which is the one the session was
+// opened with; a command cannot change it. Nobody is there to answer, so what would ask is denied, and the agent may
+// merge to the integration branch, never to main.
+const AUTONOMY = "PAUTA_AUTONOMO";
+const autonomous = () => process.env[AUTONOMY] === "1";
+const INTEGRATION = "integracion";
+// Creates the integration branch, or moves it forward, from main; it cannot force. The full ref name, so that no
+// tag or branch called origin/main can stand for it.
+const INTEGRATION_PUSH = new RegExp(
+  `^git[ \\t]+push[ \\t]+origin[ \\t]+refs/remotes/origin/main:refs/heads/${INTEGRATION}(?:[ \\t]+2>&1)?$`,
+);
+// The PR the owner merges, from the integration branch to main.
+const INTEGRATION_PR = new RegExp(
+  `^gh[ \\t]+pr[ \\t]+create${options("title|body|body-file|base", "--draft", `--head[ \\t]+${INTEGRATION}`)}(?:[ \\t]+2>&1)?$`,
+);
+// The only merge allowed: one PR by number, with a merge commit, of the very commit whose checks were read.
+const MERGE = /^gh[ \t]+pr[ \t]+merge[ \t]+(\d+)[ \t]+--merge[ \t]+--match-head-commit[ \t]+([0-9a-f]{40})(?:[ \t]+2>&1)?$/;
+
+/** Null when the local copy of main is the very commit the remote has, so nothing unreviewed goes with the push. */
+function judgeIntegrationPush() {
+  const git = (args, timeout) => spawnSync("git", args, { cwd: workingDirectory, encoding: "utf8", timeout });
+  const local = git(["rev-parse", "--verify", "refs/remotes/origin/main"], 2000);
+  const remote = git(["ls-remote", "origin", "refs/heads/main"], 6000);
+  // ls-remote matches the end of a ref name, so only the line of that very ref counts.
+  const main = (remote.stdout ?? "").split("\n").map((line) => line.split("\t")).find(([, ref]) => ref === "refs/heads/main");
+  const same = local.status === 0 && remote.status === 0 && main?.[0] === local.stdout.trim();
+  return same ? null : deny("origin/main is not the main of the remote: run `git fetch origin` first");
+}
+
+/**
+ * Whether GitHub itself keeps unreviewed commits out of main: a pull request is required, administrators included,
+ * and nothing is forced. It reads the classic branch protection; a ruleset is not seen.
+ */
+function mainIsProtected() {
+  const read = spawnSync("gh", ["api", "repos/{owner}/{repo}/branches/main/protection"], { cwd: workingDirectory, encoding: "utf8", timeout: 3000 });
+  if (read.status !== 0) return false;
+  const rules = JSON.parse(read.stdout);
+  return Boolean(rules.required_pull_request_reviews) && rules.enforce_admins?.enabled === true && rules.allow_force_pushes?.enabled !== true;
+}
+
+/** Null when the PR may be merged: the hook asks GitHub itself, and whatever it cannot confirm is denied. */
+function judgeMerge(number, commit) {
+  const fields = "baseRefName,headRefName,headRefOid,isCrossRepository,reviewDecision,latestReviews,statusCheckRollup";
+  // Both calls fit within the 10 seconds hooks.json gives the hook.
+  const view = spawnSync("gh", ["pr", "view", number, "--json", fields], { cwd: workingDirectory, encoding: "utf8", timeout: 5000 });
+  if (view.status !== 0) return deny("The pull request could not be read, so it is not merged");
+  const pr = JSON.parse(view.stdout);
+  // The hook reads lines and can be got around; a protected main at least stops direct and forced pushes (RQ-071).
+  if (!mainIsProtected()) return deny("main is not protected on GitHub (pull request required, administrators included), so nothing is merged");
+  if (pr.baseRefName !== INTEGRATION) return deny(`Only a pull request to ${INTEGRATION} is merged; main is the owner's`);
+  if (pr.isCrossRepository !== false || !/^(feat|fix)\//.test(pr.headRefName)) return deny("Only a feat/ or fix/ branch of this repository is merged");
+  if (pr.headRefOid !== commit) return deny("The head of the pull request is another commit");
+  // Without required reviews GitHub may leave the decision empty, so the reviews are read too.
+  const reviews = [{ state: pr.reviewDecision }, ...(pr.latestReviews ?? [])];
+  if (reviews.some((review) => review.state === "CHANGES_REQUESTED")) return deny("Someone asked for changes on this pull request");
+  const checks = pr.statusCheckRollup ?? [];
+  // A check run has a status and a conclusion; a commit status only has a state.
+  const passed = (check) => (check.state ?? (check.status === "COMPLETED" ? check.conclusion : "")) === "SUCCESS";
+  // The project's CI is the job `check` of the template; another green status does not stand for it.
+  if (!checks.some((check) => check.name === "check" && passed(check))) return deny("The `check` job of the CI has not passed");
+  return checks.every(passed) ? null : deny("A check is pending or not successful");
+}
+
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {
+  writtenLine = line;
+  if (!autonomous()) return judgeLine(line);
+  const text = line.trim();
+  if (inProjectFolder()) {
+    const merge = MERGE.exec(text);
+    if (merge) return judgeMerge(merge[1], merge[2]);
+    if (INTEGRATION_PUSH.test(text)) return judgeIntegrationPush();
+    if (INTEGRATION_PR.test(text)) return null;
+  }
+  // A branch name alone lets git's settings, or a symbolic ref, choose where it goes; a full refspec does not.
+  if (FULL_PUSH.test(text)) return null;
+  if (WORK_PUSH.test(text)) return deny("In autonomous mode, push as `git push origin refs/heads/<branch>:refs/heads/<branch>`");
+  const found = judgeLine(line);
+  if (found?.decision !== "ask") return found;
+  return deny(`${found.reason}. Autonomous mode: leave it pending for the owner and go on with something else`);
+}
+
+function judgeLine(line) {
   if (WORK_PUSH.test(line.trim())) return null;
   if (inProjectFolder() && ROUTINE_GH.test(line.trim())) return null;
   const commands = commandsOf(line);
