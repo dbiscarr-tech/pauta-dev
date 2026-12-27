@@ -92,3 +92,41 @@ Aprobación: «si amplia la lista», 2026-12-27, sesión f7f4a67b-1f57-426a-9589
 - **Descartados:** la «Verificación» del estándar solo añade; NFD es artificial; un UUID en mayúsculas falla hacia el lado seguro; sin dependencias, workflows ni permisos en el diff.
 
 Verificación: `npm run check` tras C1 (`51b8d30`) y tras `73e9cca`, salida 0, 399 tests; las tres anotaciones reales siguen fallando (32, 44 y 46).
+
+## 5. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-27, sobre `6781cec0daa3a06eccb43ea1c7e660c1644573a0...018593508050b2a72a2ff94148c3bb35da2904bf`.
+- **Independiente:** sí (contexto limpio).
+- **Modo sin pausas:** activado por el dueño.
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` del rango.
+- **Alcance:** rango completo, con foco en `73e9cca` y en C4 y S4.
+- **Anexos leídos:** `criterios-codigo.md`, `plantilla-review.md` (declarado por la lente).
+- **Resultado:** sin hallazgos: C4 y S4 quedan corregidos y con test.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+
+- **Hecho del que depende:** las tres anotaciones reales siguen fallando (líneas 32, 44 y 46) y `node --test` pasa (8 en verde).
+- **Previos:** ninguno.
+- **Descartados:** prefijos con texto antes de la etiqueta no son líneas `Aprobación:`; `#Aprobación:` falla hacia el lado estricto.
+
+## 6. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-27, sobre `6781cec0daa3a06eccb43ea1c7e660c1644573a0...018593508050b2a72a2ff94148c3bb35da2904bf`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Modo sin pausas:** activado por el dueño.
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` del rango.
+- **Alcance:** rango completo, con foco en `73e9cca` y en C4 y S4.
+- **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md` (declarado por la lente).
+- **Aprobaciones del dueño** (script instalado, ejecutado por la lente): las tres con código 0 y mensaje completo.
+  - Aprobación: «continua modo sin pausa», 2026-12-27, sesión f7f4a67b-1f57-426a-9589-b8b73ac298a4, mensaje 542d1f6b-2f30-48fe-9f12-ccf85723cf1c
+  - Aprobación: «apruebp», 2026-12-27, sesión f7f4a67b-1f57-426a-9589-b8b73ac298a4, mensaje 20d8dc75-e592-4db8-8a19-259a01cccda5
+  - Aprobación: «si amplia la lista», 2026-12-27, sesión f7f4a67b-1f57-426a-9589-b8b73ac298a4, mensaje 57a3494d-08ee-480c-b6a1-ce360e5925ae
+- **Resultado:** sin hallazgos: C4 y S4 quedan corregidos y con test.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+
+- **Hecho del que depende:** las tres anotaciones reales siguen fallando (líneas 32, 44 y 46) y `node --test` pasa (8 en verde).
+- **Previos:** ninguno.
+- **Descartados:** etiquetas con otras marcas (`a)`, `•`, HTML, tachado) no se ven y no están en uso; expresiones sin retroceso excesivo; sin secretos ni cambios de permisos o dependencias.

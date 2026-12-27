@@ -10,8 +10,8 @@
 
 - [x] 2.1 Tests de la lógica central (1.1 y 1.2). · Evidencia: `node --test src/approval-records.test.ts`, 5 en verde.
 - [x] 2.2 `npm run check` en verde. · Evidencia: `npm run check`, salida 0, 396 tests en verde.
-- [ ] 2.3 `/revisar-cambio`: código y seguridad, con sus hallazgos resueltos.
-- [x] 2.4 `pauta-dev setup` y `doctor` en un HOME desechable, sin `CLAUDE_CONFIG_DIR`. · Evidencia: `setup --agente claude-code` y `doctor` («Everything is up to date») en un HOME desechable.
-- [ ] 2.5 `openspec validate --strict` y change archivado.
-- [ ] 2.6 RQ-078 ✅ en `docs/REQUIREMENTS.md`.
+- [x] 2.3 `/revisar-cambio`: código y seguridad, con sus hallazgos resueltos. · Evidencia: tres rondas de código y seguridad en `review.md`; la tercera sin hallazgos.
+- [x] 2.4 `pauta-dev setup` y `doctor` en un HOME desechable, sin `CLAUDE_CONFIG_DIR`. · Evidencia: `setup --agente claude-code` y `doctor` («Everything is up to date») en un HOME desechable. Repetido tras las correcciones.
+- [x] 2.5 `openspec validate --strict` y change archivado. · Evidencia: `openspec validate --all --strict` y change archivado.
+- [x] 2.6 RQ-078 ✅ en `docs/REQUIREMENTS.md`. · Evidencia: fila RQ-078 en ✅.
 - [ ] 2.7 PR con `Closes #140` y CI en verde (el merge es del dueño).
