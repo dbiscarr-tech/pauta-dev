@@ -23,6 +23,7 @@
   ],
   "type": "module",
   "bin": {
+    "pauta-dev": "dist/cli.js",
     "ia_dev": "dist/cli.js"
   },
   "files": [

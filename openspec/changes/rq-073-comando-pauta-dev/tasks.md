@@ -1,6 +1,6 @@
 ## 1. Comando
 
-- [ ] 1.1 Agregar `pauta-dev` a `bin` en `package.json` y `package-lock.json`; `src/package.test.ts` exige las dos entradas al mismo archivo
+- [x] 1.1 Agregar `pauta-dev` a `bin` en `package.json` y `package-lock.json`; `src/package.test.ts` exige las dos entradas al mismo archivo — `node --test src/package.test.ts` 6/6
 - [ ] 1.2 Usar `pauta-dev` en la ayuda y mensajes de `src/cli.ts`, `src/doctor-text.ts` y `drift.mjs`; tests de CLI y de deriva actualizados y en verde
 
 ## 2. Contenido y documentación
