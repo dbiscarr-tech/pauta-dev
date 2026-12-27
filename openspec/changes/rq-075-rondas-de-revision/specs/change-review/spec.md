@@ -1,0 +1,49 @@
+## ADDED Requirements
+
+### Requirement: Cuándo hay una ronda nueva y qué mira
+Tras corregir, DEBE (MUST) haber una ronda nueva de una lente si se corrigió un hallazgo suyo Alto, Crítico o Medio, uno de seguridad, o algo que cambia una regla o un comportamiento. La ronda nueva DEBE (MUST) revisar las correcciones desde la ronda anterior y los hallazgos anteriores, y PUEDE (MAY) leer lo necesario para juzgar su efecto.
+
+#### Scenario: Corrección de un hallazgo Medio
+- **CUANDO** se corrige un hallazgo Medio
+- **ENTONCES** la lente que lo halló revisa esas correcciones en una sección nueva de `review.md`, con su rango
+
+#### Scenario: Correcciones menores delegadas
+- **CUANDO** solo se corrigieron hallazgos de código Bajos e Info delegados que no cambian regla ni comportamiento
+- **ENTONCES** no hay ronda nueva y basta que `npm run check` pase
+
+### Requirement: Parar cuando se repite la clase de hallazgo
+Desde la segunda ronda, un hallazgo de la misma clase que uno ya corregido en el change (mismo mecanismo o mismo supuesto) NO DEBE (MUST NOT) corregirse sin el dueño, tampoco en modo sin pausas ni si es delegable. El agente DEBE (MUST) decirle qué se repite y ofrecer cambiar el enfoque, declarar el límite o seguir.
+
+#### Scenario: Otra forma del mismo problema
+- **CUANDO** la segunda ronda halla otra forma de saltarse el mismo control
+- **ENTONCES** el revisor la marca «repite» con el número del anterior y «espera al dueño»
+
+#### Scenario: Hallazgo distinto
+- **CUANDO** la segunda ronda halla un defecto de otra clase
+- **ENTONCES** se clasifica y corrige como en la primera
+
+### Requirement: Problemas previos al change
+Un problema que ya existía en la base y que el diff no empeora NO DEBE (MUST NOT) contar como hallazgo del change ni bloquearlo. El revisor DEBE (MUST) anotarlo aparte con su severidad y el agente mostrárselo al dueño. En un repositorio público, el detalle de uno de seguridad NO DEBE (MUST NOT) quedar en `review.md` ni en el PR.
+
+#### Scenario: Defecto previo
+- **CUANDO** el revisor ve un defecto en código que el diff no cambia ni empeora
+- **ENTONCES** queda en «Previos», fuera de la tabla, y el dueño lo ve en el resumen
+
+#### Scenario: El diff lo empeora
+- **CUANDO** el diff hace alcanzable o más grave un defecto que ya existía
+- **ENTONCES** es un hallazgo del change
+
+#### Scenario: Previo de seguridad en repositorio público
+- **CUANDO** el problema previo es de seguridad y el repositorio es público
+- **ENTONCES** el detalle va solo en la conversación
+
+### Requirement: El hecho del que depende el cambio
+Cada lente DEBE (MUST) nombrar el hecho del que depende que el cambio sea correcto o seguro y decir cómo lo comprobó. PUEDE (MAY) ejecutar los tests del proyecto o código sin crear archivos, sin red ni credenciales y con datos inventados. NO DEBE (MUST NOT) ejecutar un diff de terceros ni uno que cambie dependencias o scripts de instalación. Sin ejecución, DEBE (MUST) escribir «sin probar».
+
+#### Scenario: Comprobado ejecutando
+- **CUANDO** el revisor puede probar el hecho con un test existente
+- **ENTONCES** la sección de `review.md` dice el hecho, la orden y el resultado
+
+#### Scenario: Diff de terceros
+- **CUANDO** el diff no lo escribieron el dueño ni sus agentes
+- **ENTONCES** el revisor no lo ejecuta y escribe «sin probar»

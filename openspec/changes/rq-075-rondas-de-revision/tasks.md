@@ -1,0 +1,21 @@
+## 1. Comparación antes del texto
+
+- [ ] 1.1 Fijar 3 casos inventados (defecto previo; segunda ronda con la misma clase; hecho comprobable ejecutando) y su umbral, y correrlos con la skill actual
+- [ ] 1.2 Contrastar las reglas propuestas con las rondas 2 en adelante de RQ-063, RQ-064, RQ-068 y RQ-071: qué hallazgos reales se habrían perdido y en qué ronda se habría parado. Si se pierde alguno Alto o Medio, volver al dueño
+
+## 2. Implementación
+
+- [ ] 2.1 Test de anclas en `src/content.test.ts` para rondas, parada, previos y hecho probado
+- [ ] 2.2 `skills/revisar-cambio/SKILL.md` y `plantilla-review.md`
+- [ ] 2.3 Repetir los casos de 1.1 con el texto nuevo y anotar modelo, fecha y aciertos
+- [ ] 2.4 Comprobar que `src/review-raw.test.ts` acepta «repite S3» y la lista de previos
+
+## 3. Cierre (Definición de terminado)
+
+- [ ] 3.1 Tests de las anclas
+- [ ] 3.2 `npm run check` en verde
+- [ ] 3.3 `/revisar-cambio` con las lentes de código y seguridad
+- [ ] 3.4 `setup` y `doctor` en un home desechable, con `CLAUDE_CONFIG_DIR` apuntando ahí
+- [ ] 3.5 `openspec validate --strict` y change archivado
+- [ ] 3.6 RQ-075 en ✅ en `docs/REQUIREMENTS.md`
+- [ ] 3.7 PR con `Closes #135` y CI en verde
