@@ -15,7 +15,8 @@
 1. **Línea literal, como `WORK_PUSH`.** Solo `gh …` como línea entera (con `2>&1` opcional): sin encadenar, tuberías, redirecciones, variables, sustituciones ni heredoc. Se descartó relajar `judgeGh` sobre los comandos ya separados, porque dejaría pasar todas esas formas.
 2. **Solo desde la carpeta del proyecto.** El `cwd` de la entrada del hook debe ser igual a `CLAUDE_PROJECT_DIR`, y no se admite un `cd` previo. Sin esto, un agente podría clonar un repositorio ajeno y publicar un issue en él sin confirmación. Si falta cualquiera de los dos datos, pregunta.
 3. **Lista cerrada de comandos y opciones largas.**
-   - `gh issue create` y `gh pr create`: `--title`, `--body`, `--body-file`, `--base`, `--head` (solo `feat/`, `fix/`, `docs/`), `--draft`.
+   - `gh issue create`: `--title`, `--body`, `--body-file`, `--label`.
+   - `gh pr create`: `--title`, `--body`, `--body-file`, `--base`, `--head` (solo `feat/`, `fix/`, `docs/`), `--draft`.
    - `gh issue edit <número>` y `gh pr edit <número>`: `--title`, `--body`, `--body-file`, y `--base` solo en `pr`. Sin etiquetas: `gh issue edit` también edita un PR y una etiqueta puede disparar un merge o un despliegue; solo `gh issue create` lleva `--label`.
    - `gh project item-add <número> --owner <dueño> --url https://github.com/<mismo dueño>/…`, con `--format json` y `--jq`.
    - `gh project item-edit` con `--id`, `--project-id`, `--field-id` y `--single-select-option-id`.
