@@ -586,7 +586,7 @@ const ROUTINE_GH = new RegExp(
     // No labels on an edit: `gh issue edit` also edits a PR, and a label may set off a merge or a deploy.
     `issue[ \\t]+edit[ \\t]+\\d+${options("title|body|body-file")}`,
     `pr[ \\t]+create${options("title|body|body-file|base", "--draft", WORK_HEAD)}`,
-    `pr[ \\t]+edit[ \\t]+\\d+${options("title|body|body-file|base")}`,
+    `pr[ \\t]+edit[ \\t]+\\d+${options("title|body|body-file")}`,
     // The card must be of an issue or PR of the board's own owner.
     `project[ \\t]+item-add[ \\t]+\\d+[ \\t]+--owner[ \\t]+(?<owner>[\\w-]+)[ \\t]+--url[ \\t]+https://github\\.com/\\k<owner>/[\\w.-]+/(?:issues|pull)/\\d+${OUTPUT}`,
     `project[ \\t]+item-edit(?:[ \\t]+--(?:id|project-id|field-id|single-select-option-id)[ \\t]+[\\w-]+)+${OUTPUT}`,

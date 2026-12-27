@@ -603,6 +603,7 @@ const STILL_ASKS = [
   "gh issue edit https://github.com/acme/otro/issues/1 --title x",
   "gh issue edit 1 2 --title x",
   "gh pr edit 1 --add-reviewer z",
+  "gh pr edit 1 --base main",
   "gh pr edit 1 --add-label automerge",
   "gh pr edit 1 --remove-label x",
   "gh pr create --title x --body y --label automerge",

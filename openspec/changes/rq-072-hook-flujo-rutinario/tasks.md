@@ -15,7 +15,7 @@
 
 - [x] 3.1 Tests de la lógica central y del comportamiento clave en verde. Evidencia: 376 pruebas, 0 fallos (2026-12-27).
 - [x] 3.2 `npm run check` en verde. Evidencia: 376 pruebas, 0 fallos (2026-12-27).
-- [ ] 3.3 `/revisar-cambio`: código y seguridad, con `review.md`.
+- [x] 3.3 `/revisar-cambio`: código y seguridad, con `review.md`. Evidencia: cuatro secciones, sin filas pendientes.
 - [ ] 3.4 Probar el hook instalado en una carpeta de configuración de prueba (con `HOME` y `CLAUDE_CONFIG_DIR` de prueba), pasándole los comandos sin ejecutarlos.
 - [ ] 3.5 `openspec validate --strict` y archivar el change en el mismo PR.
 - [ ] 3.6 RQ-072 ✅ en `docs/REQUIREMENTS.md`.

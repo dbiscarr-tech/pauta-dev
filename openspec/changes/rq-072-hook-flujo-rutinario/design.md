@@ -17,7 +17,7 @@
 3. **Lista cerrada de comandos y opciones largas.**
    - `gh issue create`: `--title`, `--body`, `--body-file`, `--label`.
    - `gh pr create`: `--title`, `--body`, `--body-file`, `--base`, `--head` (solo `feat/`, `fix/`, `docs/`), `--draft`.
-   - `gh issue edit <número>` y `gh pr edit <número>`: `--title`, `--body`, `--body-file`, y `--base` solo en `pr`. Sin etiquetas: `gh issue edit` también edita un PR y una etiqueta puede disparar un merge o un despliegue; solo `gh issue create` lleva `--label`.
+   - `gh issue edit <número>` y `gh pr edit <número>`: `--title`, `--body`, `--body-file`. Sin `--base` (cambiaría el destino de un PR ya revisado) ni etiquetas: `gh issue edit` también edita un PR y una etiqueta puede disparar un merge o un despliegue; solo `gh issue create` lleva `--label`.
    - `gh project item-add <número> --owner <dueño> --url https://github.com/<mismo dueño>/…`, con `--format json` y `--jq`.
    - `gh project item-edit` con `--id`, `--project-id`, `--field-id` y `--single-select-option-id`.
    - Fuera: `--repo` y `-R`, URL como argumento de `issue` o `pr`, opciones cortas y cualquier otra opción.
@@ -53,5 +53,6 @@ El cambio queda en el hook, que es un archivo de contenido instalado; no toca `s
 Aprobación: «tuve que dar +5 aprobaciones al hook», 2026-12-27, sesión b0425197-3296-4d50-a908-310c23fb1cce, mensaje 6e40d5dd-82b4-4765-a4a9-c16376b997a1
 Aprobación: «ye», 2026-12-27, sesión b0425197-3296-4d50-a908-310c23fb1cce, mensaje c4923475-b5dc-4dbc-9116-2167e32edcb3
 Aprobación: «si», 2026-12-27, sesión b0425197-3296-4d50-a908-310c23fb1cce, mensaje 6570e424-02f1-40ad-88f9-1358f47c6731
+Aprobación: «si apruebo», 2026-12-27, sesión b0425197-3296-4d50-a908-310c23fb1cce, mensaje 35631d60-da88-40b5-8962-eff40aeda30e
 
-Por orden: el pedido de quitar confirmaciones, la aprobación de la propuesta y la de las correcciones de la revisión.
+Por orden: el pedido de quitar confirmaciones, la aprobación de la propuesta la de las correcciones de la primera revisión y la de la segunda.
