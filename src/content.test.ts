@@ -692,6 +692,7 @@ test("point 4 sends to the app-check annex, and the annex keeps the guide and it
   for (const anchor of [
     "Es un hallazgo que espera al dueño", "envíe fuera de la máquina local datos, credenciales o variables", "credenciales que no sean de prueba",
     "escriba o borre fuera de lo que la corrida creó", "escuchando fuera de la máquina local", "detenga lo que la corrida no inició",
+    "descargue y ejecute código que no sea una dependencia declarada del proyecto",
     "una base que no es aislada", "no lo es por sí solo",
   ]) {
     assert.ok(criteria.includes(anchor), `criterios-codigo.md keeps "${anchor}"`);

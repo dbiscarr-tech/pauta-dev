@@ -15,7 +15,7 @@
 
 - [x] 3.1 Tests de las reglas (tarea 1.4). Evidencia: test «point 4 sends to the app-check annex»
 - [x] 3.2 `npm run check` en verde. Evidencia: 387 tests y build sin errores
-- [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
+- [x] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio. Evidencia: `review.md`, seis secciones sin filas pendientes
 - [x] 3.4 `ia_dev setup` y `doctor` en un home desechable sin `CLAUDE_CONFIG_DIR`, con el anexo instalado. Evidencia: home desechable con Claude Code: 55 archivos, `doctor` al día desde `c2d1789`, anexo instalado y nombrado en las reglas
 - [ ] 3.5 `openspec validate --strict` y archivar el change
 - [ ] 3.6 RQ-068 en ✅ en `docs/REQUIREMENTS.md`
