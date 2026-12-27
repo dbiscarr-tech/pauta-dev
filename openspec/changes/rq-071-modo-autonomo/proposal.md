@@ -10,7 +10,7 @@ RQ-071 (#124): en trabajos de horas sin Diego delante, la sesión se detiene a p
 - Lo que sí requiere a Diego se **aparca** en el issue o PR con opciones y recomendación, y sigue con otro requerimiento. Al terminar entrega un resumen.
 - El agente **mergea a una rama `integracion`**, nunca a `main`, con todos los checks en verde y la Definición de terminado cumplida. Diego pasa `integracion` a `main` con un PR.
 - El hook de Claude Code, en este modo, **rechaza en vez de preguntar** y deja pasar solo ese merge, después de comprobar él mismo el destino y los checks.
-- **En todos los modos:** un dato que se puede configurar después (nombre de la organización, correos, logo, URL) no detiene: queda configurable, con un valor evidentemente de ejemplo, anotado como pendiente.
+- **En todos los modos:** preguntar solo cuando hay algo que elegir; segunda opinión ante una duda técnica; seguir con lo que no depende de una pregunta pendiente; y un dato que se configura después no detiene. La propuesta que sigue sola queda solo en el modo autónomo.
 
 ## Capabilities
 
@@ -18,6 +18,7 @@ RQ-071 (#124): en trabajos de horas sin Diego delante, la sesión se detiene a p
 - `autonomous-mode`: activación, qué se pregunta, segunda opinión, aparcado, datos configurables y resumen.
 
 ### Modified Capabilities
+- `routine-questions`: las cuatro reglas generales.
 - `agent-privileges`: el merge a `integracion` en modo autónomo.
 - `agent-permissions`: comportamiento del hook en modo autónomo.
 

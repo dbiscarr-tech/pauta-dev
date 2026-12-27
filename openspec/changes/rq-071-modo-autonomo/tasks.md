@@ -10,16 +10,16 @@
 
 ## 3. Reglas
 
-- [ ] 3.1 `standards/method-autonomous.md` (activación, qué se pregunta, segunda opinión, aparcado, cola, resumen) y su instalación
-- [ ] 3.2 `global/METODO.md` y `global/CLAUDE.md`: nombrar el modo y la excepción del merge, dentro del presupuesto
-- [ ] 3.3 `standards/method-session.md`: datos configurables
-- [ ] 3.4 `standards/security.md` con la desviación y sus límites; `README.md`
+- [x] 3.1 `standards/method-autonomous.md` (activación, qué se pregunta, segunda opinión, aparcado, cola, resumen) y su instalación · `standards/method-autonomous.md`; se instala con la carpeta `standards/`
+- [x] 3.2 `global/METODO.md` y `global/CLAUDE.md`: nombrar el modo y la excepción del merge, dentro del presupuesto · `METODO.md` en 16294 de 16384 bytes
+- [x] 3.3 `standards/method-session.md`: datos configurables · viñetas en `method-session.md`, también las otras tres reglas generales
+- [x] 3.4 `standards/security.md` con la desviación y sus límites; `README.md` · viñeta RQ-071 en `security.md` y «Autonomous mode» en `README.md`
 - [x] 3.5 CI: `integracion` en `pull_request` (plantilla y este repositorio) · `pull_request` de los dos archivos incluye `integracion`; `npm run check`
-- [ ] 3.6 Anclas en `src/content.test.ts`
+- [x] 3.6 Anclas en `src/content.test.ts` · test «autonomous mode is named by the method»
 
 ## 4. Cierre
 
-- [ ] 4.1 `npm run check` en verde
+- [x] 4.1 `npm run check` en verde · 381 tests
 - [ ] 4.2 `/revisar-cambio` con código y seguridad; hallazgos resueltos
 - [ ] 4.3 Probar el modo de punta a punta en un repositorio de prueba con dos requerimientos, uno con una espera · verifies: owner
 - [ ] 4.4 `openspec validate --strict` y archivar

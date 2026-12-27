@@ -979,3 +979,15 @@ test("publishing a long body does not depend on reading the session annex", () =
   }
   assert.ok(!method.includes("First commit, push or `gh` write"), "METODO.md");
 });
+
+test("autonomous mode is named by the method and keeps its limits", () => {
+  assert.ok(read("global/METODO.md").includes("`~/.claude/standards/method-autonomous.md`"));
+  const annex = read("standards/method-autonomous.md");
+  for (const anchor of ["PAUTA_AUTONOMO=1", "without human review", "Never merge to `main`", "never replaces an approval of the owner", "never turn it on"]) {
+    assert.ok(annex.includes(anchor), `method-autonomous.md keeps "${anchor}"`);
+  }
+  const session = read("standards/method-session.md");
+  for (const anchor of ["**Only real choices**", "**Second opinion**", "**Go on while waiting**", "**Configurable data**"]) {
+    assert.ok(session.includes(anchor), `method-session.md keeps "${anchor}"`);
+  }
+});

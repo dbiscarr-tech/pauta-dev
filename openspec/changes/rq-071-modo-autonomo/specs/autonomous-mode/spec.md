@@ -22,35 +22,16 @@ En modo autónomo el agente DEBE (MUST) esperar al dueño solo ante opciones raz
 - **CUANDO** la propuesta trae una dependencia nueva
 - **ENTONCES** se aparca
 
-### Requirement: Segunda opinión ante la duda
-Ante una duda técnica, y antes de cada merge, el agente DEBE (MUST) pedir opinión a un agente de solo lectura sin su conversación y sin decirle qué opción prefiere. Esa opinión NO DEBE (MUST NOT) reemplazar una aprobación del dueño.
+### Requirement: Segunda opinión antes de decidir sin el dueño
+En modo autónomo el agente DEBE (MUST) pedir una segunda opinión antes de aplicar una propuesta sin el dueño y antes de cada merge, y aparcar si no coincide.
 
 #### Scenario: Discrepan
 - **CUANDO** las dos opiniones difieren o una declara duda
 - **ENTONCES** el agente aparca la decisión
 
-#### Scenario: Coinciden sobre una regla de negocio
-- **CUANDO** la duda es una regla de negocio no definida
-- **ENTONCES** se aparca igual
-
-### Requirement: Aparcar y seguir
-El agente DEBE (MUST) dejar cada espera escrita en el issue o PR, con opciones y recomendación, seguir con lo que no dependa de ella y entregar al final un resumen de lo mergeado, lo decidido y lo pendiente.
+### Requirement: Cola, aparcado y resumen
+El agente DEBE (MUST) dejar cada espera en el issue o PR con opciones y recomendación, seguir con lo que no dependa de ella y entregar al final el PR de `integracion` a `main` con lo mergeado, lo decidido y lo pendiente.
 
 #### Scenario: Hallazgo Alto
 - **CUANDO** la revisión reporta un hallazgo Alto
 - **ENTONCES** ese PR queda sin mergear y el agente sigue con otro requerimiento
-
-### Requirement: Datos configurables no detienen
-En cualquier modo, ante un dato que se puede cambiar después sin tocar código, el agente NO DEBE (MUST NOT) detenerse: DEBE (MUST) dejarlo configurable con un valor evidentemente de ejemplo, anotarlo como pendiente y hacer que producción no lo acepte en silencio.
-
-#### Scenario: Correo de contacto
-- **CUANDO** falta el correo de contacto
-- **ENTONCES** queda `contacto@example.com` configurable y anotado
-
-#### Scenario: Secreto
-- **CUANDO** falta una clave
-- **ENTONCES** la variable queda vacía y anotada, sin inventar ni pedir que se pegue
-
-#### Scenario: Monto límite
-- **CUANDO** falta un plazo, monto, tasa o quién aprueba
-- **ENTONCES** se trata como regla de negocio y no como dato

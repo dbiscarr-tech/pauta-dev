@@ -53,3 +53,7 @@ Contenido y hook instalado; no toca `src/domain/`.
 Aprobación: «Apruebo, y revisa cuales de las propuestas deberian estar en la metodologia general», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje 4a7c8ee7-d170-4268-aa1b-f2f0c7fa41ad
 
 Aprueba la propuesta, con el merge a `integracion`.
+
+Aprobación: «si, de acuerdo.», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje 2f0ccaeb-1760-4421-8be9-799dd9bd4b45
+
+Lleva a la metodología general las cuatro reglas y deja la propuesta automática solo en el modo autónomo.
