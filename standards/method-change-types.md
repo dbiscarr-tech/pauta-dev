@@ -9,7 +9,7 @@ A type is declared by its name in English or in Spanish (`app web`, `infraestruc
 | Web app (default) | `npm run check` | running app: main flow, permissions, mobile view, isolated database | full |
 | Infrastructure and configuration | the project's validations (config lint, plan or dry-run) | DEV, with who and where marked | full; short `design.md` |
 | Shared library | `npm run check` and contract tests | one consuming app | full |
-| Method or content | `npm run check` (anchor tests) | `ia_dev setup` and `doctor` in a throwaway home | full |
+| Method or content | `npm run check` (anchor tests) | `pauta-dev setup` and `doctor` in a throwaway home | full |
 | Analysis or decision | none: the deliverable is the document | none; the review (point 3) is skipped only if the deliverable does not touch rules, skills, standards or agent permissions and the diff meets none of the security-review conditions of point 3, otherwise point 3 applies unchanged | light: `proposal.md` and `tasks.md`, `skip_specs: true` |
 | Procedure (paperwork) | none | evidence in the issue | none |
 

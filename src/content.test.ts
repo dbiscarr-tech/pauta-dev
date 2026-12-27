@@ -545,6 +545,15 @@ test("the public content does not mention the old package name, repository or re
   for (const file of textFiles) assert.doesNotMatch(read(file), banned, file);
 });
 
+// RQ-073: the command is `pauta-dev`; `ia_dev` stays as an alias, which shipped and user-facing text does not teach.
+test("shipped content and user documentation name the command pauta-dev", () => {
+  const files = ["global", "standards", "products", "skills", "commands", "agentes", "perfiles"]
+    .flatMap((folder) => readdirSync(new URL(`${folder}/`, root), { recursive: true, encoding: "utf8" }).map((file) => `${folder}/${file}`))
+    .filter((file) => statSync(new URL(file, root)).isFile())
+    .concat("README.md", "SECURITY.md", "AGENTS.md", "docs/uso.md", "docs/metodologia.md", "docs/modulos.md");
+  for (const file of files) assert.doesNotMatch(read(file), /\bia_dev (setup|doctor|--)/, file);
+});
+
 test("the OpenSpec config templates keep plain list items free of a backtick after a colon", () => {
   for (const path of ["openspec/config.yaml", "skills/nuevo-proyecto/plantillas/config.yaml"]) {
     for (const line of read(path).split("\n")) {

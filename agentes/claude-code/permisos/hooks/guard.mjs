@@ -1,4 +1,4 @@
-// PreToolUse hook installed by `ia_dev setup` in Claude Code: applies the pauta-dev permissions policy to
+// PreToolUse hook installed by `pauta-dev setup` in Claude Code: applies the pauta-dev permissions policy to
 // each Bash command line. It reads the line much as a shell would, but it is not a shell and not a security
 // boundary: what a script, a shell alias, another interpreter (`python -c`, `node -e`, `ssh host cmd`, `source`), a git
 // alias from ~/.gitconfig or a `$'\x67it'` escape runs is not seen. A heredoc, substitution or grouping it cannot

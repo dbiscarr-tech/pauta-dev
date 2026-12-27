@@ -1,4 +1,4 @@
-# ia_dev: permissions policy. Copied to ~/.gemini/policies/ia_dev.toml by `ia_dev setup`; Gemini CLI loads
+# ia_dev: permissions policy. Copied to ~/.gemini/policies/ia_dev.toml by `pauta-dev setup`; Gemini CLI loads
 # every .toml of that folder (User tier) and the matching rule with the highest priority wins, so the
 # `deny` rules (900) beat the `ask_user` rules (100). In non-interactive mode `ask_user` acts as `deny`.
 # `commandPrefix` is a prefix of the command and the engine adds its own word boundary, so a prefix must not

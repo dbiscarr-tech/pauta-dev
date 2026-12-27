@@ -81,7 +81,7 @@ export function projectFolder(path) {
   return real.replace(/[^A-Za-z0-9]/g, "-");
 }
 
-/** The configuration folders of Claude Code this machine knows: the default, CLAUDE_CONFIG_DIR and those `ia_dev setup` recorded. */
+/** The configuration folders of Claude Code this machine knows: the default, CLAUDE_CONFIG_DIR and those `pauta-dev setup` recorded. */
 export function configFolders(home, env = process.env) {
   const folders = new Set([join(home, ".claude")]);
   if (env.CLAUDE_CONFIG_DIR) folders.add(resolve(env.CLAUDE_CONFIG_DIR));

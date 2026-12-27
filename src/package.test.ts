@@ -20,8 +20,8 @@ test("every path published in package.json exists, except the build output", () 
   }
 });
 
-test("the ia_dev binary is built from src/cli.ts", () => {
-  assert.equal(packageJson.bin.ia_dev, "dist/cli.js");
+test("both commands, pauta-dev and its alias ia_dev, are built from src/cli.ts", () => {
+  assert.deepEqual(packageJson.bin, { "pauta-dev": "dist/cli.js", ia_dev: "dist/cli.js" });
   assert.ok(existsSync(new URL("src/cli.ts", root)));
 });
 
@@ -31,9 +31,8 @@ test("the package is MIT licensed and ships the license text", () => {
   assert.ok(existsSync(new URL("SECURITY.md", root)));
 });
 
-test("the package is public on npm as pauta-dev, with the ia_dev binary", () => {
+test("the package is public on npm as pauta-dev, without a private registry", () => {
   assert.equal(packageJson.name, "pauta-dev");
-  assert.equal(packageJson.bin.ia_dev, "dist/cli.js");
   assert.equal(packageJson.publishConfig, undefined);
   assert.equal(packageJson.repository.url, "git+https://github.com/dbiscarr-tech/pauta-dev.git");
 });

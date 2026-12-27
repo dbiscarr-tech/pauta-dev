@@ -6,7 +6,7 @@ Fijar cómo se nombra, se instala y se publica el paquete `pauta-dev`: registro 
 ## Requirements
 
 ### Requirement: Paquete público instalable sin credenciales
-El paquete DEBE (MUST) llamarse `pauta-dev`, publicarse en el registro público de npm y poder instalarse con `npx pauta-dev@latest setup` sin que el usuario configure un token. El binario que expone DEBE (MUST) seguir llamándose `ia_dev`.
+El paquete DEBE (MUST) llamarse `pauta-dev`, publicarse en el registro público de npm y poder instalarse con `npx pauta-dev@latest setup` sin que el usuario configure un token. DEBE (MUST) exponer el comando `pauta-dev` y conservar `ia_dev` como alias del mismo programa.
 
 #### Scenario: Instalación sin configuración
 - **CUANDO** un desarrollador corre `npx pauta-dev@latest setup` en una máquina con Node.js 24 y sin configuración de npm
@@ -14,7 +14,11 @@ El paquete DEBE (MUST) llamarse `pauta-dev`, publicarse en el registro público 
 
 #### Scenario: Nombre y registro declarados
 - **CUANDO** se lee `package.json`
-- **ENTONCES** el nombre es `pauta-dev`, el binario es `ia_dev` y no hay un registro privado en `publishConfig`
+- **ENTONCES** el nombre es `pauta-dev`, los binarios `pauta-dev` e `ia_dev` apuntan al mismo archivo y no hay un registro privado en `publishConfig`
+
+#### Scenario: Los dos comandos
+- **CUANDO** el paquete está instalado y el usuario corre `pauta-dev --version` e `ia_dev --version`
+- **ENTONCES** los dos muestran la misma versión y ninguno agrega avisos
 
 ### Requirement: Publicación solo desde CI, con procedencia
 Una versión DEBE (MUST) publicarse únicamente desde el workflow de release, al crear un tag `v*` cuyo número coincide con la versión de `package.json`. La publicación DEBE (MUST) usar trusted publishing (OIDC) con procedencia, y NO DEBE (MUST NOT) usar un token guardado como secreto del repositorio. Cada versión DEBE (MUST) tener su GitHub Release con el SBOM.
