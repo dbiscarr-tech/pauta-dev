@@ -119,3 +119,19 @@ C6 no se corrigió de forma delegada: toca la misma línea que S9. Lo decidió e
 | S15 · `guard.mjs:542` Asignaciones no vistas: `for`, `${…:=1}`, `((…))`. Escenario: se pone la variable sin preguntar | Baja | espera al dueño | Se deja como está: declarado como límite en `security.md` (regla para parar aprobada) |
 
 - **Descartados:** en `review-raw/3-seguridad.md`.
+
+## 4. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-27, sobre `b4d69004a66a65d0934636103618dc3adeaf55b5...75b67aaeb7ac506ba415eed53d82098410a919ef`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`).
+- **Alcance:** solo el push con destino completo (`4a2cbb9..75b67aa`).
+- **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md`.
+- **Resultado:** 1 hallazgo (1 medio). S12 cerrado; S13 cerrado para el push literal.
+- **Aprobaciones:** la del push con destino completo verificada (salida 0).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S16 · `guard.mjs:381` Una clave sola con expansión sigue pasando y puede crear un alias de git. Escenario: `git config alias.p$(printf ' push')` y luego `git p origin HEAD:refs/heads/main` | Media | espera al dueño | Pendiente |
+
+- **Descartados:** en `review-raw/4-seguridad.md`.
