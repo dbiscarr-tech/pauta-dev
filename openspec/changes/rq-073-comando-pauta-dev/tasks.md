@@ -1,0 +1,19 @@
+## 1. Comando
+
+- [ ] 1.1 Agregar `pauta-dev` a `bin` en `package.json` y `package-lock.json`; `src/package.test.ts` exige las dos entradas al mismo archivo
+- [ ] 1.2 Usar `pauta-dev` en la ayuda y mensajes de `src/cli.ts`, `src/doctor-text.ts` y `drift.mjs`; tests de CLI y de deriva actualizados y en verde
+
+## 2. Contenido y documentación
+
+- [ ] 2.1 Cambiar `ia_dev setup`/`ia_dev doctor` en `global/`, `standards/`, `agentes/` y `skills/` (comentarios), README (con la nota del alias), `docs/uso.md`, `SECURITY.md`, `AGENTS.md` y el `## Purpose` de `installation-doctor`; un test de contenido falla si lo instalable o esos documentos vuelven a nombrar `ia_dev setup` o `ia_dev doctor`
+- [ ] 2.2 «Versiones y commits» y «Publicación de paquetes»: comprobar en el paquete de `npm pack`, instalado en una carpeta temporal con `HOME` y `CLAUDE_CONFIG_DIR` propios, que `pauta-dev --version` e `ia_dev --version` responden igual y que `release.yml` no cambia
+
+## 3. Cierre
+
+- [ ] 3.1 Tests de la lógica central y del comportamiento clave (tareas 1.1, 1.2 y 2.1)
+- [ ] 3.2 `npm run check` en verde
+- [ ] 3.3 `/revisar-cambio` y decisión sobre los hallazgos en `review.md`
+- [ ] 3.4 Probado donde corresponde: `pauta-dev setup --dry-run` y `doctor` en un `HOME` desechable, con `CLAUDE_CONFIG_DIR` propio
+- [ ] 3.5 `openspec validate --strict` y change archivado
+- [ ] 3.6 RQ-073 ✅ en `docs/REQUIREMENTS.md`
+- [ ] 3.7 PR con `Closes #127` y CI en verde
