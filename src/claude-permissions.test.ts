@@ -681,11 +681,15 @@ test("a docs/ branch is a work branch for the push", () => {
 });
 
 // RQ-071: autonomous mode, with a `gh` that answers what the test says.
-function autonomously(command: string, pr: object | null = null, on = true): string {
+const PROTECTED = { required_pull_request_reviews: {}, enforce_admins: { enabled: true }, allow_force_pushes: { enabled: false } };
+
+function autonomously(command: string, pr: object | null = null, on = true, protection: object | null = PROTECTED): string {
   const folder = mkdtempSync(join(tmpdir(), "autonomous-"));
   try {
     writeFileSync(join(folder, "pr.json"), JSON.stringify(pr));
-    writeFileSync(join(folder, "gh"), pr ? '#!/bin/sh\ncat "$(dirname "$0")/pr.json"\n' : "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+    if (protection) writeFileSync(join(folder, "api.json"), JSON.stringify(protection));
+    const answer = 'f=pr.json\n[ "$1" = api ] && f=api.json\ncat "$(dirname "$0")/$f"\n';
+    writeFileSync(join(folder, "gh"), pr ? `#!/bin/sh\n${answer}` : "#!/bin/sh\nexit 1\n", { mode: 0o755 });
     const result = spawnSync(process.execPath, [guard], {
       input: JSON.stringify({ tool_name: "Bash", tool_input: { command }, cwd: folder }),
       encoding: "utf8",
@@ -825,4 +829,19 @@ test("a full refspec goes to the branch it names, whatever git's settings and sy
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
+});
+
+test("autonomous mode merges nothing unless GitHub protects main", () => {
+  const unprotected = [null, {}, { ...PROTECTED, enforce_admins: { enabled: false } }, { ...PROTECTED, required_pull_request_reviews: null }];
+  for (const protection of [...unprotected, { ...PROTECTED, allow_force_pushes: { enabled: true } }]) {
+    assert.equal(autonomously(MERGE_LINE, PASSING, true, protection), "deny", JSON.stringify(protection));
+  }
+});
+
+test("env -S hides a command, so it asks, and autonomous mode denies it", () => {
+  for (const line of ["env -S 'git push origin HEAD:refs/heads/main'", "env -iS 'git status'", "/usr/bin/env --split-string='rm -rf x'", "env -S'git push'"]) {
+    assert.equal(autonomously(line, null, false), "ask", line);
+    assert.equal(autonomously(line), "deny", line);
+  }
+  assert.equal(autonomously("env X=1 git status", null, false), "none");
 });

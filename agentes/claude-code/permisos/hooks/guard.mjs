@@ -581,6 +581,9 @@ function judgeCommand(words) {
   // A shell with no script reads its commands from the input (a pipe, a here-document).
   const readsInput = SHELLS.has(name) && shellOptions.length === args.length && !args.some((arg) => /^--(version|help)$/.test(arg));
   if (readsInput) return hides("A shell that reads its commands from the input");
+  // `env -S` splits one word into a whole command that is never read.
+  const splits = (wrappers.includes("env") || name === "env") && words.some((word) => /^(-[A-Za-z0-9]*S|--split-string(=|$))/.test(word));
+  if (splits) return hides("env -S");
   if (found) return found;
   return wrappers.includes("xargs") && RUNS_ANYTHING.has(name) ? hides("xargs with a program that takes its arguments from the input") : null;
 }
@@ -680,13 +683,26 @@ function judgeIntegrationPush() {
   return same ? null : deny("origin/main is not the main of the remote: run `git fetch origin` first");
 }
 
+/**
+ * Whether GitHub itself keeps unreviewed commits out of main: a pull request is required, administrators included,
+ * and nothing is forced. It reads the classic branch protection; a ruleset is not seen.
+ */
+function mainIsProtected() {
+  const read = spawnSync("gh", ["api", "repos/{owner}/{repo}/branches/main/protection"], { cwd: workingDirectory, encoding: "utf8", timeout: 3000 });
+  if (read.status !== 0) return false;
+  const rules = JSON.parse(read.stdout);
+  return Boolean(rules.required_pull_request_reviews) && rules.enforce_admins?.enabled === true && rules.allow_force_pushes?.enabled !== true;
+}
+
 /** Null when the PR may be merged: the hook asks GitHub itself, and whatever it cannot confirm is denied. */
 function judgeMerge(number, commit) {
   const fields = "baseRefName,headRefName,headRefOid,isCrossRepository,reviewDecision,latestReviews,statusCheckRollup";
-  // Within the 10 seconds hooks.json gives the hook.
-  const view = spawnSync("gh", ["pr", "view", number, "--json", fields], { cwd: workingDirectory, encoding: "utf8", timeout: 7000 });
+  // Both calls fit within the 10 seconds hooks.json gives the hook.
+  const view = spawnSync("gh", ["pr", "view", number, "--json", fields], { cwd: workingDirectory, encoding: "utf8", timeout: 5000 });
   if (view.status !== 0) return deny("The pull request could not be read, so it is not merged");
   const pr = JSON.parse(view.stdout);
+  // The hook reads lines and can be got around; a protected main cannot, so without it nothing is merged (RQ-071).
+  if (!mainIsProtected()) return deny("main is not protected on GitHub (pull request required, administrators included), so nothing is merged");
   if (pr.baseRefName !== INTEGRATION) return deny(`Only a pull request to ${INTEGRATION} is merged; main is the owner's`);
   if (pr.isCrossRepository !== false || !/^(feat|fix)\//.test(pr.headRefName)) return deny("Only a feat/ or fix/ branch of this repository is merged");
   if (pr.headRefOid !== commit) return deny("The head of the pull request is another commit");

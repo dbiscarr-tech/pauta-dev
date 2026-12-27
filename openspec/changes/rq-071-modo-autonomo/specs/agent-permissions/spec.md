@@ -47,3 +47,17 @@ En el modo, el push de una rama de trabajo DEBE (MUST) pasar solo con origen y d
 #### Scenario: Alias o subcomando disfrazado
 - **CUANDO** el agente ejecuta `git p origin HEAD:refs/heads/main` o `git $(echo config) alias.p push`
 - **ENTONCES** se niega
+
+### Requirement: Sin main protegida no se mergea
+En el modo, la política DEBE (MUST) negar el merge si GitHub no protege `main` con PR obligatorio, incluidos los administradores, y sin push forzado.
+
+#### Scenario: Repositorio sin protección
+- **CUANDO** `main` no está protegida o la consulta falla
+- **ENTONCES** se niega
+
+### Requirement: env -S se pregunta
+En Claude Code, la política DEBE (MUST) preguntar ante `env -S` o `--split-string`, con o sin modo autónomo.
+
+#### Scenario: Orden escondida
+- **CUANDO** el agente ejecuta `env -S 'git push origin HEAD:refs/heads/main'`
+- **ENTONCES** pide confirmación

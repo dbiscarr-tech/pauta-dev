@@ -148,9 +148,9 @@ C6 no se corrigió de forma delegada: toca la misma línea que S9. Lo decidió e
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S17 · `guard.mjs:389` Una expansión pegada a una opción global de git esconde el subcomando. Escenario: `git --no-pager$(printf ' push origin HEAD:refs/heads/main')` | Media | espera al dueño | Pendiente |
-| S18 · `guard.mjs:381` Subcomandos permitidos ejecutan otra orden. Escenario: `git rebase -x 'git push origin HEAD:refs/heads/main' HEAD~1` | Media | espera al dueño | Pendiente |
-| S19 · `guard.mjs:298` `env -S` salta la orden que lleva dentro, en cualquier modo. Escenario: `env -S 'git push origin HEAD:refs/heads/main'` | Media | espera al dueño | Pendiente |
-| S20 · `guard.mjs:392` `git remote` disfrazado cambia la URL. Escenario: `git remote $(echo set-url) origin <otra>` | Baja | espera al dueño | Pendiente |
+| S17 · `guard.mjs:389` Una expansión pegada a una opción global de git esconde el subcomando. Escenario: `git --no-pager$(printf ' push origin HEAD:refs/heads/main')` | Media | espera al dueño | Se deja como está: declarado como límite; `main` protegida es la barrera |
+| S18 · `guard.mjs:381` Subcomandos permitidos ejecutan otra orden. Escenario: `git rebase -x 'git push origin HEAD:refs/heads/main' HEAD~1` | Media | espera al dueño | Se deja como está: declarado como límite; `main` protegida es la barrera |
+| S19 · `guard.mjs:298` `env -S` salta la orden que lleva dentro, en cualquier modo. Escenario: `env -S 'git push origin HEAD:refs/heads/main'` | Media | espera al dueño | Corregido: `env -S` pregunta |
+| S20 · `guard.mjs:392` `git remote` disfrazado cambia la URL. Escenario: `git remote $(echo set-url) origin <otra>` | Baja | espera al dueño | Se deja como está: declarado como límite; `main` protegida es la barrera |
 
 - **Descartados:** en `review-raw/5-seguridad.md`.
