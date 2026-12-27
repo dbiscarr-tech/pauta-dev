@@ -11,7 +11,7 @@
 
 ## Goals / Non-Goals
 
-**Goals:** escribir la práctica de acotar, dar una regla para parar y no bloquear por lo previo.
+**Goals:** decir qué mira una ronda nueva, dar una regla para parar y no bloquear por lo previo.
 
 **Non-Goals:** un segundo revisor de código, paneles de modelos, exigir que cada hallazgo se demuestre ejecutando.
 
@@ -36,7 +36,7 @@ No hay código de app: texto de una skill y sus anclas en `src/content.test.ts`.
 ## Risks / Trade-offs
 
 - El revisor ejecuta código del diff → solo cambios del dueño o sus agentes, que quien implementa ya ejecuta en `check`.
-- Una ronda acotada no ve lo que la primera no vio → aceptado; puede leer alrededor.
+- Cada ronda lee el rango completo → cuesta más tokens; lo que acorta las rondas es la regla de parada.
 - «Misma clase» es un juicio → se muestra al dueño, que decide seguir.
 
 ## Decisiones del agente
@@ -70,3 +70,6 @@ No se habría perdido ningún Alto. Acotar el alcance no pierde nada de la ronda
 
 Decisiones del dueño sobre la revisión (recomendaciones A, B y C e issue del criterio repetido):
 Aprobación: «si aplica», 2026-12-27, sesión f361b925-ad6b-4b88-9337-986a8076707a, mensaje 8b4e1738-5ce8-42c3-a35d-b1fc6faf78dd
+
+La ronda nueva ya no se acota (cambio sobre la propuesta aprobada). La segunda ronda halló un Medio (S7) de la misma clase que S1: acotar supone que lo anterior ya lo revisó alguien independiente. El dueño eligió cambiar el enfoque: rango completo con foco en las correcciones. Las comparaciones de arriba sobre acotar quedan como historia.
+Aprobación: «si aplica 1», 2026-12-27, sesión f361b925-ad6b-4b88-9337-986a8076707a, mensaje 5c6978fb-e073-4c33-b489-dc8a481b6899

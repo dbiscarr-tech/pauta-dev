@@ -1055,10 +1055,10 @@ test("/revisar-cambio bounds review rounds, sets aside earlier problems and asks
   }
   const template = read("skills/revisar-cambio/plantilla-review.md");
   for (const anchor of [
-    "## Rondas", "Alto, Crítico o Medio", "las correcciones desde la ronda anterior", "Desde la segunda ronda", "Medio o superior", "repite S1", "tampoco en modo sin pausas", "pueden quedar defectos así sin hallar",
+    "## Rondas", "Alto, Crítico o Medio", "recibe el rango completo", "pone el foco en las correcciones", "Desde la segunda ronda", "Medio o superior", "repite S1", "tampoco en modo sin pausas", "pueden quedar defectos así sin hallar",
     "**Problemas previos.**", "no empeora", "En un repositorio público",
     "**El hecho del que depende.**", "sin crear archivos, sin red ni credenciales", "No ejecuta un diff de terceros", "ni uno que cambia dependencias o scripts de instalación", "la configuración de tests", "«sin probar»",
-    "siempre la del rango completo del change", "sin ese dato o con duda no se ejecuta", "«Previo reservado»", "además de la que halló el defecto; ante la duda, hay ronda", "afirmaciones que la lente comprueba", "lo calcula la lente, no la sesión",
+    "siempre la del rango completo del change", "sin ese dato o con duda no se ejecuta", "«Previo reservado»", "además de la que halló el defecto; ante la duda, hay ronda", "afirmaciones que la lente comprueba", "la sesión no lo acota",
     "**Hecho del que depende:**", "**Previos:**",
   ]) {
     assert.ok(template.includes(anchor), `plantilla-review keeps "${anchor}"`);

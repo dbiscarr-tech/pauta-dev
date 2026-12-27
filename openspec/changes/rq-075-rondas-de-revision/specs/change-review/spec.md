@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: Cuándo hay una ronda nueva y qué mira
-Tras corregir, DEBE (MUST) haber una ronda nueva de una lente si se corrigió un hallazgo suyo Alto, Crítico o Medio, uno de seguridad, o algo que cambia una regla o un comportamiento. La ronda nueva DEBE (MUST) revisar todo lo que hay desde la cabeza de la ronda anterior, en un rango que calcula la lente, y los hallazgos anteriores, y PUEDE (MAY) leer lo necesario.
+Tras corregir, DEBE (MUST) haber una ronda nueva de una lente si se corrigió un hallazgo suyo Alto, Crítico o Medio, uno de seguridad, o algo que cambia una regla o un comportamiento. La ronda nueva DEBE (MUST) recibir el rango completo, sin que la sesión lo acote, y poner el foco en las correcciones y los hallazgos anteriores.
 
 #### Scenario: Corrección de un hallazgo Medio
 - **CUANDO** se corrige un hallazgo Medio
-- **ENTONCES** la lente que lo halló revisa esas correcciones en una sección nueva de `review.md`, con su rango
+- **ENTONCES** la lente que lo halló revisa el rango completo, con foco en esas correcciones, en una sección nueva de `review.md`
 
 #### Scenario: La corrección toca lo que pide otra lente
 - **CUANDO** la corrección de un hallazgo de código cambia permisos
@@ -17,7 +17,7 @@ Tras corregir, DEBE (MUST) haber una ronda nueva de una lente si se corrigió un
 
 #### Scenario: Commit que no es corrección
 - **CUANDO** entre dos rondas entra un commit que no corrige un hallazgo
-- **ENTONCES** la ronda nueva también lo revisa
+- **ENTONCES** la ronda nueva también lo revisa, porque recibe el rango completo
 
 #### Scenario: Correcciones menores delegadas
 - **CUANDO** solo se corrigieron hallazgos de código Bajos e Info delegados que no cambian regla ni comportamiento
