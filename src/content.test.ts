@@ -682,7 +682,7 @@ test("every item of the OpenSpec configurations stays a string", () => {
 
 // RQ-074: a proposal that trims a control lists what is lost, before the owner approves it.
 test("both OpenSpec configurations ask the proposal to list what a trimmed control loses", () => {
-  const rule = '    - "Si el change recorta, reescribe o mueve un control (regla, skill, permiso, paso del CI), listar en ## What Changes cada comprobación que desaparece o se debilita y qué la reemplaza, o decir que queda sin reemplazo."';
+  const rule = '    - "Si el change recorta, reescribe o mueve un control (regla, skill, permiso, paso del CI), listar en ## What Changes cada comprobación que desaparece o se debilita y qué la reemplaza, o decir que queda sin reemplazo; el dueño aprueba esa lista."';
   for (const path of ["openspec/config.yaml", "skills/nuevo-proyecto/plantillas/config.yaml"]) {
     const proposal = read(path).split("\n  proposal:\n")[1]?.split("\n  specs:")[0] ?? "";
     assert.ok(proposal.split("\n").includes(rule), path);

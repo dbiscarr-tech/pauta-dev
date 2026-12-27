@@ -14,7 +14,7 @@
 
 - **Regla de `proposal` en `config.yaml`, no en `global/METODO.md`** (decisión de Diego, 2026-12-27): se lee solo al proponer y no gasta contexto en cada sesión.
 - **El mismo texto en las dos configuraciones**, entre comillas (sin ellas, YAML lee como comentario lo que sigue a « #» y la regla llega cortada):
-  "Si el change recorta, reescribe o mueve un control (regla, skill, permiso, paso del CI), listar en ## What Changes cada comprobación que desaparece o se debilita y qué la reemplaza, o decir que queda sin reemplazo."
+  "Si el change recorta, reescribe o mueve un control (regla, skill, permiso, paso del CI), listar en ## What Changes cada comprobación que desaparece o se debilita y qué la reemplaza, o decir que queda sin reemplazo; el dueño aprueba esa lista."
 - **La lista va en `## What Changes`:** no se agregan encabezados a la plantilla.
 - **Test en `src/content.test.ts`:** comprueba que las dos configuraciones tienen el elemento completo dentro de `rules.proposal`. El test de YAML rechaza en un elemento sin comillas «: » y « #».
 
@@ -31,3 +31,5 @@ No toca el instalador ni su dominio.
 
 - [La regla escrita no obliga: el agente puede omitir la lista] → «Comportamiento anterior» sigue comparando después. No hay control más fuerte posible: un programa no distingue qué es una comprobación.
 - [Los proyectos existentes no la reciben] → aceptado; se copia a mano donde se quiera.
+- [Un control se pierde después de aprobar la propuesta, al aplicar el change o al corregir un hallazgo] → la regla no lo cubre; solo queda «Comportamiento anterior» de `/revisar-cambio`.
+- [Un arreglo `fix/…` sin change no pasa por `rules.proposal`] → la regla no lo cubre; igual, solo queda la revisión.
