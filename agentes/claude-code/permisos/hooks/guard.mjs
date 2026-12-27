@@ -4,6 +4,7 @@
 // alias from ~/.gitconfig or a `$'\x67it'` escape runs is not seen. A heredoc, substitution or grouping it cannot
 // be sure to read as the shell does makes it ask (RQ-063, RQ-064).
 
+import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -538,6 +539,8 @@ function judge(words) {
 }
 
 function judgeProgram(name, args, words) {
+  // Only the owner turns autonomous mode on, when opening the session (RQ-071).
+  if (words.some((word) => word.startsWith(`${AUTONOMY}=`))) return ask("Turning autonomous mode on is the owner's");
   if (name === "git") return judgeGit(args, words);
   if (name === "rm") return judgeRm(args);
   if (name === "find") return judgeFind(args);
@@ -596,8 +599,52 @@ const ROUTINE_GH = new RegExp(
 /** Whether the command runs where the session started. Unknown counts as no. */
 const inProjectFolder = () => workingDirectory !== "" && workingDirectory === process.env.CLAUDE_PROJECT_DIR;
 
+// Autonomous mode (RQ-071): the variable is read from the hook's own environment, which is the one the session was
+// opened with; a command cannot change it. Nobody is there to answer, so what would ask is denied, and the agent may
+// merge to the integration branch, never to main.
+const AUTONOMY = "PAUTA_AUTONOMO";
+const autonomous = () => process.env[AUTONOMY] === "1";
+const INTEGRATION = "integracion";
+// Creates the integration branch, or moves it forward, from main; it cannot force.
+const INTEGRATION_PUSH = new RegExp(`^git[ \\t]+push[ \\t]+origin[ \\t]+origin/main:refs/heads/${INTEGRATION}(?:[ \\t]+2>&1)?$`);
+// The PR the owner merges, from the integration branch to main.
+const INTEGRATION_PR = new RegExp(
+  `^gh[ \\t]+pr[ \\t]+create${options("title|body|body-file|base", "--draft", `--head[ \\t]+${INTEGRATION}`)}(?:[ \\t]+2>&1)?$`,
+);
+// The only merge allowed: one PR by number, with a merge commit, of the very commit whose checks were read.
+const MERGE = /^gh[ \t]+pr[ \t]+merge[ \t]+(\d+)[ \t]+--merge[ \t]+--match-head-commit[ \t]+([0-9a-f]{40})(?:[ \t]+2>&1)?$/;
+
+/** Null when the PR may be merged: the hook asks GitHub itself, and whatever it cannot confirm is denied. */
+function judgeMerge(number, commit) {
+  const fields = "baseRefName,headRefName,headRefOid,isCrossRepository,statusCheckRollup";
+  // Within the 10 seconds hooks.json gives the hook.
+  const view = spawnSync("gh", ["pr", "view", number, "--json", fields], { cwd: workingDirectory, encoding: "utf8", timeout: 7000 });
+  if (view.status !== 0) return deny("The pull request could not be read, so it is not merged");
+  const pr = JSON.parse(view.stdout);
+  if (pr.baseRefName !== INTEGRATION) return deny(`Only a pull request to ${INTEGRATION} is merged; main is the owner's`);
+  if (pr.isCrossRepository !== false || !/^(feat|fix)\//.test(pr.headRefName)) return deny("Only a feat/ or fix/ branch of this repository is merged");
+  if (pr.headRefOid !== commit) return deny("The head of the pull request is another commit");
+  const checks = pr.statusCheckRollup ?? [];
+  // A check run has a status and a conclusion; a commit status only has a state.
+  const passed = (check) => (check.state ?? (check.status === "COMPLETED" ? check.conclusion : "")) === "SUCCESS";
+  return checks.length > 0 && checks.every(passed) ? null : deny("A check is missing, pending or not successful");
+}
+
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {
+  if (!autonomous()) return judgeLine(line);
+  const text = line.trim();
+  if (inProjectFolder()) {
+    const merge = MERGE.exec(text);
+    if (merge) return judgeMerge(merge[1], merge[2]);
+    if (INTEGRATION_PUSH.test(text) || INTEGRATION_PR.test(text)) return null;
+  }
+  const found = judgeLine(line);
+  if (found?.decision !== "ask") return found;
+  return deny(`${found.reason}. Autonomous mode: leave it pending for the owner and go on with something else`);
+}
+
+function judgeLine(line) {
   if (WORK_PUSH.test(line.trim())) return null;
   if (inProjectFolder() && ROUTINE_GH.test(line.trim())) return null;
   const commands = commandsOf(line);

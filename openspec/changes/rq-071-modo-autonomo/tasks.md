@@ -4,9 +4,9 @@
 
 ## 2. Hook
 
-- [ ] 2.1 Tests en `src/claude-permissions.test.ts` de los escenarios de `agent-permissions`, con un `gh` simulado
-- [ ] 2.2 `guard.mjs`: modo, ask → deny y bloqueo de la variable
-- [ ] 2.3 `guard.mjs`: merge comprobado, rama `integracion` y PR final
+- [x] 2.1 Tests en `src/claude-permissions.test.ts` de los escenarios de `agent-permissions`, con un `gh` simulado · tres tests nuevos en `src/claude-permissions.test.ts`
+- [x] 2.2 `guard.mjs`: modo, ask → deny y bloqueo de la variable · `node --test src/claude-permissions.test.ts`, 18 de 18
+- [x] 2.3 `guard.mjs`: merge comprobado, rama `integracion` y PR final · mismos tests
 
 ## 3. Reglas
 

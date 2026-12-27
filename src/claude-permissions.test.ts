@@ -10,7 +10,9 @@ import { fileURLToPath } from "node:url";
 const plugin = new URL("../agentes/claude-code/permisos/", import.meta.url);
 const guard = fileURLToPath(new URL("hooks/guard.mjs", plugin));
 
-const run = (input: string) => spawnSync(process.execPath, [guard], { input, encoding: "utf8" });
+// The variable of autonomous mode is dropped: these tests may run inside such a session.
+const { PAUTA_AUTONOMO: _inherited, ...environment } = process.env;
+const run = (input: string) => spawnSync(process.execPath, [guard], { input, encoding: "utf8", env: environment });
 
 function decision(command: string, cwd?: string): string {
   const result = run(JSON.stringify({ tool_name: "Bash", tool_input: { command }, ...(cwd ? { cwd } : {}) }));
@@ -675,4 +677,72 @@ test("a docs/ branch is a work branch for the push", () => {
   assert.equal(decision("git push origin docs/RQ-068-backlog"), "none");
   assert.equal(decision("git push origin docs/x:main"), "ask");
   assert.equal(decision("git push --force origin docs/x"), "deny");
+});
+
+// RQ-071: autonomous mode, with a `gh` that answers what the test says.
+function autonomously(command: string, pr: object | null = null, on = true): string {
+  const folder = mkdtempSync(join(tmpdir(), "autonomous-"));
+  try {
+    writeFileSync(join(folder, "pr.json"), JSON.stringify(pr));
+    writeFileSync(join(folder, "gh"), pr ? '#!/bin/sh\ncat "$(dirname "$0")/pr.json"\n' : "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+    const result = spawnSync(process.execPath, [guard], {
+      input: JSON.stringify({ tool_name: "Bash", tool_input: { command }, cwd: folder }),
+      encoding: "utf8",
+      env: { ...environment, PATH: `${folder}:${process.env.PATH}`, CLAUDE_PROJECT_DIR: folder, ...(on ? { PAUTA_AUTONOMO: "1" } : {}) },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    if (result.stdout === "") return "none";
+    return (JSON.parse(result.stdout) as { hookSpecificOutput: { permissionDecision: string } }).hookSpecificOutput.permissionDecision;
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
+
+const COMMIT = "a".repeat(40);
+const MERGE_LINE = `gh pr merge 7 --merge --match-head-commit ${COMMIT}`;
+const PASSING = {
+  baseRefName: "integracion",
+  headRefName: "feat/RQ-1-x",
+  headRefOid: COMMIT,
+  isCrossRepository: false,
+  statusCheckRollup: [{ status: "COMPLETED", conclusion: "SUCCESS" }, { state: "SUCCESS" }],
+};
+
+test("autonomous mode merges only a checked pull request to the integration branch", () => {
+  assert.equal(autonomously(MERGE_LINE, PASSING), "none");
+  const rejected: object[] = [
+    { baseRefName: "main" },
+    { headRefName: "docs/x" },
+    { isCrossRepository: true },
+    { headRefOid: "b".repeat(40) },
+    { statusCheckRollup: [] },
+    { statusCheckRollup: [{ status: "IN_PROGRESS", conclusion: "" }] },
+    { statusCheckRollup: [{ status: "COMPLETED", conclusion: "FAILURE" }] },
+    { statusCheckRollup: [{ state: "PENDING" }] },
+  ];
+  for (const change of rejected) assert.equal(autonomously(MERGE_LINE, { ...PASSING, ...change }), "deny", JSON.stringify(change));
+  assert.equal(autonomously(MERGE_LINE, null), "deny", "unreadable pull request");
+  for (const line of ["gh pr merge 7", `${MERGE_LINE} --admin`, `${MERGE_LINE} && echo x`, `cd /tmp && ${MERGE_LINE}`]) {
+    assert.equal(autonomously(line, PASSING), "deny", line);
+  }
+});
+
+test("autonomous mode denies what would ask and lets the integration branch be prepared", () => {
+  for (const line of ["gh release create v1", "git push origin main", "git push origin integracion", "npm install zod"]) {
+    assert.equal(autonomously(line), "deny", line);
+  }
+  assert.equal(autonomously("git push origin origin/main:refs/heads/integracion"), "none");
+  assert.equal(autonomously("git push --force origin origin/main:refs/heads/integracion"), "deny");
+  assert.equal(autonomously("gh pr create --base main --head integracion --title x --body y"), "none");
+  assert.equal(autonomously("git push origin feat/x"), "none");
+  assert.equal(autonomously("git status"), "none");
+});
+
+test("without the variable nothing changes, and a command cannot set it", () => {
+  assert.equal(autonomously(MERGE_LINE, PASSING, false), "ask");
+  assert.equal(autonomously("git push origin origin/main:refs/heads/integracion", null, false), "ask");
+  for (const line of ["PAUTA_AUTONOMO=1 claude -p x", "export PAUTA_AUTONOMO=1", "env PAUTA_AUTONOMO=1 claude"]) {
+    assert.equal(autonomously(line, null, false), "ask", line);
+    assert.equal(autonomously(line), "deny", line);
+  }
 });

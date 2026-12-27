@@ -41,6 +41,7 @@ Contenido y hook instalado; no toca `src/domain/`.
 - [Un check débil o modificado por el propio PR da verde] → la revisión y el PR final; límite declarado.
 - [Las previews de una rama pueden usar la base de producción] → cada proyecto lo revisa antes de usar el modo.
 - [Puede saltarse escribiendo un script o los ajustes] → igual que hoy: el hook no es una barrera de seguridad.
+- [El agente mueve `origin/main` local antes de empujar `integracion`] → nada llega a `main` sin el PR que revisa Diego.
 - [Más tokens por las segundas opiniones] → solo en dudas y antes del merge.
 
 ## Migration Plan
