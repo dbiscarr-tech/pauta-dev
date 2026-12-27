@@ -1,0 +1,44 @@
+# Revisiones de RQ-078
+
+Registro de las revisiones del change y de la decisión sobre cada hallazgo.
+
+## 1. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-27, sobre `6781cec0daa3a06eccb43ea1c7e660c1644573a0...cfd56534760adc6070b1ae0c3aae14d38f0b669f`.
+- **Independiente:** sí (contexto limpio).
+- **Modo sin pausas:** activado por el dueño.
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` del rango.
+- **Alcance:** el test, `standards/security.md`, la fila RQ-078 y los artefactos del change; detección contra spec y propuesta, falsos positivos y negativos, casos históricos.
+- **Anexos leídos:** `criterios-codigo.md`, `plantilla-review.md`, `method-unattended.md`, `method-change-types.md` (declarado por la lente).
+- **Resultado:** 3 hallazgos (1 medio, 2 bajos).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C1 · duplica S2 · src/approval-records.test.ts:33 la lista `aprob\|decidi\|activad` no ve «aprueba», «apruebo», «ratifica», «autorizó» ni «Decisión», y los límites declarados en standards/security.md:72 no dicen que dependa de esas palabras. Escenario: «El dueño aprueba la propuesta («si», 2026-12-27).» sin registro → `incomplete` devuelve `[]`, igual con «El dueño autorizó omitir el control («si», 2026-12-27).», aunque la spec exige que falle una mención en prosa de una aprobación con cita y fecha. El proposal aprobado enumera «aprob…, decidi…, activad…», así que ampliar la lista o declarar el límite es una elección | Media | espera al dueño | Pendiente |
+| C2 · src/approval-records.test.ts:18-19 `RECORD_LINE` admite la etiqueta en negrita, pero `RECORD` exige `Aprobación: «` contiguo, y un registro completo en negrita se reporta como incompleto. Escenario: `**Aprobación:** «si», 2026-12-27, sesión <uuid>, mensaje <uuid>` (con o sin viñeta) → `[1]`, y `npm run check` falla con un mensaje que pide anotar lo que ya está anotado. Ningún test cubre el registro completo en negrita | Baja | delegable | Pendiente |
+| C3 · duplica S1 · src/approval-records.test.ts:19 una línea `Aprobación` incompleta no se reconoce si va como `**Aprobación**:` (los dos puntos fuera de la negrita), en lista numerada o en cita `>`. Escenario: `**Aprobación**: «si», 2026-12-27`, `1. Aprobación: «si», 2026-12-27` o `> Aprobación: «si», 2026-12-27` → `[]`. La spec dice que una línea `Aprobación:` incompleta debe fallar, y estas formas no están entre los límites declarados | Baja | delegable | Pendiente |
+
+- **Hecho del que depende:** la detección falla con las tres anotaciones incompletas reales y pasa en el repositorio; comprobado con `node --test src/approval-records.test.ts` (5 en verde) y `node -e` sobre los archivos de 46115e6, b467784 y 0e9a240 (líneas 32, 44 y 46).
+- **Previos:** ninguno.
+- **Descartados:** sin otros llamadores; el texto anterior del estándar se conserva; la exención por número copia la de `review-raw.test.ts`; que baste una de varias citas y la exención «sin verificar» son lo aprobado.
+
+## 2. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-27, sobre `6781cec0daa3a06eccb43ea1c7e660c1644573a0...cfd56534760adc6070b1ae0c3aae14d38f0b669f`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Modo sin pausas:** activado por el dueño.
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` del rango.
+- **Alcance:** los 8 archivos: si algún control se debilita, límites declarados y con test, aprobaciones anotadas, si el test ejecuta o expone algo.
+- **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md`, `method-unattended.md`, `verificar-aprobacion.mjs` (declarado por la lente).
+- **Aprobaciones del dueño** (script instalado, ejecutado por la lente): modo sin pausas, `--modo-sin-pausas`, código 0, «verificado (2026-12-27T20:13:19.412Z)», mensaje completo «continua modo sin pausa». Propuesta, código 0, «verificado (2026-12-27T20:15:18.922Z)», mensaje completo «apruebp», leído como «apruebo» con una errata.
+- **Resultado:** 3 hallazgos (3 bajos según la lente; S2 sube a Media por duplicar C1).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S1 · duplica C3 · src/approval-records.test.ts:19 `RECORD_LINE` solo reconoce la línea si tras `Aprobación:` viene «, y no admite lista numerada, cita `>` ni comilla invertida; la spec (specs/agent-privileges/spec.md:6) y proposal.md:21 prometen que toda línea `Aprobación:` incompleta falla. Escenario: un `design.md` con `Aprobación: "si", 2026-12-27`, `Aprobación: si, 2026-12-27` o `1. Aprobación: «si», 2026-12-27` da `[]` y `npm run check` queda en verde sin sesión ni mensaje. | Baja | delegable | Pendiente |
+| S2 · duplica C1 · standards/security.md:72 la lista de lo que no cubre el control parcial omite huecos comprobados. Escenario: dan `[]` (a) «El dueño autorizó omitir el control («dale», 2026-12-27)», igual con aceptó, confirmó o ratifica, porque solo se miran aprob, decidi y activad; (b) «Omitido el control sin verificar CI, aprobado por el dueño («dale», 2026-12-27)», porque «sin verificar» exime la línea en cualquier parte y con cualquier sentido; (c) una línea que aprueba «si» y «omite el escaner» con registro solo de «si»; (d) dos registros en una línea con el segundo incompleto. Quien lea la entrada creerá cubiertas esas formas; el estándar «Controles de seguridad parciales» exige enumerarlas. | Media | delegable | Pendiente |
+| S3 · src/approval-records.test.ts:12 la selección de archivados («archivado después de RQ-075») no tiene test y hoy no se ejercita: con el repositorio actual ningún archivado pasa el filtro. Escenario: si se invierte el `>` o se cambia el umbral, los 5 tests siguen en verde y los changes archivados dejan de mirarse; además, un archivado sin número propio cuyo nombre cite uno anterior (`2027-01-01-corrige-rq-050-x`) queda exento, límite que la entrada no declara. El estándar pide un test por cada forma que el control dice cubrir. | Baja | delegable | Pendiente |
+
+- **Hecho del que depende:** `incomplete()` señala las anotaciones reales anteriores a la corrección; comprobado con `node -e` sobre 46115e6, b467784 y 0e9a240 (32, 44 y 46) y `node --test` (5 en verde).
+- **Previos:** ninguno.
+- **Descartados:** la «Verificación» del estándar solo añade; límites declarados en la propuesta aprobada; los UUID no dan acceso; el test solo lee; sin dependencias, workflows ni permisos en el diff.
