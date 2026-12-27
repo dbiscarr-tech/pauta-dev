@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Entry point of the `ia_dev` command: arguments, questions and output. The rules live in src/domain.
+// Entry point of the `pauta-dev` command: arguments, questions and output. The rules live in src/domain.
 import { realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { createInterface } from "node:readline/promises";
@@ -12,8 +12,8 @@ import { formatLostPermissions, formatPlan, formatResult, hasChanges, parseSelec
 import { UserError } from "./infrastructure/filesystem.ts";
 import { applySetup, DEFAULT_PROFILE, detectAgents, loadCatalog, profilesForFolders, prepareSetup, type Catalog, type Environment, type PreparedSetup } from "./setup.ts";
 
-const USAGE = `Usage: ia_dev setup [options]
-     ia_dev doctor
+const USAGE = `Usage: pauta-dev setup [options]
+     pauta-dev doctor
 
 Installs the pauta-dev rules, standards and skills in your coding agents.
 Shows the plan with every file and asks for approval before writing.

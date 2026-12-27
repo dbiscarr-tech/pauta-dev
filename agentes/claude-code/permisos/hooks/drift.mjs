@@ -1,5 +1,5 @@
-// SessionStart hook installed by `ia_dev setup` in Claude Code: when the git clone the rules were installed from has
-// moved after the last `ia_dev setup`, it shows the owner one line. It reads the manifest and runs only
+// SessionStart hook installed by `pauta-dev setup` in Claude Code: when the git clone the rules were installed from has
+// moved after the last `pauta-dev setup`, it shows the owner one line. It reads the manifest and runs only
 // `git cat-file -e` and `git rev-list` on the recorded folder, with no shell. Git runs with the clone's fsmonitor,
 // hooks, ssh command and protocols switched off and without lazy fetching, and it does not trust a clone of another
 // owner; the clone's other settings are still read, so the manifest (a file of the user) is trusted for the folder.
@@ -38,7 +38,7 @@ function message() {
   const ahead = git(origin.ruta, ["rev-list", "--count", `${origin.commit}..HEAD`]);
   if (!/^\d+$/.test(ahead) || Number(ahead) === 0) return null;
   const count = Number(ahead);
-  return `pauta-dev: las reglas instaladas son del commit ${origin.commit.slice(0, 12)} y el clon lleva ${count} ${count === 1 ? "commit" : "commits"} más. Corre \`ia_dev setup\` para actualizarlas.`;
+  return `pauta-dev: las reglas instaladas son del commit ${origin.commit.slice(0, 12)} y el clon lleva ${count} ${count === 1 ? "commit" : "commits"} más. Corre \`pauta-dev setup\` para actualizarlas.`;
 }
 
 try {

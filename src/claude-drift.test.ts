@@ -1,4 +1,4 @@
-// RQ-055: the SessionStart hook that tells the owner when the clone has moved after the last `ia_dev setup`.
+// RQ-055: the SessionStart hook that tells the owner when the clone has moved after the last `pauta-dev setup`.
 import { strict as assert } from "node:assert";
 import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
@@ -57,7 +57,7 @@ test("it tells the owner how far the clone is, with the commit and the command",
   const message = (JSON.parse(stdout) as { systemMessage: string }).systemMessage;
   assert.match(message, /2 commits/);
   assert.ok(message.includes(recorded), "names the installed commit");
-  assert.match(message, /ia_dev setup/);
+  assert.match(message, /pauta-dev setup/);
   assert.equal(Object.keys(JSON.parse(stdout) as object).join(), "systemMessage");
 });
 

@@ -229,7 +229,7 @@ test("paths inside a blocking reason are shown with ~", async () => {
 
 test("--version and --help", async () => {
   assert.equal((await run(["--version"])).out, catalog.version);
-  assert.match((await run(["--help"])).out, /Usage: ia_dev setup/);
+  assert.match((await run(["--help"])).out, /Usage: pauta-dev setup/);
   assert.equal((await run(["borrar"])).code, 1);
 });
 
@@ -254,7 +254,7 @@ test("doctor lists an edited file, exits 1 and leaves the file as it was", async
   const { code, out } = await run(["doctor"]);
   assert.equal(code, 1);
   assert.match(out, /edited\s+~\/\.codex\/AGENTS\.md/);
-  assert.match(out, /ia_dev setup --dry-run/);
+  assert.match(out, /pauta-dev setup --dry-run/);
   assert.equal(readFileSync(codexRules(), "utf8"), "my own rules\n");
 });
 
@@ -341,7 +341,7 @@ test("doctor reports files the package added or dropped as new and removed, and 
     assert.match(out, /new\s+~\/\.ia_dev\/standards\/nuevo\.md|new\s+\S*standards\/nuevo\.md/);
     assert.match(out, /removed\s+\S*standards\/api\.md/);
     assert.equal(out.match(/nuevo\.md/g)?.length, 1, out);
-    assert.match(out, /ia_dev setup --dry-run/);
+    assert.match(out, /pauta-dev setup --dry-run/);
     assert.deepEqual(tree(home), before);
   } finally {
     rmSync(pkg, { recursive: true, force: true });
@@ -654,7 +654,7 @@ test("doctor says how many commits the clone is ahead, suggests a dry run and ex
     const { code, out } = await run(["doctor"], { root: pkg });
     assert.equal(code, 1);
     assert.match(out, /the clone is 2 commits ahead of the installed one \([0-9a-f]{12}\)/);
-    assert.match(out, /ia_dev setup --dry-run/);
+    assert.match(out, /pauta-dev setup --dry-run/);
   } finally {
     rmSync(pkg, { recursive: true, force: true });
   }

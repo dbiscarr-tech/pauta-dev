@@ -16,8 +16,8 @@ const REMOVED_LABEL = "removed";
 const WIDTH = Math.max(NEW_LABEL.length, REMOVED_LABEL.length, ...Object.values(LABELS).map((label) => label.length));
 
 export function formatDiagnosis(diagnosis: Diagnosis, home: string, adapters: AgentAdapter[]): string {
-  if (!diagnosis.installed) return "Nothing is installed: there is no manifest. Run `ia_dev setup` to install.";
-  const lines = ["ia_dev doctor", ""];
+  if (!diagnosis.installed) return "Nothing is installed: there is no manifest. Run `pauta-dev setup` to install.";
+  const lines = ["pauta-dev doctor", ""];
   for (const owner of diagnosis.owners) {
     const problems = owner.files.filter((file) => file.status !== "up-to-date");
     const upToDate = owner.files.length - problems.length;
@@ -46,13 +46,13 @@ export function formatDiagnosis(diagnosis: Diagnosis, home: string, adapters: Ag
   const statuses = new Set(diagnosis.owners.flatMap((owner) => owner.files.map((file) => file.status)));
   if (!diagnosis.needsAttention) lines.push("Everything is up to date.");
   else {
-    if (statuses.has("edited")) lines.push("Edited files: run `ia_dev setup --dry-run` to see them in the plan (setup backs them up before replacing them).");
-    if (statuses.has("missing") || statuses.has("outdated")) lines.push("Run `ia_dev setup` to restore missing files and update outdated ones.");
+    if (statuses.has("edited")) lines.push("Edited files: run `pauta-dev setup --dry-run` to see them in the plan (setup backs them up before replacing them).");
+    if (statuses.has("missing") || statuses.has("outdated")) lines.push("Run `pauta-dev setup` to restore missing files and update outdated ones.");
     if (diagnosis.owners.some((owner) => typeof owner.ahead === "number" && owner.ahead > 0)) {
-      lines.push("The clone moved after the last setup: run `ia_dev setup --dry-run` to see what would change, then `ia_dev setup`.");
+      lines.push("The clone moved after the last setup: run `pauta-dev setup --dry-run` to see what would change, then `pauta-dev setup`.");
     }
     if (diagnosis.owners.some((owner) => owner.added.length > 0 || owner.removed.length > 0)) {
-      lines.push("New and removed files: the package installs a different set of files than the manifest lists. Run `ia_dev setup --dry-run` to see the plan, then `ia_dev setup` to add the new ones and remove the old.");
+      lines.push("New and removed files: the package installs a different set of files than the manifest lists. Run `pauta-dev setup --dry-run` to see the plan, then `pauta-dev setup` to add the new ones and remove the old.");
     }
   }
   return lines.join("\n");
