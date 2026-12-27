@@ -679,6 +679,15 @@ test("every item of the OpenSpec configurations stays a string", () => {
   }
 });
 
+// RQ-074: a proposal that trims a control lists what is lost, before the owner approves it.
+test("both OpenSpec configurations ask the proposal to list what a trimmed control loses", () => {
+  const rule = '    - "Si el change recorta, reescribe o mueve un control (regla, skill, permiso, paso del CI), listar en ## What Changes cada comprobación que desaparece o se debilita y qué la reemplaza, o decir que queda sin reemplazo."';
+  for (const path of ["openspec/config.yaml", "skills/nuevo-proyecto/plantillas/config.yaml"]) {
+    const proposal = read(path).split("\n  proposal:\n")[1]?.split("\n  specs:")[0] ?? "";
+    assert.ok(proposal.split("\n").includes(rule), path);
+  }
+});
+
 test("completing a folder, the other skills and the CLAUDE.md template keep the AGENTS.md convention", () => {
   const skill = read("skills/nuevo-proyecto/SKILL.md");
   assert.ok(skill.includes("**al final** del `AGENTS.md`"));

@@ -24,6 +24,7 @@ rules:
     - Nombrar las capacidades en kebab-case en inglés según el módulo.
     - Si el change crea o cambia pantallas, nombrar en una línea de Why quién las usa y qué tarea intenta resolver.
     - En ## Impact, nombrar las necesidades que toca el change (API, datos, identidad, seguridad, observabilidad, integraciones, interfaz, entrega), según «Proceso en cada funcionalidad» de standards/README.md.
+    - "Si el change recorta, reescribe o mueve un control (regla, skill, permiso, paso del CI), listar en ## What Changes cada comprobación que desaparece o se debilita y qué la reemplaza, o decir que queda sin reemplazo."
   specs:
     - Mantener los marcadores que lee el validador (## ADDED/MODIFIED/REMOVED/RENAMED Requirements, ### Requirement:, #### Scenario:); nombres y texto en español.
     - "El texto de cada requirement incluye «DEBE (MUST)» o «NO DEBE (MUST NOT)»; así pasa openspec validate --strict."
