@@ -33,9 +33,15 @@ No es código de app. La regla que decide va en `METODO.md` (un anexo solo se le
 - «Reglas y skills para agentes de código» (`standards/integrations.md`, adoptado): Markdown sin sintaxis propia de un agente.
 - «Evaluación de comportamiento no determinista» (mismo archivo, en evaluación): 3 repeticiones, contexto limpio, umbral fijado antes. Desviación: 3 tareas en vez de 5 a 10, por costo.
 
+## Resultado y decisión del dueño
+
+La prueba no pasó para la delegación (0 de 9 corridas delegaron; `docs/evaluacion-contexto.md`). Este diseño decía no agregar regla; el dueño decidió agregar solo la frase de acotar salidas (2026-12-27). No se probó sola: la mejora de 35 % se midió con las dos frases juntas, sin delegaciones.
+
+La frase va en «Workflow» de `METODO.md`. No cambia `standards/method-delegation.md`.
+
 ## Decisiones del agente
 
-Modo sin pausas, por confirmar al aprobar la propuesta:
+Modo sin pausas:
 
 - RQ-076 antes que RQ-077 (orden del backlog).
 - La medición se hizo antes de la propuesta: solo lee, es local y sin ella no había qué proponer.
@@ -43,3 +49,4 @@ Modo sin pausas, por confirmar al aprobar la propuesta:
 Modo sin pausas activado por el dueño (se pasa a `review.md` al revisar):
 
 Aprobación: «continua sin pausa», 2026-12-27, sesión 48be091e-3a12-450d-b37a-ab866b87885f, mensaje ec1c1b75-ae9d-42b4-b44f-55edac2ae300
+Aprobación: «si avanza, modo sin pausa», 2026-12-27, sesión 48be091e-3a12-450d-b37a-ab866b87885f, mensaje 648ea0e1-c952-4e33-816f-5299c96634d3

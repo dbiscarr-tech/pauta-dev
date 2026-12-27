@@ -1,6 +1,6 @@
 # Qué llena el contexto de la sesión principal (RQ-076)
 
-Estado: **medido y probado** (2026-12-27); la regla, por decidir.
+Estado: **decidido** (dueño, 2026-12-27): solo se agrega a `global/METODO.md` la frase de acotar salidas; la de delegar se descarta.
 
 ## Cómo se midió
 

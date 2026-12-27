@@ -4,22 +4,17 @@ RQ-076 (#137). En las sesiones largas, 121 de 174 pasan de 150 mil tokens y lo d
 
 ## What Changes
 
-Primero una prueba y después, solo si pasa los criterios fijados en `design.md`, una regla:
+- `global/METODO.md` pide acotar la salida de un comando que se espera grande (filtrar, contar o limitar) en vez de imprimirla entera.
+- La frase de delegar la exploración se probó y **se descarta**: ninguna de las 9 corridas con la regla delegó (se pedían 6). El umbral del modo orquestador no cambia.
+- Decisión del dueño (2026-12-27): agregar solo la frase de acotar salidas, aunque no se probó por separado.
 
-- Delegar a un subagente de solo lectura la exploración que se espera que tome 5 o más pasos de lectura, cuando la sesión solo necesita la conclusión.
-- El subagente devuelve la conclusión, las referencias `archivo:línea` y los fragmentos exactos que la sesión va a usar, para que no vuelva a leer lo mismo.
-- En la sesión, acotar la salida de un comando que se espera grande (filtrar, contar o limitar) en vez de imprimirla entera.
-- El umbral del modo orquestador (8 tareas o ~150 mil) no cambia.
-
-Si la prueba no pasa, no se agrega regla: queda el informe.
-
-Controles que desaparecen o se debilitan: ninguno. `global/METODO.md` está en su tope de 16.384 bytes: para que quepa la frase hay que abreviar otra redacción sin cambiar lo que exige; la revisión compara cada frase tocada.
+Controles que desaparecen o se debilitan: ninguno. Para que la frase quepa en los 16.384 bytes de `METODO.md` se quitan tres textos descriptivos, sin cambiar lo que se exige: «(how to write it, deadlines, notices and parallel work)», «(other method annexes are named where they apply)» y «resume the change from the repository» pasa a «resume from the repository».
 
 ## Capabilities
 
 ### New Capabilities
 
-- `context-delegation`: cuándo se delega la exploración y qué devuelve el subagente.
+- `bounded-output`: cómo se imprime la salida grande de un comando.
 
 ### Modified Capabilities
 
@@ -27,4 +22,4 @@ Ninguna.
 
 ## Impact
 
-`docs/evaluacion-contexto.md`; si la prueba pasa, `global/METODO.md`, `standards/method-delegation.md`, `src/content.test.ts` y `standards/security.md` si aplica. Necesidades: integraciones (reglas para agentes y evaluación de comportamiento) y seguridad (una regla que lanza subagentes pide revisión de seguridad). Sin app, datos ni dependencias. Gasta uso del modelo: unas 18 corridas, estimadas en 5 a 10 USD, con tope de 15.
+`global/METODO.md`, `src/content.test.ts` y `docs/evaluacion-contexto.md`. Necesidades: integraciones (reglas para agentes) y seguridad (cambia una regla global). Sin app, datos ni dependencias.

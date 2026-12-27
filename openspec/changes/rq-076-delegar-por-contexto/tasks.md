@@ -7,11 +7,11 @@
 - [x] 2.1 Preparar las 3 tareas, sus respuestas y los 2 brazos; fijar el commit · evidencia: `lab-orquestacion/rq-076/correr.py` y `analizar.py`, commit `e6a9cef`
 - [ ] 2.2 Correr las 18 corridas (tope 15 USD) y anotar el resultado y la decisión según los criterios en `docs/evaluacion-contexto.md` · evidencia: 18 corridas, unos 1,7 USD; la regla no se adopta como estaba escrita (0 delegaciones); falta la decisión del dueño
 
-## 3. Regla (solo si la prueba pasa; si no, se quita la spec y el change queda con `skip_specs`)
+## 3. Regla (decisión del dueño: solo acotar salidas)
 
-- [ ] 3.1 Test en `src/content.test.ts` que falle sin la regla
-- [ ] 3.2 Agregar la regla a `global/METODO.md` (≤ 16.384 bytes) y el retorno a `standards/method-delegation.md`
-- [ ] 3.3 Verificar los estándares del design con su «Verificación»
+- [x] 3.1 Test en `src/content.test.ts` que falle sin la regla · evidencia: `node --test src/content.test.ts` falló antes del cambio (1 fallo)
+- [x] 3.2 Agregar la frase a `global/METODO.md` (≤ 16.384 bytes) · evidencia: 16.381 bytes; `check` en verde
+- [x] 3.3 Verificar los estándares del design con su «Verificación» · evidencia: el test de formato de cada `SKILL.md` pasa en `check`; la evaluación quedó en `docs/evaluacion-contexto.md`
 
 ## 4. Definición de terminado
 

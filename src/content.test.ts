@@ -1064,3 +1064,8 @@ test("/revisar-cambio bounds review rounds, sets aside earlier problems and asks
     assert.ok(template.includes(anchor), `plantilla-review keeps "${anchor}"`);
   }
 });
+
+// RQ-076: a few large command outputs were most of the tool result volume (docs/evaluacion-contexto.md).
+test("METODO.md asks to bound large command output", () => {
+  assert.ok(read("global/METODO.md").includes("bound a command expected to print a lot (filter, count or limit)"));
+});
