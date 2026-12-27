@@ -1,0 +1,24 @@
+## 1. Medición
+
+- [x] 1.1 Medir qué ocupa el contexto de las sesiones pasadas y escribir `docs/evaluacion-contexto.md` · evidencia: scripts en `lab-orquestacion/rq-076/`; 174 sesiones
+
+## 2. Prueba
+
+- [ ] 2.1 Preparar las 3 tareas, sus respuestas y los 2 brazos; fijar el commit
+- [ ] 2.2 Correr las 18 corridas (tope 15 USD) y anotar el resultado y la decisión según los criterios en `docs/evaluacion-contexto.md`
+
+## 3. Regla (solo si la prueba pasa; si no, se quita la spec y el change queda con `skip_specs`)
+
+- [ ] 3.1 Test en `src/content.test.ts` que falle sin la regla
+- [ ] 3.2 Agregar la regla a `global/METODO.md` (≤ 16.384 bytes) y el retorno a `standards/method-delegation.md`
+- [ ] 3.3 Verificar los estándares del design con su «Verificación»
+
+## 4. Definición de terminado
+
+- [ ] 4.1 Tests de la conducta clave (3.1)
+- [ ] 4.2 `npm run check` en verde
+- [ ] 4.3 `/revisar-cambio`: código y seguridad
+- [ ] 4.4 `npm run build` y `setup` y `doctor` en un HOME desechable, sin `CLAUDE_CONFIG_DIR`
+- [ ] 4.5 `openspec validate --strict` y archivar
+- [ ] 4.6 RQ-076 ✅ en `docs/REQUIREMENTS.md`
+- [ ] 4.7 PR con `Closes #137` y CI en verde; el merge es de Diego
