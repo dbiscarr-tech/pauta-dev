@@ -43,3 +43,43 @@ C3 no se corrigió de forma delegada: toca la misma línea que S1 y S5. Lo decid
 | S7 · `guard.mjs:618` El hook no mira `reviewDecision`. Escenario: un PR con «Request changes» se mergea | Baja | espera al dueño | Corregido: se niega con cambios pedidos |
 
 - **Descartados:** en `review-raw/1-seguridad.md`.
+
+## 2. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-27, sobre `b4d69004a66a65d0934636103618dc3adeaf55b5...fd8afe7c8d3456681299cc30b62a98d0f5b23800`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`).
+- **Alcance:** las correcciones de la primera ronda.
+- **Anexos leídos:** `criterios-codigo.md`, `plantilla-review.md`.
+- **Resultado:** 5 hallazgos (0 altos, 0 medios, 4 bajos, 1 informativo).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C5 · La spec y la propuesta no tenían la quinta causa de aparcado. Escenario: quitar el escáner del CI cumplía la spec y no el anexo | Baja | delegable | Corregido (delegado): spec y propuesta; `npm run check` |
+| C6 · `guard.mjs:375` En el modo se niegan lecturas de `git config` sin `--get`. Escenario: `git config remote.origin.url` | Baja | delegable | Pendiente |
+| C7 · `security.md:83` La base del rango también puede ser la de `origin/integracion`. Escenario: el límite declarado parecía más estricto | Info | delegable | Corregido (delegado): `security.md` y nombre del test; `npm run check` |
+| C8 · `guard.mjs:664` `reviewDecision` puede venir vacío sin protección (plausible). Escenario: cambios pedidos y el merge pasa | Baja | espera al dueño | Pendiente |
+| C9 · `guard.mjs:376` El upstream de la rama con `push.default=upstream` puede desviar el push (plausible). Escenario: `git push origin feat/x` llega a `integracion` | Baja | espera al dueño | Pendiente |
+
+- **Descartados:** en `review-raw/2-codigo.md`.
+
+C6 no se corrigió de forma delegada: toca la misma línea que S9.
+
+## 2. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-27, sobre `b4d69004a66a65d0934636103618dc3adeaf55b5...fd8afe7c8d3456681299cc30b62a98d0f5b23800`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`).
+- **Alcance:** las correcciones de la primera ronda, probadas con JSON, `gh` simulado y repositorios locales.
+- **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md`.
+- **Resultado:** 4 hallazgos (0 altos, 2 medios, 2 bajos). Cerrados: S1, S2, S6 y S7. En parte: S3, S4 y S5.
+- **Aprobaciones:** las tres de `design.md` verificadas (salida 0). Ninguna cubre S8 a S11.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S8 · `guard.mjs:649` `ls-remote` compara por el final del nombre. Escenario: una rama `feat/refs/heads/main` hace pasar un commit sin revisión a `integracion` | Media | espera al dueño | Pendiente |
+| S9 · `guard.mjs:371` Un `git config` que escribe pasa si lleva `list` o `get`; `git subtree push` no se juzga. Escenario: `git config remote.origin.push refs/heads/feat/x:refs/heads/main list` | Media | espera al dueño | Pendiente |
+| S10 · `guard.mjs:538` No se ve la asignación tras un programa no reconocido. Escenario: `caffeinate -i env PAUTA_AUTONOMO=1 claude` | Baja | espera al dueño | Pendiente |
+| S11 · `guard.mjs:664` `reviewDecision` puede venir vacío (plausible). Escenario: cambios pedidos y el merge pasa | Baja | espera al dueño | Pendiente |
+
+- **Descartados:** en `review-raw/2-seguridad.md`.

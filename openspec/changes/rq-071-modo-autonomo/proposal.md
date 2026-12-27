@@ -5,7 +5,7 @@ RQ-071 (#124): en trabajos de horas sin Diego delante, la sesión se detiene a p
 ## What Changes
 
 - Nuevo **modo autónomo**, extensión del modo sin pausas. Lo activan dos cosas de Diego: abrir la sesión con `PAUTA_AUTONOMO=1` y pedirlo, con la cola de requerimientos, en un mensaje propio.
-- El agente pregunta solo cuando hay **dos o más opciones razonables con consecuencias distintas o algo que no se deshace**. Elegir la cola aprueba el *qué*; la propuesta sigue sola salvo que traiga una regla de negocio nueva, una migración que pierde datos, una dependencia nueva o un cambio de autenticación o permisos.
+- El agente pregunta solo cuando hay **dos o más opciones razonables con consecuencias distintas o algo que no se deshace**. Elegir la cola aprueba el *qué*; la propuesta sigue sola salvo que traiga una regla de negocio nueva, una migración que pierde datos, una dependencia nueva, un cambio de autenticación o permisos, o un cambio al CI, a controles de seguridad, hooks o reglas de agentes.
 - Ante la duda pide una **segunda opinión** a un agente sin su conversación y sin saber cuál opción prefiere. No reemplaza a Diego.
 - Lo que sí requiere a Diego se **aparca** en el issue o PR con opciones y recomendación, y sigue con otro requerimiento. Al terminar entrega un resumen.
 - El agente **mergea a una rama `integracion`**, nunca a `main`, con todos los checks en verde y la Definición de terminado cumplida. Diego pasa `integracion` a `main` con un PR.

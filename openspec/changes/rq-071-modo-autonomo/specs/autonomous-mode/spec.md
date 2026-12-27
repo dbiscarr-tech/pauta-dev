@@ -15,7 +15,7 @@ El modo autónomo DEBE (MUST) exigir que la sesión se haya abierto con `PAUTA_A
 En modo autónomo el agente DEBE (MUST) esperar al dueño solo ante opciones razonables con consecuencias distintas, lo irreversible y lo que el modo sin pausas ya reserva salvo la propuesta y el merge a `integracion`.
 
 #### Scenario: Propuesta sin decisiones abiertas
-- **CUANDO** la propuesta no trae regla de negocio nueva, migración que pierde datos, dependencia nueva ni cambio de autenticación o permisos, y la segunda opinión coincide
+- **CUANDO** la propuesta no trae regla de negocio nueva, migración que pierde datos, dependencia nueva, cambio de autenticación o permisos ni cambio al CI, a un control de seguridad, a hooks o a reglas de agentes, y la segunda opinión coincide
 - **ENTONCES** el agente la aplica y lo anota
 
 #### Scenario: Propuesta con una de esas cuatro

@@ -188,7 +188,7 @@ function mergeBase(from = "main"): string | null {
   try { return execFileSync("git", ["merge-base", from, "HEAD"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; }
 }
 
-test("the range of a change in progress starts at the merge base with main", () => {
+test("the range of a change in progress starts at the merge base with main or the integration branch", () => {
   const base = mergeBase();
   if (!base) return;
   const changes = join(root, "openspec", "changes");
@@ -199,7 +199,7 @@ test("the range of a change in progress starts at the merge base with main", () 
     if (name === "archive" || !existsSync(rawDir)) continue;
     for (const f of readdirSync(rawDir)) {
       const range = /^Rango:\s*([0-9a-f]{7,40})\./m.exec(readFileSync(join(rawDir, f), "utf8"));
-      assert.ok(range && bases.some((b) => sameCommit(range[1]!, b)), `${name}/${f}: la base del rango no es el merge-base con main (${base.slice(0, 7)})`);
+      assert.ok(range && bases.some((b) => sameCommit(range[1]!, b)), `${name}/${f}: la base del rango no es el merge-base con main ni con origin/integracion (${base.slice(0, 7)})`);
     }
   }
 });
