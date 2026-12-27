@@ -31,3 +31,7 @@ No toca `src/` fuera de los tests de contenido.
 - **Proponer controles que nadie construye** → el issue queda en el backlog del dueño, que decide.
 - **Un control frágil** (un test que fija frases) puede aportar menos que la regla → el borrador dice qué caso haría fallar; si no puede nombrarlo, no es un control.
 - **Es una norma de conducta:** nada comprueba que el agente la siga.
+
+## Modo sin pausas
+
+Aprobación: «continua modo sin pausa», 2026-12-27, sesión 537c773f-248d-4e3e-99bf-17c0ee63b132, mensaje 7ac44532-e4c2-4c02-a704-258fc235f083
