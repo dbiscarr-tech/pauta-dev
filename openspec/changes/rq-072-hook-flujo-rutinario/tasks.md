@@ -7,14 +7,14 @@
 
 ## 2. Documentos
 
-- [ ] 2.1 Actualizar `README.md` («Agent permissions») con la excepción y sus límites. Verificación: `npm run check`.
-- [ ] 2.2 Actualizar `standards/method-session.md` (formas literales que no preguntan, sin `--repo`; el cuerpo se sigue mostrando antes). Verificación: `npm run check`.
-- [ ] 2.3 Anotar la excepción y el riesgo aceptado en la entrada «Agentes de código» de `standards/security.md`. Verificación: la revisión de seguridad comprueba lo que pide esa entrada.
+- [x] 2.1 Actualizar `README.md` («Agent permissions») con la excepción y sus límites. Verificación: `npm run check`. Evidencia: `npm run check`, 376 pruebas, 0 fallos; `openspec validate --all --strict` 28/28.
+- [x] 2.2 Actualizar `standards/method-session.md` (formas literales que no preguntan, sin `--repo`; el cuerpo se sigue mostrando antes). Verificación: `npm run check`. Evidencia: `npm run check`, 376 pruebas, 0 fallos; `openspec validate --all --strict` 28/28.
+- [x] 2.3 Anotar la excepción y el riesgo aceptado en la entrada «Agentes de código» de `standards/security.md`. Verificación: la revisión de seguridad comprueba lo que pide esa entrada. Evidencia: `npm run check`, 376 pruebas, 0 fallos; `openspec validate --all --strict` 28/28.
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests de la lógica central y del comportamiento clave en verde.
-- [ ] 3.2 `npm run check` en verde.
+- [x] 3.1 Tests de la lógica central y del comportamiento clave en verde. Evidencia: 376 pruebas, 0 fallos (2026-12-27).
+- [x] 3.2 `npm run check` en verde. Evidencia: 376 pruebas, 0 fallos (2026-12-27).
 - [ ] 3.3 `/revisar-cambio`: código y seguridad, con `review.md`.
 - [ ] 3.4 Probar el hook instalado en una carpeta de configuración de prueba (con `HOME` y `CLAUDE_CONFIG_DIR` de prueba), pasándole los comandos sin ejecutarlos.
 - [ ] 3.5 `openspec validate --strict` y archivar el change en el mismo PR.
