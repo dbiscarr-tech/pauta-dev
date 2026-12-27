@@ -1,6 +1,6 @@
 # Módulos
 
-El repositorio tiene dos partes: el **contenido** (lo que se instala) y el **instalador** (`ia_dev setup`, que lo instala).
+El repositorio tiene dos partes: el **contenido** (lo que se instala) y el **instalador** (`pauta-dev setup`, que lo instala).
 
 ## Contenido
 
@@ -59,10 +59,10 @@ Node.js 24 y TypeScript. Sigue una separación de capas comprobada por `src/arch
 
 | Archivo | Responsabilidad |
 | --- | --- |
-| `cli.ts` | Punto de entrada `ia_dev`: argumentos, preguntas y salida. |
+| `cli.ts` | Punto de entrada `pauta-dev` (alias `ia_dev`): argumentos, preguntas y salida. |
 | `setup.ts` | Caso de uso: lee paquete y destinos, planifica y aplica. |
 | `plan-text.ts` | Cómo se redacta el plan y el resultado en la terminal (funciones puras). |
-| `doctor.ts`, `doctor-text.ts` | Caso de uso del comando `ia_dev doctor` (solo lectura) y cómo se redacta su diagnóstico. |
+| `doctor.ts`, `doctor-text.ts` | Caso de uso del comando `pauta-dev doctor` (solo lectura) y cómo se redacta su diagnóstico. |
 | `domain/doctor.ts` | Clasifica cada archivo del manifiesto: al día, falta, editado o desactualizado. |
 | `domain/` | Reglas **puras** (no leen disco, no preguntan, no conocen la CLI). |
 | `domain/agent-dir.ts` | Resuelve el directorio de cada agente (variable de entorno o valor por defecto). |

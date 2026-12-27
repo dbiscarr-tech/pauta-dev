@@ -550,7 +550,7 @@ test("shipped content and user documentation name the command pauta-dev", () => 
   const files = ["global", "standards", "products", "skills", "commands", "agentes", "perfiles"]
     .flatMap((folder) => readdirSync(new URL(`${folder}/`, root), { recursive: true, encoding: "utf8" }).map((file) => `${folder}/${file}`))
     .filter((file) => statSync(new URL(file, root)).isFile())
-    .concat("README.md", "SECURITY.md", "AGENTS.md", "docs/uso.md");
+    .concat("README.md", "SECURITY.md", "AGENTS.md", "docs/uso.md", "docs/metodologia.md", "docs/modulos.md");
   for (const file of files) assert.doesNotMatch(read(file), /\bia_dev (setup|doctor|--)/, file);
 });
 
