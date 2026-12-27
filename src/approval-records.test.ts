@@ -18,7 +18,7 @@ const UUID = "[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}";
 const RECORD = new RegExp(`Aprobación: «([^»]+)», \\d{4}-\\d\\d-\\d\\d, sesión ${UUID}, mensaje ${UUID}`, "g");
 // Markdown around the label (bold, italics, code) does not change what the line is.
 const LABEL = /[*_`]*Aprobación[*_`]*:[*_`]*/g;
-const RECORD_LINE = /^\s*(?:(?:[-*+>]|\d+[.)])\s*)*Aprobación:/;
+const RECORD_LINE = /^\s*(?:(?:[-*+>#]|\d+[.)]|\[[ xX]\])\s*)*Aprobación:/;
 
 /** Lines (1-based) that note an approval without its complete record. */
 export function incomplete(markdown: string): number[] {
@@ -70,7 +70,7 @@ test("an «Aprobación:» line must be complete itself", () => {
   assert.deepEqual(incomplete("Aprobación: «si», 2026-12-27"), [1]);
   assert.deepEqual(incomplete(`${record("si")}\nAprobación: «si», 2026-12-27`), [2]);
   const forms = ["- **Aprobación:** «si»", "**Aprobación**: «si», 2026-12-27", "1. Aprobación: «si», 2026-12-27",
-    "> Aprobación: «si», 2026-12-27", "`Aprobación`: «si»", 'Aprobación: "si", 2026-12-27', "Aprobación: si, 2026-12-27"];
+    "> Aprobación: «si», 2026-12-27", "`Aprobación`: «si»", "## Aprobación: «si», 2026-12-27", "- [x] Aprobación: «si», 2026-12-27", 'Aprobación: "si", 2026-12-27', "Aprobación: si, 2026-12-27"];
   for (const line of forms) assert.deepEqual(incomplete(line), [1], line);
 });
 
