@@ -575,18 +575,18 @@ const WORK_PUSH = new RegExp(`^(?:(?:${CHANGE_STEP})[ \\t]+&&[ \\t]+){0,3}${WORK
 // the original one), and `--body-file` publishes whatever file it names.
 // A value is a plain word, or a quoted one that the shell leaves as it is.
 const VALUE = String.raw`(?:(?:~\/)?[\w./][\w./:,@-]*|"[^"$\x60\\\r\n]*"|'[^'\r\n]*')`;
-const options = (valued, flags = "") => {
-  const withValue = String.raw`--(?:${valued})[ \t]+${VALUE}`;
-  return String.raw`(?:[ \t]+(?:${withValue}${flags && `|--(?:${flags})`}))+`;
-};
+// One level of repetition only: a repeated group inside another takes exponential time on a line that does not match,
+// and the hook would time out before it can deny what follows.
+const options = (valued, ...others) => String.raw`(?:[ \t]+(?:${[String.raw`--(?:${valued})[ \t]+${VALUE}`, ...others].join("|")}))+`;
 const OUTPUT = String.raw`(?:[ \t]+--format[ \t]+json)?(?:[ \t]+--jq[ \t]+${VALUE})?`;
-const WORK_HEAD = String.raw`[ \t]+--head[ \t]+(?:feat|fix|docs)\/[\w.-][\w./-]*`;
+const WORK_HEAD = String.raw`--head[ \t]+(?:feat|fix|docs)\/[\w.-][\w./-]*`;
 const ROUTINE_GH = new RegExp(
   `^gh[ \\t]+(?:${[
     `issue[ \\t]+create${options("title|body|body-file|label")}`,
-    `issue[ \\t]+edit[ \\t]+\\d+${options("title|body|body-file|add-label|remove-label")}`,
-    `pr[ \\t]+create(?:${options("title|body|body-file|label|base", "draft")}|${WORK_HEAD})+`,
-    `pr[ \\t]+edit[ \\t]+\\d+${options("title|body|body-file|add-label|remove-label|base")}`,
+    // No labels on an edit: `gh issue edit` also edits a PR, and a label may set off a merge or a deploy.
+    `issue[ \\t]+edit[ \\t]+\\d+${options("title|body|body-file")}`,
+    `pr[ \\t]+create${options("title|body|body-file|base", "--draft", WORK_HEAD)}`,
+    `pr[ \\t]+edit[ \\t]+\\d+${options("title|body|body-file|base")}`,
     // The card must be of an issue or PR of the board's own owner.
     `project[ \\t]+item-add[ \\t]+\\d+[ \\t]+--owner[ \\t]+(?<owner>[\\w-]+)[ \\t]+--url[ \\t]+https://github\\.com/\\k<owner>/[\\w.-]+/(?:issues|pull)/\\d+${OUTPUT}`,
     `project[ \\t]+item-edit(?:[ \\t]+--(?:id|project-id|field-id|single-select-option-id)[ \\t]+[\\w-]+)+${OUTPUT}`,

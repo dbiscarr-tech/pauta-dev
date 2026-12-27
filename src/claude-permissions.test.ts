@@ -586,7 +586,7 @@ const PROJECT = "/tmp/proyecto";
 const ROUTINE = [
   'gh issue create --title "RQ-1: x" --label backlog --body-file /tmp/a/b.md',
   "gh issue create --title 'x y' --body 'z' 2>&1",
-  "gh issue edit 120 --body-file ~/x.md --add-label backlog",
+  "gh issue edit 120 --body-file ~/x.md",
   'gh pr create --base main --head docs/RQ-068-backlog --title "docs: x" --body-file /tmp/pr.md',
   "gh pr create --draft --title x --body y",
   'gh pr edit 121 --title "docs: x" --body-file /tmp/pr.md',
@@ -603,6 +603,11 @@ const STILL_ASKS = [
   "gh issue edit https://github.com/acme/otro/issues/1 --title x",
   "gh issue edit 1 2 --title x",
   "gh pr edit 1 --add-reviewer z",
+  "gh pr edit 1 --add-label automerge",
+  "gh pr edit 1 --remove-label x",
+  "gh pr create --title x --body y --label automerge",
+  "gh issue edit 1 --add-label automerge",
+  "gh issue edit 1 --remove-label x",
   "gh pr create --head otro:docs/x --title x --body y",
   "gh pr create --head main --title x --body y",
   "gh project item-add 14 --owner acme --url https://github.com/otro/repo/issues/1",
@@ -645,6 +650,17 @@ test("the hook does not ask for the routine gh writes of the project", () => {
 
 test("any other form of those writes still asks", () => {
   for (const command of STILL_ASKS) assert.equal(inSession(command, PROJECT, PROJECT), "ask", command);
+});
+
+test("a long line that does not match is judged at once, so a denial is not lost to a timeout", () => {
+  for (const [start, option] of [["gh pr create", "--draft"], ["gh pr create", "--title a"], ["gh issue create", "--label a"]]) {
+    const command = `${start}${` ${option}`.repeat(60)} ; git push --force origin main`;
+    const env = { ...process.env, CLAUDE_PROJECT_DIR: PROJECT };
+    const input = JSON.stringify({ tool_name: "Bash", tool_input: { command }, cwd: PROJECT });
+    const result = spawnSync(process.execPath, [guard], { input, encoding: "utf8", env, timeout: 5000 });
+    assert.equal(result.status, 0, `${start} ${option}: no answer in time`);
+    assert.match(result.stdout, /"deny"/);
+  }
 });
 
 test("outside the project folder of the session they ask", () => {
