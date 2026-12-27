@@ -16,4 +16,4 @@
 - [x] 3.4 `setup` y `doctor` en un `HOME` desechable, si cambia lo instalado · evidencia: no aplica: no cambia lo instalado
 - [x] 3.5 `openspec validate --strict` y archivar · evidencia: `openspec validate --all --strict`; archivado en este commit
 - [x] 3.6 RQ-077 ✅ en `docs/REQUIREMENTS.md` · evidencia: fila en ✅
-- [ ] 3.7 PR con `Closes #138` y CI en verde; el merge es de Diego
+- [x] 3.7 PR con `Closes #138` y CI en verde; el merge es de Diego · evidencia: PR #143 con el CI en verde
