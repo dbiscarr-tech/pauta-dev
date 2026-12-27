@@ -307,8 +307,10 @@ test("the perceived-quality and recurring-criterion rules keep their anchors", (
     ["skills/revisar-cambio/SKILL.md", ["`git merge-base main HEAD` hasta la cabeza", "`Rango: <base>..<cabeza>`", "review-raw/<n>-<lente>.md", "duplica C2"]],
     ["skills/revisar-cambio/criterios-seguridad.md", ["agentes y automatizaciones", "merge delegado", "gh pr merge --auto"]],
     ["skills/revisar-cambio/SKILL.md", ["texto de terceros"]],
-    ["standards/method-feedback.md", ["a control that prevents it", "a design that does not allow the mistake; types; lint or a CI step; a test", "only when none works", "the past case it must fail with", "without the owner's approval"]],
-    ["skills/revisar-cambio/SKILL.md", ["solo si ningún control sirve", "standards/method-feedback.md", "No crees el issue sin su aprobación"]],
+    ["standards/method-feedback.md", ["a control that prevents it", "a design that does not allow the mistake; types; lint or a CI step; a test", "only when none works", "the past case it must fail with", "no past case can be named does not work", "without data, paths or open vulnerabilities", "without the owner's approval"]],
+    ["standards/method-unattended.md", ["the control issue of a recurring criterion"]],
+    ["standards/method-autonomous.md", ["the control issue of a recurring criterion"]],
+    ["skills/revisar-cambio/SKILL.md", ["le propone un issue con un control", "solo si ningún control sirve", "standards/method-feedback.md", "No crees el issue sin su aprobación"]],
   ];
   for (const [file, list] of anchors) {
     for (const anchor of list) assert.ok(read(file).includes(anchor), `${file} keeps "${anchor}"`);
