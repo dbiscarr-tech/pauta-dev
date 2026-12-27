@@ -73,3 +73,6 @@ Aprobación: «si aplica», 2026-12-27, sesión f361b925-ad6b-4b88-9337-986a8076
 
 La ronda nueva ya no se acota (cambio sobre la propuesta aprobada). La segunda ronda halló un Medio (S7) de la misma clase que S1: acotar supone que lo anterior ya lo revisó alguien independiente. El dueño eligió cambiar el enfoque: rango completo con foco en las correcciones. Las comparaciones de arriba sobre acotar quedan como historia.
 Aprobación: «si aplica 1», 2026-12-27, sesión f361b925-ad6b-4b88-9337-986a8076707a, mensaje 5c6978fb-e073-4c33-b489-dc8a481b6899
+
+Ratificación de las correcciones de S8, S9, S10 y S11, aplicadas por error sin el dueño (el modo sin pausas ya no estaba activo):
+Aprobación: «si», 2026-12-27, sesión f361b925-ad6b-4b88-9337-986a8076707a, mensaje c864b939-0e31-409a-8a72-22b8fc0b3046
