@@ -135,3 +135,22 @@ C6 no se corrigió de forma delegada: toca la misma línea que S9. Lo decidió e
 | S16 · `guard.mjs:381` Una clave sola con expansión sigue pasando y puede crear un alias de git. Escenario: `git config alias.p$(printf ' push')` y luego `git p origin HEAD:refs/heads/main` | Media | espera al dueño | Corregido: lectura literal de `git config` (aprobado) y lista de subcomandos (decisión del agente, en `design.md`) |
 
 - **Descartados:** en `review-raw/4-seguridad.md`.
+
+## 5. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-27, sobre `b4d69004a66a65d0934636103618dc3adeaf55b5...29c0c3d3fef24e7d315a846a445a08ae1189c4cf`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`).
+- **Alcance:** la lista de subcomandos y la lectura literal de `git config`.
+- **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md`.
+- **Resultado:** 4 hallazgos (3 medios, 1 bajo). Un commit sin revisar todavía puede llegar a `main` con una línea permitida.
+- **Aprobaciones:** «si aplica» verificada (salida 0); no cubre la lista de subcomandos.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S17 · `guard.mjs:389` Una expansión pegada a una opción global de git esconde el subcomando. Escenario: `git --no-pager$(printf ' push origin HEAD:refs/heads/main')` | Media | espera al dueño | Pendiente |
+| S18 · `guard.mjs:381` Subcomandos permitidos ejecutan otra orden. Escenario: `git rebase -x 'git push origin HEAD:refs/heads/main' HEAD~1` | Media | espera al dueño | Pendiente |
+| S19 · `guard.mjs:298` `env -S` salta la orden que lleva dentro, en cualquier modo. Escenario: `env -S 'git push origin HEAD:refs/heads/main'` | Media | espera al dueño | Pendiente |
+| S20 · `guard.mjs:392` `git remote` disfrazado cambia la URL. Escenario: `git remote $(echo set-url) origin <otra>` | Baja | espera al dueño | Pendiente |
+
+- **Descartados:** en `review-raw/5-seguridad.md`.
