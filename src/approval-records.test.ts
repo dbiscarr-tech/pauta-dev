@@ -16,10 +16,13 @@ const isChecked = (archivedName: string) => {
 
 const UUID = "[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}";
 const RECORD = new RegExp(`Aprobación: «([^»]+)», \\d{4}-\\d\\d-\\d\\d, sesión ${UUID}, mensaje ${UUID}`, "g");
-const RECORD_LINE = /^\s*(?:[-*]\s+)?\**Aprobación:\**\s*«/;
+// Markdown around the label (bold, italics, code) does not change what the line is.
+const LABEL = /[*_`]*Aprobación[*_`]*:[*_`]*/g;
+const RECORD_LINE = /^\s*(?:(?:[-*+>]|\d+[.)])\s*)*Aprobación:/;
 
 /** Lines (1-based) that note an approval without its complete record. */
-export function incomplete(text: string): number[] {
+export function incomplete(markdown: string): number[] {
+  const text = markdown.replace(LABEL, "Aprobación:");
   const recorded = new Set([...text.matchAll(RECORD)].map((m) => m[1]));
   const bad: number[] = [];
   text.split("\n").forEach((line, i) => {
@@ -60,7 +63,21 @@ test("a mention with the record of its quote in the same file passes", () => {
 test("an «Aprobación:» line must be complete itself", () => {
   assert.deepEqual(incomplete("Aprobación: «si», 2026-12-27"), [1]);
   assert.deepEqual(incomplete(`${record("si")}\nAprobación: «si», 2026-12-27`), [2]);
-  assert.deepEqual(incomplete("- **Aprobación:** «si»"), [1]);
+  const forms = ["- **Aprobación:** «si»", "**Aprobación**: «si», 2026-12-27", "1. Aprobación: «si», 2026-12-27",
+    "> Aprobación: «si», 2026-12-27", "`Aprobación`: «si»", 'Aprobación: "si", 2026-12-27', "Aprobación: si, 2026-12-27"];
+  for (const line of forms) assert.deepEqual(incomplete(line), [1], line);
+});
+
+test("a complete record passes with Markdown around its label", () => {
+  assert.deepEqual(incomplete(`- **Aprobación:** «si», 2026-12-27, ${IDS}`), []);
+  assert.deepEqual(incomplete(`> **Aprobación**: «si», 2026-12-27, ${IDS}`), []);
+});
+
+test("changes archived after RQ-075 and unnumbered ones are checked, earlier ones are not", () => {
+  assert.equal(isChecked("2026-12-27-rq-075-x"), false);
+  assert.equal(isChecked("2026-12-28-rq-076-x"), true);
+  assert.equal(isChecked("2026-12-28-arreglo-x"), true);
+  assert.equal(isChecked("2026-12-28-corrige-rq-050-x"), false); // declared limit
 });
 
 test("«sin verificar», table rows and lines that are not an approval are left alone", () => {
