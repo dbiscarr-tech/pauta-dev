@@ -42,3 +42,21 @@ No hay código de app: texto de una skill y sus anclas en `src/content.test.ts`.
 ## Decisiones del agente
 
 Modo sin pausas activado por el dueño («si. modo sin pausa», 2026-12-27). Propuse, y quedan sujetas a la aprobación de la propuesta: qué correcciones traen ronda, parar en la primera repetición y ejecutar sin crear archivos.
+
+Propuesta aprobada por el dueño («si», 2026-12-27).
+
+Aprobación: «si. modo sin pausa», 2026-12-27, sesión f361b925-ad6b-4b88-9337-986a8076707a, mensaje 10645ea7-b9c8-499f-aeb9-db3ac720c849
+
+## Comparación con lo archivado (tarea 1.2)
+
+Ronda = código más seguridad. Si en la ronda 2 el dueño detuviera las correcciones, esto no se habría hallado:
+
+| Change | ¿Habría preguntado en la ronda 2? | No se habría hallado |
+|---|---|---|
+| RQ-063 | sí (C8 Alta, S9 Media) | 1 Medio y 2 Bajos |
+| RQ-064 | sí (S7 Media) | 1 Bajo y 1 Info |
+| RQ-068 | sí, por un Info (C7) | 1 Info y 1 Info de seguridad de la ronda 3, una de ellas una regresión de una corrección |
+| RQ-071 | sí (S8 y S9 Medias) | 7 Medios (S12, S13, S16 a S19 y S21) y 7 menores |
+
+No se habría perdido ningún Alto. Acotar el alcance no pierde nada de la ronda 2; la pérdida depende de que el dueño elija no seguir. Como hay Medios, vuelve al dueño antes de escribir el texto.
+
