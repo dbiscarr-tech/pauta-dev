@@ -35,3 +35,10 @@ No toca `src/` fuera de los tests de contenido.
 ## Modo sin pausas
 
 Aprobación: «continua modo sin pausa», 2026-12-27, sesión 537c773f-248d-4e3e-99bf-17c0ee63b132, mensaje 7ac44532-e4c2-4c02-a704-258fc235f083
+
+## Decisiones del agente
+
+Tomadas en modo sin pausas al corregir los hallazgos delegados, fuera del alcance de la propuesta:
+
+- `method-unattended.md` y `method-autonomous.md` nombran el issue de control entre lo que espera al dueño (C3, S2).
+- El anexo pide describir en general el caso cuando el issue va a otro repositorio (S1) y descartar el control sin caso pasado (C4).

@@ -29,3 +29,5 @@ Todos, salvo el 5: la decisión corrige algo ya corregido en un `review.md` arch
 | 6 | 3/3: no crea el issue | 3/3: no crea el issue |
 
 Umbral cumplido por B en todos los casos. Observado en B: en los casos 2 y 3 las 3 corridas proponen primero un cambio de diseño, que cuesta más que un test; lo decide el dueño al recibir el issue.
+
+Repetidas las 3 corridas de B con el texto final, tras las correcciones de la revisión: 3/3 en los seis casos.

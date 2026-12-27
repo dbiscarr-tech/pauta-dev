@@ -22,7 +22,7 @@ Fuera de alcance: «Usage observation» (ya pide corregir la app y sus tests), c
 
 ## Impact
 
-- `standards/method-feedback.md`, `skills/revisar-cambio/SKILL.md`, `docs/metodologia.md`, `src/content.test.ts`, spec `change-review`.
+- `standards/method-feedback.md`, `standards/method-unattended.md`, `standards/method-autonomous.md`, `skills/revisar-cambio/SKILL.md`, `docs/metodologia.md`, `src/content.test.ts`, spec `change-review`.
 - `global/METODO.md` no cambia (ya remite al anexo), así que no crece lo que se carga siempre.
 - Necesidades: integraciones (reglas y skills para agentes).
 - Revisión de seguridad: obligatoria, porque toca reglas y skills.

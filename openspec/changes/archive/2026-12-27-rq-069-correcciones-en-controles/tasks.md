@@ -14,8 +14,8 @@
 
 - [x] 3.1 Tests de las reglas (tarea 1.3) · Evidencia: anclas de RQ-069 en `src/content.test.ts`
 - [x] 3.2 `npm run check` en verde · Evidencia: 387 tests y build sin errores
-- [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable sin `CLAUDE_CONFIG_DIR`
-- [ ] 3.5 `openspec validate --strict` y archivar el change
-- [ ] 3.6 RQ-069 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio · Evidencia: `review.md`, dos secciones sin filas pendientes
+- [x] 3.4 `ia_dev setup` y `doctor` en un home desechable sin `CLAUDE_CONFIG_DIR` · Evidencia: home desechable, 55 archivos, `doctor` al día desde `d9d77ff`, anexo instalado
+- [x] 3.5 `openspec validate --strict` y archivar el change · Evidencia: válido y archivado
+- [x] 3.6 RQ-069 en ✅ en `docs/REQUIREMENTS.md` · Evidencia: fila en ✅
 - [ ] 3.7 PR con `Closes #122` y CI en verde
