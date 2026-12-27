@@ -1,0 +1,30 @@
+## ADDED Requirements
+
+### Requirement: Sin preguntas en modo autónomo
+Con `PAUTA_AUTONOMO=1` en el entorno del hook, toda decisión «ask» DEBE (MUST) pasar a «deny» con un motivo que pida dejarlo pendiente y seguir. Todo comando que asigne esa variable DEBE (MUST) negarse o preguntarse. Sin ella la política no cambia.
+
+#### Scenario: Acción que preguntaría
+- **CUANDO** en el modo el agente ejecuta `gh release create v1`
+- **ENTONCES** se niega
+
+#### Scenario: Activarlo desde el shell
+- **CUANDO** el agente ejecuta `PAUTA_AUTONOMO=1 claude -p x`
+- **ENTONCES** no se ejecuta sin el dueño
+
+### Requirement: Merge comprobado en modo autónomo
+En el modo, la política DEBE (MUST) dejar pasar `gh pr merge` solo como línea literal con `--merge --match-head-commit`, hacia `integracion`, desde una rama `feat/` o `fix/` del mismo repositorio, con al menos un check y todos exitosos, comprobados por el propio hook. Cualquier otro caso se niega.
+
+#### Scenario: Checks en verde
+- **CUANDO** el PR cumple las condiciones
+- **ENTONCES** la política no pregunta ni niega
+
+#### Scenario: Hacia main, check fallido, pendiente o ausente
+- **CUANDO** falta cualquiera de las condiciones o la consulta falla
+- **ENTONCES** se niega
+
+### Requirement: Rama de integración en modo autónomo
+En el modo, la política DEBE (MUST) dejar pasar la línea literal `git push origin origin/main:refs/heads/integracion` y `gh pr create` con `--head integracion`, y ningún otro push a esa rama.
+
+#### Scenario: Forzar
+- **CUANDO** el agente agrega `--force`
+- **ENTONCES** se niega
