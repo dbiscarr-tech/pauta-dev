@@ -15,10 +15,10 @@
 
 ## 4. Definición de terminado
 
-- [ ] 4.1 Tests de la conducta clave (3.1)
-- [ ] 4.2 `npm run check` en verde
-- [ ] 4.3 `/revisar-cambio`: código y seguridad
-- [ ] 4.4 `npm run build` y `setup` y `doctor` en un HOME desechable, sin `CLAUDE_CONFIG_DIR`
-- [ ] 4.5 `openspec validate --strict` y archivar
-- [ ] 4.6 RQ-076 ✅ en `docs/REQUIREMENTS.md`
+- [x] 4.1 Tests de la conducta clave (3.1) · evidencia: `src/content.test.ts`, «RQ-076»
+- [x] 4.2 `npm run check` en verde · evidencia: 400 pasan, 0 fallan
+- [x] 4.3 `/revisar-cambio`: código y seguridad · evidencia: `review.md`: dos rondas; la segunda sin hallazgos
+- [x] 4.4 `npm run build` y `setup` y `doctor` en un HOME desechable, sin `CLAUDE_CONFIG_DIR` · evidencia: `setup --agente claude-code --yes` y `doctor` en un `HOME` desechable con `env -i`: al día, y la frase está en `CLAUDE.md`
+- [x] 4.5 `openspec validate --strict` y archivar · evidencia: `openspec validate --all --strict`; archivado en este commit
+- [x] 4.6 RQ-076 ✅ en `docs/REQUIREMENTS.md` · evidencia: fila en ✅
 - [ ] 4.7 PR con `Closes #137` y CI en verde; el merge es de Diego
