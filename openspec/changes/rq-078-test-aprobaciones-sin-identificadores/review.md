@@ -31,6 +31,8 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 - **Alcance:** los 8 archivos: si algún control se debilita, límites declarados y con test, aprobaciones anotadas, si el test ejecuta o expone algo.
 - **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md`, `method-unattended.md`, `verificar-aprobacion.mjs` (declarado por la lente).
 - **Aprobaciones del dueño** (script instalado, ejecutado por la lente): modo sin pausas, `--modo-sin-pausas`, código 0, «verificado (2026-12-27T20:13:19.412Z)», mensaje completo «continua modo sin pausa». Propuesta, código 0, «verificado (2026-12-27T20:15:18.922Z)», mensaje completo «apruebp», leído como «apruebo» con una errata.
+  - Aprobación: «continua modo sin pausa», 2026-12-27, sesión f7f4a67b-1f57-426a-9589-b8b73ac298a4, mensaje 542d1f6b-2f30-48fe-9f12-ccf85723cf1c
+  - Aprobación: «apruebp», 2026-12-27, sesión f7f4a67b-1f57-426a-9589-b8b73ac298a4, mensaje 20d8dc75-e592-4db8-8a19-259a01cccda5
 - **Resultado:** 3 hallazgos (3 bajos según la lente; S2 sube a Media por duplicar C1).
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
