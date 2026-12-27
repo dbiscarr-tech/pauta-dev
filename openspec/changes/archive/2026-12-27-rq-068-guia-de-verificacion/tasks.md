@@ -17,6 +17,6 @@
 - [x] 3.2 `npm run check` en verde. Evidencia: 387 tests y build sin errores
 - [x] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio. Evidencia: `review.md`, seis secciones sin filas pendientes
 - [x] 3.4 `ia_dev setup` y `doctor` en un home desechable sin `CLAUDE_CONFIG_DIR`, con el anexo instalado. Evidencia: home desechable con Claude Code: 55 archivos, `doctor` al día desde `c2d1789`, anexo instalado y nombrado en las reglas
-- [ ] 3.5 `openspec validate --strict` y archivar el change
-- [ ] 3.6 RQ-068 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.5 `openspec validate --strict` y archivar el change. Evidencia: válido y archivado como `2026-12-27-rq-068-guia-de-verificacion`
+- [x] 3.6 RQ-068 en ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila en ✅
 - [ ] 3.7 PR con `Closes #120` y CI en verde
