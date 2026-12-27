@@ -14,6 +14,6 @@
 - [x] 3.2 `npm run check` en verde — 389/389
 - [x] 3.3 `/revisar-cambio` y decisión sobre los hallazgos en `review.md` — código: 2 hallazgos bajos corregidos (delegados); seguridad: sin hallazgos
 - [x] 3.4 Probado donde corresponde: `pauta-dev setup --dry-run` y `doctor` en un `HOME` desechable, con `CLAUDE_CONFIG_DIR` propio — con el tarball instalado en carpeta temporal: `setup --dry-run` y `setup --perfil base`, luego `pauta-dev doctor` «Everything is up to date» (código 0); `ia_dev doctor` responde igual
-- [ ] 3.5 `openspec validate --strict` y change archivado
-- [ ] 3.6 RQ-073 ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.5 `openspec validate --strict` y change archivado — `openspec validate --all --strict` sin fallos
+- [x] 3.6 RQ-073 ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #127` y CI en verde
