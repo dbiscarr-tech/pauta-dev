@@ -16,4 +16,4 @@
 - [x] 3.4 Probado donde corresponde: `pauta-dev setup --dry-run` y `doctor` en un `HOME` desechable, con `CLAUDE_CONFIG_DIR` propio — con el tarball instalado en carpeta temporal: `setup --dry-run` y `setup --perfil base`, luego `pauta-dev doctor` «Everything is up to date» (código 0); `ia_dev doctor` responde igual
 - [x] 3.5 `openspec validate --strict` y change archivado — `openspec validate --all --strict` sin fallos
 - [x] 3.6 RQ-073 ✅ en `docs/REQUIREMENTS.md`
-- [ ] 3.7 PR con `Closes #127` y CI en verde
+- [x] 3.7 PR con `Closes #127` y CI en verde — PR #132, `check` en verde
