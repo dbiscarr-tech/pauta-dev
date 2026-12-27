@@ -14,4 +14,4 @@
 - [x] 2.4 `pauta-dev setup` y `doctor` en un HOME desechable, sin `CLAUDE_CONFIG_DIR`. · Evidencia: `setup --agente claude-code` y `doctor` («Everything is up to date») en un HOME desechable. Repetido tras las correcciones.
 - [x] 2.5 `openspec validate --strict` y change archivado. · Evidencia: `openspec validate --all --strict` y change archivado.
 - [x] 2.6 RQ-078 ✅ en `docs/REQUIREMENTS.md`. · Evidencia: fila RQ-078 en ✅.
-- [ ] 2.7 PR con `Closes #140` y CI en verde (el merge es del dueño).
+- [x] 2.7 PR con `Closes #140` y CI en verde (el merge es del dueño). · Evidencia: PR #141 con el check en verde.
