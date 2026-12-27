@@ -17,4 +17,4 @@
 - [x] 3.4 `ia_dev setup` y `doctor` en un home desechable sin `CLAUDE_CONFIG_DIR` · Evidencia: home desechable, 55 archivos, `doctor` al día desde `27ef307`
 - [x] 3.5 `openspec validate --strict` y archivar el change · Evidencia: válido y archivado
 - [x] 3.6 RQ-070 en ✅ en `docs/REQUIREMENTS.md` · Evidencia: fila en ✅
-- [ ] 3.7 PR con `Closes #123` y CI en verde
+- [x] 3.7 PR con `Closes #123` y CI en verde · Evidencia: PR #131, `check` en verde
