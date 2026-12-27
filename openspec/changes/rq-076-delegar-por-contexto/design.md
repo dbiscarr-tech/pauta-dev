@@ -5,7 +5,7 @@ Medir antes de escribir la regla (pide el issue: costo, tiempo, contexto y calid
 ### Prueba
 
 - 3 tareas de exploración sobre una copia de este repositorio en un commit fijo, cada una con su lista de respuestas correctas escrita antes de correr.
-- 2 brazos: A, sin regla; B, con el texto propuesto. 3 repeticiones: 18 corridas, con Sonnet, sin las reglas instaladas, como en RQ-016. El brazo B lleva el texto en su `CLAUDE.md`.
+- 2 brazos: A, sin regla; B, con el texto propuesto. 3 repeticiones: 18 corridas, con Sonnet, sin las reglas instaladas, como en RQ-016. El brazo B recibe el texto por `--append-system-prompt` (el `CLAUDE.md` de la copia no se cargaba).
 - Se mide: contexto de la sesión principal al terminar menos su base, costo total (con subagentes), segundos, respuestas correctas y si delegó.
 - Tope de gasto: 15 USD. Las copias no tienen remoto ni credenciales.
 - Scripts y datos crudos en `lab-orquestacion/rq-076/`; el resultado, en `docs/evaluacion-contexto.md`.

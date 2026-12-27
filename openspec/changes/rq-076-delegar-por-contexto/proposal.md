@@ -4,11 +4,11 @@ RQ-076 (#137). En las sesiones largas, 121 de 174 pasan de 150 mil tokens y lo d
 
 ## What Changes
 
-- `global/METODO.md` pide acotar la salida de un comando que se espera grande (filtrar, contar o limitar) en vez de imprimirla entera.
+- `global/METODO.md` pide acotar la salida de un comando que se espera grande (filtrar, contar o limitar), conservando su código de salida y sin recortar lo que lee un control o una revisión (S1 de la revisión).
 - La frase de delegar la exploración se probó y **se descarta**: ninguna de las 9 corridas con la regla delegó (se pedían 6). El umbral del modo orquestador no cambia.
 - Decisión del dueño (2026-12-27): agregar solo la frase de acotar salidas, aunque no se probó por separado.
 
-Controles que desaparecen o se debilitan: ninguno. Para que la frase quepa en los 16.384 bytes de `METODO.md` se quitan tres textos descriptivos, sin cambiar lo que se exige: «(how to write it, deadlines, notices and parallel work)», «(other method annexes are named where they apply)» y «resume the change from the repository» pasa a «resume from the repository».
+Controles que desaparecen o se debilitan: ninguno. Para que la frase quepa en los 16.384 bytes de `METODO.md` se quitan tres textos descriptivos, sin cambiar lo que se exige: «(how to write it, deadlines, notices and parallel work)», «(other method annexes are named where they apply)» y el motivo «so any agent can resume the change from the repository».
 
 ## Capabilities
 

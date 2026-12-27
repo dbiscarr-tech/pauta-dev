@@ -1068,4 +1068,6 @@ test("/revisar-cambio bounds review rounds, sets aside earlier problems and asks
 // RQ-076: a few large command outputs were most of the tool result volume (docs/evaluacion-contexto.md).
 test("METODO.md asks to bound large command output", () => {
   assert.ok(read("global/METODO.md").includes("bound a command expected to print a lot (filter, count or limit)"));
+  // Security review S1: a bounded gate loses its failure and exit code.
+  assert.ok(read("global/METODO.md").includes("keeping its exit code; never cut what a check or review reads"));
 });
