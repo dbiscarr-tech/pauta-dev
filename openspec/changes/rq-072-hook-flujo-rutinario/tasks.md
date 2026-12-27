@@ -2,8 +2,8 @@
 
 ## 1. Hook
 
-- [ ] 1.1 Agregar `docs/` al push de rama de trabajo. Verificación: casos en `src/claude-permissions.test.ts` (pasa `docs/x`; siguen preguntando `docs/x:main` y `main`).
-- [ ] 1.2 Agregar la excepción del flujo rutinario de `gh` (decisiones 1 a 4). Verificación: tests de cada forma permitida y de cada evasión (`--repo`, `-R`, URL, otro dueño, `cd`, otra carpeta, sin `CLAUDE_PROJECT_DIR`, encadenado, sustitución, redirección, heredoc, opción corta o desconocida, `merge`, `delete`, `api`); las negaciones no cambian.
+- [x] 1.1 Agregar `docs/` al push de rama de trabajo. Verificación: casos en `src/claude-permissions.test.ts` (pasa `docs/x`; siguen preguntando `docs/x:main` y `main`). Evidencia: `npm run check`, 376 pruebas, 0 fallos (2026-12-27).
+- [x] 1.2 Agregar la excepción del flujo rutinario de `gh` (decisiones 1 a 4). Verificación: tests de cada forma permitida y de cada evasión (`--repo`, `-R`, URL, otro dueño, `cd`, otra carpeta, sin `CLAUDE_PROJECT_DIR`, encadenado, sustitución, redirección, heredoc, opción corta o desconocida, `merge`, `delete`, `api`); las negaciones no cambian. Evidencia: `npm run check`, 376 pruebas, 0 fallos (2026-12-27).
 
 ## 2. Documentos
 

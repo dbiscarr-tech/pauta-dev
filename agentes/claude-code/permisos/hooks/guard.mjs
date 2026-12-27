@@ -558,7 +558,7 @@ function judgeProgram(name, args, words) {
 // Limits it does not cover: `cd` (like `-C`) can point at any repository, whose own configuration (`pushurl`, `insteadOf`,
 // `core.sshCommand`, git hooks) may change where the push goes or run code; and `git add -A` publishes whatever is untracked.
 const WORK_BRANCH_PUSH =
-  String.raw`git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+push(?:[ \t]+(?:-u|--set-upstream|-q|--quiet|-v|--verbose))*[ \t]+origin(?:[ \t]+(?:feat|fix)\/[\w.-][\w./-]*)+(?:[ \t]+2>&1)?`;
+  String.raw`git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+push(?:[ \t]+(?:-u|--set-upstream|-q|--quiet|-v|--verbose))*[ \t]+origin(?:[ \t]+(?:feat|fix|docs)\/[\w.-][\w./-]*)+(?:[ \t]+2>&1)?`;
 const CHANGE_STEP = [
   String.raw`cd[ \t]+[\w./~-]+`,
   String.raw`git[ \t]+add(?:[ \t]+(?:-A|-u|--all|(?!-)[\w./-]+))+`,
@@ -567,9 +567,39 @@ const CHANGE_STEP = [
 ].join("|");
 const WORK_PUSH = new RegExp(`^(?:(?:${CHANGE_STEP})[ \\t]+&&[ \\t]+){0,3}${WORK_BRANCH_PUSH}$`);
 
+// The routine `gh` writes of the method (RQ-072), which the hook does not ask about either: create or edit an issue
+// or a PR, add or move a card on the board. Like the push, it is matched against the whole line, so nothing can be
+// chained, redirected or expanded in it, and it only holds in the project folder of the session: after a `cd`, or in a
+// cloned repository, `gh` would write elsewhere. There is no `--repo`, no URL for an issue or a PR and no short option.
+// Limits it does not cover: `gh` takes its repository from git's configuration and from `GH_REPO` (in a fork it may be
+// the original one), and `--body-file` publishes whatever file it names.
+// A value is a plain word, or a quoted one that the shell leaves as it is.
+const VALUE = String.raw`(?:(?:~\/)?[\w./][\w./:,@-]*|"[^"$\x60\\\r\n]*"|'[^'\r\n]*')`;
+const options = (valued, flags = "") => {
+  const withValue = String.raw`--(?:${valued})[ \t]+${VALUE}`;
+  return String.raw`(?:[ \t]+(?:${withValue}${flags && `|--(?:${flags})`}))+`;
+};
+const OUTPUT = String.raw`(?:[ \t]+--format[ \t]+json)?(?:[ \t]+--jq[ \t]+${VALUE})?`;
+const WORK_HEAD = String.raw`[ \t]+--head[ \t]+(?:feat|fix|docs)\/[\w.-][\w./-]*`;
+const ROUTINE_GH = new RegExp(
+  `^gh[ \\t]+(?:${[
+    `issue[ \\t]+create${options("title|body|body-file|label")}`,
+    `issue[ \\t]+edit[ \\t]+\\d+${options("title|body|body-file|add-label|remove-label")}`,
+    `pr[ \\t]+create(?:${options("title|body|body-file|label|base", "draft")}|${WORK_HEAD})+`,
+    `pr[ \\t]+edit[ \\t]+\\d+${options("title|body|body-file|add-label|remove-label|base")}`,
+    // The card must be of an issue or PR of the board's own owner.
+    `project[ \\t]+item-add[ \\t]+\\d+[ \\t]+--owner[ \\t]+(?<owner>[\\w-]+)[ \\t]+--url[ \\t]+https://github\\.com/\\k<owner>/[\\w.-]+/(?:issues|pull)/\\d+${OUTPUT}`,
+    `project[ \\t]+item-edit(?:[ \\t]+--(?:id|project-id|field-id|single-select-option-id)[ \\t]+[\\w-]+)+${OUTPUT}`,
+  ].join("|")})(?:[ \\t]+2>&1)?$`,
+);
+
+/** Whether the command runs where the session started. Unknown counts as no. */
+const inProjectFolder = () => workingDirectory !== "" && workingDirectory === process.env.CLAUDE_PROJECT_DIR;
+
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {
   if (WORK_PUSH.test(line.trim())) return null;
+  if (inProjectFolder() && ROUTINE_GH.test(line.trim())) return null;
   const commands = commandsOf(line);
   // Last, so that any other reason keeps its place.
   // Quotes inside quoted "${…}" mislead the hook when what it then takes as quoted, a comment or a heredoc hides text.

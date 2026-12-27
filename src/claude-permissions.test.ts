@@ -580,3 +580,82 @@ test("a doubtful substitution does not soften a denial", () => {
   assert.equal(decision("((git push --force); (echo b))\ngit push --force"), "deny");
   assert.equal(decision('echo "$(case x in x) git push --force;; esac)"; rm -rf x'), "deny");
 });
+
+// RQ-072: the routine `gh` writes of the method pass without a question, only as a literal line in the project folder.
+const PROJECT = "/tmp/proyecto";
+const ROUTINE = [
+  'gh issue create --title "RQ-1: x" --label backlog --body-file /tmp/a/b.md',
+  "gh issue create --title 'x y' --body 'z' 2>&1",
+  "gh issue edit 120 --body-file ~/x.md --add-label backlog",
+  'gh pr create --base main --head docs/RQ-068-backlog --title "docs: x" --body-file /tmp/pr.md',
+  "gh pr create --draft --title x --body y",
+  'gh pr edit 121 --title "docs: x" --body-file /tmp/pr.md',
+  "gh project item-add 14 --owner acme --url https://github.com/acme/repo/issues/120 --format json --jq .title",
+  "gh project item-edit --project-id PVT_a --id PVTI_b --field-id PVTSSF_c --single-select-option-id 47fc9ee4",
+];
+const STILL_ASKS = [
+  "gh issue create --repo acme/otro --title x --body y",
+  "gh issue create -R acme/otro --title x --body y",
+  "gh issue create --title x --body y --web",
+  "gh issue create -t x -b y",
+  "gh issue create --title x --assignee z",
+  "gh issue create",
+  "gh issue edit https://github.com/acme/otro/issues/1 --title x",
+  "gh issue edit 1 2 --title x",
+  "gh pr edit 1 --add-reviewer z",
+  "gh pr create --head otro:docs/x --title x --body y",
+  "gh pr create --head main --title x --body y",
+  "gh project item-add 14 --owner acme --url https://github.com/otro/repo/issues/1",
+  "gh project item-edit --id a --text secreto",
+  'gh issue create --title "$(cat /etc/passwd)" --body y',
+  'gh issue create --title "`id`" --body y',
+  "gh issue create --title $HOME --body y",
+  "gh issue create --title x --body *",
+  "gh issue create --title x --body y > log",
+  "gh issue create --title x --body y | cat",
+  "gh issue create --title x --body y && git status",
+  "gh issue create --title x --body y\ngit status",
+  "gh issue create --title x --body-file - <<'EOF'\nx\nEOF",
+  "cd /tmp/otro && gh issue create --title x --body y",
+  "GH_REPO=acme/otro gh issue create --title x --body y",
+  "env gh issue create --title x --body y",
+  "gh pr merge 1",
+  "gh pr close 1",
+  "gh issue delete 1",
+  "gh issue comment 1 --body x",
+  "gh release create v1",
+  "gh secret set X --body y",
+  "gh api user",
+];
+
+function inSession(command: string, cwd: string, projectDir: string | undefined): string {
+  const env = { ...process.env };
+  delete env["CLAUDE_PROJECT_DIR"];
+  if (projectDir !== undefined) env["CLAUDE_PROJECT_DIR"] = projectDir;
+  const input = JSON.stringify({ tool_name: "Bash", tool_input: { command }, cwd });
+  const result = spawnSync(process.execPath, [guard], { input, encoding: "utf8", env });
+  assert.equal(result.status, 0, result.stderr);
+  if (result.stdout === "") return "none";
+  return (JSON.parse(result.stdout) as { hookSpecificOutput: { permissionDecision: string } }).hookSpecificOutput.permissionDecision;
+}
+
+test("the hook does not ask for the routine gh writes of the project", () => {
+  for (const command of ROUTINE) assert.equal(inSession(command, PROJECT, PROJECT), "none", command);
+});
+
+test("any other form of those writes still asks", () => {
+  for (const command of STILL_ASKS) assert.equal(inSession(command, PROJECT, PROJECT), "ask", command);
+});
+
+test("outside the project folder of the session they ask", () => {
+  for (const command of ROUTINE) {
+    assert.equal(inSession(command, `${PROJECT}/clon`, PROJECT), "ask", command);
+    assert.equal(inSession(command, PROJECT, undefined), "ask", command);
+  }
+});
+
+test("a docs/ branch is a work branch for the push", () => {
+  assert.equal(decision("git push origin docs/RQ-068-backlog"), "none");
+  assert.equal(decision("git push origin docs/x:main"), "ask");
+  assert.equal(decision("git push --force origin docs/x"), "deny");
+});
