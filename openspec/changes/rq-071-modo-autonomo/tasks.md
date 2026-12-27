@@ -20,8 +20,8 @@
 ## 4. Cierre
 
 - [x] 4.1 `npm run check` en verde · 381 tests
-- [ ] 4.2 `/revisar-cambio` con código y seguridad; hallazgos resueltos
-- [ ] 4.3 Probar el modo de punta a punta en un repositorio de prueba con dos requerimientos, uno con una espera · verifies: owner
+- [x] 4.2 `/revisar-cambio` con código y seguridad; hallazgos resueltos · `review.md`: seis rondas, sin filas pendientes
+- [ ] 4.3 Probar el modo de punta a punta en un repositorio de prueba con dos requerimientos, uno con una espera · verifies: owner · repositorio `dbiscarr-tech/pauta-prueba-autonomo` creado y protegido; el hook, contra su PR #1 real, deja pasar el commit correcto y niega otro (2026-12-27). Falta la sesión de Diego
 - [ ] 4.4 `openspec validate --strict` y archivar
 - [ ] 4.5 RQ-071 ✅ en `docs/REQUIREMENTS.md`
 - [ ] 4.6 PR con `Closes #124` y CI en verde
