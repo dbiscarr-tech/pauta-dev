@@ -88,17 +88,26 @@ Cuando el change crea o cambia pantallas, la revisión de código DEBE (MUST) in
 - **CUANDO** el diff no toca pantallas
 - **ENTONCES** la revisión no aplica el criterio de UX
 
-### Requirement: Criterio recurrente de Diego pasa a regla
-Al cerrar una revisión, si una decisión de Diego corrige algo que ya corrigió en otro `review.md` (el agente DEBE (MUST) buscarlo en `openspec/changes/archive/` y en el change en curso), el agente DEBE (MUST) señalárselo en la conversación y proponerle abrir un issue con la etiqueta `estandar` y el borrador de la regla, por el proceso de «Proceso en cada funcionalidad» del catálogo. El agente NO DEBE (MUST NOT) crear el issue ni cambiar un estándar sin su aprobación. Si no hay una corrección repetida, no se propone nada.
+### Requirement: Criterio recurrente de Diego pasa a control o regla
+Al cerrar una revisión, el agente DEBE (MUST) buscar en `openspec/changes/archive/` y en el change en curso si una decisión de Diego corrige algo ya corregido; si es así, DEBE (MUST) señalárselo y proponer un issue con un control (el primero que sirva: diseño, tipos, lint o CI, test) y el caso pasado que lo hace fallar; regla (`estandar`) solo si ninguno sirve, diciendo por qué. NO DEBE (MUST NOT) crear el issue ni cambiar un estándar sin su aprobación.
 
 #### Scenario: Misma corrección en dos revisiones
-- **CUANDO** Diego corrige en un hallazgo algo que ya corrigió en un `review.md` archivado
-- **ENTONCES** el agente se lo señala y propone el issue `estandar` con el borrador
+- **CUANDO** Diego corrige algo ya corregido en otro `review.md` y se puede detectar con un test o el CI
+- **ENTONCES** el agente propone ese control, con el caso pasado con el que debe fallar, en el repositorio donde vive
+- **Y** no lo crea hasta que Diego lo apruebe
+
+#### Scenario: Corrección repetida sin control posible
+- **CUANDO** ningún control sirve
+- **ENTONCES** el agente propone el issue `estandar` con el borrador de la regla y dice por qué no hay control
 - **Y** no lo crea hasta que Diego lo apruebe
 
 #### Scenario: Corrección nueva
 - **CUANDO** la corrección de Diego no aparece en otros `review.md`
-- **ENTONCES** el agente no propone ninguna regla
+- **ENTONCES** el agente no propone ningún control ni regla
+
+#### Scenario: El issue va a otro repositorio
+- **CUANDO** el control vive en un repositorio distinto del proyecto revisado
+- **ENTONCES** el borrador describe el caso en términos generales, sin datos, rutas ni vulnerabilidades abiertas del proyecto
 
 ### Requirement: Revisión de seguridad de los cambios a agentes
 La revisión de seguridad DEBE (MUST) aplicarse también cuando el diff cambia reglas, skills, permisos de agentes o automatizaciones que leen texto de terceros, y DEBE (MUST) comprobar que el cambio respeta los privilegios mínimos y el tratamiento del texto externo como dato. Un hallazgo de esta revisión DEBE (MUST) esperar la decisión del dueño, salvo lo que libera el modo sin pausas.

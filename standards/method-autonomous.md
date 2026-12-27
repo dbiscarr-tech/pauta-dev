@@ -23,7 +23,7 @@ Choosing the queue approves what gets done. Apply a proposal without waiting whe
 - a change of authentication or permissions;
 - a change to the CI, to a security control or its configuration and exceptions, to hooks, or to agent rules.
 
-A proposal with one of them is parked. The merge to `integracion` does not wait. Everything else that unattended mode reserves (deleting what cannot be recovered, money, production, publishing beyond the requirement, a business rule, High or Critical findings, a security review with no clean context, a stuck check, an `estandar` issue) still waits, and so does any finding left without a decision.
+A proposal with one of them is parked. The merge to `integracion` does not wait. Everything else that unattended mode reserves (deleting what cannot be recovered, money, production, publishing beyond the requirement, a business rule, High or Critical findings, a security review with no clean context, a stuck check, an `estandar` issue or the control issue of a recurring criterion) still waits, and so does any finding left without a decision.
 
 ## Second opinion
 
