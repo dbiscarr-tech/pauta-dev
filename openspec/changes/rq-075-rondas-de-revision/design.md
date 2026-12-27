@@ -45,7 +45,14 @@ Modo sin pausas activado por el dueño («si. modo sin pausa», 2026-12-27). Pro
 
 Propuesta aprobada por el dueño («si», 2026-12-27).
 
+Modo sin pausas:
 Aprobación: «si. modo sin pausa», 2026-12-27, sesión f361b925-ad6b-4b88-9337-986a8076707a, mensaje 10645ea7-b9c8-499f-aeb9-db3ac720c849
+
+Propuesta, con la lista de lo que se debilita:
+Aprobación: «si», 2026-12-27, sesión f361b925-ad6b-4b88-9337-986a8076707a, mensaje dbb6bc86-2897-4798-92d4-df3b4de24dd1
+
+Parar desde Medio (opción 1):
+Aprobación: «+aplcia», 2026-12-27, sesión f361b925-ad6b-4b88-9337-986a8076707a, mensaje 84ac6088-1309-49ab-90db-f9fbda4f2532
 
 ## Comparación con lo archivado (tarea 1.2)
 

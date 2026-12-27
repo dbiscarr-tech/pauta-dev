@@ -1,11 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Cuándo hay una ronda nueva y qué mira
-Tras corregir, DEBE (MUST) haber una ronda nueva de una lente si se corrigió un hallazgo suyo Alto, Crítico o Medio, uno de seguridad, o algo que cambia una regla o un comportamiento. La ronda nueva DEBE (MUST) revisar las correcciones desde la ronda anterior y los hallazgos anteriores, y PUEDE (MAY) leer lo necesario para juzgar su efecto.
+Tras corregir, DEBE (MUST) haber una ronda nueva de una lente si se corrigió un hallazgo suyo Alto, Crítico o Medio, uno de seguridad, o algo que cambia una regla o un comportamiento. La ronda nueva DEBE (MUST) revisar todo lo que hay desde la cabeza de la ronda anterior, en un rango que calcula la lente, y los hallazgos anteriores, y PUEDE (MAY) leer lo necesario.
 
 #### Scenario: Corrección de un hallazgo Medio
 - **CUANDO** se corrige un hallazgo Medio
 - **ENTONCES** la lente que lo halló revisa esas correcciones en una sección nueva de `review.md`, con su rango
+
+#### Scenario: Commit que no es corrección
+- **CUANDO** entre dos rondas entra un commit que no corrige un hallazgo
+- **ENTONCES** la ronda nueva también lo revisa
 
 #### Scenario: Correcciones menores delegadas
 - **CUANDO** solo se corrigieron hallazgos de código Bajos e Info delegados que no cambian regla ni comportamiento
@@ -33,6 +37,10 @@ Un problema que ya existía en la base y que el diff no empeora NO DEBE (MUST NO
 - **CUANDO** el revisor ve un defecto en código que el diff no cambia ni empeora
 - **ENTONCES** queda en «Previos», fuera de la tabla, y el dueño lo ve en el resumen
 
+#### Scenario: Defecto del change visto tarde
+- **CUANDO** una ronda posterior ve un defecto que introdujo el change y que la anterior no vio
+- **ENTONCES** es un hallazgo del change, no un previo
+
 #### Scenario: El diff lo empeora
 - **CUANDO** el diff hace alcanzable o más grave un defecto que ya existía
 - **ENTONCES** es un hallazgo del change
@@ -42,7 +50,7 @@ Un problema que ya existía en la base y que el diff no empeora NO DEBE (MUST NO
 - **ENTONCES** el detalle va solo en la conversación
 
 ### Requirement: El hecho del que depende el cambio
-Cada lente DEBE (MUST) nombrar el hecho del que depende que el cambio sea correcto o seguro y decir cómo lo comprobó. PUEDE (MAY) ejecutar los tests del proyecto o código sin crear archivos, sin red ni credenciales y con datos inventados. NO DEBE (MUST NOT) ejecutar un diff de terceros ni uno que cambie dependencias o scripts de instalación. Sin ejecución, DEBE (MUST) escribir «sin probar».
+Cada lente DEBE (MUST) nombrar el hecho del que depende que el cambio sea correcto o seguro y decir cómo lo comprobó. PUEDE (MAY) ejecutar los tests del proyecto o código sin crear archivos, sin red ni credenciales y con datos inventados. NO DEBE (MUST NOT) ejecutar un diff de terceros, o de autor dudoso, ni uno que cambie dependencias o scripts de instalación. Sin ejecución, DEBE (MUST) escribir «sin probar».
 
 #### Scenario: Comprobado ejecutando
 - **CUANDO** el revisor puede probar el hecho con un test existente
