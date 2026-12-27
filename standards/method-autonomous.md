@@ -18,7 +18,8 @@ Choosing the queue approves what gets done. Apply a proposal without waiting whe
 - a new business rule;
 - a migration that loses data;
 - a new dependency;
-- a change of authentication or permissions.
+- a change of authentication or permissions;
+- a change to the CI, to a security control or its configuration and exceptions, to hooks, or to agent rules.
 
 A proposal with one of them is parked. The merge to `integracion` does not wait. Everything else that unattended mode reserves (deleting what cannot be recovered, money, production, publishing beyond the requirement, a business rule, High or Critical findings, a security review with no clean context, a stuck check, an `estandar` issue) still waits, and so does any finding left without a decision.
 
@@ -32,8 +33,9 @@ Write what waits in the requirement's issue or PR: the question, the options, yo
 
 ## Branches and merge
 
-- At the start: `git fetch origin`, then, as a literal line, `git push origin origin/main:refs/heads/integracion`. If it is rejected because `integracion` is ahead, keep it as it is; if the two diverged, tell the owner in the summary and stack on `integracion`.
-- Each requirement branches from `origin/integracion` and opens its PR with `--base integracion`. The CI must run on those PRs; without checks nothing is merged.
+- At the start: `git fetch origin`, then, as a literal line, `git push origin refs/remotes/origin/main:refs/heads/integracion`. If it is rejected because `integracion` is ahead, keep it as it is; if the two diverged, tell the owner in the summary and stack on `integracion`.
+- Each requirement branches from `origin/integracion` and opens its PR with `--base integracion`. The CI must run on those PRs in a job named `check`; without it nothing is merged.
+- `/revisar-cambio` reviews from `git merge-base origin/integracion HEAD` here, not from `main`.
 - Merge only with the Definition of done met and no finding pending: wait with `gh pr checks <n> --watch`, read the head with `gh pr view <n> --json headRefOid`, and run as a literal line, from the project folder: `gh pr merge <n> --merge --match-head-commit <sha>`.
 - Never merge to `main`.
 

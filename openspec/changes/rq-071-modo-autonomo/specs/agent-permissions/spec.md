@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Sin preguntas en modo autónomo
-Con `PAUTA_AUTONOMO=1` en el entorno del hook, toda decisión «ask» DEBE (MUST) pasar a «deny» con un motivo que pida dejarlo pendiente y seguir. Todo comando que asigne esa variable DEBE (MUST) negarse o preguntarse. Sin ella la política no cambia.
+Con `PAUTA_AUTONOMO=1` en el entorno del hook, toda decisión «ask» DEBE (MUST) pasar a «deny» con un motivo que pida dejarlo pendiente y seguir. Un comando que asigne esa variable DEBE (MUST) negarse o preguntarse, sin ablandar un «deny»; nombrarla no es asignarla. Sin ella la política no cambia.
 
 #### Scenario: Acción que preguntaría
 - **CUANDO** en el modo el agente ejecuta `gh release create v1`
@@ -12,7 +12,7 @@ Con `PAUTA_AUTONOMO=1` en el entorno del hook, toda decisión «ask» DEBE (MUST
 - **ENTONCES** no se ejecuta sin el dueño
 
 ### Requirement: Merge comprobado en modo autónomo
-En el modo, la política DEBE (MUST) dejar pasar `gh pr merge` solo como línea literal con `--merge --match-head-commit`, hacia `integracion`, desde una rama `feat/` o `fix/` del mismo repositorio, con al menos un check y todos exitosos, comprobados por el propio hook. Cualquier otro caso se niega.
+En el modo, la política DEBE (MUST) dejar pasar `gh pr merge` solo como línea literal con `--merge --match-head-commit`, hacia `integracion`, desde una rama `feat/` o `fix/` del mismo repositorio, sin cambios pedidos, con el job `check` y todos los checks exitosos, comprobados por el propio hook. Cualquier otro caso se niega.
 
 #### Scenario: Checks en verde
 - **CUANDO** el PR cumple las condiciones
@@ -23,8 +23,15 @@ En el modo, la política DEBE (MUST) dejar pasar `gh pr merge` solo como línea 
 - **ENTONCES** se niega
 
 ### Requirement: Rama de integración en modo autónomo
-En el modo, la política DEBE (MUST) dejar pasar la línea literal `git push origin origin/main:refs/heads/integracion` y `gh pr create` con `--head integracion`, y ningún otro push a esa rama.
+En el modo, la política DEBE (MUST) dejar pasar la línea literal `git push origin refs/remotes/origin/main:refs/heads/integracion` (solo si ese ref es el `main` del remoto) y `gh pr create` con `--head integracion`, y ningún otro push a esa rama.
 
 #### Scenario: Forzar
 - **CUANDO** el agente agrega `--force`
+- **ENTONCES** se niega
+
+### Requirement: El destino del push no cambia en modo autónomo
+En el modo, la política DEBE (MUST) negar lo que cambie a dónde empuja git: `git config` de `remote`, `url`, `push` o `include`, `git remote` que escriba y `git send-pack`.
+
+#### Scenario: Refspec de push
+- **CUANDO** el agente ejecuta `git config remote.origin.push refs/heads/feat/x:refs/heads/main`
 - **ENTONCES** se niega

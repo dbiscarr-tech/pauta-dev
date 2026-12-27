@@ -57,7 +57,7 @@ Sin elección de modelo o sin subagentes, el agente usa el suyo, con la regla de
 ## Pasos
 
 ### 1. Preparar
-- Diff: el rango lo fija la skill, no la sesión: `git merge-base main HEAD` hasta la cabeza (`git diff --stat` y luego `git diff`), salvo que el dueño dé otro como argumento en un mensaje propio. Anotar el commit de la cabeza.
+- Diff: el rango lo fija la skill, no la sesión: `git merge-base main HEAD` hasta la cabeza (`git diff --stat` y luego `git diff`; modo autónomo: `origin/integracion`, no `main`), salvo que el dueño dé otro como argumento en un mensaje propio. Anotar el commit de la cabeza.
 - Contexto: las reglas del proyecto (`AGENTS.md` y `CLAUDE.md`), la fila del requerimiento en `docs/REQUIREMENTS.md`, y del change de OpenSpec el `proposal.md`, el `design.md`, el delta de spec y el `tasks.md`.
 - Tipo del change: `Tipo:` del `proposal.md` o `Tipo de proyecto` de las reglas del proyecto (app web si no hay). Revisar el diff con el gate y el «probado en…» de ese tipo en «Change types» (su tabla: `~/.claude/standards/method-change-types.md`); si el diff no cuadra con el tipo declarado (p. ej. código de app en un change de análisis), es un hallazgo.
 - Quién llama al código cambiado (búsqueda por nombre) y sus tests.

@@ -13,10 +13,10 @@ El modo sin pausas espera la propuesta, el merge y varios hallazgos. `guard.mjs`
 ## Decisions
 
 1. **Merge solo a `integracion`.** Vale igual para todos los proyectos: no depende de protección de ramas, no despliega producción y conserva «el merge a `main` es de Diego». Alternativa descartada: mergear a `main` donde no despliega; exige declarar cada proyecto, excluir rutas sensibles y confiar más en el hook. Cada rama sale de `integracion`, así los requerimientos de la cola se apilan.
-2. **El hook comprueba antes de dejar pasar.** Solo la línea literal `gh pr merge <n> --merge --match-head-commit <sha>`, desde la carpeta del proyecto. El hook consulta `gh pr view <n> --json baseRefName,headRefName,headRefOid,isCrossRepository,statusCheckRollup` (plazo propio menor que los 10 s del hook) y exige: base `integracion`, cabeza `feat/` o `fix/` del mismo repositorio, ese SHA, al menos un check y todos exitosos. Cualquier falla de la consulta niega.
+2. **El hook comprueba antes de dejar pasar.** Solo la línea literal `gh pr merge <n> --merge --match-head-commit <sha>`, desde la carpeta del proyecto. El hook consulta `gh pr view <n> --json baseRefName,headRefName,headRefOid,isCrossRepository,reviewDecision,statusCheckRollup` (plazo propio menor que los 10 s del hook) y exige: base `integracion`, cabeza `feat/` o `fix/` del mismo repositorio, ese SHA, el job `check` y todos los checks exitosos, sin cambios pedidos. Cualquier falla de la consulta niega.
 3. **Activación por variable de entorno** (`PAUTA_AUTONOMO=1`) puesta al abrir la sesión: un comando del agente no cambia el entorno del proceso ya iniciado. Se descartaron leer la transcripción y un archivo marcador, que el agente puede escribir. El hook niega además cualquier comando que asigne esa variable.
 4. **Ask pasa a deny** en el modo, con el motivo «déjalo pendiente y sigue».
-5. **Ramas:** el hook deja pasar la línea literal `git push origin origin/main:refs/heads/integracion` (crea o adelanta, sin forzar) y `gh pr create` con `--head integracion` para el PR final. Ese PR lleva los `Closes #N`, porque GitHub solo cierra al llegar a `main`.
+5. **Ramas:** el hook deja pasar la línea literal `git push origin refs/remotes/origin/main:refs/heads/integracion` (crea o adelanta, sin forzar; el hook compara ese ref con `git ls-remote`) y `gh pr create` con `--head integracion` para el PR final. Ese PR lleva los `Closes #N`, porque GitHub solo cierra al llegar a `main`.
 6. **Segunda opinión:** subagente `pauta-revisor` (solo lectura), Opus, con el requerimiento, las rutas y las opciones en orden neutro. Se sigue si coincide y la opción es reversible; si no, se aparca. Se usa en dudas técnicas, al declarar que una propuesta no tiene decisiones abiertas y antes de cada merge.
 7. **Método en un anexo** (`method-autonomous.md`); `METODO.md` solo lo nombra.
 
@@ -41,7 +41,7 @@ Contenido y hook instalado; no toca `src/domain/`.
 - [Un check débil o modificado por el propio PR da verde] → la revisión y el PR final; límite declarado.
 - [Las previews de una rama pueden usar la base de producción] → cada proyecto lo revisa antes de usar el modo.
 - [Puede saltarse escribiendo un script o los ajustes] → igual que hoy: el hook no es una barrera de seguridad.
-- [El agente mueve `origin/main` local antes de empujar `integracion`] → nada llega a `main` sin el PR que revisa Diego.
+- [`git config` por otra vía (archivo editado) cambia el destino del push] → el hook no es una barrera; proteger `main` en GitHub donde se pueda.
 - [Más tokens por las segundas opiniones] → solo en dudas y antes del merge.
 
 ## Migration Plan
@@ -57,3 +57,7 @@ Aprueba la propuesta, con el merge a `integracion`.
 Aprobación: «si, de acuerdo.», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje 2f0ccaeb-1760-4421-8be9-799dd9bd4b45
 
 Lleva a la metodología general las cuatro reglas y deja la propuesta automática solo en el modo autónomo.
+
+Aprobación: «si», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje 5ff6a53f-058f-48f6-9d78-a0047268ad8d
+
+Aprueba las nueve decisiones de la primera revisión, tal como se propusieron.

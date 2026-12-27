@@ -13,14 +13,14 @@ Registro de las revisiones del change y de la decisión sobre cada hallazgo.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| C1 · `standards/method-autonomous.md:36` El rango de `/revisar-cambio` es `merge-base main HEAD`. Escenario: tras mergear A a `integracion`, la revisión de B incluye A | Media | espera al dueño | Pendiente |
-| C2 · `guard.mjs:629` No se exige que haya corrido el CI (duplica S2). Escenario: solo el estado de Vercel en verde y el hook deja mergear sin tests | Media | espera al dueño | Pendiente |
-| C3 · `guard.mjs:543` Toda palabra que empieza por `PAUTA_AUTONOMO=` cuenta como activación. Escenario: `grep -rn PAUTA_AUTONOMO= standards` pregunta, y en el modo se niega | Baja | delegable | Pendiente |
-| C4 · `guard.mjs:629` Un check `SKIPPED` o `NEUTRAL` bloquea el merge. Escenario: un job condicional saltado detiene la cola | Baja | espera al dueño | Pendiente |
+| C1 · `standards/method-autonomous.md:36` El rango de `/revisar-cambio` es `merge-base main HEAD`. Escenario: tras mergear A a `integracion`, la revisión de B incluye A | Media | espera al dueño | Corregido: en modo autónomo el rango sale de `origin/integracion` (skill, anexo y test) |
+| C2 · `guard.mjs:629` No se exige que haya corrido el CI (duplica S2). Escenario: solo el estado de Vercel en verde y el hook deja mergear sin tests | Media | espera al dueño | Corregido: se exige el job `check` (con S2) |
+| C3 · `guard.mjs:543` Toda palabra que empieza por `PAUTA_AUTONOMO=` cuenta como activación. Escenario: `grep -rn PAUTA_AUTONOMO= standards` pregunta, y en el modo se niega | Baja | delegable | Corregido: solo cuenta lo que asigna la variable (con S5) |
+| C4 · `guard.mjs:629` Un check `SKIPPED` o `NEUTRAL` bloquea el merge. Escenario: un job condicional saltado detiene la cola | Baja | espera al dueño | Se deja como está: falla hacia lo seguro |
 
 - **Descartados:** en `review-raw/1-codigo.md`.
 
-C3 no se corrigió de forma delegada: toca la misma línea que S1 y S5 y la corrección exige decidir qué formas cuentan como activación.
+C3 no se corrigió de forma delegada: toca la misma línea que S1 y S5. Lo decidió el dueño (aprobación en `design.md`).
 
 ## 1. Revisión de seguridad
 
@@ -34,12 +34,12 @@ C3 no se corrigió de forma delegada: toca la misma línea que S1 y S5 y la corr
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S1 · `guard.mjs:543` El retorno por `PAUTA_AUTONOMO=` convierte «deny» en «ask», también sin el modo. Escenario: `PAUTA_AUTONOMO=1 git push --force origin main` | Media | espera al dueño | Pendiente |
-| S2 · `guard.mjs:630` Basta cualquier check exitoso, no el del CI (duplica C2). Escenario: solo `Vercel: SUCCESS` | Media | espera al dueño | Pendiente |
-| S3 · `guard.mjs:609` El push a `integracion` confía en el `origin/main` local. Escenario: `git update-ref` o `git tag origin/main HEAD` y un commit sin revisión llega a `integracion` | Media | espera al dueño | Pendiente |
-| S4 · `guard.mjs:551` La configuración de git puede llevar el push de una rama de trabajo a `main`. Escenario: `git config remote.origin.push refs/heads/feat/x:refs/heads/main` | Media | espera al dueño | Pendiente |
-| S5 · `guard.mjs:543` Hay formas de poner la variable que el hook no ve. Escenario: `PAUTA_AUTONOMO+=1 claude`, `claude --settings`, `launchctl setenv`, o un `.claude/settings.json` de terceros | Baja | espera al dueño | Pendiente |
-| S6 · `standards/method-autonomous.md:18` No se aparcan cambios al CI ni a controles de seguridad. Escenario: un requerimiento quita el escáner y se mergea | Baja | espera al dueño | Pendiente |
-| S7 · `guard.mjs:618` El hook no mira `reviewDecision`. Escenario: un PR con «Request changes» se mergea | Baja | espera al dueño | Pendiente |
+| S1 · `guard.mjs:543` El retorno por `PAUTA_AUTONOMO=` convierte «deny» en «ask», también sin el modo. Escenario: `PAUTA_AUTONOMO=1 git push --force origin main` | Media | espera al dueño | Corregido: el «deny» del comando gana |
+| S2 · `guard.mjs:630` Basta cualquier check exitoso, no el del CI (duplica C2). Escenario: solo `Vercel: SUCCESS` | Media | espera al dueño | Corregido: se exige el job `check` |
+| S3 · `guard.mjs:609` El push a `integracion` confía en el `origin/main` local. Escenario: `git update-ref` o `git tag origin/main HEAD` y un commit sin revisión llega a `integracion` | Media | espera al dueño | Corregido: ref completo y comparación con `git ls-remote` |
+| S4 · `guard.mjs:551` La configuración de git puede llevar el push de una rama de trabajo a `main`. Escenario: `git config remote.origin.push refs/heads/feat/x:refs/heads/main` | Media | espera al dueño | Corregido: en el modo se niega cambiar el destino del push |
+| S5 · `guard.mjs:543` Hay formas de poner la variable que el hook no ve. Escenario: `PAUTA_AUTONOMO+=1 claude`, `claude --settings`, `launchctl setenv`, o un `.claude/settings.json` de terceros | Baja | espera al dueño | Corregido: `+=`, `--settings` y `launchctl`; el resto, declarado en `security.md` |
+| S6 · `standards/method-autonomous.md:18` No se aparcan cambios al CI ni a controles de seguridad. Escenario: un requerimiento quita el escáner y se mergea | Baja | espera al dueño | Corregido: CI, controles, hooks y reglas te esperan |
+| S7 · `guard.mjs:618` El hook no mira `reviewDecision`. Escenario: un PR con «Request changes» se mergea | Baja | espera al dueño | Corregido: se niega con cambios pedidos |
 
 - **Descartados:** en `review-raw/1-seguridad.md`.
