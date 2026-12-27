@@ -6,7 +6,7 @@ Definir qué acciones pide confirmar o niega cada agente de código al instalar 
 ## Requirements
 
 ### Requirement: Política común de permisos
-Cada agente cuyos permisos instala `ia_dev setup` DEBE (MUST) pedir confirmación para `git push` (salvo el de ramas de trabajo en Claude Code), los comandos `gh` que no son de solo lectura y `kill`, y DEBE (MUST) negar `git push --force` (también con `-f`) y `rm -rf` (también `rm -fr`). Los demás comandos, incluido `git commit`, NO DEBEN (MUST NOT) quedar detenidos por esta política.
+Cada agente cuyos permisos instala `ia_dev setup` DEBE (MUST) pedir confirmación para `git push` (salvo en Claude Code el de ramas de trabajo), los comandos `gh` que no son de solo lectura (salvo en Claude Code el flujo rutinario) y `kill`, y DEBE (MUST) negar `git push --force` (también con `-f`) y `rm -rf` (también `rm -fr`). Los demás comandos, incluido `git commit`, NO DEBEN (MUST NOT) quedar detenidos por esta política.
 
 #### Scenario: Acción que pide confirmación
 - **CUANDO** un agente con la política instalada intenta ejecutar `git push origin main`
@@ -81,7 +81,7 @@ Si el hook no puede ejecutarse o termina con error, Claude Code DEBE (MUST) bloq
 - **ENTONCES** el comando no se ejecuta
 
 ### Requirement: Lecturas con gh
-La política NO DEBE (MUST NOT) pedir confirmación para los comandos `gh` de una lista cerrada de solo lectura, y DEBE (MUST) pedirla para cualquier otro. Un agente que no pueda expresar la lista sin dejar huecos DEBE (MUST) seguir preguntando en todo `gh`, y el `README.md` DEBE (MUST) decirlo.
+La política NO DEBE (MUST NOT) pedir confirmación para los comandos `gh` de una lista cerrada de solo lectura, y DEBE (MUST) pedirla para cualquier otro, salvo en Claude Code el flujo rutinario. Un agente que no pueda expresar la lista sin dejar huecos DEBE (MUST) seguir preguntando en todo `gh`, y el `README.md` DEBE (MUST) decirlo.
 
 #### Scenario: Lectura
 - **CUANDO** el agente intenta ejecutar `gh pr checks 31`
@@ -92,7 +92,7 @@ La política NO DEBE (MUST NOT) pedir confirmación para los comandos `gh` de un
 - **ENTONCES** pide confirmación
 
 ### Requirement: Push de ramas de trabajo en Claude Code
-En Claude Code, el hook NO DEBE (MUST NOT) pedir confirmación cuando la línea entera es un `git push` literal a `origin` de ramas `feat/` o `fix/` con su mismo nombre, con a lo sumo `-C`, las opciones de seguimiento y verbosidad y `2>&1`, precedido solo por pasos literales `cd <ruta>`, `git add <rutas>` y `git commit -m <mensaje simple>` unidos con ` && `. Cualquier otro push DEBE (MUST) pedirla o negarse.
+En Claude Code, el hook NO DEBE (MUST NOT) pedir confirmación cuando la línea entera es un `git push` literal a `origin` de ramas `feat/`, `fix/` o `docs/` con su mismo nombre, con a lo sumo `-C`, las opciones de seguimiento y verbosidad y `2>&1`, precedido solo por pasos literales `cd <ruta>`, `git add <rutas>` y `git commit -m <mensaje simple>` unidos con ` && `. Cualquier otro push DEBE (MUST) pedirla o negarse.
 
 #### Scenario: Rama de trabajo
 - **CUANDO** el agente intenta ejecutar `git push -u origin feat/RQ-035-x`
@@ -117,6 +117,10 @@ En Claude Code, el hook NO DEBE (MUST NOT) pedir confirmación cuando la línea 
 #### Scenario: Forzado
 - **CUANDO** el agente intenta ejecutar `git add -A && git commit -qm x && git push --force origin feat/x`
 - **ENTONCES** se niega
+
+#### Scenario: Rama de documentación
+- **CUANDO** el agente intenta ejecutar `git push origin docs/RQ-068-backlog`
+- **ENTONCES** la política no pide confirmación
 
 ### Requirement: Instalar o ejecutar un paquete nuevo en Claude Code
 En Claude Code, el hook DEBE (MUST) pedir confirmación cuando una línea instala, crea desde, enlaza o descarga un paquete por nombre con `npm`, `pnpm`, `yarn`, `bun` o `corepack`, o ejecuta uno que no está en `node_modules/.bin` con `npx`, `npm exec` o `bunx`, y cuando intenta apagar `ignore-scripts`. NO DEBE (MUST NOT) pedirla para `npm ci`, `install` sin nombre ni lo ya instalado.
@@ -287,3 +291,30 @@ Cuando un plan quita todos los archivos de permisos instalados de un agente, `ia
 #### Scenario: Cambios dentro del hook
 - **CUANDO** una versión nueva del paquete quita uno de los archivos del hook y conserva los demás
 - **ENTONCES** no hay aviso ni segunda confirmación
+
+### Requirement: Flujo rutinario de gh en Claude Code
+En Claude Code, el hook NO DEBE (MUST NOT) pedir confirmación cuando la línea entera es un `gh` literal de la lista cerrada (crear o editar issues y PR; agregar o mover tarjetas del tablero) con las opciones permitidas, ejecutado en la carpeta del proyecto de la sesión. Cualquier otra forma DEBE (MUST) pedirla.
+
+#### Scenario: Crear un issue
+- **CUANDO** en la carpeta del proyecto, el agente ejecuta `gh issue create --title "x" --label backlog --body-file /tmp/x.md`
+- **ENTONCES** la política no pide confirmación
+
+#### Scenario: Editar un PR y mover la tarjeta
+- **CUANDO** el agente ejecuta `gh pr edit 121 --title "x"` o `gh project item-edit` con los cuatro identificadores de una columna
+- **ENTONCES** la política no pide confirmación
+
+#### Scenario: Otro destino
+- **CUANDO** la línea lleva `--repo` o `-R`, una URL como issue o PR, un `--owner` distinto al de `--url`, o se ejecuta fuera de la carpeta del proyecto o tras un `cd`
+- **ENTONCES** pide confirmación
+
+#### Scenario: Línea con algo más
+- **CUANDO** la línea encadena, redirige (salvo `2>&1`), o lleva variables, sustituciones, un heredoc o una opción fuera de la lista, como una etiqueta al editar o en `gh pr create`
+- **ENTONCES** pide confirmación
+
+#### Scenario: Línea larga que no calza
+- **CUANDO** una línea con decenas de opciones termina en `; git push --force`
+- **ENTONCES** se niega dentro del plazo del hook
+
+#### Scenario: Acciones que siguen preguntando
+- **CUANDO** el agente ejecuta `gh pr merge`, `gh issue delete`, `gh release create`, `gh secret set` o `gh api`
+- **ENTONCES** pide confirmación
