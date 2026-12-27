@@ -6,12 +6,12 @@
 ## 2. Contenido y documentación
 
 - [x] 2.1 Cambiar `ia_dev setup`/`ia_dev doctor` en `global/`, `standards/`, `agentes/` y `skills/` (comentarios), README (con la nota del alias), `docs/uso.md`, `SECURITY.md`, `AGENTS.md` y el `## Purpose` de `installation-doctor`; un test de contenido falla si lo instalable o esos documentos vuelven a nombrar `ia_dev setup` o `ia_dev doctor` — test «shipped content and user documentation name the command pauta-dev»; `npm run check` 389/389. `METODO.md` superaba 16 KiB por 5 bytes: se acortó «each code agent» a «each agent» en su línea 3
-- [ ] 2.2 «Versiones y commits» y «Publicación de paquetes»: comprobar en el paquete de `npm pack`, instalado en una carpeta temporal con `HOME` y `CLAUDE_CONFIG_DIR` propios, que `pauta-dev --version` e `ia_dev --version` responden igual y que `release.yml` no cambia
+- [x] 2.2 «Versiones y commits» y «Publicación de paquetes»: comprobar en el paquete de `npm pack`, instalado en una carpeta temporal con `HOME` y `CLAUDE_CONFIG_DIR` propios, que `pauta-dev --version` e `ia_dev --version` responden igual y que `release.yml` no cambia — tarball instalado con `--prefix` temporal: `bin/` tiene `ia_dev` y `pauta-dev`, los dos responden 0.8.1; `git diff main -- .github` vacío
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests de la lógica central y del comportamiento clave (tareas 1.1, 1.2 y 2.1)
-- [ ] 3.2 `npm run check` en verde
+- [x] 3.1 Tests de la lógica central y del comportamiento clave (tareas 1.1, 1.2 y 2.1) — `package.test.ts`, `cli.test.ts`, `claude-drift.test.ts`, `content.test.ts`
+- [x] 3.2 `npm run check` en verde — 389/389
 - [ ] 3.3 `/revisar-cambio` y decisión sobre los hallazgos en `review.md`
 - [ ] 3.4 Probado donde corresponde: `pauta-dev setup --dry-run` y `doctor` en un `HOME` desechable, con `CLAUDE_CONFIG_DIR` propio
 - [ ] 3.5 `openspec validate --strict` y change archivado
