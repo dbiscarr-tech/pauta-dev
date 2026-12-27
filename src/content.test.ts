@@ -243,6 +243,13 @@ test("METODO.md names the change types and says when to read their annex", () =>
   }
 });
 
+test("METODO.md asks to reproduce a bug and to test an assumption that keeps failing (RQ-070)", () => {
+  const method = read("global/METODO.md");
+  for (const anchor of ["Verify bug fixes on a prior reproduction", "else say unverified", "if 2 fixes on 1 assumption fail", "write and test it first"]) {
+    assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
+  }
+});
+
 // RQ-058: the core stays small and every file it sends the agent to exists.
 test("METODO.md stays under 16 KiB and every annex it names is shipped", () => {
   const method = read("global/METODO.md");
@@ -801,7 +808,6 @@ test("the RQ-033 rules keep their limits", () => {
 // ~/.claude/standards/ and ~/.claude/products/ are rewritten on install (domain/rewrite.ts). Any other
 // ~/.claude/ path only exists for Claude Code, so each one must be listed here with its reason.
 const CLAUDE_ONLY_PATHS: Record<string, { paths: string[]; reason: string }> = {
-  "global/METODO.md": { paths: ["~/.claude/CLAUDE.md"], reason: "example next to another agent's path" },
   "global/CLAUDE.md": { paths: ["~/.claude/CLAUDE.md"], reason: "example next to another agent's path" },
   "skills/documentar-entrega/SKILL.md": { paths: ["~/.claude/…"], reason: "example of a path to leave out" },
 };
