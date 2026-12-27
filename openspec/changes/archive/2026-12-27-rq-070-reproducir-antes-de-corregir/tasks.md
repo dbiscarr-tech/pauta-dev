@@ -13,8 +13,8 @@
 
 - [x] 3.1 Tests de las reglas (tarea 1.2) · Evidencia: ancla de RQ-070 en `src/content.test.ts`
 - [x] 3.2 `npm run check` en verde · Evidencia: 388 tests y build sin errores
-- [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
-- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable sin `CLAUDE_CONFIG_DIR`
-- [ ] 3.5 `openspec validate --strict` y archivar el change
-- [ ] 3.6 RQ-070 en ✅ en `docs/REQUIREMENTS.md`
+- [x] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio · Evidencia: `review.md`, 5 hallazgos sin filas pendientes
+- [x] 3.4 `ia_dev setup` y `doctor` en un home desechable sin `CLAUDE_CONFIG_DIR` · Evidencia: home desechable, 55 archivos, `doctor` al día desde `27ef307`
+- [x] 3.5 `openspec validate --strict` y archivar el change · Evidencia: válido y archivado
+- [x] 3.6 RQ-070 en ✅ en `docs/REQUIREMENTS.md` · Evidencia: fila en ✅
 - [ ] 3.7 PR con `Closes #123` y CI en verde
