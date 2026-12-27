@@ -67,3 +67,6 @@ Ronda = código más seguridad. Si en la ronda 2 el dueño detuviera las correcc
 
 No se habría perdido ningún Alto. Acotar el alcance no pierde nada de la ronda 2; la pérdida depende de que el dueño elija no seguir. Como hay Medios, vuelve al dueño antes de escribir el texto.
 
+
+Decisiones del dueño sobre la revisión (recomendaciones A, B y C e issue del criterio repetido):
+Aprobación: «si aplica», 2026-12-27, sesión f361b925-ad6b-4b88-9337-986a8076707a, mensaje 8b4e1738-5ce8-42c3-a35d-b1fc6faf78dd

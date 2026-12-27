@@ -17,6 +17,8 @@ Lo que desaparece o se debilita (lo aprueba el dueño):
 | Nada limita una segunda ronda, que puede releer el diff entero (RQ-068 lo hizo tres veces) | Mira solo las correcciones | Puede leer cualquier archivo para juzgar su efecto. Un defecto del diff original que la primera ronda no vio y que las correcciones no tocan queda sin una segunda oportunidad |
 | Nada dice cuándo repetir; quien implementa puede pedir otra ronda tras cualquier corrección | Las correcciones Bajas e Info delegadas que no cambian regla ni comportamiento no traen ronda | `npm run check`. Una corrección así que introduzca un defecto no cubierto por un test no se revisa |
 | El revisor solo leía el código o corría las comprobaciones del encargo | Puede ejecutar código del diff | Solo del dueño o sus agentes; «sin red ni credenciales» es norma de conducta, no un control |
+| El revisor no recibe las conclusiones de quien implementó | En una ronda nueva recibe `review.md` con sus notas | Las trata como afirmaciones que comprueba |
+| El informe crudo se guarda sin cambiarlo | Se omite el bloque «Previo reservado» | Queda el aviso sin detalle |
 | Un problema previo hallado puede quedar como hallazgo que bloquea | No bloquea | Se anota y se le muestra al dueño |
 
 ## Capabilities

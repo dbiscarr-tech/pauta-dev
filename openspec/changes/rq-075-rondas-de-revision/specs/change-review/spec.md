@@ -7,6 +7,14 @@ Tras corregir, DEBE (MUST) haber una ronda nueva de una lente si se corrigió un
 - **CUANDO** se corrige un hallazgo Medio
 - **ENTONCES** la lente que lo halló revisa esas correcciones en una sección nueva de `review.md`, con su rango
 
+#### Scenario: La corrección toca lo que pide otra lente
+- **CUANDO** la corrección de un hallazgo de código cambia permisos
+- **ENTONCES** la ronda la revisan la lente de código y la de seguridad
+
+#### Scenario: Notas de quien implementó
+- **CUANDO** la lente recibe `review.md` con las decisiones anotadas
+- **ENTONCES** las comprueba como afirmaciones, no las da por ciertas
+
 #### Scenario: Commit que no es corrección
 - **CUANDO** entre dos rondas entra un commit que no corrige un hallazgo
 - **ENTONCES** la ronda nueva también lo revisa
@@ -48,6 +56,7 @@ Un problema que ya existía en la base y que el diff no empeora NO DEBE (MUST NO
 #### Scenario: Previo de seguridad en repositorio público
 - **CUANDO** el problema previo es de seguridad y el repositorio es público
 - **ENTONCES** el detalle va solo en la conversación
+- **Y** ni `review.md`, ni el informe crudo, ni el PR lo llevan; queda un aviso sin detalle
 
 ### Requirement: El hecho del que depende el cambio
 Cada lente DEBE (MUST) nombrar el hecho del que depende que el cambio sea correcto o seguro y decir cómo lo comprobó. PUEDE (MAY) ejecutar los tests del proyecto o código sin crear archivos, sin red ni credenciales y con datos inventados. NO DEBE (MUST NOT) ejecutar un diff de terceros, o de autor dudoso, ni uno que cambie dependencias o scripts de instalación. Sin ejecución, DEBE (MUST) escribir «sin probar».
