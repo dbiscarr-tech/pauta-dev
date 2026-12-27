@@ -741,7 +741,14 @@ test("autonomous mode denies what would ask and lets the integration branch be p
     assert.equal(autonomously(line), "none", line);
   }
   assert.equal(autonomously("gh pr create --base main --head integracion --title x --body y"), "none");
-  assert.equal(autonomously("git push origin feat/x"), "none");
+  const full = "git push -u origin refs/heads/feat/x:refs/heads/feat/x";
+  for (const line of [full, `git add -A && git commit -m "x" && ${full}`, `${full} refs/heads/fix/y:refs/heads/fix/y 2>&1`]) {
+    assert.equal(autonomously(line), "none", line);
+  }
+  const short = ["git push origin feat/x", "git push origin refs/heads/feat/x:refs/heads/main", "git push origin refs/heads/feat/x:refs/heads/feat/xy"];
+  for (const line of [...short, `${full} main`, `${full} && git status`, "git push origin refs/heads/main:refs/heads/main"]) {
+    assert.equal(autonomously(line), "deny", line);
+  }
   assert.equal(autonomously("git status"), "none");
 });
 
@@ -798,23 +805,23 @@ test("autonomous mode prepares the integration branch only from the real main", 
   }
 });
 
-test("autonomous mode denies a work branch push that may follow the upstream", () => {
-  const folder = mkdtempSync(join(tmpdir(), "upstream-"));
-  const push = () => {
-    const result = spawnSync(process.execPath, [guard], {
-      input: JSON.stringify({ tool_input: { command: "git push origin feat/x" }, cwd: folder }),
-      encoding: "utf8",
-      env: { ...environment, CLAUDE_PROJECT_DIR: folder, PAUTA_AUTONOMO: "1" },
-    });
-    assert.equal(result.status, 0, result.stderr);
-    return result.stdout === "" ? "none" : "deny";
-  };
+test("a full refspec goes to the branch it names, whatever git's settings and symbolic refs say", () => {
+  const folder = mkdtempSync(join(tmpdir(), "refspec-"));
+  const run_ = (...args: string[]) => spawnSync("git", ["-C", folder, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { encoding: "utf8" });
+  const git = (...args: string[]) => assert.equal(run_(...args).status, 0, args.join(" "));
   try {
-    assert.equal(spawnSync("git", ["init", "-q", folder]).status, 0);
-    assert.equal(spawnSync("git", ["-C", folder, "config", "push.default", "simple"]).status, 0);
-    assert.equal(push(), "none");
-    assert.equal(spawnSync("git", ["-C", folder, "config", "push.default", "upstream"]).status, 0);
-    assert.equal(push(), "deny");
+    assert.equal(spawnSync("git", ["init", "-q", "--bare", "-b", "main", join(folder, "remote.git")]).status, 0);
+    git("init", "-q", "-b", "main");
+    git("commit", "-q", "--allow-empty", "-m", "one");
+    git("remote", "add", "origin", join(folder, "remote.git"));
+    git("push", "-q", "origin", "main");
+    const reviewed = run_("rev-parse", "HEAD").stdout;
+    git("commit", "-q", "--allow-empty", "-m", "unreviewed");
+    git("symbolic-ref", "refs/heads/feat/x", "refs/heads/main");
+    git("config", "remote.origin.push", "refs/heads/feat/x:refs/heads/main");
+    git("config", "push.default", "upstream");
+    git("push", "-q", "origin", "refs/heads/feat/x:refs/heads/feat/x");
+    assert.equal(run_("ls-remote", "origin", "refs/heads/main").stdout.split("\t")[0], reviewed.trim());
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

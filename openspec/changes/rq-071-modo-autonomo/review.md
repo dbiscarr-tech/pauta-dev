@@ -113,8 +113,8 @@ C6 no se corrigió de forma delegada: toca la misma línea que S9. Lo decidió e
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S12 · `guard.mjs:374` No se ve `git symbolic-ref`. Escenario: `feat/x` apunta a `main` y `git push origin feat/x` sube a `main` un commit sin revisar | Media | espera al dueño | Pendiente |
-| S13 · `guard.mjs:381` La lectura «una clave sola» acepta una expansión que el shell parte. Escenario: `git config remote.origin.push$(printf ' …:refs/heads/main')` escribe el refspec | Media | espera al dueño | Pendiente |
+| S12 · `guard.mjs:374` No se ve `git symbolic-ref`. Escenario: `feat/x` apunta a `main` y `git push origin feat/x` sube a `main` un commit sin revisar | Media | espera al dueño | Corregido: el push de rama exige destino completo |
+| S13 · `guard.mjs:381` La lectura «una clave sola» acepta una expansión que el shell parte. Escenario: `git config remote.origin.push$(printf ' …:refs/heads/main')` escribe el refspec | Media | espera al dueño | Corregido: el push de rama exige destino completo; la escritura disfrazada queda declarada en `security.md` |
 | S14 · `guard.mjs:683` Solo se mira la última revisión de cada persona. Escenario: pedir cambios y comentar después deja mergear | Baja | espera al dueño | Se deja como está: declarado como límite en `security.md` (regla para parar aprobada) |
 | S15 · `guard.mjs:542` Asignaciones no vistas: `for`, `${…:=1}`, `((…))`. Escenario: se pone la variable sin preguntar | Baja | espera al dueño | Se deja como está: declarado como límite en `security.md` (regla para parar aprobada) |
 

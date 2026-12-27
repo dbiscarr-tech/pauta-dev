@@ -65,3 +65,7 @@ Aprueba las nueve decisiones de la primera revisión, tal como se propusieron.
 Aprobación: «si», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje 40ce39f7-05e0-4a5f-93ef-c9958e348d07
 
 Aprueba las cinco correcciones de la segunda revisión y la regla para parar: tras una última revisión, lo Bajo que aparezca se declara como límite en vez de corregirse; lo Medio o superior vuelve al dueño.
+
+Aprobación: «si», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje de4882cf-dc65-44f4-b16d-fed8b249a455
+
+Aprueba que en el modo el push de rama pase solo con destino completo (S12, S13), con una revisión de seguridad de ese cambio. Reemplaza el control de `push.default` (C9).

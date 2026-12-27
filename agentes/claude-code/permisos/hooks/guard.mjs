@@ -604,6 +604,13 @@ const CHANGE_STEP = [
 ].join("|");
 const WORK_PUSH = new RegExp(`^(?:(?:${CHANGE_STEP})[ \\t]+&&[ \\t]+){0,3}${WORK_BRANCH_PUSH}$`);
 
+// The only work-branch push of autonomous mode (RQ-071): source and destination written in full, with the same name.
+const FULL_PUSH = new RegExp(
+  `^(?:(?:${CHANGE_STEP})[ \\t]+&&[ \\t]+){0,3}` +
+    String.raw`git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+push(?:[ \t]+(?:-u|--set-upstream|-q|--quiet|-v|--verbose))*[ \t]+origin` +
+    String.raw`(?:[ \t]+refs\/heads\/((?:feat|fix|docs)\/[\w.-][\w./-]*):refs\/heads\/\1(?![\w./-]))+(?:[ \t]+2>&1)?$`,
+);
+
 // The routine `gh` writes of the method (RQ-072), which the hook does not ask about either: create or edit an issue
 // or a PR, add or move a card on the board. Like the push, it is matched against the whole line, so nothing can be
 // chained, redirected or expanded in it, and it only holds in the project folder of the session: after a `cd`, or in a
@@ -651,13 +658,6 @@ const INTEGRATION_PR = new RegExp(
 // The only merge allowed: one PR by number, with a merge commit, of the very commit whose checks were read.
 const MERGE = /^gh[ \t]+pr[ \t]+merge[ \t]+(\d+)[ \t]+--merge[ \t]+--match-head-commit[ \t]+([0-9a-f]{40})(?:[ \t]+2>&1)?$/;
 
-function judgeWorkPush() {
-  const read = spawnSync("git", ["config", "--get", "push.default"], { cwd: workingDirectory || ".", encoding: "utf8", timeout: 2000 });
-  return /^(upstream|tracking)$/.test((read.stdout ?? "").trim())
-    ? deny("push.default sends a branch to the one it tracks, so this push could reach another one")
-    : null;
-}
-
 /** Null when the local copy of main is the very commit the remote has, so nothing unreviewed goes with the push. */
 function judgeIntegrationPush() {
   const git = (args, timeout) => spawnSync("git", args, { cwd: workingDirectory, encoding: "utf8", timeout });
@@ -700,8 +700,9 @@ function decide(line) {
     if (INTEGRATION_PUSH.test(text)) return judgeIntegrationPush();
     if (INTEGRATION_PR.test(text)) return null;
   }
-  // With push.default=upstream, `git push origin <branch>` goes to the branch it tracks.
-  if (WORK_PUSH.test(text)) return judgeWorkPush();
+  // A branch name alone lets git's settings, or a symbolic ref, choose where it goes; a full refspec does not.
+  if (FULL_PUSH.test(text)) return null;
+  if (WORK_PUSH.test(text)) return deny("In autonomous mode, push as `git push origin refs/heads/<branch>:refs/heads/<branch>`");
   const found = judgeLine(line);
   if (found?.decision !== "ask") return found;
   return deny(`${found.reason}. Autonomous mode: leave it pending for the owner and go on with something else`);

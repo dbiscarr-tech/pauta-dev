@@ -30,8 +30,16 @@ En el modo, la política DEBE (MUST) dejar pasar la línea literal `git push ori
 - **ENTONCES** se niega
 
 ### Requirement: El destino del push no cambia en modo autónomo
-En el modo, la política DEBE (MUST) negar lo que cambie a dónde empuja git: todo `git config` que no sea claramente una lectura, `git remote` que escriba, `git send-pack`, `git subtree push` y el push de rama con `push.default` en `upstream`.
+En el modo, el push de una rama de trabajo DEBE (MUST) pasar solo con origen y destino completos y del mismo nombre. La política DEBE (MUST) negar además `git config` que no sea claramente una lectura, `git remote` que escriba, `git send-pack` y `git subtree push`.
 
-#### Scenario: Refspec de push
+#### Scenario: Push con destino completo
+- **CUANDO** el agente ejecuta `git push origin refs/heads/feat/x:refs/heads/feat/x`
+- **ENTONCES** la política no pregunta ni niega
+
+#### Scenario: Forma corta
+- **CUANDO** el agente ejecuta `git push origin feat/x`
+- **ENTONCES** se niega
+
+#### Scenario: Cambiar la configuración
 - **CUANDO** el agente ejecuta `git config remote.origin.push refs/heads/feat/x:refs/heads/main`
 - **ENTONCES** se niega

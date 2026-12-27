@@ -34,6 +34,7 @@ Write what waits in the requirement's issue or PR: the question, the options, yo
 ## Branches and merge
 
 - At the start: `git fetch origin`, then, as a literal line, `git push origin refs/remotes/origin/main:refs/heads/integracion`. If it is rejected because `integracion` is ahead, keep it as it is; if the two diverged, tell the owner in the summary and stack on `integracion`.
+- Push a work branch only as `git push -u origin refs/heads/<branch>:refs/heads/<branch>`; the hook denies the short form.
 - Each requirement branches from `origin/integracion` and opens its PR with `--base integracion`. The CI must run on those PRs in a job named `check`; without it nothing is merged.
 - `/revisar-cambio` reviews from `git merge-base origin/integracion HEAD` here, not from `main`.
 - Merge only with the Definition of done met and no finding pending: wait with `gh pr checks <n> --watch`, read the head with `gh pr view <n> --json headRefOid`, and run as a literal line, from the project folder: `gh pr merge <n> --merge --match-head-commit <sha>`.
