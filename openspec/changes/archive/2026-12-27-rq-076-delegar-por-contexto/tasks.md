@@ -21,4 +21,4 @@
 - [x] 4.4 `npm run build` y `setup` y `doctor` en un HOME desechable, sin `CLAUDE_CONFIG_DIR` · evidencia: `setup --agente claude-code --yes` y `doctor` en un `HOME` desechable con `env -i`: al día, y la frase está en `CLAUDE.md`
 - [x] 4.5 `openspec validate --strict` y archivar · evidencia: `openspec validate --all --strict`; archivado en este commit
 - [x] 4.6 RQ-076 ✅ en `docs/REQUIREMENTS.md` · evidencia: fila en ✅
-- [ ] 4.7 PR con `Closes #137` y CI en verde; el merge es de Diego
+- [x] 4.7 PR con `Closes #137` y CI en verde; el merge es de Diego · evidencia: PR #142 con el CI en verde
