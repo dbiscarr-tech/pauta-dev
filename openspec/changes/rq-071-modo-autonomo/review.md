@@ -56,14 +56,14 @@ C3 no se corrigió de forma delegada: toca la misma línea que S1 y S5. Lo decid
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
 | C5 · La spec y la propuesta no tenían la quinta causa de aparcado. Escenario: quitar el escáner del CI cumplía la spec y no el anexo | Baja | delegable | Corregido (delegado): spec y propuesta; `npm run check` |
-| C6 · `guard.mjs:375` En el modo se niegan lecturas de `git config` sin `--get`. Escenario: `git config remote.origin.url` | Baja | delegable | Pendiente |
+| C6 · `guard.mjs:375` En el modo se niegan lecturas de `git config` sin `--get`. Escenario: `git config remote.origin.url` | Baja | delegable | Corregido: pasan las lecturas claras (con S9) |
 | C7 · `security.md:83` La base del rango también puede ser la de `origin/integracion`. Escenario: el límite declarado parecía más estricto | Info | delegable | Corregido (delegado): `security.md` y nombre del test; `npm run check` |
-| C8 · `guard.mjs:664` `reviewDecision` puede venir vacío sin protección (plausible). Escenario: cambios pedidos y el merge pasa | Baja | espera al dueño | Pendiente |
-| C9 · `guard.mjs:376` El upstream de la rama con `push.default=upstream` puede desviar el push (plausible). Escenario: `git push origin feat/x` llega a `integracion` | Baja | espera al dueño | Pendiente |
+| C8 · `guard.mjs:664` `reviewDecision` puede venir vacío sin protección (plausible). Escenario: cambios pedidos y el merge pasa | Baja | espera al dueño | Corregido: se miran también las revisiones (con S11) |
+| C9 · `guard.mjs:376` El upstream de la rama con `push.default=upstream` puede desviar el push (plausible). Escenario: `git push origin feat/x` llega a `integracion` | Baja | espera al dueño | Corregido: con `push.default=upstream` se niega el push |
 
 - **Descartados:** en `review-raw/2-codigo.md`.
 
-C6 no se corrigió de forma delegada: toca la misma línea que S9.
+C6 no se corrigió de forma delegada: toca la misma línea que S9. Lo decidió el dueño (aprobación en `design.md`).
 
 ## 2. Revisión de seguridad
 
@@ -77,9 +77,9 @@ C6 no se corrigió de forma delegada: toca la misma línea que S9.
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S8 · `guard.mjs:649` `ls-remote` compara por el final del nombre. Escenario: una rama `feat/refs/heads/main` hace pasar un commit sin revisión a `integracion` | Media | espera al dueño | Pendiente |
-| S9 · `guard.mjs:371` Un `git config` que escribe pasa si lleva `list` o `get`; `git subtree push` no se juzga. Escenario: `git config remote.origin.push refs/heads/feat/x:refs/heads/main list` | Media | espera al dueño | Pendiente |
-| S10 · `guard.mjs:538` No se ve la asignación tras un programa no reconocido. Escenario: `caffeinate -i env PAUTA_AUTONOMO=1 claude` | Baja | espera al dueño | Pendiente |
-| S11 · `guard.mjs:664` `reviewDecision` puede venir vacío (plausible). Escenario: cambios pedidos y el merge pasa | Baja | espera al dueño | Pendiente |
+| S8 · `guard.mjs:649` `ls-remote` compara por el final del nombre. Escenario: una rama `feat/refs/heads/main` hace pasar un commit sin revisión a `integracion` | Media | espera al dueño | Corregido: solo la línea del ref `refs/heads/main` |
+| S9 · `guard.mjs:371` Un `git config` que escribe pasa si lleva `list` o `get`; `git subtree push` no se juzga. Escenario: `git config remote.origin.push refs/heads/feat/x:refs/heads/main list` | Media | espera al dueño | Corregido: solo lecturas claras de `git config`; se niega `subtree push` |
+| S10 · `guard.mjs:538` No se ve la asignación tras un programa no reconocido. Escenario: `caffeinate -i env PAUTA_AUTONOMO=1 claude` | Baja | espera al dueño | Corregido: cuenta toda asignación salvo en búsquedas |
+| S11 · `guard.mjs:664` `reviewDecision` puede venir vacío (plausible). Escenario: cambios pedidos y el merge pasa | Baja | espera al dueño | Corregido: se miran también las revisiones |
 
 - **Descartados:** en `review-raw/2-seguridad.md`.

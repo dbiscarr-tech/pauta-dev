@@ -13,7 +13,7 @@ El modo sin pausas espera la propuesta, el merge y varios hallazgos. `guard.mjs`
 ## Decisions
 
 1. **Merge solo a `integracion`.** Vale igual para todos los proyectos: no depende de protección de ramas, no despliega producción y conserva «el merge a `main` es de Diego». Alternativa descartada: mergear a `main` donde no despliega; exige declarar cada proyecto, excluir rutas sensibles y confiar más en el hook. Cada rama sale de `integracion`, así los requerimientos de la cola se apilan.
-2. **El hook comprueba antes de dejar pasar.** Solo la línea literal `gh pr merge <n> --merge --match-head-commit <sha>`, desde la carpeta del proyecto. El hook consulta `gh pr view <n> --json baseRefName,headRefName,headRefOid,isCrossRepository,reviewDecision,statusCheckRollup` (plazo propio menor que los 10 s del hook) y exige: base `integracion`, cabeza `feat/` o `fix/` del mismo repositorio, ese SHA, el job `check` y todos los checks exitosos, sin cambios pedidos. Cualquier falla de la consulta niega.
+2. **El hook comprueba antes de dejar pasar.** Solo la línea literal `gh pr merge <n> --merge --match-head-commit <sha>`, desde la carpeta del proyecto. El hook consulta `gh pr view <n> --json baseRefName,headRefName,headRefOid,isCrossRepository,reviewDecision,latestReviews,statusCheckRollup` (plazo propio menor que los 10 s del hook) y exige: base `integracion`, cabeza `feat/` o `fix/` del mismo repositorio, ese SHA, el job `check` y todos los checks exitosos, sin cambios pedidos. Cualquier falla de la consulta niega.
 3. **Activación por variable de entorno** (`PAUTA_AUTONOMO=1`) puesta al abrir la sesión: un comando del agente no cambia el entorno del proceso ya iniciado. Se descartaron leer la transcripción y un archivo marcador, que el agente puede escribir. El hook niega además cualquier comando que asigne esa variable.
 4. **Ask pasa a deny** en el modo, con el motivo «déjalo pendiente y sigue».
 5. **Ramas:** el hook deja pasar la línea literal `git push origin refs/remotes/origin/main:refs/heads/integracion` (crea o adelanta, sin forzar; el hook compara ese ref con `git ls-remote`) y `gh pr create` con `--head integracion` para el PR final. Ese PR lleva los `Closes #N`, porque GitHub solo cierra al llegar a `main`.
@@ -61,3 +61,7 @@ Lleva a la metodología general las cuatro reglas y deja la propuesta automátic
 Aprobación: «si», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje 5ff6a53f-058f-48f6-9d78-a0047268ad8d
 
 Aprueba las nueve decisiones de la primera revisión, tal como se propusieron.
+
+Aprobación: «si», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje 40ce39f7-05e0-4a5f-93ef-c9958e348d07
+
+Aprueba las cinco correcciones de la segunda revisión y la regla para parar: tras una última revisión, lo Bajo que aparezca se declara como límite en vez de corregirse; lo Medio o superior vuelve al dueño.

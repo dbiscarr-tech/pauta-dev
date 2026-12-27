@@ -367,17 +367,23 @@ function judgeGit(args, words = []) {
 /** The long option `--name` or any prefix of it of at least `min` letters, as git accepts it. */
 const longOption = (arg, name, min) => arg.startsWith("--") && arg.length >= min + 2 && `--${name}`.startsWith(arg);
 
-// What can send a later `git push origin <branch>` somewhere else (RQ-071).
+// What can send a later `git push origin <branch>` somewhere else (RQ-071). Of `git config`, only what is surely a
+// read passes: a reading verb or option in first place, or a key alone.
+const CONFIG_SCOPE = /^(--global|--local|--system|--worktree|--show-origin|--show-scope|--null|-z|--name-only)$/;
+const CONFIG_READ = /^(--get(-all|-regexp|-urlmatch)?|--list|-l|get|list)$/;
 function redirectsPush(subcommand, rest) {
   if (subcommand === "send-pack") return true;
+  if (subcommand === "subtree") return rest.includes("push");
   const first = rest.find((arg) => !arg.startsWith("-"));
   if (subcommand === "remote") return /^(add|set-url|rename|remove|rm|set-head|set-branches)$/.test(first ?? "");
-  if (subcommand !== "config" || rest.some((arg) => /^(--get[\w-]*|--list|-l|get|list)$/.test(arg))) return false;
-  return rest.some((arg) => /^(-e|--edit|edit)$|^(remote|url|push|include|includeif)(\.|$)/i.test(arg));
+  if (subcommand !== "config") return false;
+  const args = rest.filter((arg) => !CONFIG_SCOPE.test(arg));
+  const read = CONFIG_READ.test(args[0] ?? "") || (args.length === 1 && /^[A-Za-z][\w-]*\.\S+$/.test(args[0]));
+  return !read;
 }
 
 function judgeGitCommand(subcommand, rest) {
-  if (autonomous() && redirectsPush(subcommand, rest)) return deny("Changing where git pushes is the owner's in autonomous mode");
+  if (autonomous() && redirectsPush(subcommand, rest)) return deny("Writing git settings or changing where git pushes is the owner's in autonomous mode");
   if (subcommand === "reset") return rest.some((arg) => /^--ha(r(d)?)?$/.test(arg)) ? ask("A hard reset discards local work") : null;
   if (subcommand === "clean") {
     let dryRun = false;
@@ -532,15 +538,18 @@ const RUNS_ANYTHING = new Set(["git", "gh", "rm", "npm", "pnpm", "yarn", "bun", 
 const SHELLS = new Set(["sh", "bash", "zsh", "dash"]);
 const hides = (reason) => ask(`${reason}: the hook cannot see what it runs`);
 
-// Only the owner turns autonomous mode on, when opening the session (RQ-071). What names the variable without setting
-// it (a search) passes. Not seen: a name that comes out of an expansion, `read`, and settings files.
-const SETTERS = new Set(["export", "declare", "typeset", "readonly", "local"]);
+// Only the owner turns autonomous mode on, when opening the session (RQ-071). Any word that assigns the variable
+// counts, whatever program takes it, except in a search. Not seen: a name that comes out of an expansion, `read`, and
+// settings files.
+const SEARCHES = new Set(["grep", "egrep", "fgrep", "rg", "ag"]);
 function setsAutonomy(words) {
   const { name, args } = program(words);
   const assigns = (word) => new RegExp(`^${AUTONOMY}\\+?=`).test(word);
   if (words.slice(0, words.length - args.length).some(assigns)) return true;
-  if (SETTERS.has(name)) return args.some(assigns);
-  return (name === "claude" || name === "launchctl") && args.some((arg) => arg.includes(AUTONOMY));
+  if (SEARCHES.has(name) || (name === "git" && args.includes("grep"))) return false;
+  if (args.some(assigns)) return true;
+  const named = args.some((arg) => arg.includes(AUTONOMY));
+  return named && (name === "claude" || name === "launchctl" || (name === "printf" && args.includes("-v")));
 }
 
 /** A denial of the command itself wins over the question about the variable. */
@@ -642,18 +651,27 @@ const INTEGRATION_PR = new RegExp(
 // The only merge allowed: one PR by number, with a merge commit, of the very commit whose checks were read.
 const MERGE = /^gh[ \t]+pr[ \t]+merge[ \t]+(\d+)[ \t]+--merge[ \t]+--match-head-commit[ \t]+([0-9a-f]{40})(?:[ \t]+2>&1)?$/;
 
+function judgeWorkPush() {
+  const read = spawnSync("git", ["config", "--get", "push.default"], { cwd: workingDirectory || ".", encoding: "utf8", timeout: 2000 });
+  return /^(upstream|tracking)$/.test((read.stdout ?? "").trim())
+    ? deny("push.default sends a branch to the one it tracks, so this push could reach another one")
+    : null;
+}
+
 /** Null when the local copy of main is the very commit the remote has, so nothing unreviewed goes with the push. */
 function judgeIntegrationPush() {
   const git = (args, timeout) => spawnSync("git", args, { cwd: workingDirectory, encoding: "utf8", timeout });
   const local = git(["rev-parse", "--verify", "refs/remotes/origin/main"], 2000);
   const remote = git(["ls-remote", "origin", "refs/heads/main"], 6000);
-  const same = local.status === 0 && remote.status === 0 && remote.stdout.split("\t")[0] === local.stdout.trim();
+  // ls-remote matches the end of a ref name, so only the line of that very ref counts.
+  const main = (remote.stdout ?? "").split("\n").map((line) => line.split("\t")).find(([, ref]) => ref === "refs/heads/main");
+  const same = local.status === 0 && remote.status === 0 && main?.[0] === local.stdout.trim();
   return same ? null : deny("origin/main is not the main of the remote: run `git fetch origin` first");
 }
 
 /** Null when the PR may be merged: the hook asks GitHub itself, and whatever it cannot confirm is denied. */
 function judgeMerge(number, commit) {
-  const fields = "baseRefName,headRefName,headRefOid,isCrossRepository,reviewDecision,statusCheckRollup";
+  const fields = "baseRefName,headRefName,headRefOid,isCrossRepository,reviewDecision,latestReviews,statusCheckRollup";
   // Within the 10 seconds hooks.json gives the hook.
   const view = spawnSync("gh", ["pr", "view", number, "--json", fields], { cwd: workingDirectory, encoding: "utf8", timeout: 7000 });
   if (view.status !== 0) return deny("The pull request could not be read, so it is not merged");
@@ -661,7 +679,9 @@ function judgeMerge(number, commit) {
   if (pr.baseRefName !== INTEGRATION) return deny(`Only a pull request to ${INTEGRATION} is merged; main is the owner's`);
   if (pr.isCrossRepository !== false || !/^(feat|fix)\//.test(pr.headRefName)) return deny("Only a feat/ or fix/ branch of this repository is merged");
   if (pr.headRefOid !== commit) return deny("The head of the pull request is another commit");
-  if (pr.reviewDecision === "CHANGES_REQUESTED") return deny("Someone asked for changes on this pull request");
+  // Without required reviews GitHub may leave the decision empty, so the reviews are read too.
+  const reviews = [{ state: pr.reviewDecision }, ...(pr.latestReviews ?? [])];
+  if (reviews.some((review) => review.state === "CHANGES_REQUESTED")) return deny("Someone asked for changes on this pull request");
   const checks = pr.statusCheckRollup ?? [];
   // A check run has a status and a conclusion; a commit status only has a state.
   const passed = (check) => (check.state ?? (check.status === "COMPLETED" ? check.conclusion : "")) === "SUCCESS";
@@ -680,6 +700,8 @@ function decide(line) {
     if (INTEGRATION_PUSH.test(text)) return judgeIntegrationPush();
     if (INTEGRATION_PR.test(text)) return null;
   }
+  // With push.default=upstream, `git push origin <branch>` goes to the branch it tracks.
+  if (WORK_PUSH.test(text)) return judgeWorkPush();
   const found = judgeLine(line);
   if (found?.decision !== "ask") return found;
   return deny(`${found.reason}. Autonomous mode: leave it pending for the owner and go on with something else`);
