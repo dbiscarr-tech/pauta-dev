@@ -132,6 +132,6 @@ C6 no se corrigió de forma delegada: toca la misma línea que S9. Lo decidió e
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S16 · `guard.mjs:381` Una clave sola con expansión sigue pasando y puede crear un alias de git. Escenario: `git config alias.p$(printf ' push')` y luego `git p origin HEAD:refs/heads/main` | Media | espera al dueño | Pendiente |
+| S16 · `guard.mjs:381` Una clave sola con expansión sigue pasando y puede crear un alias de git. Escenario: `git config alias.p$(printf ' push')` y luego `git p origin HEAD:refs/heads/main` | Media | espera al dueño | Corregido: lectura literal de `git config` (aprobado) y lista de subcomandos (decisión del agente, en `design.md`) |
 
 - **Descartados:** en `review-raw/4-seguridad.md`.

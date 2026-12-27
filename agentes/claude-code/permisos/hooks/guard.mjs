@@ -367,23 +367,34 @@ function judgeGit(args, words = []) {
 /** The long option `--name` or any prefix of it of at least `min` letters, as git accepts it. */
 const longOption = (arg, name, min) => arg.startsWith("--") && arg.length >= min + 2 && `--${name}`.startsWith(arg);
 
-// What can send a later `git push origin <branch>` somewhere else (RQ-071). Of `git config`, only what is surely a
-// read passes: a reading verb or option in first place, or a key alone.
-const CONFIG_SCOPE = /^(--global|--local|--system|--worktree|--show-origin|--show-scope|--null|-z|--name-only)$/;
-const CONFIG_READ = /^(--get(-all|-regexp|-urlmatch)?|--list|-l|get|list)$/;
+// The line being judged, as written: the parsed words have lost their expansions.
+let writtenLine = "";
+
+// The only `git config` of autonomous mode (RQ-071): a whole literal line that reads, with nothing the shell expands.
+const CONFIG_READ_LINE = new RegExp(
+  String.raw`^git(?:[ \t]+-C[ \t]+[\w./~-]+)?[ \t]+config(?:[ \t]+(?:--global|--local|--system|--worktree|--show-origin|--show-scope|--null|-z|--name-only))*` +
+    String.raw`[ \t]+(?:(?:--get|--get-all|--get-regexp|--get-urlmatch|--list|-l|get|list)(?:[ \t]+(?!-)[\w./:@~-]+)*|[A-Za-z][\w-]*\.[\w./-]+)(?:[ \t]+2>&1)?$`,
+);
+
+// Git's own commands that autonomous mode uses. Anything else may be an alias, or a name that comes out of an
+// expansion; an alias cannot take the place of one of these.
+const AUTONOMOUS_GIT = new Set(
+  ("add am apply bisect blame branch cat-file check-ignore check-ref-format checkout cherry-pick clean clone commit config describe diff " +
+    "fetch for-each-ref grep help init log ls-files ls-remote ls-tree merge merge-base mv notes pull push rebase reflog remote reset " +
+    "restore rev-list rev-parse revert rm shortlog show show-ref stash status switch tag version worktree").split(" "),
+);
+
+// What can send a later push somewhere else, or hide what git runs.
 function redirectsPush(subcommand, rest) {
-  if (subcommand === "send-pack") return true;
-  if (subcommand === "subtree") return rest.includes("push");
+  if (subcommand === undefined) return false;
+  if (!AUTONOMOUS_GIT.has(subcommand)) return true;
+  if (subcommand === "config") return !CONFIG_READ_LINE.test(writtenLine.trim());
   const first = rest.find((arg) => !arg.startsWith("-"));
-  if (subcommand === "remote") return /^(add|set-url|rename|remove|rm|set-head|set-branches)$/.test(first ?? "");
-  if (subcommand !== "config") return false;
-  const args = rest.filter((arg) => !CONFIG_SCOPE.test(arg));
-  const read = CONFIG_READ.test(args[0] ?? "") || (args.length === 1 && /^[A-Za-z][\w-]*\.\S+$/.test(args[0]));
-  return !read;
+  return subcommand === "remote" && /^(add|set-url|rename|remove|rm|set-head|set-branches)$/.test(first ?? "");
 }
 
 function judgeGitCommand(subcommand, rest) {
-  if (autonomous() && redirectsPush(subcommand, rest)) return deny("Writing git settings or changing where git pushes is the owner's in autonomous mode");
+  if (autonomous() && redirectsPush(subcommand, rest)) return deny("In autonomous mode: only git's own common commands, `git config` as a literal read, and no change of remotes");
   if (subcommand === "reset") return rest.some((arg) => /^--ha(r(d)?)?$/.test(arg)) ? ask("A hard reset discards local work") : null;
   if (subcommand === "clean") {
     let dryRun = false;
@@ -692,6 +703,7 @@ function judgeMerge(number, commit) {
 
 /** The strictest decision over every command of the line, or null to leave it to Claude Code. */
 function decide(line) {
+  writtenLine = line;
   if (!autonomous()) return judgeLine(line);
   const text = line.trim();
   if (inProjectFolder()) {

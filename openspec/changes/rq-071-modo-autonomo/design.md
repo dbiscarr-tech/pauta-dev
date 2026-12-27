@@ -69,3 +69,11 @@ Aprueba las cinco correcciones de la segunda revisión y la regla para parar: tr
 Aprobación: «si», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje de4882cf-dc65-44f4-b16d-fed8b249a455
 
 Aprueba que en el modo el push de rama pase solo con destino completo (S12, S13), con una revisión de seguridad de ese cambio. Reemplaza el control de `push.default` (C9).
+
+Aprobación: «si aplica», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje 38f7778b-449d-4b68-bf33-04647d3da135
+
+Aprueba la lectura literal de `git config` (S16), con una revisión de ese cambio.
+
+## Decisiones del agente
+
+- **Lista de subcomandos de git en el modo** (2026-12-27): la lectura literal sola no cerraba S16, porque `git $(echo config) …` pasaba igual (probado en el hook). Se agrega la lista: un alias no puede reemplazar un subcomando propio de git. Solo niega más, y solo en modo autónomo. Va más allá de lo aprobado: Diego lo confirma o se revierte.

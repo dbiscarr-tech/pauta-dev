@@ -733,11 +733,11 @@ test("autonomous mode merges only a checked pull request to the integration bran
 });
 
 test("autonomous mode denies what would ask and lets the integration branch be prepared", () => {
-  for (const line of ["gh release create v1", "git push origin main", "git push origin integracion", "npm install zod", "git config remote.origin.push refs/heads/feat/x:refs/heads/main", "git config --add url.x.insteadOf y", "git remote set-url origin x", "git send-pack origin HEAD:main", "git config remote.origin.push refs/heads/feat/x:refs/heads/main list", "git config --comment list remote.origin.push x", "git subtree push --prefix=src origin main", "git config core.sshCommand x"]) {
+  for (const line of ["gh release create v1", "git push origin main", "git push origin integracion", "npm install zod", "git config remote.origin.push refs/heads/feat/x:refs/heads/main", "git config --add url.x.insteadOf y", "git remote set-url origin x", "git send-pack origin HEAD:main", "git config remote.origin.push refs/heads/feat/x:refs/heads/main list", "git config --comment list remote.origin.push x", "git subtree push --prefix=src origin main", "git config core.sshCommand x", "git config alias.p$(printf ' push')", "git $(echo config) alias.p push", "git con$(echo fig) alias.p push", "c=config; git $c alias.p push", "git p origin HEAD:refs/heads/main", "git symbolic-ref refs/heads/feat/x refs/heads/main", "git config --get `id`"]) {
     assert.equal(autonomously(line), "deny", line);
   }
   assert.equal(autonomously("git push --force origin refs/remotes/origin/main:refs/heads/integracion"), "deny");
-  for (const line of ["git config --get remote.origin.url", "git config remote.origin.url", "git config --global --list", "git config --show-origin push.default"]) {
+  for (const line of ["git config --get remote.origin.url", "git config remote.origin.url", "git config --global --list", "git config --show-origin push.default", "git -C ../otro config --get user.email", "git status", "git --version", "git log --oneline -3"]) {
     assert.equal(autonomously(line), "none", line);
   }
   assert.equal(autonomously("gh pr create --base main --head integracion --title x --body y"), "none");
