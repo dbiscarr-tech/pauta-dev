@@ -29,6 +29,6 @@ No toca `src/` fuera de los tests de contenido. El instalador ya copia `standard
 ## Risks / Trade-offs
 
 - **La guía queda vieja** → la actualiza el change que cambia cómo se prueba; si un paso falla, se ve al seguirla.
-- **Un cambio a la guía cambia comandos que otra sesión ejecutará.** Propuesta: se revisa en la revisión de código y, por sí solo, no exige la de seguridad; el anexo lo declara. Exigirla cubre más, al costo de una revisión con el modelo mayor cada vez que cambie cómo se levanta la app. **Lo decide el dueño al aprobar.**
+- **Un cambio a la guía cambia comandos que otra sesión ejecutará.** Se revisa en la revisión de código y, por sí solo, no exige la de seguridad; el anexo lo declara. Exigirla cubre más, al costo de una revisión con el modelo mayor cada vez que cambie cómo se levanta la app. **Decidido por el dueño el 2026-12-27**, al aprobar la propuesta («si apruebo», respondiendo a la pregunta con «no» en la revisión de seguridad de la guía).
 - **Es una norma de conducta:** ningún control comprueba que la guía exista o se haya ejecutado.
 - **No se sabe cuánto ahorra.** La línea base es la de `proposal.md`; se puede repetir después de usarla.

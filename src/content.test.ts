@@ -675,6 +675,19 @@ test("completing a folder, the other skills and the CLAUDE.md template keep the 
   assert.doesNotMatch(read("skills/nuevo-proyecto/plantillas/CLAUDE.md"), /^## /m, "it does not repeat the rules");
 });
 
+// RQ-068: each web app writes down how it is checked while running; point 4 only names the annex.
+test("point 4 sends to the app-check annex, and the annex keeps the guide and its limits", () => {
+  assert.ok(read("global/METODO.md").includes("How to run it: `~/.claude/standards/method-app-check.md`"));
+  const annex = read("standards/method-app-check.md");
+  for (const anchor of [
+    "docs/probar-la-app.md", "Isolated database", "Own instance", "Cleanup", "Run it whole", "Never weaken it",
+    "relaxes no global rule", "No credentials in it", "does not by itself require the security review",
+  ]) {
+    assert.ok(annex.includes(anchor), `method-app-check.md keeps "${anchor}"`);
+  }
+  assert.ok(read("skills/nuevo-proyecto/plantillas/AGENTS.md").includes("docs/probar-la-app.md"));
+});
+
 // RQ-060: the skill keeps the closing rules within what survives a compaction; each lens reads its annex.
 test("/revisar-cambio keeps a short main file, and its annexes hold the criteria of each lens", () => {
   const folder = "skills/revisar-cambio/";
