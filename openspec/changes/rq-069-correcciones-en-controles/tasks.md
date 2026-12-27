@@ -1,0 +1,21 @@
+# Tasks
+
+## 1. Reglas
+
+- [ ] 1.1 Escribir en `standards/method-feedback.md` el orden de controles, la regla como último recurso, el caso con el que debe fallar y dónde va el issue
+- [ ] 1.2 Ajustar «Criterio que se repite» en `skills/revisar-cambio/SKILL.md` para que remita al anexo, y la línea de `docs/metodologia.md`
+- [ ] 1.3 Anclas en `src/content.test.ts`
+
+## 2. Comparación con casos
+
+- [ ] 2.1 Tabla de 5 a 10 casos (al menos uno donde no se propone nada), versión anterior contra la nueva, 3 corridas por caso, con el informe en el change
+
+## 3. Cierre
+
+- [ ] 3.1 Tests de las reglas (tarea 1.3)
+- [ ] 3.2 `npm run check` en verde
+- [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
+- [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable sin `CLAUDE_CONFIG_DIR`
+- [ ] 3.5 `openspec validate --strict` y archivar el change
+- [ ] 3.6 RQ-069 en ✅ en `docs/REQUIREMENTS.md`
+- [ ] 3.7 PR con `Closes #122` y CI en verde
