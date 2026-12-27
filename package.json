@@ -1,6 +1,6 @@
 {
   "name": "pauta-dev",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Working method for AI coding agents (rules, standards and skills), installed into Claude Code, Codex, Gemini CLI, opencode, Cursor, Copilot and Windsurf",
   "keywords": [
     "ai-agents",
