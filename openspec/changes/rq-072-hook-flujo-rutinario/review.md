@@ -1,0 +1,40 @@
+# Revisiones de RQ-072
+
+Registro de las revisiones del change y de la decisión sobre cada hallazgo.
+
+## 1. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-27, sobre `237bdda...9bdd52a`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** `guard.mjs`, sus tests, el delta de spec, los documentos y la fila de RQ-072.
+- **Anexos leídos:** `criterios-codigo.md`, `plantilla-review.md` y `method-change-types.md`.
+- **Resultado:** 5 hallazgos (1 medio, 2 bajos, 2 informativos).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C1 · duplica S1. `/Users/DiegoBiscar/Proyectos/pauta-dev/agentes/claude-code/permisos/hooks/guard.mjs:578-581,588`: la expresión de `gh pr create` anida cuantificadores (`options()` ya termina en `+` y va dentro de `(?:…\|WORK_HEAD)+`), con retroceso exponencial cuando la línea no encaja. Escenario medido, en la carpeta del proyecto: `gh pr create` + 24 veces `--label a` + ` !` tarda 1,9 s; con 26, 8 s; con 28, 31 s. Con 30 `--draft` y `; git push --force` no responde en 40 s, y `hooks.json` da 10 s, así que la negación que antes era inmediata no llega. Que Claude Code deje pasar o bloquee al vencer el plazo con `onFailure: block` es **plausible, no comprobado**; si deja pasar, se pierde un `deny` y la severidad sube. La expresión de `issue create` no lo sufre (40 etiquetas: 0,03 s). La corrección es técnica, pero puede afectar una negación. | Media | espera al dueño | Pendiente |
+| C2 · duplica S2. `guard.mjs:591-592`: `item-add` e `item-edit` no quedan ligados al repositorio del proyecto, aunque `proposal.md` promete el flujo «en el repositorio del proyecto de la sesión». Escenario: `gh project item-add 14 --owner victim --url https://github.com/victim/repo/issues/1` desde la carpeta del proyecto da `none`: solo se exige que `--owner` coincida con el dueño de la URL, sea quien sea. `item-edit` con IDs cambia tarjetas de cualquier tablero al que llegue el token. `design.md` (decisión 3) describe esta forma, así que hay que elegir entre acotar el código o la promesa y declarar el límite en README y `security.md`. | Baja | espera al dueño | Pendiente |
+| C3 · `/Users/DiegoBiscar/Proyectos/pauta-dev/standards/method-session.md:19`: «Do not ask for the rest» sigue autorizando sin preguntar solo el push de `feat/` o `fix/`, y pide preguntar antes de publicar más allá de la rama de trabajo y su PR. La línea 7 y el hook ya tratan `docs/` como rutinario. Escenario: el agente tiene que subir `docs/RQ-068-backlog`; el hook calla, pero la regla de conducta no lo incluye y el agente puede detenerse a preguntar, que es lo que RQ-072 quería quitar. Decidir si la regla de conducta también cambia (incluidos los issues) es elegir comportamiento. | Baja | espera al dueño | Pendiente |
+| C4 · `method-session.md:7` y `README.md` («Agent permissions»): el texto insertado deja referencias ambiguas. En `method-session.md`, «This does not avoid the confirmation the hook asks for» queda justo después de la lista de formas que sí la evitan. En `README.md`, «It recognizes chained commands…» (el hook) queda después del párrafo sobre el riesgo y el destino. | Info | delegable | Pendiente |
+| C5 · `/Users/DiegoBiscar/Proyectos/pauta-dev/docs/REQUIREMENTS.md:78`: RQ-072 sigue en 📋 Backlog con la rama y el change en aplicación; la leyenda tiene 🔨 En curso. | Info | delegable | Pendiente |
+
+- **Descartados:** ver `review-raw/1-codigo.md`.
+
+## 2. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-27, sobre `237bdda...9bdd52a`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** `guard.mjs` comparado con la base, `hooks.json`, tests, documentos y el change.
+- **Anexos leídos:** `criterios-seguridad.md` y `plantilla-review.md`.
+- **Resultado:** 4 hallazgos (1 medio por duplicar C1, 2 bajos, 1 informativo). Ninguna línea que la excepción deje pasar se ejecuta como otro comando.
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S1 · duplica C1. `agentes/claude-code/permisos/hooks/guard.mjs:588` (con `options`, línea 580): ReDoS. En `pr create` hay un `(…)+` dentro de otro `(…)+`, y el tiempo se multiplica por unas 4 veces cada 2 opciones cuando la línea no calza. Escenario **verificado**: `gh pr create` + 30 veces `--draft` + ` ; git push --force origin main`, en la carpeta del proyecto. La versión base la niega en 28 ms; la nueva no responde en 10 s, que es el `timeout` de `hooks.json`. Ocurre igual con 30 `--label a` y `rm -rf x`. Según la documentación, `onFailure: "block"` bloquea también por timeout desde Claude Code 2.1.295 (aquí hay 2.1.358), así que hoy falla cerrado. En una versión anterior, el `deny` se pierde y el comando sigue al modo de permisos. | Media | espera al dueño | Pendiente |
+| S2 · duplica C2. `guard.mjs:591-592`: las tarjetas no están atadas al proyecto de la sesión, y el riesgo declarado es menor que el real. `item-add` solo exige que `--owner` y el dueño de `--url` coincidan entre sí, e `item-edit` acepta cualquier identificador. Escenario: `gh project item-add 1 --owner otra --url https://github.com/otra/r/issues/1` pasa sin pregunta (**verificado**) y escribe en el tablero de cualquier cuenta u organización donde el token tenga permiso. `proposal.md` dice «en el repositorio del proyecto de la sesión», y `README.md` y `standards/security.md:48` limitan el riesgo a ese repositorio. **Plausible**: si el tablero tiene activo el flujo de cierre automático, mover una tarjeta a Done cierra el issue. | Baja | espera al dueño | Pendiente |
+| S3 · `guard.mjs:586-589`: `--label`, `--add-label`, `--remove-label` y `--base` pasan con cualquier valor y sobre cualquier número, y sus efectos no están entre los riesgos declarados. Escenario: `gh pr edit 1 --add-label automerge` pasa sin pregunta (**verificado**). **Plausible**: en un proyecto con automatización por etiqueta, eso dispara un merge o un despliegue, aunque el design dice que el merge sigue preguntando. Los workflows de este repositorio no reaccionan a etiquetas, pero el hook rige en todos los proyectos. Además, `issue edit N --body …` reemplaza el texto de un issue o PR ajeno, y lo declarado habla solo de «publicar». | Baja | espera al dueño | Pendiente |
+| S4 · `openspec/changes/rq-072-hook-flujo-rutinario/design.md:33` («Estándares») y `standards/security.md:48`: la relajación de la confirmación se atribuye a una decisión de Diego sin cita, sesión ni id de mensaje. `METODO.md` («Stuck checks») pide esos datos cuando se omite un control. Escenario: quien audite después no puede comprobar la aprobación con `verificar-aprobacion.mjs`. Si Diego considera que esto es un cambio de requerimiento aprobado y no la omisión de un control, se descarta. | Info | espera al dueño | Pendiente |
+
+- **Descartados:** ver `review-raw/1-seguridad.md`.
