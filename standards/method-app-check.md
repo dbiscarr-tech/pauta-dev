@@ -6,12 +6,12 @@ Part of the working method, installed with the global rules and read when they s
 Each web app keeps `docs/probar-la-app.md`, in the project's documentation language. Follow it instead of working out again how to run the app. It says, with the exact commands:
 
 1. **Isolated database**: how to create it and load made-up data and test users.
-2. **Start**: the command, its port and how to use another one if it is taken.
+2. **Start**: the command, listening on the local machine only, its port and how to use another one if it is taken.
 3. **Ready**: the signal that tells it is up (a URL that answers, a log line).
 4. **Own instance**: how to know that what answers is the server just started and not another one.
 5. **Minimal walk**: the few steps that show the app works (sign in, one main task), each with its observable result. The change under test adds its own checks in its evidence, not here.
 6. **Evidence**: what to keep and where, outside what the cleanup removes.
-7. **Cleanup**: stop only what this run started and remove only what it created.
+7. **Cleanup**: stop only what this run started and remove at most what it created. No forced recursive delete (the hook blocks it): leaving a temporary folder is fine.
 
 ## Writing and keeping it
 - **Missing**: write it on the change's branch the first time the app has to be tested, and name it in one line of the project rules (`AGENTS.md`, or `CLAUDE.md` if the rules are there).

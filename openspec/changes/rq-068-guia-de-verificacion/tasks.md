@@ -9,7 +9,7 @@
 
 ## 2. Prueba en una app real
 
-- [ ] 2.1 En una copia desechable de `security-strategy-tracker-ia`, escribir su guía siguiendo el anexo y ejecutarla entera; el repositorio original no se toca
+- [x] 2.1 En una copia desechable de `security-strategy-tracker-ia`, escribir su guía siguiendo el anexo y ejecutarla entera; el repositorio original no se toca. Evidencia: guía escrita y ejecutada entera en una copia: datos demo, `/api/health` 200, el proceso que escucha es hijo del iniciado, ingreso a `/home`, `/risks` con 9 filas y el puerto libre al final. Hallazgos llevados al anexo: escuchar solo en la máquina local y limpiar sin borrado recursivo forzado, que el hook bloquea
 
 ## 3. Cierre
 
