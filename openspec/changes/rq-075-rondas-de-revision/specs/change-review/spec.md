@@ -59,7 +59,7 @@ Un problema que ya existía en la base y que el diff no empeora NO DEBE (MUST NO
 - **Y** ni `review.md`, ni el informe crudo, ni el PR lo llevan; queda un aviso sin detalle
 
 ### Requirement: El hecho del que depende el cambio
-Cada lente DEBE (MUST) nombrar el hecho del que depende que el cambio sea correcto o seguro y decir cómo lo comprobó. PUEDE (MAY) ejecutar los tests del proyecto o código sin crear archivos, sin red ni credenciales y con datos inventados. NO DEBE (MUST NOT) ejecutar un diff de terceros o de autor dudoso, ni uno que cambie dependencias, scripts o configuración de tests sin leerlos. Sin ejecución, DEBE (MUST) escribir «sin probar».
+Cada lente DEBE (MUST) nombrar el hecho del que depende que el cambio sea correcto o seguro y decir cómo lo comprobó. PUEDE (MAY) ejecutar los tests del proyecto o código sin crear archivos, sin red ni credenciales y con datos inventados. NO DEBE (MUST NOT) ejecutar un diff de terceros o de autor dudoso, ni uno que cambie dependencias o scripts de instalación, ni uno con scripts o configuración de tests cambiados sin leerlos. Sin ejecución, DEBE (MUST) escribir «sin probar».
 
 #### Scenario: Comprobado ejecutando
 - **CUANDO** el revisor puede probar el hecho con un test existente
