@@ -30,6 +30,6 @@ Ninguna.
 
 ## Impact
 
-- `skills/revisar-cambio/SKILL.md` y `plantilla-review.md`; `src/content.test.ts`.
+- `skills/revisar-cambio/plantilla-review.md` (reglas) y `SKILL.md` (puntero); `src/content.test.ts`.
 - Sin cambios en `METODO.md`, en las definiciones de subagentes ni en permisos.
 - Necesidades que toca: seguridad (un agente ejecuta código del diff) e integraciones (reglas y skills para agentes).

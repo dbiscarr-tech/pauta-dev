@@ -17,7 +17,7 @@
 
 ## Decisions
 
-- **El texto va en `SKILL.md`**, en una sección «Rondas» y en «Reglas», que es lo que el encargo ya pasa a cada lente. `METODO.md` no crece.
+- **El texto va en `plantilla-review.md`**, que ya leen las dos lentes y la sesión, con un puntero en `SKILL.md`: esta tenía 14.331 de sus 14.336 bytes y el tope es un control que no se sube. Para el puntero se acortó la frase inicial de «Profundidad de la revisión» sin cambiar lo que dice. `METODO.md` no crece.
 - **La clase la juzga el revisor** y la marca en la fila («repite S3»). No hay forma mecánica de decidirlo.
 - **Parar en la primera repetición Media o superior desde la segunda ronda** (decidió el dueño: «+aplcia» a la opción 1, 2026-12-27), no tras N rondas: un número fijo cortaría hallazgos distintos y reales (RQ-063).
 - **Ejecutar sin crear archivos** (`node -e`, la entrada estándar o los tests existentes): así `pauta-revisor` sigue siendo de solo lectura y su definición no cambia. Descartado: un script temporal, que contradice «do not create files».

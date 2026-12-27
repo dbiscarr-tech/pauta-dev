@@ -28,7 +28,7 @@ La revisión formal de la «Definición de terminado» (punto 3 de las reglas gl
 - Mientras quede una fila en «Pendiente» (o con la decisión vacía), la revisión no está cerrada: la tarea de revisión de `tasks.md` no se marca, el change no se archiva y el requerimiento no pasa a ✅. Se commitea `review.md` tal como está, para que otra sesión u otro agente encuentre lo pendiente en el repositorio y no solo en la conversación.
 
 ## Profundidad de la revisión (tabla de riesgo)
-Fija qué lentes se aplican según lo que toca el diff; las filas se suman. No decide merges: los decide quien fija «Who decides the merge» en «Defaults you can change» de las reglas del método, también con riesgo bajo y sin hallazgos.
+Las filas se suman. No decide merges: lo decide «Who decides the merge», también con riesgo bajo y sin hallazgos.
 
 | El diff toca | Lentes |
 |---|---|
@@ -66,4 +66,4 @@ Sin elección de modelo o sin subagentes, el agente usa el suyo, con la regla de
 Código, con `criterios-codigo.md`; seguridad, solo si la tabla de riesgo la pide, con `criterios-seguridad.md`.
 
 ### 4. Escribir `review.md`
-En `openspec/changes/<change>/review.md` (o, sin OpenSpec, en el cuerpo del PR), según `plantilla-review.md`. Si el archivo existe, agregar una sección numerada; no reescribir las anteriores.
+En `openspec/changes/<change>/review.md` (o, sin OpenSpec, en el cuerpo del PR), según `plantilla-review.md`, que fija además las rondas, lo previo y el hecho del que depende (léela antes de repetir). Si el archivo existe, agregar una sección numerada; no reescribir las anteriores.

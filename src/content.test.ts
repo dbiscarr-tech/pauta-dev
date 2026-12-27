@@ -1047,3 +1047,16 @@ test("autonomous mode is named by the method and keeps its limits", () => {
     assert.ok(session.includes(anchor), `method-session.md keeps "${anchor}"`);
   }
 });
+
+test("/revisar-cambio bounds review rounds, sets aside earlier problems and asks to prove the safety fact", () => {
+  assert.ok(read("skills/revisar-cambio/SKILL.md").includes("las rondas, lo previo y el hecho del que depende"), "revisar-cambio points to the rules");
+  const template = read("skills/revisar-cambio/plantilla-review.md");
+  for (const anchor of [
+    "## Rondas", "Alto, Crítico o Medio", "las correcciones desde la ronda anterior", "Desde la segunda ronda", "Medio o superior", "repite S1", "tampoco en modo sin pausas", "pueden quedar defectos así sin hallar",
+    "**Problemas previos.**", "no empeora", "En un repositorio público",
+    "**El hecho del que depende.**", "sin crear archivos, sin red ni credenciales", "de terceros", "«sin probar»",
+    "**Hecho del que depende:**", "**Previos:**",
+  ]) {
+    assert.ok(template.includes(anchor), `plantilla-review keeps "${anchor}"`);
+  }
+});
