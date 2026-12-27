@@ -167,7 +167,7 @@ C6 no se corrigió de forma delegada: toca la misma línea que S9. Lo decidió e
 
 | Hallazgo | Severidad | Clasificación | Decisión (dueño) |
 |---|---|---|---|
-| S21 · `security.md:49` Es falso que saltarse el hook no llegue a `main` protegida. Escenario: con el token del dueño se mergea un PR a `main` o se quita la protección | Media | espera al dueño | Pendiente |
+| S21 · `security.md:49` Es falso que saltarse el hook no llegue a `main` protegida. Escenario: con el token del dueño se mergea un PR a `main` o se quita la protección | Media | espera al dueño | Corregido: los textos dicen qué frena la protección y qué no |
 | S22 · `guard.mjs:694` No se miran las excepciones de la protección. Escenario: la cuenta está en la lista y entra sin PR | Baja | espera al dueño | Se deja como está: declarado como límite en `security.md` (regla para parar) |
 | S23 · `security.md:49` La reescritura borró límites ya declarados. Escenario: dos decisiones citan una declaración que no existe | Baja | espera al dueño | Corregido: límites restituidos en `security.md` |
 | S24 · `guard.mjs:585` No se reconoce `--split-string` abreviado. Escenario: `env --split='git push origin main'` | Baja | espera al dueño | Se deja como está: declarado como límite en `security.md` (regla para parar) |

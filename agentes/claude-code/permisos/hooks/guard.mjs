@@ -701,7 +701,7 @@ function judgeMerge(number, commit) {
   const view = spawnSync("gh", ["pr", "view", number, "--json", fields], { cwd: workingDirectory, encoding: "utf8", timeout: 5000 });
   if (view.status !== 0) return deny("The pull request could not be read, so it is not merged");
   const pr = JSON.parse(view.stdout);
-  // The hook reads lines and can be got around; a protected main cannot, so without it nothing is merged (RQ-071).
+  // The hook reads lines and can be got around; a protected main at least stops direct and forced pushes (RQ-071).
   if (!mainIsProtected()) return deny("main is not protected on GitHub (pull request required, administrators included), so nothing is merged");
   if (pr.baseRefName !== INTEGRATION) return deny(`Only a pull request to ${INTEGRATION} is merged; main is the owner's`);
   if (pr.isCrossRepository !== false || !/^(feat|fix)\//.test(pr.headRefName)) return deny("Only a feat/ or fix/ branch of this repository is merged");

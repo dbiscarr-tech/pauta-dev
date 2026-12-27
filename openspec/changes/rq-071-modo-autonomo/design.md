@@ -12,7 +12,7 @@ El modo sin pausas espera la propuesta, el merge y varios hallazgos. `guard.mjs`
 
 ## Decisions
 
-0. **La barrera de `main` es GitHub** (decidido tras la quinta revisión): el hook lee líneas y siempre se puede saltar; sin `main` protegida el modo no mergea. En privados requiere un plan de pago.
+0. **`main` protegida es requisito** (tras la quinta revisión): el hook lee líneas y siempre se puede saltar; sin ella el modo no mergea. Frena el push directo y el forzado, no un merge ni un cambio de la protección con el token del dueño (S21). En privados requiere un plan de pago.
 1. **Merge solo a `integracion`.** Vale igual para todos los proyectos: no despliega producción y conserva «el merge a `main` es de Diego». Alternativa descartada: mergear a `main` donde no despliega; exige declarar cada proyecto, excluir rutas sensibles y confiar más en el hook. Cada rama sale de `integracion`, así los requerimientos de la cola se apilan.
 2. **El hook comprueba antes de dejar pasar.** Solo la línea literal `gh pr merge <n> --merge --match-head-commit <sha>`, desde la carpeta del proyecto. El hook consulta `gh pr view <n> --json baseRefName,headRefName,headRefOid,isCrossRepository,reviewDecision,latestReviews,statusCheckRollup` (plazo propio menor que los 10 s del hook) y exige: base `integracion`, cabeza `feat/` o `fix/` del mismo repositorio, ese SHA, el job `check` y todos los checks exitosos, sin cambios pedidos. Cualquier falla de la consulta niega.
 3. **Activación por variable de entorno** (`PAUTA_AUTONOMO=1`) puesta al abrir la sesión: un comando del agente no cambia el entorno del proceso ya iniciado. Se descartaron leer la transcripción y un archivo marcador, que el agente puede escribir. El hook niega además cualquier comando que asigne esa variable.
@@ -82,3 +82,5 @@ Aprueba la lectura literal de `git config` (S16), con una revisión de ese cambi
 Aprobación: «si», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje a0d54d43-6268-4f3c-89c0-f71f99013a19
 
 Aprueba: `main` protegida como requisito del modo; S17, S18 y S20 como límites; corregir S19; conservar la lista de subcomandos.
+
+Aprobación: «si, corrige S21 y crea el repositorio de prueba», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje e228e09a-faf4-4197-9915-1a3dd8a529ad
