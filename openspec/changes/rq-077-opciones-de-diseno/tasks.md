@@ -6,14 +6,14 @@
 
 ## 2. Regla o skill (según el resultado; se detalla y aprueba antes)
 
-- [ ] 2.1 Definir qué se agrega y dónde, o que no se agrega nada
+- [x] 2.1 Definir qué se agrega y dónde, o que no se agrega nada · evidencia: no se agrega nada (decisión del dueño, 2026-12-27)
 
 ## 3. Definición de terminado
 
-- [ ] 3.1 Tests de la conducta clave, si hay regla o skill
+- [x] 3.1 Tests de la conducta clave, si hay regla o skill · evidencia: no aplica: no hay regla, skill ni código
 - [ ] 3.2 `npm run check` en verde
 - [ ] 3.3 `/revisar-cambio`, según la tabla de riesgo
-- [ ] 3.4 `setup` y `doctor` en un `HOME` desechable, si cambia lo instalado
+- [x] 3.4 `setup` y `doctor` en un `HOME` desechable, si cambia lo instalado · evidencia: no aplica: no cambia lo instalado
 - [ ] 3.5 `openspec validate --strict` y archivar
 - [ ] 3.6 RQ-077 ✅ en `docs/REQUIREMENTS.md`
 - [ ] 3.7 PR con `Closes #138` y CI en verde; el merge es de Diego

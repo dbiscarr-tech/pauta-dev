@@ -1,6 +1,6 @@
 # Opciones para una decisión de diseño: una sesión o subagentes separados (RQ-077)
 
-Estado: **probado** (2026-12-27); sin skill; si se agrega una regla, por decidir.
+Estado: **decidido** (dueño, 2026-12-27): no se agrega skill ni regla; quien quiera alternativas las pide.
 
 ## Prueba
 

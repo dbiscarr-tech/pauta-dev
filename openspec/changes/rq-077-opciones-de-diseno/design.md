@@ -51,6 +51,10 @@ No es código de app.
 
 - «Evaluación de comportamiento no determinista» (`standards/integrations.md`, en evaluación): contexto limpio y umbral fijado antes. Desviaciones, por costo: 2 repeticiones en vez de 3 y 3 casos en vez de 5 a 10.
 
+## Resultado y decisión del dueño
+
+No hay skill (criterio 1). El criterio 3 quedó ambiguo en RQ-065 (`docs/evaluacion-opciones-diseno.md`); el dueño decidió cerrar sin regla (2026-12-27).
+
 ## Decisiones del agente
 
 Modo sin pausas: se eligieron las tres decisiones por ser de distinto tipo (mecanismo, conducta del agente e interacción) y se agregó el brazo C.
