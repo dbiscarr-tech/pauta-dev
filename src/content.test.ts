@@ -687,6 +687,8 @@ test("point 4 sends to the app-check annex, and the annex keeps the guide and it
     assert.ok(annex.includes(anchor), `method-app-check.md keeps "${anchor}"`);
   }
   assert.ok(annex.includes("an exception the owner of the method decided"));
+  assert.ok(annex.includes("is not run; tell the owner"));
+  assert.ok(read("skills/revisar-cambio/criterios-codigo.md").includes("es un hallazgo que espera al dueño"));
   assert.ok(read("global/METODO.md").includes("isolated database, not the development one"));
   assert.ok(read("skills/revisar-cambio/criterios-codigo.md").includes("docs/probar-la-app.md"));
   assert.ok(read("skills/nuevo-proyecto/plantillas/AGENTS.md").includes("docs/probar-la-app.md"));
