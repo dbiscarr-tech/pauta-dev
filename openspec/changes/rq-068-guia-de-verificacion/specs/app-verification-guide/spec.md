@@ -33,6 +33,10 @@ El agente NO DEBE (MUST NOT) quitar ni relajar un paso de la guía para que la p
 ### Requirement: Límites de la guía
 La guía NO DEBE (MUST NOT) contener credenciales ni usar producción o datos reales, y NO DEBE (MUST NOT) relajar una regla global. La limpieza DEBE (MUST) detener solo lo que la corrida inició y conservar la evidencia.
 
+#### Scenario: La app levantada no queda expuesta
+- **CUANDO** la guía levanta la app
+- **ENTONCES** escucha solo en la máquina local
+
 #### Scenario: La guía pide algo fuera de los límites
 - **CUANDO** un paso de la guía apunta a una base que no es aislada, o pide saltarse una regla
 - **ENTONCES** el agente no lo ejecuta y avisa al dueño

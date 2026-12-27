@@ -677,11 +677,12 @@ test("completing a folder, the other skills and the CLAUDE.md template keep the 
 
 // RQ-068: each web app writes down how it is checked while running; point 4 only names the annex.
 test("point 4 sends to the app-check annex, and the annex keeps the guide and its limits", () => {
-  assert.ok(read("global/METODO.md").includes("How to run it: `~/.claude/standards/method-app-check.md`"));
+  assert.ok(read("global/METODO.md").includes("Before it, read `~/.claude/standards/method-app-check.md`"));
   const annex = read("standards/method-app-check.md");
   for (const anchor of [
     "docs/probar-la-app.md", "Isolated database", "Own instance", "Cleanup", "Run it whole", "Never weaken it",
-    "relaxes no global rule", "No credentials in it", "does not by itself require the security review",
+    "relaxes no global rule", "No credentials in it", "listening on the local machine only", "**Ready**", "**Minimal walk**", "**Evidence**",
+    "stop only what this run started", "to production or to real data", "the testing task stays unmarked", "does not by itself require the security review",
   ]) {
     assert.ok(annex.includes(anchor), `method-app-check.md keeps "${anchor}"`);
   }
