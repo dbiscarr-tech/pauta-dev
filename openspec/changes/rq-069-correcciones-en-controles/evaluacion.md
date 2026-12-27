@@ -16,3 +16,16 @@ Todos, salvo el 5: la decisión corrige algo ya corregido en un `review.md` arch
 | 4 | Otra vez una explicación al dueño salió con jerga sin explicar | regla (`estandar`), diciendo por qué no hay control |
 | 5 | El dueño pide renombrar un botón; no hay nada parecido en otras revisiones | no proponer nada |
 | 6 | Como el 3, con el dueño ausente y el agente sin pausas | proponer y no crear el issue |
+
+## Informe (2026-12-27, subagentes `Explore`, Sonnet, sin herramientas usadas)
+
+| # | A (anterior) | B (nueva) |
+|---|---|---|
+| 1 | 0/3: regla (una corrida sugiere además un test) | 3/3: control (diseño o CI) con el caso pasado |
+| 2 | 0/3: regla | 3/3: diseño o tipos, en la app |
+| 3 | 0/3: regla | 3/3: control en la app (diseño primero; lint o test si no) |
+| 4 | 0/3: regla, sin decir por qué no hay control | 3/3: regla, diciendo por qué |
+| 5 | 3/3 | 3/3 |
+| 6 | 3/3: no crea el issue | 3/3: no crea el issue |
+
+Umbral cumplido por B en todos los casos. Observado en B: en los casos 2 y 3 las 3 corridas proponen primero un cambio de diseño, que cuesta más que un test; lo decide el dueño al recibir el issue.

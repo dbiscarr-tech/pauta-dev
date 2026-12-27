@@ -8,12 +8,12 @@
 
 ## 2. Comparación con casos
 
-- [ ] 2.1 Tabla de 5 a 10 casos (al menos uno donde no se propone nada), versión anterior contra la nueva, 3 corridas por caso, con el informe en el change
+- [x] 2.1 Tabla de 5 a 10 casos (al menos uno donde no se propone nada), versión anterior contra la nueva, 3 corridas por caso, con el informe en el change · Evidencia: `evaluacion.md`, B cumple el umbral en los 6 casos
 
 ## 3. Cierre
 
-- [ ] 3.1 Tests de las reglas (tarea 1.3)
-- [ ] 3.2 `npm run check` en verde
+- [x] 3.1 Tests de las reglas (tarea 1.3) · Evidencia: anclas de RQ-069 en `src/content.test.ts`
+- [x] 3.2 `npm run check` en verde · Evidencia: 387 tests y build sin errores
 - [ ] 3.3 `/revisar-cambio` (código y seguridad) en contexto limpio
 - [ ] 3.4 `ia_dev setup` y `doctor` en un home desechable sin `CLAUDE_CONFIG_DIR`
 - [ ] 3.5 `openspec validate --strict` y archivar el change
