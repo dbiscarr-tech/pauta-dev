@@ -39,7 +39,7 @@ Desde la segunda ronda, un hallazgo Medio o superior de la misma clase que uno y
 - **ENTONCES** se clasifica y corrige como en la primera
 
 ### Requirement: Problemas previos al change
-Un problema que ya existía en la base y que el diff no empeora NO DEBE (MUST NOT) contar como hallazgo del change ni bloquearlo. El revisor DEBE (MUST) anotarlo aparte con su severidad y el agente mostrárselo al dueño. En un repositorio público, el detalle de uno de seguridad NO DEBE (MUST NOT) quedar en `review.md` ni en el PR.
+Un problema que ya existía en la base y que el diff no empeora NO DEBE (MUST NOT) contar como hallazgo del change ni bloquearlo. El revisor DEBE (MUST) anotarlo aparte con su severidad y el agente mostrárselo al dueño. En un repositorio público, el detalle de uno de seguridad NO DEBE (MUST NOT) quedar en `review.md`, en el informe crudo ni en el PR.
 
 #### Scenario: Defecto previo
 - **CUANDO** el revisor ve un defecto en código que el diff no cambia ni empeora
@@ -59,7 +59,7 @@ Un problema que ya existía en la base y que el diff no empeora NO DEBE (MUST NO
 - **Y** ni `review.md`, ni el informe crudo, ni el PR lo llevan; queda un aviso sin detalle
 
 ### Requirement: El hecho del que depende el cambio
-Cada lente DEBE (MUST) nombrar el hecho del que depende que el cambio sea correcto o seguro y decir cómo lo comprobó. PUEDE (MAY) ejecutar los tests del proyecto o código sin crear archivos, sin red ni credenciales y con datos inventados. NO DEBE (MUST NOT) ejecutar un diff de terceros, o de autor dudoso, ni uno que cambie dependencias o scripts de instalación. Sin ejecución, DEBE (MUST) escribir «sin probar».
+Cada lente DEBE (MUST) nombrar el hecho del que depende que el cambio sea correcto o seguro y decir cómo lo comprobó. PUEDE (MAY) ejecutar los tests del proyecto o código sin crear archivos, sin red ni credenciales y con datos inventados. NO DEBE (MUST NOT) ejecutar un diff de terceros o de autor dudoso, ni uno que cambie dependencias, scripts o configuración de tests sin leerlos. Sin ejecución, DEBE (MUST) escribir «sin probar».
 
 #### Scenario: Comprobado ejecutando
 - **CUANDO** el revisor puede probar el hecho con un test existente
@@ -68,3 +68,29 @@ Cada lente DEBE (MUST) nombrar el hecho del que depende que el cambio sea correc
 #### Scenario: Diff de terceros
 - **CUANDO** el diff no lo escribieron el dueño ni sus agentes
 - **ENTONCES** el revisor no lo ejecuta y escribe «sin probar»
+
+## MODIFIED Requirements
+
+### Requirement: Informe crudo de cada lente
+La sesión DEBE (MUST) guardar lo que devuelve cada revisor, sin cambiarlo (salvo el «Previo reservado»), en `review-raw/<n>-<lente>.md` del change, y commitearlo antes de escribir `review.md`. Cada fila C o S de `review.md` DEBE (MUST) tener la misma severidad y clasificación que en el informe crudo, y ninguna fila del informe DEBE (MUST NOT) faltar en `review.md`; un test lo comprueba.
+
+#### Scenario: Consolidación fiel
+- **CUANDO** `review.md` repite la severidad y la clasificación de cada fila del informe crudo
+- **ENTONCES** el test pasa
+
+#### Scenario: Severidad cambiada al consolidar
+- **CUANDO** un hallazgo Alto del informe aparece como Medio en `review.md`
+- **ENTONCES** el test falla y nombra el hallazgo
+
+#### Scenario: Hallazgo quitado al consolidar
+- **CUANDO** una fila del informe crudo no está en `review.md`
+- **ENTONCES** el test falla
+
+#### Scenario: Mismo defecto en las dos lentes
+- **CUANDO** la fila S dice «duplica C2», C2 es de la otra lente y la fila S sube a la severidad del informe de C2
+- **ENTONCES** el test lo acepta
+- **Y** si la fila baja, cita una fila de su propia lente o no cita ninguna, el test falla
+
+#### Scenario: Previo reservado
+- **CUANDO** una lente devuelve un bloque «Previo reservado» en un repositorio público
+- **ENTONCES** el informe crudo guardado no lo lleva y queda el aviso sin detalle
