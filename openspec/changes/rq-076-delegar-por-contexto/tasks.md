@@ -4,8 +4,8 @@
 
 ## 2. Prueba
 
-- [ ] 2.1 Preparar las 3 tareas, sus respuestas y los 2 brazos; fijar el commit
-- [ ] 2.2 Correr las 18 corridas (tope 15 USD) y anotar el resultado y la decisión según los criterios en `docs/evaluacion-contexto.md`
+- [x] 2.1 Preparar las 3 tareas, sus respuestas y los 2 brazos; fijar el commit · evidencia: `lab-orquestacion/rq-076/correr.py` y `analizar.py`, commit `e6a9cef`
+- [ ] 2.2 Correr las 18 corridas (tope 15 USD) y anotar el resultado y la decisión según los criterios en `docs/evaluacion-contexto.md` · evidencia: 18 corridas, unos 1,7 USD; la regla no se adopta como estaba escrita (0 delegaciones); falta la decisión del dueño
 
 ## 3. Regla (solo si la prueba pasa; si no, se quita la spec y el change queda con `skip_specs`)
 

@@ -1,6 +1,6 @@
 # Qué llena el contexto de la sesión principal (RQ-076)
 
-Estado: **medido** (2026-12-27); la regla, por decidir.
+Estado: **medido y probado** (2026-12-27); la regla, por decidir.
 
 ## Cómo se midió
 
@@ -41,3 +41,21 @@ Composición del pico en las 121 sesiones sobre 150 mil (% del total):
 - Un comando encadenado se clasifica por su primer programa, así que parte de «otros comandos» es lectura.
 - Los avisos se estiman por el tamaño de su registro.
 - Mide qué ocupa el contexto, no cuánto de eso se podía evitar ni el efecto en la calidad. Para eso es la prueba de RQ-076.
+
+## Prueba de la regla
+
+3 tareas de exploración × 3 repeticiones × 2 brazos: 18 corridas con `claude-sonnet-5-6` sobre una copia del repositorio (commit `e6a9cef`), sin las reglas instaladas y sin leer fuera de la copia. La regla entró por `--append-system-prompt`, porque el `CLAUDE.md` de la copia no se cargaba. Las respuestas correctas y los criterios se fijaron antes de correr.
+
+| | A, sin regla | B, con la regla |
+| --- | --- | --- |
+| Crecimiento del contexto principal (mediana, tokens) | 11.657 | 7.627 (-35 %) |
+| Aciertos | 48 de 51 | 50 de 51 |
+| Costo de las 9 corridas (USD) | 0,88 | 0,76 |
+| Segundos (mediana) | 15 | 16 |
+| Corridas que delegaron | 0 | 0 |
+
+Por tarea, el crecimiento bajó en la 1 (8.192 a 5.269) y en la 2 (11.523 a 7.627), y subió en la 3 (17.496 a 18.928).
+
+**La regla, como estaba escrita, no se adopta:** pasa los tres criterios numéricos, pero B no delegó en ninguna corrida y se pedía al menos 6 de 9. La mejora no viene de delegar; lo probable es que venga de la frase sobre acotar salidas, que no se probó sola.
+
+Límites de la prueba: las tareas fueron chicas (la mayoría se resolvió en 4 a 6 llamadas, en el borde del umbral de 5 pasos), así que no muestra cómo se comporta la frase de delegar ante una exploración larga.
