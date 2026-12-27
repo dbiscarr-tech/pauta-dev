@@ -11,7 +11,8 @@ const plugin = new URL("../agentes/claude-code/permisos/", import.meta.url);
 const guard = fileURLToPath(new URL("hooks/guard.mjs", plugin));
 
 // The variable of autonomous mode is dropped: these tests may run inside such a session.
-const { PAUTA_AUTONOMO: _inherited, ...environment } = process.env;
+const environment = { ...process.env };
+delete environment.PAUTA_AUTONOMO;
 const run = (input: string) => spawnSync(process.execPath, [guard], { input, encoding: "utf8", env: environment });
 
 function decision(command: string, cwd?: string): string {

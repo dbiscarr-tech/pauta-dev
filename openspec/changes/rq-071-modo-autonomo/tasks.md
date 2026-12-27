@@ -14,7 +14,7 @@
 - [ ] 3.2 `global/METODO.md` y `global/CLAUDE.md`: nombrar el modo y la excepción del merge, dentro del presupuesto
 - [ ] 3.3 `standards/method-session.md`: datos configurables
 - [ ] 3.4 `standards/security.md` con la desviación y sus límites; `README.md`
-- [ ] 3.5 CI: `integracion` en `pull_request` (plantilla y este repositorio)
+- [x] 3.5 CI: `integracion` en `pull_request` (plantilla y este repositorio) · `pull_request` de los dos archivos incluye `integracion`; `npm run check`
 - [ ] 3.6 Anclas en `src/content.test.ts`
 
 ## 4. Cierre
