@@ -19,4 +19,4 @@
 - [x] 3.4 Probar el hook instalado en una carpeta de configuración de prueba (con `HOME` y `CLAUDE_CONFIG_DIR` de prueba), pasándole los comandos sin ejecutarlos. Evidencia: `setup` con `HOME` y `CLAUDE_CONFIG_DIR` de prueba; hook instalado igual a la fuente y decisiones esperadas. Sin probar: que una sesión real entregue `CLAUDE_PROJECT_DIR` igual al `cwd`.
 - [x] 3.5 `openspec validate --strict` y archivar el change en el mismo PR. Evidencia: `openspec validate --all --strict` antes y después de archivar.
 - [x] 3.6 RQ-072 ✅ en `docs/REQUIREMENTS.md`. Evidencia: la fila de RQ-072 en ✅.
-- [ ] 3.7 PR con `Closes #125` y CI en verde.
+- [x] 3.7 PR con `Closes #125` y CI en verde. Evidencia: PR #126, `check` en verde.
