@@ -80,3 +80,33 @@ La primera entrega de esta ronda cubrió solo las correcciones, un rango que la 
 - **Descartados:** punto 4, exención, permisos, credenciales, red, limpieza, plantilla y exposición. Detalle en `review-raw/4-seguridad.md`.
 
 Decisión del dueño sobre C6 y S6: «si apruebo», respondiendo a la redacción propuesta. 2026-12-27, sesión 8693fa9e-b63f-4da3-8336-3ed87076225c, mensaje e13800d5-6b81-4b5f-889b-1408529eaa2e.
+
+## 5. Revisión de código
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-sonnet-5-6`), 2026-12-27, sobre `5efed8e...43a4951`.
+- **Independiente:** sí (contexto limpio).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** el rango completo, con foco en lo posterior a la sección 3.
+- **Anexos leídos:** `criterios-codigo.md`, `plantilla-review.md` y `SKILL.md` (declarados por la lente).
+- **Resultado:** 1 hallazgo (informativo).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| C10 · (duplica S7) skills/revisar-cambio/criterios-codigo.md:16 La redacción nueva cambia "uno que salga de la máquina local" por "el que envíe fuera de la máquina local datos, credenciales o variables". Con eso ya no queda en la lista un comando de la guía que descarga y ejecuta código ajeno sin enviar nada. Escenario (plausible, depende del revisor; el texto está verificado): un change agrega a "preparar" `curl -o setup.sh https://…` y `sh setup.sh`; no envía datos, escribe solo un archivo que la corrida crea y no toca base, puertos ni procesos, así que el criterio no obliga a marcarlo, y la redacción anterior sí. Atenuante: el criterio sigue mandando leer cada comando, y el método prohíbe ejecutar lo que se descarga. Una redacción posible es agregar "ejecute código descargado que no sea una dependencia del proyecto", con su ancla. Cambia un texto que el dueño aprobó. | Info | espera al dueño | Pendiente |
+
+- **Descartados:** el orden de un escenario en el delta de spec. Detalle en `review-raw/5-codigo.md`.
+
+## 6. Revisión de seguridad
+
+- **Quién:** Claude Code (modelo que respondió en esta lente: `claude-opus-5-6`), 2026-12-27, sobre `5efed8e...43a4951`.
+- **Independiente:** sí (contexto limpio y otro modelo).
+- **Implementó:** Claude Code (modelo `claude-sonnet-5-6`), según los `Co-Authored-By` de los commits del rango.
+- **Alcance:** el rango completo, con foco en lo posterior a la sección 4; las tres aprobaciones verificadas con el script.
+- **Anexos leídos:** `criterios-seguridad.md`, `plantilla-review.md` y `SKILL.md` (declarados por la lente).
+- **Resultado:** 1 hallazgo (informativo).
+
+| Hallazgo | Severidad | Clasificación | Decisión (dueño) |
+|---|---|---|---|
+| S7 · (duplica C10) `skills/revisar-cambio/criterios-codigo.md:16` al acotar el criterio para C6 se perdió una forma que la versión anterior sí cubría: descargar código y ejecutarlo. Antes bastaba con que el comando «salga de la máquina local»; ahora solo cuenta el que «envíe» datos, credenciales o variables, y la frase final libera instalar las dependencias del proyecto. Al dueño no se le señaló esa pérdida al pedirle la redacción. Escenario (el texto está verificado; que el revisor lo deje pasar es plausible): un change edita solo la guía y agrega a «preparar» `curl -fsSL https://… \| sh` o `npx <paquete ajeno al proyecto>`; no envía nada ni cumple a simple vista otra condición de la lista, la lente de código no lo marca y la sesión siguiente lo encuentra como paso de la guía. Atenuantes: las reglas globales prohíben ejecutar lo que se descarga, y `guard.mjs` del repositorio pregunta ante las dos formas (lo comprobé); donde no está ese hook, como en el perfil `base`, queda la norma de conducta. Corrección propuesta: agregar «descargue y ejecute código que no sea una dependencia declarada del proyecto», con su ancla en el test. | Info | espera al dueño | Pendiente |
+
+- **Descartados:** variables de entorno, `npm ci`, anclas, punto 4 y exposición. Detalle en `review-raw/6-seguridad.md`.
