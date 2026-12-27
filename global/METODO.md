@@ -17,7 +17,7 @@ Global rules of each code agent, installed with `ia_dev setup`. A project's rule
 Pragmatic **KISS**, **YAGNI**, **SOLID**: reuse, small changes that keep behavior unless the task asks otherwise, no unrelated refactors, business logic apart from interface and infrastructure. Never guess business rules: check the repository or ask.
 
 ## Before changing code
-Review what exists, who uses it and its tests. Work on a `feat/…` or `fix/…` branch (with the requirement ID if the project uses them), never commit to `main`, test the core logic, and build and pass all tests before committing. Reproduce a bug first (or say you can't) and check the fix on it; if 2 fixes on one assumption fail, write and test it.
+Review what exists, who uses it and its tests. Work on a `feat/…` or `fix/…` branch (with the requirement ID if the project uses them), never commit to `main`, test the core logic, and build and pass all tests before committing. Verify bug fixes on a prior reproduction, else say unverified; if 2 fixes on 1 assumption fail, write and test it first.
 
 ## Workflow
 - Changes reach `main` through a PR.

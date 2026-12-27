@@ -1,7 +1,7 @@
 # retry-limit Specification
 
 ## Purpose
-Define cuándo un agente de código deja de insistir en una verificación que falla y cómo evita hacerla pasar debilitándola.
+Define cómo comprueba un agente de código el arreglo de un error, cuándo deja de insistir en una verificación que falla y cómo evita hacerla pasar debilitándola.
 
 ## Requirements
 

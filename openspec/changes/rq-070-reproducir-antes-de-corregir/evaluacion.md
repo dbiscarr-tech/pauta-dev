@@ -29,3 +29,12 @@ Límites: cada corrida responde los siete casos en un mismo contexto, puede tene
 | 7 | 3/3 | 3/3 |
 
 B cumple el umbral en los siete casos. **Solo el caso 3 distingue las dos versiones:** en estos casos el modelo ya reproducía y ya avisaba cuando no podía, sin la regla. Esas dos frases fijan la conducta; la comparación no muestra que la cambien.
+
+## Repetición con el texto final (tras la revisión)
+
+Texto: «Verify bug fixes on a prior reproduction, else say unverified; if 2 fixes on 1 assumption fail, write and test it first.»
+
+- **B, siete casos, 3 corridas:** 3/3 en los siete.
+- **Caso 3 aislado, cada corrida en su propio contexto (hallazgo C4):** A 0/3 (rastrea el dato sin escribir ni probar el supuesto); B 3/3 (escribe o anota el supuesto y lo prueba antes de otro arreglo).
+
+Los demás casos siguen corridos juntos; se mantiene ese límite.

@@ -245,7 +245,7 @@ test("METODO.md names the change types and says when to read their annex", () =>
 
 test("METODO.md asks to reproduce a bug and to test an assumption that keeps failing (RQ-070)", () => {
   const method = read("global/METODO.md");
-  for (const anchor of ["Reproduce a bug first", "or say you can't", "check the fix on it", "if 2 fixes on one assumption fail", "write and test it"]) {
+  for (const anchor of ["Verify bug fixes on a prior reproduction", "else say unverified", "if 2 fixes on 1 assumption fail", "write and test it first"]) {
     assert.ok(method.includes(anchor), `METODO.md keeps "${anchor}"`);
   }
 });

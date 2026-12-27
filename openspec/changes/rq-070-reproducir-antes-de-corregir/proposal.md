@@ -30,6 +30,6 @@ Fuera de alcance: cambiar el tope de 3 intentos y comprobar con un hook que se c
 
 ## Impact
 
-- `global/METODO.md`, `src/content.test.ts`, spec `retry-limit`.
+- `global/METODO.md`, `standards/security.md`, `src/content.test.ts`, spec `retry-limit`.
 - Necesidades: integraciones (reglas y skills para agentes).
 - Revisión de seguridad: obligatoria, porque toca reglas.

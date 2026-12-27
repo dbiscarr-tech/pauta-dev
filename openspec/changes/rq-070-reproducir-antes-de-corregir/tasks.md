@@ -2,7 +2,7 @@
 
 ## 1. Reglas
 
-- [x] 1.1 Escribir las dos reglas en «Before changing code» de `global/METODO.md` y quitar el texto de la tabla de la propuesta · Evidencia: `METODO.md` en 16.382 de 16.384 bytes
+- [x] 1.1 Escribir las dos reglas en «Before changing code» de `global/METODO.md` y quitar el texto de la tabla de la propuesta · Evidencia: `METODO.md` en 16.383 de 16.384 bytes
 - [x] 1.2 Anclas en `src/content.test.ts` · Evidencia: `npm run check`, 388 tests en verde
 
 ## 2. Comparación con casos
