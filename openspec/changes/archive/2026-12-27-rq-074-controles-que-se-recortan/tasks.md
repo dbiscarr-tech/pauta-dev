@@ -12,4 +12,4 @@
 - [x] 2.4 Probar según el tipo (metodología o contenido; leer `method-change-types.md`): proyecto temporal con la plantilla, donde `openspec instructions proposal` entrega la regla entera. Evidencia (2026-12-27): en un home desechable `setup` y `doctor` («Everything is up to date», salida 0); en un proyecto temporal con la plantilla instalada, `openspec instructions` entrega la regla nueva y las antes cortadas enteras
 - [x] 2.5 `openspec validate --strict` y archivar el change en el mismo PR. Evidencia: `openspec validate --all --strict` 30/30; archivado en este PR
 - [x] 2.6 RQ-074 en ✅ en `docs/REQUIREMENTS.md`. Evidencia: fila RQ-074 en ✅
-- [ ] 2.7 PR con `Closes #103` y CI en verde; el merge lo hace Diego
+- [x] 2.7 PR con `Closes #103` y CI en verde; el merge lo hace Diego. Evidencia: PR #134 con el check `check` en verde; el merge queda para Diego
