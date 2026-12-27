@@ -12,11 +12,15 @@ Tras corregir, DEBE (MUST) haber una ronda nueva de una lente si se corrigió un
 - **ENTONCES** no hay ronda nueva y basta que `npm run check` pase
 
 ### Requirement: Parar cuando se repite la clase de hallazgo
-Desde la segunda ronda, un hallazgo de la misma clase que uno ya corregido en el change (mismo mecanismo o mismo supuesto) NO DEBE (MUST NOT) corregirse sin el dueño, tampoco en modo sin pausas ni si es delegable. El agente DEBE (MUST) decirle qué se repite y ofrecer cambiar el enfoque, declarar el límite o seguir.
+Desde la segunda ronda, un hallazgo Medio o superior de la misma clase que uno ya corregido en el change (mismo mecanismo o supuesto) NO DEBE (MUST NOT) corregirse sin el dueño, tampoco en modo sin pausas ni si es delegable. El agente DEBE (MUST) decirle qué se repite, que pueden quedar defectos así sin hallar, y ofrecer cambiar el enfoque, declarar el límite o seguir.
 
 #### Scenario: Otra forma del mismo problema
 - **CUANDO** la segunda ronda halla otra forma de saltarse el mismo control
 - **ENTONCES** el revisor la marca «repite» con el número del anterior y «espera al dueño»
+
+#### Scenario: Repetición menor
+- **CUANDO** lo que se repite es Bajo o Info
+- **ENTONCES** se clasifica y corrige como cualquier hallazgo
 
 #### Scenario: Hallazgo distinto
 - **CUANDO** la segunda ronda halla un defecto de otra clase

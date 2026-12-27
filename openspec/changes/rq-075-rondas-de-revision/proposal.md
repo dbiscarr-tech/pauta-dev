@@ -6,7 +6,7 @@ RQ-075 (#135). `/revisar-cambio` no dice qué mira una segunda ronda, cuándo pa
 
 - **Cuándo hay otra ronda:** solo si las correcciones responden a un hallazgo Alto, Crítico o Medio, a uno de seguridad, o cambian una regla o un comportamiento. Las correcciones delegadas Bajas e Info que no los cambian se verifican con `check`.
 - **Qué mira:** las correcciones desde la ronda anterior y los hallazgos anteriores. El revisor puede leer lo que necesite para juzgar su efecto.
-- **Cuándo parar:** si desde la segunda ronda vuelve a aparecer un hallazgo de la misma clase que uno ya corregido, no se corrige otra vez: el dueño decide entre cambiar el enfoque, declarar el límite o seguir.
+- **Cuándo parar:** si desde la segunda ronda vuelve a aparecer un hallazgo Medio o superior de la misma clase que uno ya corregido, no se corrige otra vez: el dueño decide entre cambiar el enfoque, declarar el límite o seguir.
 - **Problemas previos:** lo que ya existía en la base y el diff no empeora se anota aparte, se le muestra al dueño y no bloquea.
 - **El hecho del que depende:** cada lente nombra el hecho del que depende que el cambio sea seguro y lo comprueba ejecutando, sin crear archivos; si no puede, escribe «sin probar».
 

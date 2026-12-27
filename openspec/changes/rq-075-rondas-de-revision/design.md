@@ -19,7 +19,7 @@
 
 - **El texto va en `SKILL.md`**, en una sección «Rondas» y en «Reglas», que es lo que el encargo ya pasa a cada lente. `METODO.md` no crece.
 - **La clase la juzga el revisor** y la marca en la fila («repite S3»). No hay forma mecánica de decidirlo.
-- **Parar en la primera repetición desde la segunda ronda**, no tras N rondas: un número fijo cortaría hallazgos distintos y reales (RQ-063).
+- **Parar en la primera repetición Media o superior desde la segunda ronda** (decidió el dueño: «+aplcia» a la opción 1, 2026-12-27), no tras N rondas: un número fijo cortaría hallazgos distintos y reales (RQ-063).
 - **Ejecutar sin crear archivos** (`node -e`, la entrada estándar o los tests existentes): así `pauta-revisor` sigue siendo de solo lectura y su definición no cambia. Descartado: un script temporal, que contradice «do not create files».
 - **Previos fuera de la tabla:** `src/review-raw.test.ts` compara las filas C y S con el informe crudo y no cambia.
 
