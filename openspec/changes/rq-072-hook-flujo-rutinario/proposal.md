@@ -8,7 +8,7 @@ Decisión de Diego (2026-12-27): quitar las confirmaciones del flujo rutinario.
 
 ## What Changes
 
-- El hook no pregunta por una línea literal que crea o edita un issue o un PR, o que agrega o mueve una tarjeta del tablero, en el repositorio del proyecto de la sesión.
+- El hook no pregunta por una línea literal que crea o edita un issue o un PR, o que agrega o mueve una tarjeta del tablero, desde la carpeta del proyecto de la sesión. Las tarjetas pueden ser de cualquier tablero al que llegue el token.
 - El hook tampoco pregunta por el push literal de una rama `docs/`, como ya hace con `feat/` y `fix/`.
 - Todo lo demás sigue igual: el merge, `main`, releases, secretos, `gh api` y el resto preguntan; el forzado y el borrado recursivo forzado se niegan.
 - No cambian las políticas de Codex, Gemini CLI ni opencode.

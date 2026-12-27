@@ -18,8 +18,12 @@ En Claude Code, el hook NO DEBE (MUST NOT) pedir confirmación cuando la línea 
 - **ENTONCES** pide confirmación
 
 #### Scenario: Línea con algo más
-- **CUANDO** la línea encadena, redirige (salvo `2>&1`), o lleva variables, sustituciones, un heredoc o una opción fuera de la lista
+- **CUANDO** la línea encadena, redirige (salvo `2>&1`), o lleva variables, sustituciones, un heredoc o una opción fuera de la lista, como una etiqueta al editar o en `gh pr create`
 - **ENTONCES** pide confirmación
+
+#### Scenario: Línea larga que no calza
+- **CUANDO** una línea con decenas de opciones termina en `; git push --force`
+- **ENTONCES** se niega dentro del plazo del hook
 
 #### Scenario: Acciones que siguen preguntando
 - **CUANDO** el agente ejecuta `gh pr merge`, `gh issue delete`, `gh release create`, `gh secret set` o `gh api`
