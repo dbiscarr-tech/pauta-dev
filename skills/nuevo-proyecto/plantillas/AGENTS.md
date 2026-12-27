@@ -34,6 +34,7 @@ Tipo de proyecto: app web (por defecto; otros en «Change types» de las reglas 
 Por definir cuando exista el código.
 
 Desde el primer commit con código:
+- **Guía de verificación:** `docs/probar-la-app.md`, cómo levantar, probar y limpiar la app; se escribe la primera vez que se prueba y se sigue en las siguientes.
 - **Gate de calidad:** script `check` en `package.json` (lint, typecheck, tests y build) y `.github/workflows/ci.yml` copiado de la plantilla `plantillas/ci.yml` de la skill `/nuevo-proyecto`, junto con `scripts/check-deprecations.mjs` (de `plantillas/check-deprecations.mjs`, que el CI necesita).
 - **Migraciones que solo agregan,** con un test que falle ante lo que rompe la versión anterior (lista en `products/saas.md`) fuera de una lista explícita.
 - **Encabezados de seguridad** en toda respuesta, con un test que falle si se quitan (ver `products/saas.md`).
