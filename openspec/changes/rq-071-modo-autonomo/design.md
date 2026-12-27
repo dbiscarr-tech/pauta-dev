@@ -84,3 +84,7 @@ Aprobación: «si», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, m
 Aprueba: `main` protegida como requisito del modo; S17, S18 y S20 como límites; corregir S19; conservar la lista de subcomandos.
 
 Aprobación: «si, corrige S21 y crea el repositorio de prueba», 2026-12-27, sesión 0de5b645-bead-4bbe-bd7f-ae6533947d51, mensaje e228e09a-faf4-4197-9915-1a3dd8a529ad
+
+## Prueba real (2026-12-27)
+
+El modo funcionó de punta a punta. Quedan tres roces, sin daño, para un arreglo aparte: el anexo lleva a consultar la protección de `main` con `gh api`, que el hook niega (la comprobación ya la hace el hook al mergear); `echo "PAUTA_AUTONOMO=$PAUTA_AUTONOMO"` se niega (límite declarado; el anexo pide `printenv`); y `git merge-tree`, que solo lee, no está en la lista de subcomandos. Además, el dato de ejemplo quedó como «tu organización», menos evidente de lo que pide la regla.
